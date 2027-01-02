@@ -1,10 +1,10 @@
 import { PlacePage, WayBack, placeTitleClassName } from "../three-places/place-parts.tsx";
 import { PhrasesDesktop } from "./phrases-desktop.tsx";
-import { PractiseContent, practiseName } from "./practise-content.tsx";
+import { practiseName } from "./phrases-words.ts";
+import { PractiseContent } from "./practise-content.tsx";
 import { toPhrases } from "./to-phrases.ts";
 import { usePhrasesPlace } from "./use-phrases-place.ts";
 
-/** "Listen and practise" on a phone. */
 export function PractiseOnPhone() {
   return (
     <PlacePage>
@@ -17,7 +17,6 @@ export function PractiseOnPhone() {
   );
 }
 
-/** "Listen and practise" on a laptop, beside the list. */
 export function PractiseOnDesktop() {
   const place = usePhrasesPlace();
   return (

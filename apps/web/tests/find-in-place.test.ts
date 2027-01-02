@@ -56,10 +56,19 @@ test("the phrases that open stand before those with a lock", () => {
   expect(gates).toEqual(gates.toSorted((one, other) => Number(other) - Number(one)));
 });
 
-test("the answers that somebody may hear are found, each with the id of its line", () => {
-  const { answers } = find("spicy");
-  expect(answers.map(({ id }) => id)).toContain("not-spicy#1");
-  expect(answers.every(({ phraseId }) => free.has(phraseId))).toBe(true);
+test("the replies are found, each with the id of its line, and those that need the Thailand Pass come last", () => {
+  const found = find("spicy").replies;
+  expect(found.map(({ id }) => id)).toContain("not-spicy#1");
+  expect(found.every(({ phraseId, isOpen }) => free.has(phraseId) === isOpen)).toBe(true);
+  expect(found.at(0)?.isOpen).toBe(true);
+  expect(found.at(-1)?.isOpen).toBe(false);
+  expect(hasNothing(find("traffic"))).toBe(false);
+});
+
+test("an own reply stands only under the own lines", () => {
+  const { yours, replies: found } = find("spicy", [{ id: "not-spicy#1", meaning: "Not spicy" }]);
+  expect(yours).toContain("not-spicy#1");
+  expect(found.map(({ id }) => id)).not.toContain("not-spicy#1");
 });
 
 test("practice is found: prices and the drinks stall for price, and a Build-up by its verb", () => {
@@ -77,7 +86,10 @@ test("everything that people often look for is found", () => {
 test("a text that finds nothing gets a word that does, and a place", () => {
   expect(hasNothing(find("dentist"))).toBe(true);
   expect(suggestionFor("Dentist")).toMatchObject({ word: "doctor", place: "help" });
-  expect(suggestionFor("quantum")).toBeUndefined();
+  expect(suggestionFor("denti")).toMatchObject({ word: "doctor" });
+  for (const text of ["quantum", "cabbage", "robe", "ro"]) {
+    expect(suggestionFor(text)).toBeUndefined();
+  }
   const words = ["dentist", "thief", "uber", "hostel", "bargain"];
   const suggested = words.map((text) => suggestionFor(text)?.word ?? "");
   expect(suggested.filter((word) => hasNothing(find(word)))).toEqual([]);

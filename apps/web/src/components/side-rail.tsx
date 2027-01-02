@@ -82,7 +82,6 @@ export interface RailTabProps {
   state?: HistoryState;
 }
 
-/** One item of the rail. */
 export function RailTab({ item: { label, to, outline, filled }, active, ...link }: RailTabProps) {
   const [opened, setOpened] = useState(false);
   const wasActive = useRef(active);

@@ -10,6 +10,8 @@ export interface RowLines {
   readonly lineOf: (id: string) => RowLine | undefined;
   /** Whether one of the lines may still come. */
   readonly isWaiting: boolean;
+  /** Asks again for the lines that did not come. */
+  readonly retry: () => void;
 }
 
 /**
@@ -31,9 +33,17 @@ export function useRowLines(
     ids.filter((id) => phrases.has(id)),
     clock,
   );
-  const loose = useLooseLines(ids.filter((id) => !phrases.has(id)));
+  const [tries, setTries] = useState(0);
+  const loose = useLooseLines(
+    ids.filter((id) => !phrases.has(id)),
+    tries,
+  );
   return {
     isWaiting: cards.isWaiting || loose === "waiting",
+    retry() {
+      cards.retry();
+      setTries((count) => count + 1);
+    },
     lineOf(id) {
       const phrase = phrases.get(id);
       if (phrase === undefined) {
@@ -45,7 +55,10 @@ export function useRowLines(
   };
 }
 
-function useLooseLines(ids: readonly string[]): TalkLines | "waiting" | "failed" | "none" {
+function useLooseLines(
+  ids: readonly string[],
+  tries: number,
+): TalkLines | "waiting" | "failed" | "none" {
   const { content } = useRouteContext({ from: "__root__" });
   const wanted = ids.join(" ");
   const [loaded, setLoaded] = useState<Loaded>({ of: "", lines: "none" });
@@ -59,7 +72,7 @@ function useLooseLines(ids: readonly string[]): TalkLines | "waiting" | "failed"
     return () => {
       isCurrent = false;
     };
-  }, [content, wanted]);
+  }, [content, wanted, tries]);
   if (wanted === "") return "none";
   return loaded.of === wanted ? loaded.lines : "waiting";
 }

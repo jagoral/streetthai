@@ -7,7 +7,7 @@ import {
 } from "./data/phrase-places.ts";
 import type { PhraseSummary, WholeWordSet } from "./loader.ts";
 
-/** What `placeFinder` looks through. Without the Word Sets the words of them have no place yet. */
+/** What `placeFinder` looks through. Without the Word Sets each of their words has its home in `words`. */
 export interface PlacedLibrary {
   readonly phrases: readonly Pick<PhraseSummary, "id" | "topicId">[];
   readonly wordSets: readonly Pick<WholeWordSet, "id" | "words">[];
@@ -21,7 +21,7 @@ export function phrasePlace(id: PhrasePlaceId): PhrasePlace {
 
 /**
  * Finds the one place where a line has its home, by its id: a phrase, a reply such as `eaten-yet#2`, a word, a dish
- * and its order, a price, or a line of a Core Word. Nothing for a line that the library does not know.
+ * and its order, a price, or a line of a Core Word. Nothing for a phrase that the library does not know.
  */
 export function placeFinder({
   phrases,
@@ -41,8 +41,7 @@ export function placeFinder({
   };
 }
 
-/** Thrown for a place that Phrases does not have. */
-export class UnknownPlaceError extends Error {
+class UnknownPlaceError extends Error {
   constructor(id: string) {
     super(`Phrases has no place ${id}.`);
     this.name = "UnknownPlaceError";
@@ -72,7 +71,6 @@ const placeOfLooseLine: ReadonlyMap<string, PhrasePlaceId> = new Map(
   Object.entries(placesOfLooseLines),
 );
 
-/** The lines that are in no Topic and no Word Set, by the start of their ids. */
 const placesByKind: readonly (readonly [start: string, place: PhrasePlaceId])[] = [
   ["core-", "people"],
   ["dish-", "eat"],

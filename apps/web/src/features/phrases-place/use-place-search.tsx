@@ -2,7 +2,7 @@ import { useRouteContext } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { useFinder } from "../words/use-finder.ts";
 import { hasNothing, type FoundInPlace } from "./find-in-place.ts";
-import { SearchResults, SearchStatus, useFoundInPlace } from "./search-results.tsx";
+import { NothingFound, SearchResults, SearchStatus, useFoundInPlace } from "./search-results.tsx";
 import type { PhrasesPlace } from "./use-phrases-place.ts";
 
 export interface PlaceSearch {
@@ -12,7 +12,8 @@ export interface PlaceSearch {
   readonly look: (text: string) => void;
   /** `undefined` before the second letter, and while the search loads. */
   readonly found: FoundInPlace | undefined;
-  /** What was found, or that nothing was. */
+  /** Says what was found. It has to stand on the page before the Learner types, because a new line is often not read. */
+  readonly status: ReactNode;
   readonly results: ReactNode;
 }
 
@@ -34,11 +35,13 @@ export function usePlaceSearch(place: PhrasesPlace): PlaceSearch {
       stage.findText.phrases = next;
       setText(next);
     },
-    results: found !== undefined && (
-      <>
-        <SearchStatus found={found} text={text} place={place} />
-        {!hasNothing(found) && <SearchResults key={text} found={found} text={text} place={place} />}
-      </>
-    ),
+    status: <SearchStatus found={found} text={text} />,
+    results:
+      found !== undefined &&
+      (hasNothing(found) ? (
+        <NothingFound text={text} place={place} />
+      ) : (
+        <SearchResults key={text} found={found} text={text} place={place} />
+      )),
   };
 }

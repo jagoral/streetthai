@@ -60,7 +60,6 @@ const pages: Readonly<Record<string, readonly [address: string, name: string]>> 
 /** Home is also the landing page, whose link people send to a friend, so it has only the name of the app. */
 const homeAndLanding = "/";
 
-/** The frames around pages, which have no name of their own. */
 const frames = ["__root__", "/_tabs", "/new"];
 
 /** Addresses that show no page: the API, and the frame that leads to the real address. */

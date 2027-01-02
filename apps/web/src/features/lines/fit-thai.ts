@@ -1,9 +1,8 @@
-/** The measures of a Thai line for somebody else to read, in px. */
+/** In px. */
 export interface ThaiRoom {
   readonly width: number;
   readonly height: number;
-  /** The letters are never larger. */
-  readonly largest: number;
+  readonly largestFontSize: number;
 }
 
 export interface FittedThai {
@@ -14,12 +13,12 @@ export interface FittedThai {
 
 /**
  * The largest letters at which a line fits its room, broken only between its words. `words` is the width of each word
- * in em. The last word, which is the polite one, stands alone on a row only when the letters would fall under 72 px
+ * in em. The last word, which is often the polite one, stands alone on a row only when the letters would fall under 72 px
  * otherwise. Where nothing fits, the smallest letters stay, and the page scrolls.
  */
 export function fitThai(
   words: readonly number[],
-  { width, height, largest }: ThaiRoom,
+  { width, height, largestFontSize: largest }: ThaiRoom,
   lineHeight = thaiLineHeight,
 ): FittedThai {
   const fitsAt = (fontSize: number): FittedThai | undefined => {
@@ -36,7 +35,6 @@ export function fitThai(
   return first ?? { fontSize: smallest, rows: rowsAt(words, width / smallest) };
 }
 
-/** Thai has marks over and under its letters. */
 export const thaiLineHeight = 1.4;
 
 const goodToRead = 72;

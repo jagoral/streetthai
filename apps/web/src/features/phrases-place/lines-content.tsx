@@ -21,7 +21,7 @@ import type { PhrasesPlace } from "./use-phrases-place.ts";
 export interface LinesContentProps {
   show: LineShow;
   place: PhrasesPlace;
-  /** Whether the three chips stand over the lines. A laptop has them in its list. */
+  /** Whether the three chips stand over the lines. */
   hasChips: boolean;
 }
 
@@ -138,7 +138,6 @@ interface HearAll {
   readonly inTurn: { readonly id: string; readonly playback: ClipPlayback } | undefined;
 }
 
-/** Plays the lines one after another. A tap on any other Play ends it, because only one clip sounds at a time. */
 function useHearAll(ids: readonly string[]): HearAll {
   const { audio } = useRouteContext({ from: "__root__" });
   const { lineOf } = useRowLines(ids);
@@ -187,12 +186,12 @@ function Note({ children }: NoteProps) {
   return <p className="pt-3 text-ui-note text-pretty text-muted-foreground">{children}</p>;
 }
 
-/** Where the saved lines live. `here` is what the device is called. */
 const keptWhere = {
-  onDevice: (here: string) => `Saved ${here}. When you sign in, they are in your account too.`,
+  onDevice: (onThisDevice: string) =>
+    `Saved ${onThisDevice}. When you sign in, they are in your account too.`,
   inAccount: () => "Saved here and in your account.",
-  ofLastAccount: (here: string) => `Saved ${here}, from the account that was signed in here last.`,
+  ofLastAccount: (onThisDevice: string) =>
+    `Saved ${onThisDevice}, from the account that was signed in here last.`,
 } as const;
 
-/** More would be a list to look through, and not the newest ones. */
 const mostLately = 20;

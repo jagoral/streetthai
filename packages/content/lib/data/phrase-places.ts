@@ -42,7 +42,7 @@ export const phrasePlaces: readonly PhrasePlace[] = [
   {
     id: "eat",
     title: "Eat and drink",
-    hint: "30 dishes, the bill",
+    hint: "the bill",
     groups: [
       { title: notCaught, phrases: ["say-that-again", "speak-slowly"] },
       {

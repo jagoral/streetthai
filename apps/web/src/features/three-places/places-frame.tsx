@@ -3,6 +3,7 @@ import { useRef, type ReactNode } from "react";
 import { settingsItem } from "../../components/nav-items.tsx";
 import { RailTab, SideRail } from "../../components/side-rail.tsx";
 import { TabBar } from "../../components/tab-bar.tsx";
+import { atOnce } from "../../lib/screen-change.ts";
 import { useTabChange } from "../../lib/use-tab-change.ts";
 import { RailAccount } from "../account/rail-account.tsx";
 import { placeItems } from "./place-items.tsx";
@@ -54,6 +55,7 @@ export function PlacesFrame({ children }: PlacesFrameProps) {
         <TabBar
           items={placeItems}
           current={current}
+          change={atOnce}
           onTap={(tab) => {
             if (placeItems[tab]?.to === path) tellAgain();
           }}
@@ -63,7 +65,6 @@ export function PlacesFrame({ children }: PlacesFrameProps) {
   );
 }
 
-/** The place that a page belongs to. Every page of them that is in no other belongs to the first. */
 function placeOf(path: string): number {
   const at = placeItems.findLastIndex(({ to }) => path === to || path.startsWith(`${to}/`));
   return Math.max(at, 0);

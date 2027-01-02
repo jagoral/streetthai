@@ -46,7 +46,6 @@ async function loadLines(
   return cards.flatMap((card) => (card === undefined ? [] : [storedLine(card)]));
 }
 
-/** Dishes that most people know, as the ones to begin with. */
 async function firstDishes(content: ContentCatalog): Promise<LoadedPlace["dishes"]> {
   const dishes = await content.listDishes();
   return wellKnown.flatMap((slug) =>

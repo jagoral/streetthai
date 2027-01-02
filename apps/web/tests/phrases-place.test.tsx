@@ -2,6 +2,7 @@ import { expect, onTestFinished, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { where } from "../src/features/three-places/where.ts";
 import { useAppPage } from "./app-harness.tsx";
+import { day0, learner } from "./billing-harness.ts";
 import { mountPlaces, wholeLibrary } from "./places-device.ts";
 import {
   boxOf,
@@ -121,6 +122,68 @@ test("rule 21: the sentence on allergies stands over the lines of Eat and drink 
   }
 });
 
+test.each(["/food", "/food/pad-thai"])(
+  "rule 21: the sentence on allergies stands on %s, which the places lead to",
+  async (address) => {
+    await mountPlaces(address);
+    await expect
+      .element(page.getByText("If you have a food allergy", { exact: false }).first())
+      .toBeVisible();
+  },
+);
+
+test("rule 6: the number on Learned is the number of lines on its page, with and without a lock", async () => {
+  await mountPlaces(`${where.lines}?show=learned`, {
+    learned: ["how-much", "eaten-yet#2", "word-mango"],
+    inTopics: ["not-spicy", "cant-sleep"],
+  });
+  await expect.element(page.getByRole("link", { name: "Learned 5", exact: true })).toBeVisible();
+  await expect.element(page.getByRole("link", { name: /^I can't sleep. Locked/ })).toBeVisible();
+  await expect.poll(rowsShown).toBe(5);
+});
+
+test("a learned word stands in the place of its Word Set", async () => {
+  await mountPlaces(where.place.replace("$id", "eat"), { learned: ["word-mango"] });
+  await expect.element(title("Your lines")).toBeVisible();
+  expect(linesShown()[0]).toBe("word-mango");
+});
+
+test("no row moves while somebody plays one, and a second tap stops it", async () => {
+  const app = await mountPlaces(`${where.lines}?show=lately`, {
+    learned: ["how-much", "check-bill", "not-spicy"],
+  });
+  await expect.poll(() => linesShown().length).toBe(3);
+  const before = linesShown();
+  const last = page.getByRole("button", { name: /^Play: / }).last();
+  await expect.element(last).toBeEnabled();
+  await last.click();
+  await soundBegins(app.audio);
+  await expect.element(last).toHaveAttribute("aria-pressed", "true");
+  expect(linesShown()).toEqual(before);
+  await last.click();
+  await expect.element(last).toHaveAttribute("aria-pressed", "false");
+});
+
+test("lines whose sounds did not load say so, and Try again brings them", async () => {
+  let isOnline = false;
+  await mountPlaces(`${where.lines}?show=lately`, {
+    learned: ["check-bill"],
+    content: {
+      ...wholeLibrary,
+      getPhrase: async (id) => {
+        if (!isOnline) throw new Error("no signal");
+        return wholeLibrary.getPhrase(id);
+      },
+      peekPhrase: (id) => (isOnline ? wholeLibrary.peekPhrase(id) : undefined),
+    },
+  });
+  await expect.element(page.getByText("Some sounds didn’t load", { exact: false })).toBeVisible();
+  isOnline = true;
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect.element(page.getByRole("button", { name: "Play: The bill, please." })).toBeEnabled();
+  await expect.element(page.getByRole("button", { name: "Try again" })).not.toBeInTheDocument();
+});
+
 test.each([0, 1, 451])("rule 23: all %i saved lines stand on their page", async (count) => {
   const saved = wholeLibrary.phrases.slice(0, count).map(({ id }) => id);
   await mountPlaces(`${where.lines}?show=saved`, { saved });
@@ -162,6 +225,34 @@ test("Show fills the screen with the Thai, and Close, Escape and Back lead to th
   await soundBegins(app.audio);
 });
 
+test("one place on the page says what was found, also nothing, and how dishes are found", async () => {
+  await mountPlaces(where.phrases);
+  const field = page.getByRole("searchbox");
+  await field.click();
+  const status = page.getByRole("status");
+  await expect.element(status).toBeInTheDocument();
+  const before = status.element();
+  await field.fill("bill");
+  await expect.poll(statusSays).toContain("2 answers");
+  await field.fill("octopus");
+  await expect.poll(statusSays).toContain("Nothing found for “octopus”");
+  expect(statusSays()).toContain("Dishes are found by name");
+  expect(status.element()).toBe(before);
+});
+
+test("after a payment that did not go through, Phrases says why things have a lock", async () => {
+  await mountPlaces(where.phrases, {
+    signedInAs: learner,
+    serve: (server) => server.refusedAt(day0),
+  });
+  await expect
+    .element(page.getByText("Your last payment did not go through", { exact: false }))
+    .toBeVisible();
+  await expect
+    .element(page.getByRole("link", { name: "See what to do" }))
+    .toHaveAttribute("href", "/settings/pass");
+});
+
 test("the search offers words before the first letter, and Cancel and Escape lead back to Phrases", async () => {
   await mountPlaces(where.phrases);
   const field = page.getByRole("searchbox");
@@ -185,39 +276,68 @@ test("the search offers words before the first letter, and Cancel and Escape lea
   await expect.element(field).toHaveFocus();
 });
 
-test("rule 20: every page says the same at 200 percent text, and nothing leaves the screen", async () => {
-  const learned = ["not-spicy", "how-much", "check-bill", "cant-sleep"];
-  for (const [address, name] of [
-    [where.today, "Today"],
-    [where.phrases, "What do you need?"],
-    [where.place.replace("$id", "eat"), "Order a dish"],
-    [where.place.replace("$id", "help"), "Play it, or show it"],
-    [where.place.replace("$id", "room"), "Your lines"],
-    [`${where.lines}?show=learned`, "Eat and drink"],
-    [where.practise, "Build a sentence, word by word"],
-  ] as const) {
-    const app = await mountPlaces(address, { learned, saved: ["not-spicy"] });
+test.each([
+  [where.today, "Today"],
+  [where.days, "My days"],
+  [where.phrases, "What do you need?"],
+  [where.place.replace("$id", "eat"), "Order a dish"],
+  [where.place.replace("$id", "around"), "Get around"],
+  [where.place.replace("$id", "help"), "Play it, or show it"],
+  [where.place.replace("$id", "buy"), "Buy and pay"],
+  [where.place.replace("$id", "first"), "First words"],
+  [where.place.replace("$id", "people"), "People"],
+  [where.place.replace("$id", "room"), "Your lines"],
+  [where.place.replace("$id", "out"), "Days out"],
+  [`${where.lines}?show=lately`, "Your lines"],
+  [`${where.lines}?show=saved`, "Your lines"],
+  [`${where.lines}?show=learned`, "Eat and drink"],
+  [where.practise, "Build a sentence, word by word"],
+])(
+  "rule 20: %s says the same at 200 percent text, and nothing leaves the screen",
+  async (address, name) => {
+    const app = await mountPlaces(address, {
+      learned: ["not-spicy", "how-much", "check-bill", "cant-sleep"],
+      saved: ["not-spicy"],
+    });
     await expect.element(title(name)).toBeVisible();
     await expect.poll(linesWithoutThai).toEqual([]);
     await expect.poll(() => app.router.options.context.saved.read().isLoaded).toBe(true);
-    const words = wordsShown();
-    document.documentElement.style.fontSize = "200%";
-    onTestFinished(() => {
-      document.documentElement.style.removeProperty("font-size");
-    });
-    await framesPassed();
-    expect(wordsShown()).toEqual(words);
-    for (const strip of document.querySelectorAll<HTMLElement>("[data-slot=dish-strip]"))
-      strip.style.display = "none";
-    expectTextInside(document.body);
-    expectTargets(document.body);
-    document.documentElement.style.removeProperty("font-size");
-    await app.close();
-  }
+    await expectSameWordsWhenLarge();
+  },
+);
+
+test.each([
+  ["bill", "answers"],
+  ["spicy", "answers"],
+  ["octopus", "Nothing found"],
+])("rule 20: a search for %s says the same at 200 percent text", async (text, words) => {
+  await mountPlaces(where.phrases);
+  await page.getByRole("searchbox").fill(text);
+  await expect.poll(statusSays).toContain(words);
+  await expect.poll(rowsWithoutSounds).toEqual([]);
+  await expectSameWordsWhenLarge();
 });
 
+async function expectSameWordsWhenLarge(): Promise<void> {
+  const words = wordsShown();
+  document.documentElement.style.fontSize = "200%";
+  onTestFinished(() => {
+    document.documentElement.style.removeProperty("font-size");
+  });
+  await framesPassed();
+  expect(wordsShown()).toEqual(words);
+  for (const strip of document.querySelectorAll<HTMLElement>("[data-slot=dish-strip]"))
+    strip.style.display = "none";
+  expectTextInside(document.body);
+  expectTargets(document.body);
+}
+
+function statusSays(): string {
+  return page.getByRole("status").element().textContent ?? "";
+}
+
 function roomRow(words: string) {
-  return page.getByRole("link", { name: `Hotel and home, ${words}` });
+  return page.getByRole("link", { name: `Hotel and home, ${words}`, exact: true });
 }
 
 function rowsShown(): number {
@@ -239,7 +359,14 @@ function wordsShown(): readonly string[] {
   return document.body.innerText.split(/\s+/).filter((word) => word !== "");
 }
 
-/** The rows whose line is not here yet. */
+function rowsWithoutSounds(): readonly Element[] {
+  return [
+    ...document.querySelectorAll(
+      ":is([data-slot=line-row], [data-slot=reply-row]) [data-practice]:disabled",
+    ),
+  ];
+}
+
 function linesWithoutThai(): readonly Element[] {
   return [
     ...document.querySelectorAll(

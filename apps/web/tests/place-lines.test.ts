@@ -8,11 +8,14 @@ const content = createContentCatalog("internal", committedLibrary);
 const { wordSets } = await content.loadLists();
 const library = {
   placeOf: placeFinder({ ...content, wordSets }),
-  isFree: (id: string) =>
-    content.phrases.some((phrase) => phrase.id === id && phrase.access === "free"),
+  accessOf: (id: string) => content.phrases.find((phrase) => phrase.id === id)?.access,
 };
-const nobodys = { learned: [], taught: new Set<string>() };
-const own = (...learned: readonly string[]) => ({ learned, taught: new Set(learned) });
+const nobodys = { learned: [], taught: new Set<string>(), byTalk: new Set<string>() };
+const own = (...learned: readonly string[]) => ({
+  learned,
+  taught: new Set(learned),
+  byTalk: new Set(learned),
+});
 
 test("rule 5: a line under Your lines does not stand in a group below", () => {
   const { yours, groups } = linesOfPlace(phrasePlace("eat"), own("have-this-one"), library);
@@ -55,15 +58,19 @@ test("rule 29: a door with own lines says how many and has no lock", () => {
     "core-reading-a-book",
     "core-tired-want-to-rest",
   );
-  const placed = five.learned.filter((id) => library.placeOf(id) === "room").length;
-  expect(placeEnd(room, five, library, false)).toEqual({
-    text: `${placed} yours`,
-    isLocked: false,
-  });
-  expect(placed).toBeGreaterThan(0);
+  expect(placeEnd(room, five, library, false)).toEqual({ text: "5 yours", isLocked: false });
   expect(placeEnd(room, nobodys, library, false)).toEqual({ text: "Pass", isLocked: true });
   expect(placeEnd(phrasePlace("out"), nobodys, library, false)).toEqual({
     text: "1 free line",
+    isLocked: true,
+  });
+});
+
+test("rule 29: phrases that need the Thailand Pass and that no talk has taught open no door", () => {
+  const inTopics = { ...own("aircon-not-cold", "cant-sleep"), byTalk: new Set<string>() };
+  expect(linesOfPlace(phrasePlace("room"), inTopics, library).yours).toHaveLength(2);
+  expect(placeEnd(phrasePlace("room"), inTopics, library, false)).toEqual({
+    text: "Pass",
     isLocked: true,
   });
 });

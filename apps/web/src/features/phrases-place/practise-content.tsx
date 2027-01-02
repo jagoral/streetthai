@@ -1,3 +1,4 @@
+import { practiseName } from "./phrases-words.ts";
 import { phraseGate } from "@streetthai/content";
 import { useRouteContext } from "@tanstack/react-router";
 import { PlacePart } from "../three-places/place-parts.tsx";
@@ -6,8 +7,6 @@ import { LinkRow } from "./link-row.tsx";
 import { practicesOf } from "./practices.ts";
 import { RowPicture } from "./row-pictures.tsx";
 import type { PhrasesPlace } from "./use-phrases-place.ts";
-
-export const practiseName = "Listen and practise";
 
 export interface PractiseContentProps {
   place: PhrasesPlace;

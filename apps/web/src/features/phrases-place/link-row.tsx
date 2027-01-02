@@ -18,7 +18,6 @@ export interface LinkRowProps {
   /** What stands before the arrow or the lock, such as "5 yours". */
   end?: string | undefined;
   isLocked?: boolean;
-  /** Hears a tap that opens the row. */
   onOpen?: (() => void) | undefined;
 }
 

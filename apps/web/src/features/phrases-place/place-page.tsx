@@ -12,7 +12,6 @@ export interface LoadedPlaceProps {
   loaded: LoadedPlace;
 }
 
-/** One place on a phone, such as "Eat and drink". */
 export function PlaceOnPhone({ loaded: { id, title, lines, dishes } }: LoadedPlaceProps) {
   const place = usePhrasesPlace();
   return (

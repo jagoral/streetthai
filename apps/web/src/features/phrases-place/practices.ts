@@ -12,8 +12,6 @@ export interface Practice {
   readonly picture: string;
   readonly title: string;
   readonly detail: string;
-  /** The places where it stands under "Words and practice". */
-  readonly places: readonly PhrasePlaceId[];
   /** More words that find it. */
   readonly foundBy: readonly string[];
 }
@@ -28,6 +26,21 @@ export function practicesOf({
   );
 }
 
+/** Those that stand under "Words and practice" in a place. */
+export function practicesIn(
+  place: PhrasePlaceId,
+  content: Parameters<typeof practicesOf>[0],
+): readonly Practice[] {
+  const here = practicesOf(content);
+  return (inPlaces[place] ?? []).flatMap((id) => here.find((one) => one.id === id) ?? []);
+}
+
+const inPlaces: Readonly<Partial<Record<PhrasePlaceId, readonly Practice["id"][]>>> = {
+  eat: ["stall", "prices"],
+  buy: ["prices"],
+  first: ["answers"],
+};
+
 const forAll = ["listen", "listening", "practise", "practice", "exercise"];
 
 const practices: readonly Practice[] = [
@@ -37,7 +50,6 @@ const practices: readonly Practice[] = [
     picture: pricesPicture,
     title: pricesTitle,
     detail: "Pick the price you hear",
-    places: ["eat", "buy"],
     foundBy: [...forAll, "price", "cost", "money", "baht", "number"],
   },
   {
@@ -46,7 +58,6 @@ const practices: readonly Practice[] = [
     picture: answersPicture,
     title: answersTitle,
     detail: "Somebody answers you. What did they say?",
-    places: ["first"],
     foundBy: [...forAll, "answer", "reply", "understand"],
   },
   {
@@ -55,7 +66,6 @@ const practices: readonly Practice[] = [
     picture: "drinks",
     title: stallTitle,
     detail: "You order, the seller answers",
-    places: ["eat"],
     foundBy: [...forAll, "price", "order", "drink", "coffee", "seller", "conversation"],
   },
 ];

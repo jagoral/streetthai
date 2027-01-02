@@ -15,7 +15,7 @@ import { notEverything } from "../food/dish-words.ts";
 import { NotEverything } from "../food/not-everything.tsx";
 import { chosenName } from "../food/taste-choice.ts";
 import { pageGate } from "../lines/line-gate.ts";
-import { AnswerRow, LockedLineRow } from "../lines/line-row.tsx";
+import { LockedLineRow, ReplyRow } from "../lines/line-row.tsx";
 import { useRowLines } from "../lines/use-row-lines.ts";
 import { usePhraseCards } from "../phrases/use-phrase-cards.ts";
 import { soundsTitle } from "../sounds/sounds-link.tsx";
@@ -29,12 +29,12 @@ import {
   findInPlace,
   hasNothing,
   suggestionFor,
-  type FoundAnswer,
+  type FoundReply,
   type FoundInPlace,
 } from "./find-in-place.ts";
 import { LineList } from "./line-list.tsx";
 import { LinkRow } from "./link-row.tsx";
-import { phrasesName, yourLines } from "./phrases-words.ts";
+import { allDishes, phrasesName, practiseName, yourLines } from "./phrases-words.ts";
 import { PlaceRow } from "./place-row.tsx";
 import { practicesOf } from "./practices.ts";
 import { LettersSign, RowPicture, RowSetPicture } from "./row-pictures.tsx";
@@ -46,7 +46,6 @@ export interface SearchResultsProps {
   place: PhrasesPlace;
 }
 
-/** Joins what the library has for `text` with the own lines, the answers and the practice. */
 export function useFoundInPlace(
   found: Found | undefined,
   text: string,
@@ -116,13 +115,15 @@ export function SearchResults({ found, text, place }: SearchResultsProps) {
         </Group>
       )}
       <FoundDishes library={library} />
-      {found.answers.length > 0 && (
+      {found.replies.length > 0 && (
         <Group title="Answers you may hear">
-          <Shortened items={found.answers}>{(shown) => <Answers answers={shown} />}</Shortened>
+          <Shortened items={found.replies}>
+            {(shown) => <Replies replies={shown} place={place} noteOf={lockedNote} />}
+          </Shortened>
         </Group>
       )}
       {found.practices.length + found.buildUps.length > 0 && (
-        <Group title="Listen and practise">
+        <Group title={practiseName}>
           <ul>
             {found.practices.map(({ id, way, picture, title, detail }) => (
               <LinkRow
@@ -236,44 +237,62 @@ export function SearchResults({ found, text, place }: SearchResultsProps) {
   );
 }
 
-export interface SearchStatusProps extends Omit<SearchResultsProps, "found"> {
+export interface SearchStatusProps {
   /** `undefined` while the Learner looks for nothing. */
   found: FoundInPlace | undefined;
+  text: string;
 }
 
-/** Says what was found. It stands there all the time, because a new line is often not read. */
-export function SearchStatus({ found, text, place }: SearchStatusProps) {
-  if (found === undefined || !hasNothing(found)) {
-    return (
-      <p role="status" className="sr-only">
-        {found && countFoundInPlace(found)}
-      </p>
-    );
-  }
-  const typed = text.trim();
+/** Says what was found, and shows it when that is nothing. */
+export function SearchStatus({ found, text }: SearchStatusProps) {
+  const isEmpty = found !== undefined && hasNothing(found);
+  return (
+    <div role="status" className={isEmpty ? "pt-7" : "sr-only"}>
+      {isEmpty ? (
+        <NoResult text={text.trim()} saysHow={found.library.saysHowDishesAreFound} />
+      ) : (
+        found && countFoundInPlace(found)
+      )}
+    </div>
+  );
+}
+
+interface NoResultProps {
+  text: string;
+  saysHow: boolean;
+}
+
+function NoResult({ text, saysHow }: NoResultProps) {
   const isFood = namesFood(text);
-  const suggestion = suggestionFor(typed);
+  const suggestion = suggestionFor(text);
   return (
     <>
-      <div role="status" className="pt-7">
-        <p className="text-ui-xl text-balance">Nothing found for “{typed}”</p>
-        <p className="pt-2 pb-3.5 text-ui-lead text-balance text-muted-foreground">
-          {isFood && whatIsInDishes}
-          {!isFood && `Try another word${suggestion ? `, such as ${suggestion.word}` : ""}.`}
+      <p className="text-ui-xl text-balance">Nothing found for “{text}”</p>
+      <p className="pt-2 pb-3.5 text-ui-lead text-balance text-muted-foreground">
+        {isFood && whatIsInDishes}
+        {!isFood && `Try another word${suggestion ? `, such as ${suggestion.word}` : ""}.`}
+      </p>
+      {isFood && (
+        <p className="flex gap-3 rounded-[1.25rem] bg-card px-3.5 py-3 text-ui-note text-card-foreground">
+          <WarningIcon className="size-5.5 shrink-0" />
+          {notEverything}
         </p>
-        {isFood && (
-          <p className="flex gap-3 rounded-[1.25rem] bg-card px-3.5 py-3 text-ui-note text-card-foreground">
-            <WarningIcon className="size-5.5 shrink-0" />
-            {notEverything}
-          </p>
-        )}
-      </div>
-      {!isFood && suggestion !== undefined && (
-        <ul>
-          <PlaceRow shown={phrasePlace(suggestion.place)} place={place} from={phrasesName} />
-        </ul>
+      )}
+      {!isFood && saysHow && (
+        <p className="pb-3.5 text-ui-sm text-pretty text-muted-foreground">{howDishesAreFound}</p>
       )}
     </>
+  );
+}
+
+/** The place that fits, when a search has found nothing and one does. */
+export function NothingFound({ text, place }: Omit<SearchResultsProps, "found">) {
+  const suggestion = suggestionFor(text);
+  if (suggestion === undefined || namesFood(text)) return null;
+  return (
+    <ul>
+      <PlaceRow shown={phrasePlace(suggestion.place)} place={place} from={phrasesName} />
+    </ul>
   );
 }
 
@@ -283,8 +302,8 @@ interface FoundDishesProps {
 
 function FoundDishes({ library }: FoundDishesProps) {
   const { stage } = useRouteContext({ from: "__root__" });
-  const { allDishes, dishes, leadsToFood, taste } = library;
-  const [first] = allDishes;
+  const { allDishes: everyDish, dishes, leadsToFood, taste } = library;
+  const [first] = everyDish;
   if (dishes.length === 0 && !leadsToFood && taste === undefined) return null;
   return (
     <Group title="Dishes">
@@ -312,8 +331,8 @@ function FoundDishes({ library }: FoundDishesProps) {
             from={phrasesName}
             way={{ to: "/food" }}
             picture={<RowDish slug={first.slug} />}
-            title="All dishes"
-            detail={`${allDishes.length} dishes`}
+            title={allDishes}
+            detail={`${everyDish.length} dishes`}
             onOpen={() => {
               stage.foodChoice = [];
             }}
@@ -343,24 +362,39 @@ function RowDish({ slug }: RowDishProps) {
   return <DishPicture slug={slug} className="size-11 max-[374px]:size-11" />;
 }
 
-interface AnswersProps {
-  answers: readonly FoundAnswer[];
+interface RepliesProps {
+  replies: readonly FoundReply[];
+  place: PhrasesPlace;
+  noteOf: (topicId: string) => string;
 }
 
-function Answers({ answers }: AnswersProps) {
+function Replies({ replies, place: { access, phrases }, noteOf }: RepliesProps) {
   const { clock, content, stage } = useRouteContext({ from: "__root__" });
   const voice: Voice = stage.replyVoice ?? DEFAULT_REPLY_VOICE;
   const { cardOf } = usePhraseCards(
     content,
-    [...new Set(answers.map((one) => one.phraseId))],
+    [...new Set(replies.flatMap(({ phraseId, isOpen }) => (isOpen ? [phraseId] : [])))],
     clock,
   );
   return (
     <ul>
-      {answers.map(({ id, phraseId, meaning }) => {
-        const place = Number(id.slice(id.indexOf("#") + 1)) - 1;
-        const heard = cardOf(phraseId)?.replyVariants[place]?.lines[voice];
-        return <AnswerRow key={id} line={{ id, meaning, heard }} />;
+      {replies.map(({ id, phraseId, meaning, isOpen }) => {
+        const phrase = phrases.get(phraseId);
+        if (!isOpen) {
+          return (
+            <LockedLineRow
+              key={id}
+              line={{ id, meaning }}
+              phraseId={phraseId}
+              note={noteOf(phrase?.topicId ?? "")}
+              from={phrasesName}
+              isLocked={access !== undefined}
+            />
+          );
+        }
+        const index = Number(id.slice(id.indexOf("#") + 1)) - 1;
+        const heard = cardOf(phraseId)?.replyVariants[index]?.lines[voice];
+        return <ReplyRow key={id} line={{ id, meaning, heard }} />;
       })}
     </ul>
   );
@@ -371,7 +405,6 @@ interface ShortenedProps<Item> {
   children: (shown: readonly Item[]) => ReactNode;
 }
 
-/** A group with its first rows, and a button for the others. */
 function Shortened<Item>({ items, children }: ShortenedProps<Item>) {
   const [isWhole, setIsWhole] = useState(false);
   const isLong = items.length > mostAtFirst + 2;
@@ -406,7 +439,6 @@ function Group({ title, children }: GroupProps) {
   );
 }
 
-/** The English of the replies, which loads with the first search. Without it no answer is found. */
 function useReplies(content: ContentCatalog, isNeeded: boolean): ReplyMeanings {
   const [replies, setReplies] = useState<ReplyMeanings>(noReplies);
   useEffect(() => {
@@ -425,7 +457,6 @@ function useReplies(content: ContentCatalog, isNeeded: boolean): ReplyMeanings {
   return replies;
 }
 
-/** "Street food and drinks, with the Thailand Pass" */
 function withPass(title: string | undefined): string {
   return title === undefined ? "With the Thailand Pass" : `${title}, with the Thailand Pass`;
 }

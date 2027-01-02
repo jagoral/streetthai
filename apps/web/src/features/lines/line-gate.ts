@@ -27,5 +27,5 @@ export function pageGate(
   return phraseGate(phrase, access, taughtOpensPages && lines?.byTalk.has(phrase.id));
 }
 
-// SHORTCUT: what the Thailand Pass includes stays as it is; `true` once the owner says yes.
+// SHORTCUT: a taught line that needs the Pass has no open page (ADR-0012); `true` once the Pass includes it.
 const taughtOpensPages: boolean = false;

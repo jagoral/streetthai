@@ -56,7 +56,7 @@ export function wayTo({ name, href }: CameFrom): WayBack {
   return {
     name,
     link: {
-      // SAFETY: `useHere` read it from a page of this router.
+      // SAFETY: only a page of this router writes an address into `cameFrom`, and its path comes out as it went in.
       to: path as NonNullable<LinkProps["to"]>,
       search: Object.fromEntries(new URLSearchParams(query)),
       state: { isWayBack: true },
@@ -91,10 +91,6 @@ export function forgetPlaces(router: AnyRouter): void {
   placesBehind(router).clear();
 }
 
-/**
- * The page of the three places that led to each path, the last one last. It listens from the first page that asks, and
- * begins with what the history of the browser still knows after the page was loaded again.
- */
 function placesBehind(router: AnyRouter): Map<string, CameFrom> {
   const known = behind.get(router);
   if (known !== undefined) return known;

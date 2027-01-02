@@ -73,6 +73,7 @@ export function PhrasesPage({ dayOne }: PhrasesPageProps) {
           )}
         </div>
       )}
+      {isSearching && search.status}
       {!isSearching && <PhrasesHome place={place} dayOne={dayOne} />}
       {isSearching && search.results !== false && (
         <div onClick={putKeyboardAway}>{search.results}</div>

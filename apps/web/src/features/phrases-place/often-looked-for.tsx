@@ -1,7 +1,6 @@
 import { oftenLookedFor } from "./find-in-place.ts";
 
 export interface OftenLookedForProps {
-  /** Hears the word, and whether a key picked it. */
   onPick: (word: string, isByKey: boolean) => void;
 }
 

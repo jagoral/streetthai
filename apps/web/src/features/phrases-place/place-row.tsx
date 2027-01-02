@@ -12,7 +12,6 @@ export interface PlaceRowProps {
   from: string;
 }
 
-/** The door of a place. It has a lock only when nothing behind it is the Learner's and little is free. */
 export function PlaceRow({ shown, place, from }: PlaceRowProps) {
   const { dishCount } = useRouteContext({ from: "__root__" }).content;
   const { lines, library, listAccess } = place;
@@ -25,7 +24,7 @@ export function PlaceRow({ shown, place, from }: PlaceRowProps) {
       way={isWords ? { to: "/phrases/words" } : { to: where.place, params: { id: shown.id } }}
       picture={<PlacePicture id={shown.id} />}
       title={shown.title}
-      detail={shown.id === "eat" ? `${dishCount} dishes, the bill` : shown.hint}
+      detail={shown.id === "eat" ? `${dishCount} dishes, ${shown.hint}` : shown.hint}
       end={end.text}
       isLocked={end.isLocked}
     />

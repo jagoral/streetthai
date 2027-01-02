@@ -25,8 +25,8 @@ export interface LineRowProps {
   hasPage: boolean;
   /** The list in which a swipe on that page stays, when it is not the Topic of the line. */
   list?: PhraseListName | undefined;
-  /** Whether its clip loads only when somebody plays it, in a long list. */
-  isFarDown?: boolean;
+  /** Whether its clip loads before somebody plays it. */
+  preload?: boolean;
   /** Plays the line as a part of a longer playback, such as all lines of a page. */
   heardInTurn?: ClipPlayback | undefined;
   motion?: RideMotion | undefined;
@@ -41,14 +41,14 @@ export function LineRow({
   from,
   hasPage,
   list,
-  isFarDown = false,
+  preload = true,
   heardInTurn,
   motion,
 }: LineRowProps) {
   const { audio, focusReturn } = useRouteContext({ from: "__root__" });
   const store = useLearnerLinesStore();
   const show = useShow();
-  const own = useClipPlayback({ audio, url: heard?.clip?.url, preload: !isFarDown });
+  const own = useClipPlayback({ audio, url: heard?.clip?.url, preload });
   const playback = heardInTurn ?? own;
   const saidAt = useSaidSyllable({
     playback,
@@ -83,7 +83,7 @@ export function LineRow({
         <PlayKey
           playback={playback}
           meaning={meaning}
-          isSilent={heard?.clip === undefined}
+          hasNoClip={heard?.clip === undefined}
           describedBy={ids.sounds}
           onPlay={() => {
             store.note(id);
@@ -138,8 +138,10 @@ export interface LockedLineRowProps {
   note: string;
   /** What the page is called, for the way back from the Paywall. */
   from: string;
-  /** Whether the app knows that it is locked. Without that it has no lock. */
+  /** `false` while the app does not know whether the Learner has the Pass: then it has no lock. */
   isLocked?: boolean;
+  /** The phrase that the Paywall names, when the line is not one itself, such as a reply. */
+  phraseId?: string;
   /** The Word Set that a word needs the Pass for. */
   setId?: string | undefined;
 }
@@ -150,6 +152,7 @@ export function LockedLineRow({
   note,
   from,
   isLocked = true,
+  phraseId = id,
   setId,
 }: LockedLineRowProps) {
   const { focusReturn } = useRouteContext({ from: "__root__" });
@@ -158,7 +161,7 @@ export function LockedLineRow({
     <li data-slot="locked-line-row" data-line={id}>
       <Link
         to="/plans"
-        search={setId === undefined ? { phrase: id } : { set: setId }}
+        search={setId === undefined ? { phrase: phraseId } : { set: setId }}
         state={useHere(from)}
         {...opener}
         aria-label={`${meaning} ${isLocked ? "Locked. " : ""}${note}`}
@@ -174,12 +177,12 @@ export function LockedLineRow({
   );
 }
 
-export interface AnswerRowProps {
+export interface ReplyRowProps {
   line: RowLine;
 }
 
 /** What somebody else may say. It plays here, and nobody needs to show it to them. */
-export function AnswerRow({ line: { id, meaning, heard } }: AnswerRowProps) {
+export function ReplyRow({ line: { id, meaning, heard } }: ReplyRowProps) {
   const { audio } = useRouteContext({ from: "__root__" });
   const playback = useClipPlayback({ audio, url: heard?.clip?.url });
   const saidAt = useSaidSyllable({
@@ -189,7 +192,7 @@ export function AnswerRow({ line: { id, meaning, heard } }: AnswerRowProps) {
   });
   const ids = { english: useId(), sounds: useId() };
   return (
-    <li data-slot="answer-row" data-line={id}>
+    <li data-slot="reply-row" data-line={id}>
       <div
         role="group"
         aria-labelledby={ids.english}
@@ -198,7 +201,7 @@ export function AnswerRow({ line: { id, meaning, heard } }: AnswerRowProps) {
         <PlayKey
           playback={playback}
           meaning={meaning}
-          isSilent={heard?.clip === undefined}
+          hasNoClip={heard?.clip === undefined}
           describedBy={ids.sounds}
           onPlay={playback.toggle}
         />
@@ -217,7 +220,6 @@ export function AnswerRow({ line: { id, meaning, heard } }: AnswerRowProps) {
 }
 
 export interface MissingLineRowProps {
-  /** Whether it may still come. */
   isWaiting: boolean;
 }
 
@@ -237,7 +239,6 @@ export function MissingLineRow({ isWaiting }: MissingLineRowProps) {
   );
 }
 
-/** A quiet button beside a line, such as "Show". */
 export const quietPillClassName =
   "flex min-h-11 min-w-16 shrink-0 items-center justify-center rounded-full bg-muted px-3.5 text-ui-note font-medium touch-control transition-[scale,background-color] duration-120 ease-settle active:scale-96 active:bg-secondary motion-reduce:active:scale-100 forced-colors:border";
 
@@ -245,7 +246,6 @@ interface WithArrowProps {
   children: string;
 }
 
-/** A sentence and the small arrow behind it, which never stands alone on a row. */
 function WithArrow({ children }: WithArrowProps) {
   const lastWord = children.lastIndexOf(" ") + 1;
   return (
@@ -265,13 +265,12 @@ function WithArrow({ children }: WithArrowProps) {
 interface PlayKeyProps {
   playback: Pick<ClipPlayback, "status">;
   meaning: string;
-  /** Whether there is no recording here. */
-  isSilent: boolean;
+  hasNoClip: boolean;
   describedBy: string;
   onPlay: () => void;
 }
 
-function PlayKey({ playback: { status }, meaning, isSilent, describedBy, onPlay }: PlayKeyProps) {
+function PlayKey({ playback: { status }, meaning, hasNoClip, describedBy, onPlay }: PlayKeyProps) {
   const isPlaying = status === "playing";
   return (
     <button
@@ -280,7 +279,7 @@ function PlayKey({ playback: { status }, meaning, isSilent, describedBy, onPlay 
       aria-label={`Play: ${meaning}`}
       aria-pressed={isPlaying}
       aria-describedby={describedBy}
-      disabled={isSilent}
+      disabled={hasNoClip}
       onClick={onPlay}
       className="flex size-11 shrink-0 items-center justify-center rounded-full bg-card text-card-foreground touch-control transition-[scale,background-color] duration-120 ease-settle hover:bg-muted active:scale-96 active:bg-tab-pill disabled:opacity-40 motion-reduce:active:scale-100 forced-colors:border"
     >

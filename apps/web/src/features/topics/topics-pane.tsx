@@ -1,9 +1,8 @@
 import type { TopicSummary, Voice, WordSetSummary } from "@streetthai/content";
-import { Link, useHydrated, useNavigate } from "@tanstack/react-router";
+import { useHydrated, useNavigate } from "@tanstack/react-router";
 import { Fragment, useLayoutEffect, useRef, type RefObject } from "react";
 import type { ListAccess } from "../../billing/last-access.ts";
 import { DeviceMarks, hiddenForAccess } from "../../components/device-marks.tsx";
-import { WarningIcon } from "../../components/warning-icon.tsx";
 import { cn } from "../../lib/utils.ts";
 import { ToThePlaces } from "../../components/to-the-places.tsx";
 import { ListPane, ListRow, useRowSteps } from "../../stage/list-stage.tsx";
@@ -18,6 +17,7 @@ import type { FoundWordsSource } from "../words/found-words.tsx";
 import { useFinder } from "../words/use-finder.ts";
 import { isPaidSet, manySets } from "../words/word-sections.ts";
 import { countSetWords, countSetsAndFree, wordsTitle } from "../words/set-words.ts";
+import { PassNoticeInList } from "./pass-notice-in-list.tsx";
 import { passNotice } from "./pass-notice.ts";
 import { accessSections } from "./access-sections.ts";
 import { isBegun, progressIn, rowWords } from "./opened-phrases.ts";
@@ -105,34 +105,7 @@ export function TopicsPane({
       openId={openId}
       memory={memory}
       scroller={scroller}
-      notice={
-        notice === null ? undefined : (
-          <div
-            className={cn(
-              "flex min-h-11 justify-between gap-x-2",
-              notice.isWarning ? "flex-col items-start" : "items-center",
-            )}
-          >
-            <p
-              className={cn(
-                "flex items-start gap-2.5",
-                notice.isWarning
-                  ? "text-ui-note font-medium"
-                  : "max-w-46 text-ui-sm snug:text-ui-note grand:max-w-none",
-              )}
-            >
-              {notice.isWarning && <WarningIcon className="size-5 shrink-0" />}
-              <span className="min-w-0 flex-1">{notice.text}</span>
-            </p>
-            <Link
-              to={notice.to}
-              className="flex min-h-11 shrink-0 items-center text-ui-note font-medium underline underline-offset-4"
-            >
-              {notice.action}
-            </Link>
-          </div>
-        )
-      }
+      notice={notice === null ? undefined : <PassNoticeInList notice={notice} />}
     >
       <DeviceMarks />
       <ToThePlaces className="mb-2" />

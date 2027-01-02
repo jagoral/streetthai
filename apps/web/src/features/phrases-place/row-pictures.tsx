@@ -34,7 +34,6 @@ export interface RowSetPictureProps {
   setId: string;
 }
 
-/** The picture of a Word Set in a row. */
 export function RowSetPicture({ setId }: RowSetPictureProps) {
   return <SetPicture setId={setId} className={shape} />;
 }

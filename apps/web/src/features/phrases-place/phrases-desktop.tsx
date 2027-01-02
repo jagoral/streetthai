@@ -1,6 +1,12 @@
 import { phrasePlace, phrasePlaces, type PhrasePlace } from "@streetthai/content/phrase-places";
-import { Link, useNavigate, useRouteContext, type LinkProps } from "@tanstack/react-router";
-import { useRef, type ReactNode } from "react";
+import {
+  Link,
+  useNavigate,
+  useRouteContext,
+  useRouter,
+  type LinkProps,
+} from "@tanstack/react-router";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { LockIcon } from "../../components/lock-icon.tsx";
 import { NavGlyph } from "../../components/nav-items.tsx";
 import { useHere } from "../../lib/came-from.tsx";
@@ -8,16 +14,18 @@ import { cn } from "../../lib/utils.ts";
 import { ListPane, ListStage, listStageRowClassName } from "../../stage/list-stage.tsx";
 import { StageFrame } from "../../stage/stage-frame.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
+import { useStageScroll } from "../../stage/stage-scroll.ts";
 import { useSavedRows } from "../saved/use-saved.tsx";
 import { soundsTitle } from "../sounds/sounds-link.tsx";
+import { PassNoticeInList } from "../topics/pass-notice-in-list.tsx";
+import { passNotice } from "../topics/pass-notice.ts";
 import { useTappedAgain } from "../three-places/tapped-again.ts";
 import { where } from "../three-places/where.ts";
 import { WordField } from "../words/word-field.tsx";
 import { FirstResult } from "./first-result.tsx";
 import { hasNothing } from "./find-in-place.ts";
-import { phrasesName } from "./phrases-words.ts";
+import { phrasesName, practiseName } from "./phrases-words.ts";
 import { placeEnd } from "./place-lines.ts";
-import { practiseName } from "./practise-content.tsx";
 import { LettersSign, ListenSign, PlacePicture, RowSign } from "./row-pictures.tsx";
 import type { PhrasesPlace } from "./use-phrases-place.ts";
 import { usePlaceSearch } from "./use-place-search.tsx";
@@ -48,10 +56,13 @@ export function PhrasesDesktop({ place, openId, title, hasVoice, children }: Phr
   const first = isFinding && !hasNothing(search.found) ? search.found : undefined;
   const toField = () => field.current?.querySelector("input")?.focus();
   const step = (by: 1 | -1) => () => {
-    const stops = rows.flatMap(({ id, way, staysHere }) => (staysHere ? [{ id, way }] : []));
+    const stops = rows.flatMap(({ id, way, opensOnStage }) => (opensOnStage ? [{ id, way }] : []));
     const next = stops[stops.findIndex(({ id }) => id === openId) + by];
     if (next !== undefined) void navigate({ ...next.way, resetScroll: false });
   };
+  const here = useHere(phrasesName);
+  const notice = passNotice(place.listAccess);
+  const scroller = useScrollOf(`places/${title}`);
   useTappedAgain(toField);
   useStageKeys(
     isFinding ? { "/": toField } : { ArrowDown: step(1), ArrowUp: step(-1), "/": toField },
@@ -65,6 +76,7 @@ export function PhrasesDesktop({ place, openId, title, hasVoice, children }: Phr
           memory={stage}
           scroller={list}
           keepsFocus
+          notice={notice === null ? undefined : <PassNoticeInList notice={notice} state={here} />}
           field={
             search.hasField && (
               <WordField
@@ -72,8 +84,10 @@ export function PhrasesDesktop({ place, openId, title, hasVoice, children }: Phr
                 text={search.text}
                 onChange={search.look}
                 onEnter={() => {
-                  const wanted = list.current?.querySelector<HTMLElement>("a[href]");
-                  if (isFinding) wanted?.click();
+                  const row = isFinding ? list.current?.querySelector("li") : undefined;
+                  const page = row?.querySelector<HTMLElement>("a[href]");
+                  if (page) page.click();
+                  else row?.querySelector("button")?.focus();
                 }}
                 onKeyDown={(event) => {
                   if (event.key === "Escape") event.currentTarget.blur();
@@ -85,6 +99,7 @@ export function PhrasesDesktop({ place, openId, title, hasVoice, children }: Phr
             )
           }
         >
+          <div className="px-3.5">{search.status}</div>
           {isFinding ? (
             <div className="px-3.5">{search.results}</div>
           ) : (
@@ -94,7 +109,7 @@ export function PhrasesDesktop({ place, openId, title, hasVoice, children }: Phr
                   key={row.id}
                   row={row}
                   isOpen={row.id === openId}
-                  isStop={row.id === openId || !row.staysHere || openId === undefined}
+                  isTabStop={row.id === openId || !row.opensOnStage || openId === undefined}
                 />
               ))}
             </ul>
@@ -103,6 +118,8 @@ export function PhrasesDesktop({ place, openId, title, hasVoice, children }: Phr
       }
     >
       <StageFrame
+        key={title}
+        scroller={scroller}
         controls={
           hasVoice && (
             <span className="flex min-h-11 items-center pr-3.5 text-ui-sm text-muted-foreground">
@@ -131,10 +148,17 @@ interface Row {
   readonly title: string;
   readonly end?: string | undefined;
   readonly isLocked?: boolean;
-  /** Whether it opens on this stage. */
-  readonly staysHere: boolean;
-  /** Whether a little room stands over it. */
+  readonly opensOnStage: boolean;
   readonly opensGroup?: boolean;
+}
+
+function useScrollOf(name: string) {
+  const router = useRouter();
+  const { stage } = useRouteContext({ from: "__root__" });
+  useLayoutEffect(() => {
+    if (router.state.location.state.isWayBack === true) stage.backTo = name;
+  }, [name, router, stage]);
+  return useStageScroll(name, stage);
 }
 
 function useRows(place: PhrasesPlace): readonly Row[] {
@@ -151,7 +175,7 @@ function useRows(place: PhrasesPlace): readonly Row[] {
       title: shown.title,
       end: text,
       isLocked,
-      staysHere: !isWords,
+      opensOnStage: !isWords,
       opensGroup: shown.id === "eat" || isWords,
     };
   };
@@ -168,7 +192,7 @@ function useRows(place: PhrasesPlace): readonly Row[] {
       ),
       title: "Learned",
       end: isSettled ? `${lines.learned.length}` : undefined,
-      staysHere: true,
+      opensOnStage: true,
     },
     {
       id: "saved",
@@ -182,7 +206,7 @@ function useRows(place: PhrasesPlace): readonly Row[] {
       ),
       title: "Saved",
       end: savedCount?.toString(),
-      staysHere: true,
+      opensOnStage: true,
     },
     ...phrasePlaces.filter(({ id }) => id !== "words").map(placeRow),
     placeRow(phrasePlace("words")),
@@ -191,7 +215,7 @@ function useRows(place: PhrasesPlace): readonly Row[] {
       way: { to: where.practise },
       picture: <ListenSign />,
       title: practiseName,
-      staysHere: true,
+      opensOnStage: true,
     },
     ...(content.hasSoundIntro
       ? [
@@ -200,7 +224,7 @@ function useRows(place: PhrasesPlace): readonly Row[] {
             way: { to: "/sounds" } as const,
             picture: <LettersSign />,
             title: soundsTitle,
-            staysHere: false,
+            opensOnStage: false,
           },
         ]
       : []),
@@ -210,11 +234,10 @@ function useRows(place: PhrasesPlace): readonly Row[] {
 interface PaneRowProps {
   row: Row;
   isOpen: boolean;
-  /** Whether Tab stops at it. The arrows lead to the others. */
-  isStop: boolean;
+  isTabStop: boolean;
 }
 
-function PaneRow({ row, isOpen, isStop }: PaneRowProps) {
+function PaneRow({ row, isOpen, isTabStop }: PaneRowProps) {
   const { way, picture, title, end, isLocked = false, opensGroup = false } = row;
   const here = useHere(phrasesName);
   return (
@@ -222,13 +245,13 @@ function PaneRow({ row, isOpen, isStop }: PaneRowProps) {
       <Link
         {...way}
         resetScroll={false}
-        {...(row.staysHere ? {} : { state: here })}
+        {...(row.opensOnStage ? {} : { state: here })}
         activeProps={{}}
         aria-current={isOpen ? "true" : undefined}
         aria-label={[title, end, isLocked ? "locked" : undefined]
           .filter((part) => part !== undefined)
           .join(", ")}
-        tabIndex={isStop ? 0 : -1}
+        tabIndex={isTabStop ? 0 : -1}
         data-open={isOpen ? "" : undefined}
         className={cn(
           listStageRowClassName,

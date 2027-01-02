@@ -13,7 +13,7 @@ import { passNotice } from "../topics/pass-notice.ts";
 import { LineChips } from "./line-chips.tsx";
 import { LineList } from "./line-list.tsx";
 import { LinkRow } from "./link-row.tsx";
-import { dayOneLines, fewestLines, phrasesName, yourLines } from "./phrases-words.ts";
+import { dayOneLines, fewestLines, phrasesName, practiseName, yourLines } from "./phrases-words.ts";
 import { PlaceRow } from "./place-row.tsx";
 import { LettersSign, ListenSign } from "./row-pictures.tsx";
 import type { PhrasesPlace } from "./use-phrases-place.ts";
@@ -21,7 +21,7 @@ import { where } from "../three-places/where.ts";
 
 export interface PhrasesHomeProps {
   place: PhrasesPlace;
-  /** The lines for somebody who has none of their own. */
+  /** The lines for somebody who has few or none of their own. */
   dayOne: readonly StoredLine[];
 }
 
@@ -57,7 +57,7 @@ function MoreRows({ place }: Pick<PhrasesHomeProps, "place">) {
           from={phrasesName}
           way={{ to: where.practise }}
           picture={<ListenSign />}
-          title="Listen and practise"
+          title={practiseName}
           detail="prices, answers, a talk at the drinks stall"
         />
         {content.hasSoundIntro && (
@@ -75,7 +75,6 @@ function MoreRows({ place }: Pick<PhrasesHomeProps, "place">) {
   );
 }
 
-/** The newest lines of the Learner, or three good ones for the first day. */
 function OwnLines({ place, dayOne }: PhrasesHomeProps) {
   const { content, saved } = useRouteContext({ from: "__root__" });
   const savedCount = useSavedRows(saved, content.phrases)?.length;
@@ -110,7 +109,6 @@ function OwnLines({ place, dayOne }: PhrasesHomeProps) {
   );
 }
 
-/** Why everything with a lock is closed, for somebody who had the Thailand Pass. */
 function PassNotice({ place: { listAccess } }: Pick<PhrasesHomeProps, "place">) {
   const { focusReturn } = useRouteContext({ from: "__root__" });
   const opener = useOpener(focusReturn, "pass-notice");

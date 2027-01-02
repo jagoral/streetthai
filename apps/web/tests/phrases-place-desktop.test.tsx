@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { where } from "../src/features/three-places/where.ts";
 import { useAppPage } from "./app-harness.tsx";
+import { daysAfter, learner } from "./billing-harness.ts";
 import { mountPlaces } from "./places-device.ts";
 import { expectTargets, expectTextInside } from "./screen-checks.ts";
 
@@ -71,6 +72,54 @@ test("rule 24: on a laptop a Topic, the words and Settings lead back to the plac
   await page.getByRole("link", { name: "Back to Phrases" }).click();
   await expect.poll(app.address).toBe(buy);
 });
+
+test("the stage plays no line of the Thailand Pass that the Learner learned in its Topic while they had it", async () => {
+  await mountPlaces(where.phrases, {
+    inTopics: ["iced-coffee"],
+    signedInAs: learner,
+    serve: (server) => server.free(daysAfter(-3)),
+  });
+  await expect.element(page.getByText(/^Your Thailand Pass ended on/)).toBeVisible();
+  await page.getByRole("searchbox").fill("iced coffee");
+  const stage = page.getByText("With the Thailand Pass", { exact: true }).last();
+  await expect.element(stage).toBeVisible();
+  await expect
+    .element(page.getByRole("button", { name: "Play: One iced coffee, please." }))
+    .not.toBeInTheDocument();
+});
+
+test("Enter goes into a first result without a page too, where Space plays it", async () => {
+  const app = await mountPlaces(where.phrases, { taught: ["iced-coffee"] });
+  await page.getByRole("searchbox").fill("iced coffee");
+  await expect.element(page.getByRole("region", { name: "Your lines" })).toBeVisible();
+  await page.getByRole("searchbox").click();
+  await userEvent.keyboard("{Enter}");
+  const play = page.getByRole("button", { name: /^Play: One iced coffee/ }).first();
+  await expect.element(play).toHaveFocus();
+  expect(app.address()).toBe(where.phrases);
+});
+
+test("another place opens at its top, and the way back where the Learner left the last one", async () => {
+  await page.viewport(1280, 640);
+  const app = await mountPlaces(where.place.replace("$id", "eat"));
+  await expect.element(onStage("Eat and drink")).toBeVisible();
+  const wayDown = page.getByRole("link", { name: /^Street food and drinks/ });
+  wayDown.element().scrollIntoView({ block: "center" });
+  await expect.poll(stageTop).toBeGreaterThan(200);
+  const left = stageTop();
+  await wayDown.click();
+  await expect.poll(app.address).toBe("/topics/street-food");
+  await page.getByRole("link", { name: "Back to Eat and drink" }).click();
+  await expect.element(onStage("Eat and drink")).toBeVisible();
+  await expect.poll(stageTop).toBe(left);
+  await page.getByRole("link", { name: /^Help/ }).click();
+  await expect.element(onStage("Help")).toBeVisible();
+  await expect.poll(stageTop).toBe(0);
+});
+
+function stageTop(): number {
+  return document.querySelector("[data-ride-scroller]")?.scrollTop ?? -1;
+}
 
 function onStage(name: string) {
   return page.getByRole("heading", { level: 2, name, exact: true });

@@ -35,7 +35,6 @@ export function useLearnerLines(): LearnerLines | undefined {
   return useSyncExternalStore<LearnerLines | undefined>(subscribe, read, nobodys);
 }
 
-/** Notes that a line was played or shown here. */
 export function useLearnerLinesStore(): LearnerLinesStore {
   const store = useContext(LearnerLinesContext);
   if (store === undefined) throw new MissingLearnerLinesError();

@@ -1,4 +1,3 @@
-/** The examples have to find dishes, because a reader takes them as the way to search. */
 const byName = "by name, such as Pad Thai, or by words such as soup and noodles";
 
 /**

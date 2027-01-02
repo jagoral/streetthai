@@ -8,8 +8,8 @@ export interface ToThePlacesProps {
 }
 
 /**
- * The way back to the three places on a page of today that has none of its own, such as Settings. It is nothing while
- * the Learner did not come from there. The bar of today then goes away, because it leads to other places.
+ * The way back to the three places on a page of today that has none of its own, such as Settings. The bar of today goes
+ * away beside it, because it leads to other places. Without a way back there is nothing here, and the bar stays.
  */
 export function ToThePlaces({ className }: ToThePlacesProps) {
   const from = useLastPlace();

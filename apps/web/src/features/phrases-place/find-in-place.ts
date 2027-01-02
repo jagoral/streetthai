@@ -10,35 +10,37 @@ export interface OwnSearch {
   readonly own: readonly { readonly id: string; readonly meaning: string }[];
   readonly practices: readonly Practice[];
   readonly buildUps: readonly BuildUpSummary[];
-  /** The English of the replies, by the phrase that they answer. */
   readonly replies: ReplyMeanings;
   /** Whether a phrase opens without the Thailand Pass, or with the one that the Learner has. */
   readonly isOpen: (id: string) => boolean;
 }
 
-/** What was found, in the order of the page. An empty group is not shown. */
+/** What was found. An empty group is not shown. */
 export interface FoundInPlace {
   /** The ids of the own lines. They stand in no other group. */
   readonly yours: readonly string[];
   /** Those that open first. */
   readonly phrases: readonly FoundPhrase[];
-  readonly answers: readonly FoundAnswer[];
+  /** What somebody else may say. Those that play come first. */
+  readonly replies: readonly FoundReply[];
   readonly practices: readonly Practice[];
   readonly buildUps: readonly BuildUpSummary[];
   readonly words: Found["words"];
   readonly sets: readonly WordSetSummary[];
-  /** Everything else as the search of the library says it. */
+  /** All that the search of the library has found, also what stands in the groups above. */
   readonly library: Found;
 }
 
-export interface FoundAnswer {
+export interface FoundReply {
   /** The id of the line, such as `not-spicy#1`. */
   readonly id: string;
   readonly phraseId: string;
   readonly meaning: string;
+  /** Whether the phrase that it answers opens, and the reply with it. */
+  readonly isOpen: boolean;
 }
 
-/** Adds to what the library has for `text` the own lines, the answers that somebody may hear, and the practice. */
+/** Adds to what the library has for `text` the own lines, the replies and the practice. */
 export function findInPlace(found: Found, text: string, search: OwnSearch): FoundInPlace {
   const matching = matchText(text);
   const fits = (english: string, extra?: readonly string[]) =>
@@ -52,19 +54,20 @@ export function findInPlace(found: Found, text: string, search: OwnSearch): Foun
     .map(({ id }) => id);
   const isOwn = new Set(yours);
   const others = found.phrases.filter(({ phrase }) => !isOwn.has(phrase.id));
+  const replies = Object.entries(search.replies).flatMap(([phraseId, meanings]) =>
+    meanings.flatMap((meaning, place) => {
+      const id = `${phraseId}#${place + 1}`;
+      if (!fits(meaning) || isOwn.has(id)) return [];
+      return [{ id, phraseId, meaning, isOpen: search.isOpen(phraseId) }];
+    }),
+  );
   return {
     yours,
     phrases: [
       ...others.filter(({ phrase }) => search.isOpen(phrase.id)),
       ...others.filter(({ phrase }) => !search.isOpen(phrase.id)),
     ],
-    answers: Object.entries(search.replies).flatMap(([phraseId, meanings]) =>
-      meanings.flatMap((meaning, place) =>
-        fits(meaning) && search.isOpen(phraseId)
-          ? [{ id: `${phraseId}#${place + 1}`, phraseId, meaning }]
-          : [],
-      ),
-    ),
+    replies: replies.toSorted((one, other) => Number(other.isOpen) - Number(one.isOpen)),
     practices: search.practices.filter(({ title, foundBy }) => fits(title, foundBy)),
     buildUps: search.buildUps.filter(({ meaning }) => fits(meaning)),
     words: found.words.filter(({ word }) => !isOwn.has(word.id)),
@@ -73,9 +76,8 @@ export function findInPlace(found: Found, text: string, search: OwnSearch): Foun
   };
 }
 
-/** Whether no group has anything. */
 export function hasNothing({ library, ...own }: FoundInPlace): boolean {
-  const groups = [own.yours, own.phrases, own.answers, own.practices, own.buildUps, own.words];
+  const groups = [own.yours, own.phrases, own.replies, own.practices, own.buildUps, own.words];
   const { dishes, leadsToFood, leadsToSounds, taste, topics } = library;
   return (
     [...groups, own.sets, dishes, topics].every((group) => group.length === 0) &&
@@ -93,7 +95,7 @@ export function countFoundInPlace({ library, ...own }: FoundInPlace): string {
     ...count(own.yours.length, "line of yours", "lines of yours"),
     ...count(own.phrases.length, "phrase"),
     ...count(dishes.length + Number(leadsToFood) + Number(taste !== undefined), "dish", "dishes"),
-    ...count(own.answers.length, "answer"),
+    ...count(own.replies.length, "answer"),
     ...count(practices, "exercise"),
     ...count(topics.length, "topic"),
     ...count(own.sets.length, "set"),
@@ -110,7 +112,10 @@ export interface Suggestion {
 
 export function suggestionFor(text: string): Suggestion | undefined {
   const typed = text.toLowerCase().trim();
-  return suggestions.find(({ starts }) => starts.some((start) => typed.startsWith(start)));
+  if (typed.length < shortestWord) return undefined;
+  return suggestions.find(({ insteadOf }) =>
+    insteadOf.some((word) => word.startsWith(typed) || typed === `${word}s`),
+  );
 }
 
 /** What people look for first. Each of them finds something. */
@@ -125,16 +130,48 @@ export const oftenLookedFor = [
   "thank you",
 ] as const;
 
-const suggestions: readonly (Suggestion & { readonly starts: readonly string[] })[] = [
+const shortestWord = 3;
+
+const suggestions: readonly (Suggestion & { readonly insteadOf: readonly string[] })[] = [
   {
     word: "doctor",
     place: "help",
-    starts: ["dent", "tooth", "clinic", "nurse", "surg", "emergen", "injur", "blood", "accident"],
+    insteadOf: [
+      "dentist",
+      "toothache",
+      "tooth",
+      "clinic",
+      "nurse",
+      "surgery",
+      "surgeon",
+      "emergency",
+      "injury",
+      "injured",
+      "blood",
+      "bleeding",
+      "accident",
+    ],
   },
-  { word: "police", place: "help", starts: ["thief", "theft", "stol", "steal", "rob", "crime"] },
-  { word: "taxi", place: "around", starts: ["uber", "grab", "cab", "ride", "tuk", "songt"] },
-  { word: "hotel", place: "room", starts: ["hostel", "resort", "airbnb", "guesthouse", "lobby"] },
-  { word: "price", place: "buy", starts: ["bargain", "haggl", "souvenir", "mall", "receipt"] },
+  {
+    word: "police",
+    place: "help",
+    insteadOf: ["thief", "thieves", "theft", "stolen", "stealing", "robbed", "robbery", "crime"],
+  },
+  {
+    word: "taxi",
+    place: "around",
+    insteadOf: ["uber", "grab", "cab", "ride", "tuk tuk", "tuk-tuk", "tuktuk", "songthaew"],
+  },
+  {
+    word: "hotel",
+    place: "room",
+    insteadOf: ["hostel", "resort", "airbnb", "guesthouse", "guest house", "lobby"],
+  },
+  {
+    word: "price",
+    place: "buy",
+    insteadOf: ["bargain", "haggle", "haggling", "souvenir", "mall", "receipt"],
+  },
 ];
 
 function count(number: number, one: string, many = `${one}s`): readonly string[] {

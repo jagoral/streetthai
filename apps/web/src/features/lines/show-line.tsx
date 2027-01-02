@@ -18,7 +18,6 @@ import type { HeardLine, RowLine } from "./row-line.ts";
 import { ThaiToHoldOut } from "./thai-to-hold-out.tsx";
 import { keepScreenOn } from "./keep-screen-on.ts";
 
-/** A line whose Thai is here. */
 export interface ShownLine extends RowLine {
   readonly heard: HeardLine;
 }
@@ -42,7 +41,7 @@ export function ShowProvider({ children }: ShowProviderProps) {
   const show = useCallback<Show>(
     (line, button) => {
       const { top, height } = button.getBoundingClientRect();
-      setShown({ line, button, from: top + height / 2 });
+      setShown({ line, button, buttonMiddle: top + height / 2 });
       void navigate({
         to: ".",
         search: true,
@@ -78,8 +77,7 @@ export function useShow(): Show {
 interface Shown {
   readonly line: ShownLine;
   readonly button: HTMLElement;
-  /** How far down the screen the button stands, in px. */
-  readonly from: number;
+  readonly buttonMiddle: number;
 }
 
 interface ShowLineProps {
@@ -88,8 +86,7 @@ interface ShowLineProps {
   onClose: () => void;
 }
 
-/** White in both themes, because somebody else reads it in the sun. */
-function ShowLine({ shown: { line, button, from }, isOpen, onClose }: ShowLineProps) {
+function ShowLine({ shown: { line, button, buttonMiddle }, isOpen, onClose }: ShowLineProps) {
   return (
     <Dialog.Root
       open={isOpen}
@@ -101,7 +98,7 @@ function ShowLine({ shown: { line, button, from }, isOpen, onClose }: ShowLinePr
         <Dialog.Popup
           data-slot="show-line"
           finalFocus={() => (button.isConnected ? button : true)}
-          style={growsFrom(from)}
+          style={growsFrom(buttonMiddle)}
           className="light fixed inset-0 z-50 flex h-dvh origin-[50%_var(--from)] flex-col bg-card pt-[max(20px,env(safe-area-inset-top,0px))] pr-[max(24px,env(safe-area-inset-right,0px))] pb-[max(32px,env(safe-area-inset-bottom,0px))] pl-[max(24px,env(safe-area-inset-left,0px))] text-foreground transition-[opacity,scale] duration-240 ease-settle data-ending-style:opacity-0 data-ending-style:duration-140 data-starting-style:scale-90 data-starting-style:opacity-0 motion-reduce:transition-none lg:px-14 lg:pt-7 lg:pb-11"
         >
           <ShownThai line={line} />
@@ -122,7 +119,7 @@ function ShownThai({ line: { meaning, heard } }: Pick<Shown, "line">) {
       <Dialog.Title className="shrink-0 text-ui-lead wrap-anywhere lg:text-ui-lead-lg">
         {meaning}
       </Dialog.Title>
-      <ThaiToHoldOut line={heard} largest={isDesktop ? 230 : 112} />
+      <ThaiToHoldOut line={heard} largestFontSize={isDesktop ? 230 : 112} />
       <ClipError playback={playback} className="pb-2" />
       <div className="flex shrink-0 flex-wrap gap-2.5 lg:justify-center">
         <Dialog.Close

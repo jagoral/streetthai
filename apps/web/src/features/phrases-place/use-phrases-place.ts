@@ -10,17 +10,20 @@ import type { PlacedLines } from "./place-lines.ts";
 
 /** What every page of Phrases goes by. */
 export interface PhrasesPlace {
-  /** The lines of the Learner. Nobody's until the browser has taken the page over. */
+  /**
+   * The lines of the Learner, in the order that they had when the page opened, so that no row moves while somebody plays
+   * it. Nobody's until the browser has taken the page over.
+   */
   readonly lines: LearnerLines;
   /** Whether these are the Learner's own. */
   readonly isSettled: boolean;
   readonly library: PlacedLines;
   readonly phrases: ReadonlyMap<string, PhraseSummary>;
-  /** What decides which locks are drawn. */
+  /** What decides which doors and sets have a lock. */
   readonly listAccess: ListAccess | undefined;
-  /** What decides which lines play. */
+  /** What decides which lines play. Another one has a lock. */
   readonly access: ListAccess | undefined;
-  /** How many free days the Thailand Pass has for this account, or `null` while nobody is signed in. */
+  /** How many free days the Thailand Pass has for this account, or `null` while the app does not know. */
   readonly freeDays: number | null;
 }
 
@@ -29,20 +32,20 @@ export function usePhrasesPlace(): PhrasesPlace {
   const known = useAccess(store);
   const listAccess = useListAccess(known, lastAccess);
   const access = useTopicAccess(known, lastAccess);
-  const own = useLearnerLines();
+  const own = useSteadyLines(useLearnerLines());
   const lines = own ?? nobodys;
   const phrases = useMemo(
     () => new Map(content.phrases.map((phrase) => [phrase.id, phrase])),
     [content],
   );
   const withoutWords = useMemo(() => placeFinder({ ...content, wordSets: [] }), [content]);
-  const hasWords = [...lines.taught].some((id) => withoutWords(id) === undefined);
+  const hasWords = [...lines.taught].some((id) => withoutWords(id) === "words");
   const lists = useLists(hasWords);
   const library = useMemo(
     () => ({
       placeOf:
         lists === undefined ? withoutWords : placeFinder({ ...content, wordSets: lists.wordSets }),
-      isFree: (id: string) => phrases.get(id)?.access === "free",
+      accessOf: (id: string) => phrases.get(id)?.access,
     }),
     [content, lists, phrases, withoutWords],
   );
@@ -57,7 +60,26 @@ export function usePhrasesPlace(): PhrasesPlace {
   };
 }
 
-/** The lists of the whole library, which a page loads only when something in it needs them. */
+function useSteadyLines(lines: LearnerLines | undefined): LearnerLines | undefined {
+  const [atOpening, setAtOpening] = useState(lines);
+  if (atOpening === undefined && lines !== undefined) setAtOpening(lines);
+  return useMemo(
+    () =>
+      lines &&
+      atOpening && {
+        ...lines,
+        learned: inOldOrder(lines.learned, atOpening.learned),
+        lately: inOldOrder(lines.lately, atOpening.lately),
+      },
+    [atOpening, lines],
+  );
+}
+
+function inOldOrder(ids: readonly string[], old: readonly string[]): readonly string[] {
+  const now = new Set(ids);
+  return [...new Set([...old.filter((id) => now.has(id)), ...ids])];
+}
+
 function useLists(isNeeded: boolean): LibraryLists | undefined {
   const { content } = useRouteContext({ from: "__root__" });
   const [, setCame] = useState<LibraryLists | undefined>(undefined);

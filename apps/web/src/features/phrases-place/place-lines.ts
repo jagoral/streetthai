@@ -1,3 +1,4 @@
+import type { PhraseAccess } from "@streetthai/content";
 import type { PhrasePlace, PhrasePlaceId } from "@streetthai/content/phrase-places";
 import type { LearnerLines } from "../lines/learner-lines.ts";
 
@@ -5,8 +6,8 @@ import type { LearnerLines } from "../lines/learner-lines.ts";
 export interface PlacedLines {
   /** The home of a line, or `undefined` for one that the library does not have. */
   readonly placeOf: (id: string) => PhrasePlaceId | undefined;
-  /** Whether the line is a phrase that everybody may open. Only those stand in the groups of a place. */
-  readonly isFree: (id: string) => boolean;
+  /** What a phrase needs, or `undefined` for a line that is none. Only free phrases stand in the groups of a place. */
+  readonly accessOf: (id: string) => PhraseAccess | undefined;
 }
 
 /** The lines of a place, each of them once. */
@@ -19,13 +20,14 @@ export interface LinesOfPlace {
 
 /**
  * The lines of a place. Under "Your lines" stand the learned ones, and those that a talk has taught and that have no
- * row in a group, because they need the Thailand Pass or belong to a Core Word. In an urgent place the groups stay whole.
+ * row in a group, because they need the Thailand Pass or are no phrase. In an urgent place the groups stay whole.
  */
 export function linesOfPlace(
   place: Pick<PhrasePlace, "id" | "groups" | "isUrgent">,
   { learned, taught }: Pick<LearnerLines, "learned" | "taught">,
-  { placeOf, isFree }: PlacedLines,
+  { placeOf, accessOf }: PlacedLines,
 ): LinesOfPlace {
+  const isFree = (id: string) => accessOf(id) === "free";
   const inGroups = new Set(place.groups.flatMap(({ phrases }) => phrases).filter(isFree));
   const isHere = (id: string) => inGroups.has(id) || placeOf(id) === place.id;
   const isLearned = new Set(learned);
@@ -47,18 +49,22 @@ export interface PlaceEnd {
 }
 
 /**
- * A lock stands only on a place that has little for free and nothing of the Learner's own. With own lines in it the door
- * is open, and the lock waits inside. `isPaidFor` is `undefined` while the app does not know it: then nothing has a lock.
+ * A lock stands only on a place that has little for free and nothing of the Learner's own that opens. With such lines in
+ * it the door is open, and the lock waits inside. `isPaidFor` is `undefined` while the app does not know it: then nothing has a lock.
  */
 export function placeEnd(
   place: Pick<PhrasePlace, "id" | "groups" | "topics" | "isUrgent">,
-  lines: Pick<LearnerLines, "learned" | "taught">,
+  lines: Pick<LearnerLines, "byTalk" | "learned" | "taught">,
   library: PlacedLines,
   isPaidFor: boolean | undefined,
 ): PlaceEnd {
-  const free = place.groups.flatMap(({ phrases }) => phrases).filter(library.isFree).length;
-  if (isPaidFor !== false || free >= enough || place.topics.length === 0) return open;
-  const { yours } = linesOfPlace(place, lines, library);
+  const free = place.groups
+    .flatMap(({ phrases }) => phrases)
+    .filter((id) => library.accessOf(id) === "free").length;
+  if (isPaidFor !== false || free >= enoughFreeLines || place.topics.length === 0) return open;
+  const yours = linesOfPlace(place, lines, library).yours.filter(
+    (id) => library.accessOf(id) !== "pass" || lines.byTalk.has(id),
+  );
   if (yours.length > 0) return { text: `${yours.length} yours`, isLocked: false };
   if (free === 0) return { text: "Pass", isLocked: true };
   return { text: free === 1 ? "1 free line" : `${free} free lines`, isLocked: true };
@@ -86,6 +92,5 @@ export function byPlace(
   return parts.filter((part) => part.ids.length > 0);
 }
 
-/** From this many free lines a place says nothing at the end of its row. */
-const enough = 3;
+const enoughFreeLines = 3;
 const open: PlaceEnd = { text: undefined, isLocked: false };

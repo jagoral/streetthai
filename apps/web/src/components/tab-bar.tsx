@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode, type Ref } fr
 import { isRendered } from "../lib/is-rendered.ts";
 import { useOneShotEnd } from "../lib/one-shot.ts";
 import { prefersReducedMotion } from "../lib/reduced-motion.ts";
+import type { ScreenChange } from "../lib/screen-change.ts";
 import { travelSpring, travelStretch } from "../lib/travel.ts";
 import { useLiveStyle } from "../lib/use-live-style.ts";
 import { cn } from "../lib/utils.ts";
@@ -15,6 +16,8 @@ export interface TabBarProps {
   current: number;
   /** Hears a tap on a tab, also on the open one. */
   onTap?: (tab: number) => void;
+  /** How the screen changes, when it is not the way of the router. */
+  change?: ScreenChange;
 }
 
 /**
@@ -23,7 +26,7 @@ export interface TabBarProps {
  * tabs it passes over, springs to the new tab and settles back into the pill. The icon answers a tap with
  * one act. It starts again on every tap, also on the open tab, and never without one.
  */
-export function TabBar({ items, current, onTap }: TabBarProps) {
+export function TabBar({ items, current, onTap, change }: TabBarProps) {
   const [act, setAct] = useState<TabAct | undefined>(undefined);
   const nav = useRef<HTMLElement>(null);
 
@@ -49,7 +52,7 @@ export function TabBar({ items, current, onTap }: TabBarProps) {
           <Link
             key={to}
             to={to}
-            viewTransition={false}
+            {...(change !== undefined && { viewTransition: change })}
             activeOptions={{ exact: index === 0 }}
             onClick={() => {
               startAct(index);
@@ -57,7 +60,7 @@ export function TabBar({ items, current, onTap }: TabBarProps) {
             }}
             className="group/tab touch-control flex min-h-12 min-w-0 flex-1 basis-0 rounded-full font-medium text-tab-inactive"
           >
-            <TabFace label={label} act={actOf(act, index)} look={items[index]?.act}>
+            <TabFace label={label} act={actOf(act, index)} actClassName={items[index]?.act}>
               {act?.tab === index ? filled(false) : outline}
             </TabFace>
           </Link>
@@ -191,9 +194,9 @@ function LensRow({ ref, items, start, act }: LensRowProps) {
       style={{ transform: `translateX(${start * -100}%)` }}
       className="absolute inset-0 flex font-semibold text-foreground"
     >
-      {items.map(({ label, to, filled, act: look }, index) => (
+      {items.map(({ label, to, filled, act: actClassName }, index) => (
         <span key={to} className="flex w-full shrink-0">
-          <TabFace label={label} act={actOf(act, index)} look={look}>
+          <TabFace label={label} act={actOf(act, index)} actClassName={actClassName}>
             {filled(false)}
           </TabFace>
         </span>
@@ -206,19 +209,18 @@ interface TabFaceProps {
   label: string;
   /** The running act of this tab. */
   act: TabAct | undefined;
-  /** The classes of that act. */
-  look: string | undefined;
+  actClassName: string | undefined;
   children: ReactNode;
 }
 
-function TabFace({ label, act, look, children }: TabFaceProps) {
+function TabFace({ label, act, actClassName, children }: TabFaceProps) {
   return (
     <span className="flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 transition-[scale] duration-120 ease-settle group-active/tab:scale-96 motion-reduce:group-active/tab:scale-100 text-[min(0.75rem,4.62cqi)]/[1.1667] tracking-[0.01em]">
       <NavGlyph
         key={act?.run}
         className={cn(
           "size-6 shrink-0 overflow-visible",
-          act !== undefined && ["text-foreground", look],
+          act !== undefined && ["text-foreground", actClassName],
         )}
       >
         {children}

@@ -32,44 +32,24 @@ export interface PlaceHeaderProps {
   title: string;
 }
 
-/** The head of one of the three places, with the gear. */
+/** The head of one of the three places, with the way to Settings. A laptop has that in the rail. */
 export function PlaceHeader({ title }: PlaceHeaderProps) {
+  const { focusReturn } = useRouteContext({ from: "__root__" });
   return (
     <header className="flex min-h-15 items-center justify-between gap-3 pt-1">
       <h1 tabIndex={-1} className="text-ui-xl outline-none">
         {title}
       </h1>
-      <Gear from={title} className="-mr-2.5" />
+      <Link
+        to={settingsItem.to}
+        state={useHere(title)}
+        {...useOpener(focusReturn, "gear")}
+        aria-label={settingsItem.label}
+        className={cn(iconButtonClassName, "-mr-2.5 lg:hidden")}
+      >
+        <NavGlyph className="size-6">{settingsItem.outline}</NavGlyph>
+      </Link>
     </header>
-  );
-}
-
-export interface GearProps {
-  /** What the page is called, for the way back. */
-  from: string;
-  /** Whether it stands on a picture. */
-  isOnPicture?: boolean;
-  className?: string;
-}
-
-/** The way to Settings, in the corner of each of the three places and nowhere else. A laptop has it in the rail. */
-export function Gear({ from, isOnPicture = false, className }: GearProps) {
-  const { focusReturn } = useRouteContext({ from: "__root__" });
-  return (
-    <Link
-      to={settingsItem.to}
-      state={useHere(from)}
-      {...useOpener(focusReturn, "gear")}
-      aria-label={settingsItem.label}
-      className={cn(
-        iconButtonClassName,
-        isOnPicture && "bg-card text-card-foreground shadow-[0_1px_8px_#112d4e1f]",
-        "lg:hidden",
-        className,
-      )}
-    >
-      <NavGlyph className="size-6">{settingsItem.outline}</NavGlyph>
-    </Link>
   );
 }
 
@@ -80,7 +60,6 @@ export interface WayBackProps {
   note?: string | undefined;
 }
 
-/** The way back to where the Learner came from, and what it is called. */
 export function WayBack({ to, note }: WayBackProps) {
   const { name, link } = useWayBack(to);
   return (
@@ -110,7 +89,6 @@ export interface PlacePartProps {
   children: ReactNode;
 }
 
-/** A part of a page, under its title. */
 export function PlacePart({ title, sign, aside, className = "pt-5.5", children }: PlacePartProps) {
   const headingId = useId();
   return (

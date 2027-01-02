@@ -7,7 +7,6 @@ import { useEmergencyClips } from "../features/topics/use-emergency-clips.ts";
 
 export const Route = createFileRoute("/new")({ component: Places });
 
-/** The three places with what they share: the frame, the lines of the Learner, and the screen that shows one. */
 function Places() {
   useEmergencyClips(useLocation({ select: ({ pathname }) => pathname }));
   return (

@@ -7,7 +7,6 @@ export interface ClipPlaybackOptions {
   url: string | undefined;
   /** Starts the clip as soon as the component mounts, and again when `url` or `turn` changes. */
   autoPlay?: boolean;
-  /** Whether the clip loads before anybody plays it, which is what it does unless a list is long. */
   preload?: boolean;
   /** Another number starts the same clip again from its beginning, as long as `autoPlay` is on. */
   turn?: number;

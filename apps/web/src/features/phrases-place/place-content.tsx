@@ -9,32 +9,27 @@ import { LinesMark, hiddenForLines } from "../lines/lines-mark.tsx";
 import { PlacePart, placeLinkClassName } from "../three-places/place-parts.tsx";
 import { countSetWords } from "../words/set-words.ts";
 import { LineList } from "./line-list.tsx";
+import type { LoadedPlace } from "./load-place.ts";
 import { LinkRow } from "./link-row.tsx";
 import { PassPart } from "./pass-part.tsx";
 import { yourLines } from "./phrases-words.ts";
 import { linesOfPlace } from "./place-lines.ts";
-import { practicesOf } from "./practices.ts";
+import { practicesIn } from "./practices.ts";
 import { RowPicture, RowSetPicture } from "./row-pictures.tsx";
 import type { PhrasesPlace } from "./use-phrases-place.ts";
-
-/** A dish as the strip on "Eat and drink" shows it. */
-export interface StripDish {
-  readonly slug: string;
-  readonly name: string;
-}
 
 export interface PlaceContentProps {
   shown: PhrasePlace;
   place: PhrasesPlace;
   /** The free lines of the place, which the page brought with it. */
   brought: readonly StoredLine[];
-  /** The dishes on top of "Eat and drink". */
-  dishes: readonly StripDish[];
+  dishes: LoadedPlace["dishes"];
 }
 
 /**
  * Everything in one place, in this order: what belongs on top, the own lines of the Learner, the other free ones in
- * their groups, the words and the practice, and last what the Thailand Pass opens.
+ * their groups, the words and the practice, and last what the Thailand Pass opens. In an urgent place the free lines
+ * stand before the own ones.
  */
 export function PlaceContent({ shown, place, brought, dishes }: PlaceContentProps) {
   const { yours, groups } = linesOfPlace(shown, place.lines, place.library);
@@ -90,7 +85,6 @@ interface DishesProps extends Pick<PlaceContentProps, "dishes"> {
   from: string;
 }
 
-/** The dishes stand with the sentence on allergies, which belongs to every list of them. */
 function Dishes({ dishes, from }: DishesProps) {
   const { content, focusReturn } = useRouteContext({ from: "__root__" });
   const all = useOpener(focusReturn, "all-dishes");
@@ -119,7 +113,7 @@ function Dishes({ dishes, from }: DishesProps) {
 }
 
 interface StripDishLinkProps {
-  dish: StripDish;
+  dish: LoadedPlace["dishes"][number];
   from: string;
 }
 
@@ -143,7 +137,7 @@ function StripDishLink({ dish: { slug, name }, from }: StripDishLinkProps) {
 
 function WordsAndPractice({ shown }: Pick<PlaceContentProps, "shown">) {
   const { content } = useRouteContext({ from: "__root__" });
-  const practices = practicesOf(content).filter(({ places }) => places.includes(shown.id));
+  const practices = practicesIn(shown.id, content);
   const sets = shown.wordSets.flatMap(
     (id) => content.wordSets.find((set) => set.id === id && set.access === "free") ?? [],
   );

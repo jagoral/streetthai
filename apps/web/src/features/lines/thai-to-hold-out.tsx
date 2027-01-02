@@ -4,15 +4,15 @@ import { fitThai, thaiLineHeight, type FittedThai } from "./fit-thai.ts";
 
 export interface ThaiToHoldOutProps {
   line: Pick<PhraseLine, "thai" | "syllables">;
-  /** The size of the largest letters, in px. */
-  largest: number;
+  /** In px. */
+  largestFontSize: number;
 }
 
 /**
  * A Thai line for somebody else to read from half a metre away, letter for letter: as large as its room allows, and
  * broken only between its words.
  */
-export function ThaiToHoldOut({ line, largest }: ThaiToHoldOutProps) {
+export function ThaiToHoldOut({ line, largestFontSize }: ThaiToHoldOutProps) {
   const room = useRef<HTMLParagraphElement>(null);
   const measured = useRef<HTMLSpanElement>(null);
   const words = useMemo(() => thaiWords(line).map((pieces) => pieces.join("")), [line]);
@@ -22,16 +22,22 @@ export function ThaiToHoldOut({ line, largest }: ThaiToHoldOutProps) {
     const [box, ruler] = [room.current, measured.current];
     if (box === null || ruler === null) return;
     const fit = () => {
-      const widths = [...ruler.children].map((word) => widthOf(word) / rulerSize);
+      const widths = [...ruler.children].map((word) => widthBeforeScale(word) / rulerSize);
       const { clientWidth, clientHeight } = box;
       if (clientWidth === 0 || widths.includes(0)) return;
-      setFitted(fitThai(widths, { width: clientWidth - slack, height: clientHeight, largest }));
+      setFitted(
+        fitThai(widths, {
+          width: clientWidth - roundingSlack,
+          height: clientHeight,
+          largestFontSize,
+        }),
+      );
     };
     fit();
     const observer = new ResizeObserver(fit);
     for (const part of [box, ...ruler.children]) observer.observe(part);
     return () => observer.disconnect();
-  }, [largest, words]);
+  }, [largestFontSize, words]);
 
   return (
     <p
@@ -63,11 +69,9 @@ export function ThaiToHoldOut({ line, largest }: ThaiToHoldOutProps) {
   );
 }
 
-/** Without the growth of the screen that opens, which a rectangle would have in it. */
-function widthOf(word: Element): number {
+function widthBeforeScale(word: Element): number {
   return Number.parseFloat(getComputedStyle(word).width) || 0;
 }
 
-/** Browsers lay out in small fractions of a pixel, in px. */
-const slack = 1;
+const roundingSlack = 1;
 const rulerSize = 100;

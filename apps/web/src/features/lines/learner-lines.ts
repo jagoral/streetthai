@@ -7,26 +7,25 @@ import { doneIds } from "../topics/opened-phrases.ts";
 import type { PlaceStore } from "../topics/places.ts";
 import { createLately } from "./lately.ts";
 
-/** The three sets of lines that Today, My days and Phrases go by. */
+/** The sets of lines that Today, My days and Phrases go by. */
 export interface LearnerLines {
   /** A talk has asked for it at least once, whatever came of it. */
   readonly byTalk: ReadonlySet<string>;
-  /** Those, and the ones that the Learner learned in the Topics, before there were talks. */
+  /** Those, and the ones that the Learner learned in the Topics or in the first conversation. */
   readonly taught: ReadonlySet<string>;
   /**
-   * Passed on two different days or more, or learned before there were talks. "Learned 42" counts these. The one
-   * that was used last comes first.
+   * Passed on two different days or more, or learned in the Topics or in the first conversation. "Learned 42" counts
+   * these. The one that was used last comes first.
    */
   readonly learned: readonly string[];
-  /** The taught ones that were said, played or shown in the last 14 days, the one that was used last first. */
+  /** The taught ones that a talk asked for, or that were played or shown, in the last 14 days. The newest comes first. */
   readonly lately: readonly string[];
 }
 
-/** Gives the lines of the Learner. It is the only source for how many they have and which. */
 export interface LearnerLinesStore {
   /** The same object until something has changed. */
   read(): LearnerLines;
-  /** Call it when a line was played or shown outside a talk. It counts only for `lately`. */
+  /** Call it when a line was played or shown outside a talk. It changes `lately` and the order of `learned`. */
   note(id: string): void;
   /** Looks again, as after a talk or when another tab has written. */
   refresh(): void;
@@ -60,7 +59,7 @@ export function createLearnerLines({
         .read()
         .asked()
         .filter(({ id }) => isThere(id)),
-      before: learnedBefore(places, metDays, isThere),
+      inTopics: learnedInTopics(places, metDays, isThere),
       used: lately.read(),
       today: metDays.today(),
     });
@@ -92,21 +91,21 @@ export function createLearnerLines({
 
 interface LinesKnown {
   readonly asked: readonly AskedLine[];
-  /** What was learned before there were talks, with the last day on which it was met, if anybody kept it. */
-  readonly before: ReadonlyMap<string, LocalDay | undefined>;
+  /** With the last day on which a line was met, if anybody kept it. */
+  readonly inTopics: ReadonlyMap<string, LocalDay | undefined>;
   readonly used: readonly (readonly [id: string, day: LocalDay])[];
   readonly today: LocalDay;
 }
 
-function linesOf({ asked, before, used, today }: LinesKnown): LearnerLines {
+function linesOf({ asked, inTopics, used, today }: LinesKnown): LearnerLines {
   const byTalk = new Set(asked.map(({ id }) => id));
-  const taught = new Set([...byTalk, ...before.keys()]);
+  const taught = new Set([...byTalk, ...inTopics.keys()]);
   const places = new Map(used.map(([id], place) => [id, place]));
   const days = new Map<string, LocalDay>();
   for (const [id, day] of [
     ...used,
     ...asked.map((line) => [line.id, line.last] as const),
-    ...[...before].flatMap(([met, last]) => (last === undefined ? [] : [[met, last] as const])),
+    ...[...inTopics].flatMap(([met, last]) => (last === undefined ? [] : [[met, last] as const])),
   ]) {
     if (day > (days.get(id) ?? "")) days.set(id, day);
   }
@@ -117,7 +116,7 @@ function linesOf({ asked, before, used, today }: LinesKnown): LearnerLines {
   );
   const learned = new Set([
     ...asked.filter(({ passedOn }) => passedOn >= 2).map(({ id }) => id),
-    ...before.keys(),
+    ...inTopics.keys(),
   ]);
   return {
     byTalk,
@@ -127,12 +126,11 @@ function linesOf({ asked, before, used, today }: LinesKnown): LearnerLines {
   };
 }
 
-/** A phrase that was heard on its page or built, or a line that was met on any day. */
-function learnedBefore(
+function learnedInTopics(
   places: Pick<PlaceStore, "read">,
   metDays: Pick<MetDaysStore, "read">,
   isThere: (id: string) => boolean,
-): LinesKnown["before"] {
+): LinesKnown["inTopics"] {
   const met = new Map([...metDays.read()].map(([id, { last }]) => [currentPhraseId(id), last]));
   const ids = [...new Set([...doneIds(places.read()), ...met.keys()])].filter(isThere);
   return new Map(ids.map((id) => [id, met.get(id)]));

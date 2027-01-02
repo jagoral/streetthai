@@ -7,16 +7,14 @@ import { useCameFrom, useHere, useOwnHref } from "../../lib/came-from.tsx";
 import { phrasesName } from "./phrases-words.ts";
 
 export interface LineChipsProps {
-  /** The chip with the ring. */
   shown?: LineShow;
-  /** The sets that have a chip. */
   sets?: readonly LineShow[];
   /** `undefined` until the app has read them, as `learnedCount`. */
   savedCount: number | undefined;
   learnedCount?: number | undefined;
 }
 
-/** The three sets of lines that are the Learner's own. Each chip opens its set. The chosen one has a ring. */
+/** The sets of lines that are the Learner's own. Each chip opens its set. The shown one has a ring. */
 export function LineChips({ shown, sets = lineShows, savedCount, learnedCount }: LineChipsProps) {
   const isOnLines = useOwnHref().startsWith(where.lines);
   const cameFrom = useCameFrom();

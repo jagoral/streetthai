@@ -1,6 +1,6 @@
 /**
  * Keeps the screen on until the returned function is called, as far as the browser can. It asks again when the Learner
- * comes back to the page, because a browser lets go of it then.
+ * comes back to the page, because a browser lets go of it when they leave.
  */
 export function keepScreenOn(page: Document): () => void {
   const listening = new AbortController();
