@@ -69,7 +69,7 @@ export async function streetDrawings(): Promise<readonly Drawing[]> {
           name: `${group}/${name}`,
           kind,
           size: formats[kind],
-          draw: (theme: ThemeName) => art.draw({ name, format: formatWithoutWidth, theme, width }),
+          draw: drawnOnce((theme) => art.draw({ name, format: formatWithoutWidth, theme, width })),
         };
       }),
     );
@@ -85,7 +85,7 @@ export function wallThingDrawings(): readonly Drawing[] {
     kind: "thing",
     over: "gecko-wall-small-asks",
     size: wallThingSize,
-    draw: (theme) => wall.draw({ name, theme }),
+    draw: drawnOnce((theme) => wall.draw({ name, theme })),
   }));
 }
 
@@ -99,7 +99,7 @@ export function streetThingDrawings(): readonly Drawing[] {
       kind: thing,
       over,
       size: streetThingSize,
-      draw: (theme: ThemeName) => streetThings.draw({ scene, name: thing, theme }),
+      draw: drawnOnce((theme) => streetThings.draw({ scene, name: thing, theme })),
     }));
   });
 }
@@ -120,9 +120,19 @@ export function geckoDrawings(): readonly Drawing[] {
       name: place,
       kind: mood,
       size,
-      draw: (theme: ThemeName) => drawGecko({ place, mood, theme, size: size.width }),
+      draw: drawnOnce((theme) => drawGecko({ place, mood, theme, size: size.width })),
     })),
   );
+}
+
+/** The same drawing each time, because the check, the files and the sheet all ask for it. */
+function drawnOnce(draw: Drawing["draw"]): Drawing["draw"] {
+  const drawn = new Map<ThemeName, string>();
+  return (theme) => {
+    const svg = drawn.get(theme) ?? draw(theme);
+    drawn.set(theme, svg);
+    return svg;
+  };
 }
 
 const scene = ["tile"] as const;

@@ -109,25 +109,42 @@ export function createMetDaysStore(
     return day === today() || day === dayFrom(clock.now(), 1);
   }
 
-  function meet(id: string, wasMet = false): void {
-    const kept = record();
+  /** The record with today counted for a line, or the same one when today counts already. */
+  function withMet(
+    kept: MetRecord | undefined,
+    id: string,
+    wasMet: boolean,
+  ): MetRecord | undefined {
     const before = kept?.lines.get(id);
-    if (before !== undefined && isNow(before.last)) return;
+    if (before !== undefined && isNow(before.last)) return kept;
     const now = today();
     const days = (before?.days ?? (wasMet ? 1 : 0)) + 1;
-    keep({
+    return {
       ...daysOnce(kept, now),
-      lines: new Map([...(kept?.lines ?? []), [id, { days, last: now }]]),
+      lines: new Map(kept?.lines).set(id, { days, last: now }),
       offer: kept?.offer,
       missed: kept?.missed,
-    });
+    };
   }
 
-  function miss(id: string, isMissed: boolean): void {
-    const kept = record();
+  /** The record with this line among the missed ones or not, or the same one when nothing changes. */
+  function withMissed(
+    kept: MetRecord | undefined,
+    id: string,
+    isMissed: boolean,
+  ): MetRecord | undefined {
     const others = kept?.missed?.filter((one) => one !== id) ?? [];
-    if (kept === undefined || (!isMissed && others.length === (kept.missed?.length ?? 0))) return;
-    keep({ ...kept, missed: isMissed ? [...others, id] : others });
+    if (kept === undefined || (!isMissed && others.length === (kept.missed?.length ?? 0))) {
+      return kept;
+    }
+    return { ...kept, missed: isMissed ? [...others, id] : others };
+  }
+
+  /** Writes what a change makes of the record, once, and nothing when it stays the same. */
+  function change(after: (kept: MetRecord | undefined) => MetRecord | undefined): void {
+    const kept = record();
+    const next = after(kept);
+    if (next !== undefined && next !== kept) keep(next);
   }
 
   function keep(next: MetRecord): void {
@@ -162,13 +179,10 @@ export function createMetDaysStore(
       const day = [kept?.last, kept?.before].find((one) => one !== undefined && one < now);
       return day === undefined ? undefined : (Date.parse(now) - Date.parse(day)) / dayLength;
     },
-    meet,
-    repeat(id) {
-      meet(id, true);
-      miss(id, false);
-    },
+    meet: (id, wasMet = false) => change((kept) => withMet(kept, id, wasMet)),
+    repeat: (id) => change((kept) => withMissed(withMet(kept, id, true), id, false)),
     missed: () => new Set(record()?.missed),
-    miss,
+    miss: (id, isMissed) => change((kept) => withMissed(kept, id, isMissed)),
     offer: () => record()?.offer,
     moveEnd(until) {
       const kept = record();

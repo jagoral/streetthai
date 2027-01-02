@@ -138,31 +138,32 @@ function wordProblems(word: GeneratedWord, next: GeneratedWord | undefined): str
 
 function knownSpellingProblems(word: GeneratedWord): string[] {
   const spoken = word.syllables.map((syllable) => syllable.soundSpelling);
-  const entriesOfThisWord = knownWords.filter(({ thai }) => thai === word.thai);
-  return (entriesOfThisWord.length > 0 ? entriesOfThisWord : knownWords).flatMap(
-    ({ thai, spelling, length }) => {
-      if (!word.thai.startsWith(thai) && !word.thai.endsWith(thai)) return [];
-      const inside = spoken.length > length && !wordsWithSuchAnEnding.includes(word.thai);
-      const said = [
-        ...(word.thai === thai ? [spoken] : []),
-        ...(inside && startsWithWord(word.thai, thai) ? [spoken.slice(0, length)] : []),
-        ...(inside && word.thai.endsWith(thai) ? [spoken.slice(-length)] : []),
-      ].map((syllables) => syllables.join("-"));
-      return said
-        .filter((candidate) => candidate !== spelling)
-        .map((candidate) => `"${thai}" is spelled ${spelling}, not ${candidate}.`);
-    },
-  );
+  const own = knownSpellings.get(word.thai);
+  const entries =
+    own === undefined
+      ? knownWords.filter(({ thai }) => word.thai.startsWith(thai) || word.thai.endsWith(thai))
+      : [knownWord(word.thai, own)];
+  return entries.flatMap(({ thai, spelling, length }) => {
+    const inside = spoken.length > length && !wordsWithSuchAnEnding.includes(word.thai);
+    const said = [
+      ...(word.thai === thai ? [spoken] : []),
+      ...(inside && startsWithWord(word.thai, thai) ? [spoken.slice(0, length)] : []),
+      ...(inside && word.thai.endsWith(thai) ? [spoken.slice(-length)] : []),
+    ].map((syllables) => syllables.join("-"));
+    return said
+      .filter((candidate) => candidate !== spelling)
+      .map((candidate) => `"${thai}" is spelled ${spelling}, not ${candidate}.`);
+  });
+}
+
+function knownWord(thai: string, spelling: string) {
+  return { thai, spelling, length: spelling.split("-").length };
 }
 
 function startsWithWord(text: string, word: string): boolean {
   return text.startsWith(word) && !/^\p{M}/u.test(text.slice(word.length));
 }
 
-const knownWords = [...knownSpellings].map(([thai, spelling]) => ({
-  thai,
-  spelling,
-  length: spelling.split("-").length,
-}));
+const knownWords = [...knownSpellings].map(([thai, spelling]) => knownWord(thai, spelling));
 const particleScripts: readonly string[] = Object.values(particleScript);
 const onlyThaiAndSpaces = /^[\p{Script=Thai} ]+$/u;

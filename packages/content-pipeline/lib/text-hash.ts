@@ -8,19 +8,27 @@ import type { LibraryCard } from "./map-lines.ts";
  * verdict on its text. So are the Word Meanings of its replies, which have a check of their own.
  */
 export function textHash(card: LibraryCard): string {
-  return hashOf(
-    withoutReplyMeanings(card),
-    new Set(["id", "slug", "status", "kind", "firstRow", "clip"]),
-  );
+  return onceForCard(textHashes, card, () => hashOf(withoutReplyMeanings(card), besideText));
 }
+
+const besideText: ReadonlySet<string> = new Set([
+  "id",
+  "slug",
+  "status",
+  "kind",
+  "firstRow",
+  "clip",
+]);
 
 /**
  * A hash of what the main line of a card says in both voices: its Thai and Sound Spelling. A refusal is
  * tied to it, so neither another tip nor another reply lifts one.
  */
 export function spokenHash(card: LibraryCard): string {
-  const { male, female } = "slug" in card ? card.sentences : card.lines;
-  return hashOf([male, female].map((line) => ({ thai: line?.thai, syllables: line?.syllables })));
+  return onceForCard(spokenHashes, card, () => {
+    const { male, female } = "slug" in card ? card.sentences : card.lines;
+    return hashOf([male, female].map((line) => ({ thai: line?.thai, syllables: line?.syllables })));
+  });
 }
 
 /** A hash of the text and the clips of a card, which a spot-check is tied to. Nobody hears Word Meanings of a reply. */
@@ -29,21 +37,35 @@ export function heardHash(card: LibraryCard): string {
 }
 
 export function hashOf(value: object, leftOut: ReadonlySet<string> = new Set()): string {
-  return createHash("sha256")
-    .update(JSON.stringify(inOrder(value, leftOut)))
-    .digest("hex");
+  return createHash("sha256").update(inOrder(value, leftOut)).digest("hex");
 }
 
-function inOrder(field: object, leftOut: ReadonlySet<string>): object {
-  const ordered = (one: unknown) =>
-    typeof one === "object" && one !== null ? inOrder(one, leftOut) : one;
-  if (Array.isArray(field)) return field.map(ordered);
-  return Object.fromEntries(
-    Object.entries(field)
-      .filter(([key]) => !leftOut.has(key))
-      .toSorted(([one], [other]) => (one < other ? -1 : 1))
-      .map(([key, one]) => [key, ordered(one)]),
-  );
+/** The JSON of a value with the fields of every object in the order of the alphabet. */
+function inOrder(value: unknown, leftOut: ReadonlySet<string>): string {
+  if (typeof value !== "object" || value === null) return JSON.stringify(value) ?? "null";
+  if (Array.isArray(value)) return `[${value.map((one) => inOrder(one, leftOut)).join(",")}]`;
+  const fields: string[] = [];
+  for (const [key, one] of Object.entries(value).toSorted(byName)) {
+    if (one !== undefined && !leftOut.has(key))
+      fields.push(`${JSON.stringify(key)}:${inOrder(one, leftOut)}`);
+  }
+  return `{${fields.join(",")}}`;
+}
+
+function byName([one]: readonly [string, unknown], [other]: readonly [string, unknown]): number {
+  return one < other ? -1 : 1;
+}
+
+type HashOfCard = WeakMap<LibraryCard, string>;
+
+const textHashes: HashOfCard = new WeakMap();
+const spokenHashes: HashOfCard = new WeakMap();
+
+/** A card never changes, and every question about the library asks for its hash again. */
+function onceForCard(hashes: HashOfCard, card: LibraryCard, work: () => string): string {
+  const hash = hashes.get(card) ?? work();
+  hashes.set(card, hash);
+  return hash;
 }
 
 /** A reply without the Word Meanings of either voice. */

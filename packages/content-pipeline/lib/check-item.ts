@@ -23,7 +23,12 @@ import {
   type SpokenLine,
 } from "./check-line.ts";
 import { fitProblems, stageFitProblems } from "./fit-problems.ts";
-import { generatedSchemas, parseGenerated, type GeneratedLine } from "./parse/generated.ts";
+import {
+  generatedSchemas,
+  parseGenerated,
+  parseValue,
+  type GeneratedLine,
+} from "./parse/generated.ts";
 import { isNumeral, numberReadings } from "./thai-number.ts";
 
 /** A raw generation either becomes an item, or yields every problem found and no item. */
@@ -204,7 +209,7 @@ function judge<Item>(
   misfits: (item: Item) => readonly string[],
 ): Check<Item> {
   if (problems.length > 0) return { ok: false, problems };
-  const parsed = parseGenerated(schema, JSON.stringify(item));
+  const parsed = parseValue(schema, item);
   if (!parsed.ok) return parsed;
   const unfit = misfits(parsed.value);
   return unfit.length > 0 ? { ok: false, problems: unfit } : { ok: true, item: parsed.value };
