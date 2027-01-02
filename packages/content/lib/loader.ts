@@ -632,9 +632,16 @@ function packLoader(entries: readonly PackEntry[]): (id: string) => Promise<Load
   };
 }
 
+/** The packs by what their files hold. The server makes a catalog for each request, and a file stays the same. */
+const loadedPacks = new WeakMap<object, LoadedPack>();
+
 function loadedPack(input: unknown): LoadedPack {
+  const before = typeof input === "object" && input !== null ? loadedPacks.get(input) : undefined;
+  if (before !== undefined) return before;
   const pack = parseStudioPack(input);
-  return { ...pack, spokenWords: pack.words.filter(hasBothVoices) };
+  const loaded = { ...pack, spokenWords: pack.words.filter(hasBothVoices) };
+  if (typeof input === "object" && input !== null) loadedPacks.set(input, loaded);
+  return loaded;
 }
 
 type ShowsItem = (item: Reviewed) => boolean;

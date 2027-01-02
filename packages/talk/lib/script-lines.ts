@@ -75,14 +75,16 @@ export function voicesIn(turns: Turns): readonly LineId[] {
 
 export const ownLinesIn = readOnce(readOwnLines);
 
-function readOnce<Script extends object, Found>(
+export function readOnce<Script extends object, Found>(
   read: (unchanging: Script) => readonly Found[],
 ): (unchanging: Script) => readonly Found[] {
   const found = new WeakMap<Script, readonly Found[]>();
   return (unchanging) => {
-    const known = found.get(unchanging) ?? read(unchanging);
-    found.set(unchanging, known);
-    return known;
+    const known = found.get(unchanging);
+    if (known !== undefined) return known;
+    const now = read(unchanging);
+    found.set(unchanging, now);
+    return now;
   };
 }
 
