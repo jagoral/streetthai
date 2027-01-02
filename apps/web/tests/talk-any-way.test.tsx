@@ -24,6 +24,9 @@ function chances(seed: number): () => number {
   };
 }
 
+/** They stand behind other answers, so somebody who tries the first new one seldom gets to them. */
+const rareTaps = ["Help", "Just nod", "I can't talk here", "Something else"];
+
 test("rule 21: whatever somebody taps, no screen is a dead end, silent or without words", async () => {
   const kinds = new Set<string>();
   const taps = new Set<string>();
@@ -33,9 +36,12 @@ test("rule 21: whatever somebody taps, no screen is a dead end, silent or withou
       const talk = new OpenTalk({ evening, daysAway, knows, random });
       await talk.start(minutes);
       const seen: readonly ScreenSeen[] = await walkToTheEnd(talk, (names) => {
+        const isNew = (name: string) => !taps.has(name);
+        const rare = names.findIndex((name) => rareTaps.includes(name) && isNew(name));
         const isCurious = random() < 0.45;
-        const unknown = names.findIndex((name) => !taps.has(name));
-        const way = !isCurious ? 0 : unknown >= 0 ? unknown : Math.floor(random() * names.length);
+        const unknown = names.findIndex(isNew);
+        const any = unknown >= 0 ? unknown : Math.floor(random() * names.length);
+        const way = rare >= 0 ? rare : isCurious ? any : 0;
         taps.add(names[way] ?? "");
         return way;
       });
@@ -49,7 +55,5 @@ test("rule 21: whatever somebody taps, no screen is a dead end, silent or withou
   expect(kinds).toEqual(
     new Set(["story", "grow", "say-after", "speak", "line", "choice", "your-day"]),
   );
-  for (const tap of ["Help", "Just nod", "I can't talk here", "Something else"]) {
-    expect(taps).toContain(tap);
-  }
+  for (const tap of rareTaps) expect(taps).toContain(tap);
 }, 30_000);
