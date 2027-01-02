@@ -7,9 +7,9 @@ import { Part } from "./part.tsx";
 export function Cook() {
   return (
     <>
-      <path d="M-20 -90H186V0H-20Z" fill="#fdeee0" />
+      <path d="M-70 -90H236V0H-70Z" fill="#fdeee0" />
       <path
-        d="M-20 -84H186M-20 -70H186M-20 -56H186M-20 -42H186M-12 -90V-30M10 -90V-30M32 -90V-30M54 -90V-30M76 -90V-30M98 -90V-30M120 -90V-30M142 -90V-30M164 -90V-30"
+        d="M-70 -84H236M-70 -70H236M-70 -56H236M-70 -42H236M-12 -90V-30M10 -90V-30M32 -90V-30M54 -90V-30M76 -90V-30M98 -90V-30M120 -90V-30M142 -90V-30M164 -90V-30"
         stroke="#fff9f2"
         strokeWidth="1.800"
       />
@@ -62,8 +62,8 @@ export function Cook() {
         />
       </g>
       <g transform="translate(0 8)">
-        <path d="M86 -28H186V0H86Z" fill="#7fb0a6" />
-        <path d="M82 -31H186V-26H82Z" fill="#e9eef4" />
+        <path d="M86 -28H236V0H86Z" fill="#7fb0a6" />
+        <path d="M82 -31H236V-26H82Z" fill="#e9eef4" />
         <path d="M94 -20H128V-4H94ZM134 -20H168V-4H134Z" fill="#6a9b91" />
         <path d="M104 -33H140" stroke="#4a5670" strokeWidth="4" strokeLinecap="round" />
         <Part is="fire" at={[122, -34]}>

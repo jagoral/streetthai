@@ -5,13 +5,13 @@ import { Part } from "./part.tsx";
 export function Swim() {
   return (
     <>
-      <path d="M-20 -90H186V0H-20Z" fill="#eaf5f8" />
-      <path d="M-20 -62H186V-52H-20Z" fill="#ffffff" />
-      <path d="M-20 -56H186V-52H-20Z" fill="#cfdfe8" />
-      <path d="M-20 -52H186V0H-20Z" fill="#86cdea" />
-      <path d="M-20 -14H186V0H-20Z" fill="#63b7dc" />
+      <path d="M-70 -90H236V0H-70Z" fill="#eaf5f8" />
+      <path d="M-70 -62H236V-52H-70Z" fill="#ffffff" />
+      <path d="M-70 -56H236V-52H-70Z" fill="#cfdfe8" />
+      <path d="M-70 -52H236V0H-70Z" fill="#86cdea" />
+      <path d="M-70 -14H236V0H-70Z" fill="#63b7dc" />
       <path
-        d="M12 -14V0M46 -14V0M80 -14V0M114 -14V0M148 -14V0M-20 -14H186"
+        d="M12 -14V0M46 -14V0M80 -14V0M114 -14V0M148 -14V0M-70 -14H236"
         stroke="#8fd0ea"
         strokeWidth="1.600"
       />
@@ -95,7 +95,7 @@ export function Swim() {
         <path d="M-19 0A19 6.500 0 0 0 19 0" fill="none" stroke="#e2584a" strokeWidth="8" />
         <path d="M-6 6.200A19 6.500 0 0 0 6 6.200" fill="none" stroke="#ffffff" strokeWidth="8" />
       </Part>
-      <path d="M-20 -36H186V0H-20Z" fill="#5fb9e2" opacity=".42" />
+      <path d="M-70 -36H236V0H-70Z" fill="#5fb9e2" opacity=".42" />
       <Part is="waves">
         <path
           d="M-60 -37Q-51 -43 -42 -37T-24 -37T-6 -37T12 -37T30 -37T48 -37T66 -37T84 -37T102 -37T120 -37T138 -37T156 -37T174 -37T192 -37T210 -37T228 -37T246 -37T264 -37V-32H-60Z"

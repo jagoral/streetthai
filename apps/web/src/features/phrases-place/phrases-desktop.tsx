@@ -19,6 +19,8 @@ import { useSavedRows } from "../saved/use-saved.tsx";
 import { soundsTitle } from "../sounds/sounds-link.tsx";
 import { PassNoticeInList } from "../topics/pass-notice-in-list.tsx";
 import { passNotice } from "../topics/pass-notice.ts";
+import { Shelf } from "../shelf/shelf.tsx";
+import { ShelfPlays } from "../shelf/shelf-play.tsx";
 import { StageBack } from "../three-places/stage-back.tsx";
 import { useTappedAgain } from "../three-places/tapped-again.ts";
 import { where } from "../three-places/where.ts";
@@ -73,6 +75,7 @@ export function PhrasesDesktop({
     const next = stops[stops.findIndex(({ id }) => id === openId) + by];
     if (next !== undefined) void navigate({ ...next.way, resetScroll: false });
   };
+  const isUrgent = phrasePlaces.find(({ id }) => id === openId)?.isUrgent === true;
   const here = useHere(phrasesName);
   const notice = passNotice(place.listAccess);
   const scroller = useScrollOf(`places/${title}`);
@@ -86,77 +89,83 @@ export function PhrasesDesktop({
     isFinding ? { "/": toField } : { ArrowDown: step(1), ArrowUp: step(-1), "/": toField },
   );
   return (
-    <ListStage
-      list={
-        <ListPane
-          title={phrasesName}
-          openId={openId}
-          memory={stage}
-          scroller={list}
-          keepsFocus
-          notice={notice === null ? undefined : <PassNoticeInList notice={notice} state={here} />}
-          field={
-            search.hasField && (
-              <WordField
-                ref={field}
-                text={search.text}
-                onChange={search.look}
-                onEnter={() => {
-                  const row = isFinding ? list.current?.querySelector("li") : undefined;
-                  const page = row?.querySelector<HTMLElement>("a[href]");
-                  if (page) page.click();
-                  else row?.querySelector("button")?.focus();
-                }}
-                onKeyDown={(event) => {
-                  if (event.key === "Escape") event.currentTarget.blur();
-                  if (event.key !== "ArrowDown" || !isFinding) return;
-                  event.preventDefault();
-                  list.current?.querySelector<HTMLElement>("a[href], button")?.focus();
-                }}
-              />
+    <ShelfPlays>
+      <ListStage
+        list={
+          <ListPane
+            title={phrasesName}
+            openId={openId}
+            memory={stage}
+            scroller={list}
+            keepsFocus
+            picture={
+              !isFinding &&
+              !isUrgent && <Shelf className="mb-3 [@media(max-height:40rem)]:hidden" />
+            }
+            notice={notice === null ? undefined : <PassNoticeInList notice={notice} state={here} />}
+            field={
+              search.hasField && (
+                <WordField
+                  ref={field}
+                  text={search.text}
+                  onChange={search.look}
+                  onEnter={() => {
+                    const row = isFinding ? list.current?.querySelector("li") : undefined;
+                    const page = row?.querySelector<HTMLElement>("a[href]");
+                    if (page) page.click();
+                    else row?.querySelector("button")?.focus();
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key === "Escape") event.currentTarget.blur();
+                    if (event.key !== "ArrowDown" || !isFinding) return;
+                    event.preventDefault();
+                    list.current?.querySelector<HTMLElement>("a[href], button")?.focus();
+                  }}
+                />
+              )
+            }
+          >
+            <div className="px-3.5">{search.status}</div>
+            {isFinding ? (
+              <div className="px-3.5">{search.results}</div>
+            ) : (
+              <ul className="flex flex-col gap-0.5">
+                {rows.map((row) => (
+                  <PaneRow
+                    key={row.id}
+                    row={row}
+                    isOpen={row.id === openId}
+                    isTabStop={row.id === openId || !row.opensOnStage || openId === undefined}
+                  />
+                ))}
+              </ul>
+            )}
+          </ListPane>
+        }
+      >
+        <StageFrame
+          key={title}
+          scroller={scroller}
+          controls={
+            hasVoice && (
+              <span className="flex min-h-11 items-center pr-3.5 text-ui-sm text-muted-foreground">
+                AI voice
+              </span>
             )
           }
         >
-          <div className="px-3.5">{search.status}</div>
-          {isFinding ? (
-            <div className="px-3.5">{search.results}</div>
+          {first === undefined ? (
+            <div className="pb-9 wrap-anywhere">
+              {back !== undefined && <StageBack to={back} />}
+              {head ?? <h2 className="text-ui-title text-balance">{title}</h2>}
+              {children}
+            </div>
           ) : (
-            <ul className="flex flex-col gap-0.5">
-              {rows.map((row) => (
-                <PaneRow
-                  key={row.id}
-                  row={row}
-                  isOpen={row.id === openId}
-                  isTabStop={row.id === openId || !row.opensOnStage || openId === undefined}
-                />
-              ))}
-            </ul>
+            <FirstResult found={first} place={place} />
           )}
-        </ListPane>
-      }
-    >
-      <StageFrame
-        key={title}
-        scroller={scroller}
-        controls={
-          hasVoice && (
-            <span className="flex min-h-11 items-center pr-3.5 text-ui-sm text-muted-foreground">
-              AI voice
-            </span>
-          )
-        }
-      >
-        {first === undefined ? (
-          <div className="pb-9 wrap-anywhere">
-            {back !== undefined && <StageBack to={back} />}
-            {head ?? <h2 className="text-ui-title text-balance">{title}</h2>}
-            {children}
-          </div>
-        ) : (
-          <FirstResult found={first} place={place} />
-        )}
-      </StageFrame>
-    </ListStage>
+        </StageFrame>
+      </ListStage>
+    </ShelfPlays>
   );
 }
 

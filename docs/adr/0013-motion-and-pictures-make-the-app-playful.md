@@ -28,7 +28,7 @@ People drawn in code get necks, hands and smiles wrong, so objects or animals te
 
 When the app says the Learner's line, each word does what it says while it sounds: on "like" a cat hugs the mango, and on "a lot" more of them fall. A tap on a word does it again. What acts is written down for each line, because the same word is a joke about mangoes and none about health.
 
-[`who-acts.ts`](../../packages/talk/lib/data/who-acts.ts) has the 43 lines at which a small word is acted or a thing of the picture moves, and [`nobody-acts.ts`](../../packages/talk/lib/data/nobody-acts.ts) the other 699 with the reason. The first yes decides:
+[`who-acts.ts`](../../packages/talk/lib/data/who-acts.ts) has the 46 lines at which a small word is acted or a thing of the picture moves, and [`nobody-acts.ts`](../../packages/talk/lib/data/nobody-acts.ts) the other 900 with the reason. The first yes decides:
 
 1. Illness, pain, what somebody can't eat, danger, an emergency, prayer, death, the King: nobody.
 2. What a person feels, or how they are: nobody, except that the Learner likes or doesn't want a thing.
@@ -37,7 +37,7 @@ When the app says the Learner's line, each word does what it says while it sound
 5. A small word that means here what its picture shows: that word. "Not" is "I don't want it" and never "it isn't so".
 6. None of these, or any doubt: nobody.
 
-Two readers decided about all 742 lines without seeing each other's answers, and where they disagreed about a word, nobody acts. A test fails for a line that nobody has decided about, and for one that acts although its English speaks of health, feelings or people. For a new line, `bun run propose-acts` in `packages/talk` proposes an answer, and somebody reads it. A page acts a word only where its picture is drawn, and an animal does it only on the Learner's own wall or in *Phrases*.
+Two readers decided about the 742 lines of the talks without seeing each other's answers, and where they disagreed about a word, nobody acts. One reader decided about the 204 phrases that no talk has, and in doubt nobody acts there either. A test fails for a line that nobody has decided about, and for one that acts although its English speaks of health, feelings or people. For a new line, `bun run propose-acts` in `packages/talk` proposes an answer, and somebody reads it. A page acts a word only where its picture is drawn, and an animal does it only on the Learner's own wall or in *Phrases*.
 
 What stands in the picture is always the end of a movement ([`acts.ts`](../../apps/web/src/features/acts/acts.ts)), and what the last act began may still be on its way to it. So nobody waits for a picture, and less motion shows the same picture without the way there.
 
@@ -45,13 +45,21 @@ What stands in the picture is always the end of a movement ([`acts.ts`](../../ap
 
 **The cat comes up from behind the table a moment after the landlady has spoken,** because nothing moves under a voice. Whoever speaks before that finds it there. One ear twitches once for each table, a good second after the first act, and nothing else moves without a word.
 
-**The Moving Picture of a line stands beside it where nobody acts in the place.** It stands on "It sounds like this", moves once with its word, and again with a tap. A line without that page has its picture in the place of the buttons, from the moment when the Learner has said it, so it never gives an answer away. That screen waits for what still moves, at most 0.8 seconds longer, and a tap goes on at once. By itself the same picture moves once in a visit. [`line-pictures.ts`](../../packages/talk/lib/data/line-pictures.ts) has the 97 lines at which it may stand, and [`lines-without-picture.ts`](../../packages/talk/lib/data/lines-without-picture.ts) the other 87 with the reason: health, how another person is, family and country, a picture about something else, and an elephant. It would stand for the Learner or for a guest, so "I like listening to music" has no picture until another animal wears the headphones. A test fails for a line that nobody has decided about.
+**The Moving Picture of a line stands beside it where nobody acts in the place.** It stands on "It sounds like this", moves once with its word, and again with a tap. A line without that page has its picture in the place of the buttons, from the moment when the Learner has said it, so it never gives an answer away. That screen waits for what still moves, at most 0.8 seconds longer, and a tap goes on at once. By itself the same picture moves once in a visit. [`line-pictures.ts`](../../packages/talk/lib/data/line-pictures.ts) has the 111 lines at which it may stand, and [`lines-without-picture.ts`](../../packages/talk/lib/data/lines-without-picture.ts) the other 109 with the reason: health, how another person is, family and country, a picture about something else, and an elephant. It would stand for the Learner or for a guest, so "I like listening to music" has no picture until another animal wears the headphones. A test fails for a line that nobody has decided about.
 
 **A new line begins with that word, alone and large.** The line grows around it about a second later. Speaking or "Slower" brings the line at once, and nothing waits for the picture to load. A line without such a picture grows as before, and "not yet" and "already" never come first, because nobody names them from their picture.
 
 **Somebody speaks, and then one word.** Nothing moves under a voice. A moment after it one word of the line is acted, once: after "I hear you don't like mango?" the cat sends the mango back. A voice that starts again ends the movement at once, and whoever speaks before it finds it done. With less motion the picture stands there from the start.
 
 **A thing that the Learner gives acts in the picture of the place.** On Ploy's desk the bag of mango stands still while the Learner looks for the words. Once they have said "I've brought you something", each word moves it, until it stands on her side. She is heard and never seen: after her thanks half a mango lies on a plate. Where a thing acts like this, no second picture stands beside the line.
+
+**One shelf shows the words of every line in *Phrases*.** It stands under the search, and a cat sleeps on it until somebody plays a line. The line sounds first, and when its clip ends, about a quarter of a second after the voice, the shelf acts one thing, once ([`features/shelf`](../../apps/web/src/features/shelf/shelf-scene.tsx)):
+
+1. Its small word, when that is "too much", "not", "not yet" or "already". Only the thing changes: "Not spicy" sends a chilli back, "No bag" a bag. The cat is the one from the Daily Talk, and each act is a list of aims for it ([`shelf-stage.ts`](../../apps/web/src/features/shelf/shelf-stage.ts)). "Not yet" and "already" can't be named without their words, so they stand only beside a line that says them and never teach one.
+2. Otherwise the Moving Picture that may stand beside the line, by the same list as in the talks. That list has the phrases that no talk has, too.
+3. Otherwise the cat sleeps on. That is so for every line about health, about how another person is and about family, and the place *Help* has no shelf at all.
+
+The next tap wins: it ends what moves and begins its own line. The shelf keeps its 118 px from the first paint, so nothing jumps, and the sleeping cat comes with the page, so a line that plays early finds no empty box. Everything else loads after it and never with Home.
 
 **No animal stands where the Learner speaks to somebody,** because it is taken for that person. The one exception is the cat on the Learner's own table in their own room. It never stands at a place that belongs to a named person. There one thing acts after the voice, on the upper edge of their card: an umbrella opens, or ice falls into a glass. "Not yet" and "already" need an animal, so nothing happens there. Where the words leave only a strip of the picture, nothing stands in it.
 

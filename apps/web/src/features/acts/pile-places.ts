@@ -10,7 +10,7 @@ export function onPile(place: number, { height, pressed }: PileThing): string {
 }
 
 /** Where the things of a pile lie, from the table up, in the order in which they fall. */
-const places: readonly (readonly [x: number, y: number])[] = [
+export const places: readonly (readonly [x: number, y: number])[] = [
   [0, 0],
   [-15, 0],
   [15, 0],

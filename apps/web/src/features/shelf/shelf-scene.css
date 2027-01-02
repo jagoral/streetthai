@@ -1,0 +1,15 @@
+/* The picture of a word, as high as the shelf. Its ground goes on to both sides. */
+[data-slot="shelf-picture"] {
+  background: var(--picture-leaf2);
+
+  & .moving-picture {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    border-radius: 0;
+  }
+
+  & .moving-drawing {
+    height: 100%;
+  }
+}

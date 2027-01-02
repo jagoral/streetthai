@@ -8,8 +8,8 @@ import { Part } from "./part.tsx";
 export function DoMuayThai() {
   return (
     <>
-      <path d="M-20 -90H186V0H-20Z" fill="#cdeaf4" />
-      <path d="M-20 -34Q6 -50 34 -38T92 -40T150 -38T200 -42V-10H-20Z" fill="#a5d6a3" />
+      <path d="M-70 -90H236V0H-70Z" fill="#cdeaf4" />
+      <path d="M-70 -34Q6 -50 34 -38T92 -40T150 -38T200 -42H236V-10H-70Z" fill="#a5d6a3" />
       <g fill="none" stroke="#a5714a" strokeWidth="4" strokeLinecap="round">
         <path d="M20 -14Q24 -34 17 -54" />
         <path d="M84 -14Q81 -30 86 -46" />
@@ -18,11 +18,11 @@ export function DoMuayThai() {
         <path d="M17 -53Q2 -62 -6 -46Q5 -51 17 -53Q6 -70 -8 -66Q6 -63 17 -53Q18 -72 34 -68Q23 -64 17 -53Q32 -62 39 -46Q28 -52 17 -53Z" />
         <path d="M86 -45Q75 -52 68 -40Q77 -44 86 -45Q79 -58 68 -56Q78 -52 86 -45Q88 -59 100 -56Q92 -52 86 -45Q97 -51 102 -39Q94 -44 86 -45Z" />
       </g>
-      <path d="M-20 -14H186V0H-20Z" fill="#e2b07a" />
-      <path d="M-20 -14H186V-11.500H-20Z" fill="#cf9860" />
+      <path d="M-70 -14H236V0H-70Z" fill="#e2b07a" />
+      <path d="M-70 -14H236V-11.500H-70Z" fill="#cf9860" />
       <path d="M156 -86V-12" stroke="#8a5a3a" strokeWidth="6" />
       <path
-        d="M-20 -90H186V-80L176 -76L166 -80L156 -76L146 -80L136 -76L126 -80L116 -76L106 -80L96 -76L86 -80L76 -76L66 -80L56 -76L46 -80L36 -76L26 -80L16 -76L6 -80L-4 -76L-14 -80L-20 -78Z"
+        d="M-70 -90H236V-80L176 -76L166 -80L156 -76L146 -80L136 -76L126 -80L116 -76L106 -80L96 -76L86 -80L76 -76L66 -80L56 -76L46 -80L36 -76L26 -80L16 -76L6 -80L-4 -76L-14 -80L-20 -78Z"
         fill="#c9924f"
       />
       <Part is="bag-shadow" at={[128, -4]}>

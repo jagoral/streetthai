@@ -3,22 +3,39 @@ import type { LineId } from "../lines.ts";
 /** The lines that have a word with a Moving Picture, and stand without it, by the first reason that says so. */
 export const linesWithoutPicture = {
   /** What somebody can't eat. */
-  health: ["eat-jee"],
+  health: ["eat-jee", "it-hurts-here", "to-hospital", "vegetarian"],
   /** How another person is. */
-  feelings: ["are-you-tired", "do-you-like-thailand"],
+  feelings: [
+    "are-you-tired",
+    "do-you-like-thailand",
+    "hope-you-like-it",
+    "tired-so-going-home",
+    "what-kind-of-music",
+    "which-do-you-like",
+  ],
   /** Somebody's family and the country that they come from. */
-  people: ["came-with-partner", "from-ireland", "from-uk", "where-from"],
+  people: [
+    "came-for-the-food",
+    "came-with-partner",
+    "can-you-swim",
+    "from-ireland",
+    "from-uk",
+    "where-from",
+  ],
   /** An elephant would stand for the Learner or for a guest. */
   elephant: [
     "came-alone",
     "can-eat-spicy",
     "can-i-sit-here",
+    "have-a-bigger-one",
     "hello",
     "here-a-week",
     "how-long-here#2",
     "like-music",
     "on-holiday",
+    "sit-in-the-shade",
     "sorry-im-late",
+    "take-my-seat",
     "what-do-you-like-doing#2",
     "word-listening-to-music",
     "word-travel",
@@ -26,10 +43,20 @@ export const linesWithoutPicture = {
   /** The picture is about something else than the English of the line. */
   inDoubt: [
     "at-the-weekend",
+    "come-and-visit-me",
+    "coming-down",
+    "drive-slower",
     "ever-been-to-chiang-mai",
+    "get-some-water",
     "going-to-old-town",
     "how-to-get-there",
     "like-rainy-season",
+    "parcel-arrived",
+    "return-ticket",
+    "ticket-to-chiang-mai",
+    "too-tight",
+    "well-share-everything",
+    "which-bus-old-town",
   ],
   /** Only other people say them, and where they are only things act. */
   others: [

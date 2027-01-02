@@ -21,9 +21,9 @@ const actsOf = (id: string) => {
   return line && actsOfWords(line.spoken, whoActsIn(id));
 };
 
-test("somebody has decided for every line of the talks who acts, once, and for no other line", () => {
+test("somebody has decided for every line of the talks and every phrase who acts, once, and for no other line", () => {
   const decided = [...Object.keys(whoActs), ...nobody];
-  expect(lines.length).toBeGreaterThan(700);
+  expect(lines.length).toBeGreaterThan(900);
   expect(decided.toSorted()).toEqual(lines.map(({ id }) => id).toSorted());
 });
 
@@ -46,10 +46,11 @@ test("the questions find what is delicate before they look at a small word", () 
 });
 
 test("every small word that acts is said in its line", () => {
-  const missing = acting.flatMap(({ id, words }) => {
-    const acts = actsOf(id) ?? [];
+  const missing = acting.flatMap(({ id, spoken }) => {
+    if (spoken === undefined) return [];
+    const acts = actsOfWords(spoken, whoActsIn(id));
     const silent = (whoActsIn(id)?.does ?? []).filter((act) => !acts.includes(act));
-    return words === undefined ? [] : silent.map((act) => `${id}: ${act}`);
+    return silent.map((act) => `${id}: ${act}`);
   });
   expect(missing).toEqual([]);
 });

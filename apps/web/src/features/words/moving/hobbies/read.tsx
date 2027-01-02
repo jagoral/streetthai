@@ -5,8 +5,8 @@ import { Part } from "./part.tsx";
 export function Read() {
   return (
     <>
-      <path d="M-20 -90H186V0H-20Z" fill="#e4eff7" />
-      <path d="M-20 -72H40M128 -72H186" stroke="#a5714a" strokeWidth="4" />
+      <path d="M-70 -90H236V0H-70Z" fill="#e4eff7" />
+      <path d="M-70 -72H40M128 -72H236" stroke="#a5714a" strokeWidth="4" />
       <path
         d="M4 -74V-86H11V-74ZM12 -74V-88H18V-74ZM134 -74V-88H142V-74ZM152 -74V-85H158V-74Z"
         fill="#d9834a"
@@ -15,8 +15,8 @@ export function Read() {
         d="M20 -74V-84H28V-74ZM30 -74L34 -87L40 -85L36 -74ZM143 -74V-84H150V-74ZM159 -74V-88H167V-74Z"
         fill="#5f9a8b"
       />
-      <path d="M-20 -12H186V0H-20Z" fill="#c98d5c" />
-      <path d="M-20 -12H186V-9.500H-20Z" fill="#dba577" />
+      <path d="M-70 -12H236V0H-70Z" fill="#c98d5c" />
+      <path d="M-70 -12H236V-9.500H-70Z" fill="#dba577" />
       <Part is="worm" at={[56, -44]}>
         <circle cy="12" r="9.500" fill="#7dbb63" />
         <circle cy="3" r="9.500" fill="#93cc78" />
@@ -73,7 +73,7 @@ export function Read() {
         <Sea />
       </Part>
       <clipPath id="read-story">
-        <path d="M-20 -140H186V-20Q118 -14 83 -20Q48 -14 -20 -20Z" />
+        <path d="M-70 -140H236V-20Q118 -14 83 -20Q48 -14 -20 -20Z" />
       </clipPath>
       <g clipPath="url(#read-story)">
         <Part is="whale" at={[118, -20]}>
