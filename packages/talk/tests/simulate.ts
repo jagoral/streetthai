@@ -5,12 +5,14 @@ import type { EveningScript, Scripts } from "../write.ts";
 import { walkCourse, type Course, type DayOfCourse } from "./learners.ts";
 import { isForEverybody, publishedLibrary, remembering, withCoreLines } from "./real-library.ts";
 
+const lastEvening = 65;
+
 const toTheEnd: Scripts = {
   ...street,
   evenings: [
     ...street.evenings,
-    ...Array.from({ length: 48 }, (_, index): EveningScript => {
-      const evening = 18 + index;
+    ...Array.from({ length: lastEvening - street.evenings.length }, (_, index): EveningScript => {
+      const evening = street.evenings.length + 1 + index;
       const question = "What does the whole street know tomorrow?";
       return {
         evening,
@@ -20,7 +22,7 @@ const toTheEnd: Scripts = {
           "You hear it at the corner.",
         ],
         opens:
-          evening === 65
+          evening === lastEvening
             ? "nothing"
             : { turns: ["An engine goes off."], question, recap: question },
       };

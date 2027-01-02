@@ -1,20 +1,30 @@
 import {
+  answer,
   at,
+  beat,
+  closing,
   extra,
   firstOf,
   go,
   ifSaid,
+  inTheEvening,
   large,
   lengths,
+  listenFirst,
+  needed,
+  orBriefly,
   quote,
+  returnsWith,
   says,
+  told,
+  word,
   you,
   type BigTalk,
   type DayQuestion,
+  type Written,
 } from "../script.ts";
-import { sayLetsGo } from "./story-parts.ts";
-import { tiredWithGolf } from "./day-questions.ts";
-import { alreadyFull, deliciousButSpicy } from "./story-parts.ts";
+import { tiredWithGolf, whatYouBring } from "./day-questions.ts";
+import { alreadyFull, deliciousButSpicy, hereItIs, sayLetsGo } from "./story-parts.ts";
 
 const tiredAtLunch: DayQuestion = {
   ...tiredWithGolf,
@@ -23,6 +33,58 @@ const tiredAtLunch: DayQuestion = {
     "Beam pushes some cucumber over to you. Then he asks, and he waits for your answer.",
   ],
 };
+
+export const food = word(whatYouBring, "food");
+
+const withPies = [
+  at("dinner"),
+  says.cook("eat-here#2"),
+  orBriefly(
+    told`Bpâa Noi pulls out a chair for you. Your ${food} is on the table already. But behind your back you hold some pies, and they aren't on her list.`,
+    told`Your ${food} is on the table. But behind your back you hold some pies, and they aren't on her list.`,
+  ),
+] as const;
+
+const tellHerAboutThem = "Tell her that you have brought something:";
+const noEmptyHands = "You don't come with empty hands.";
+
+const itIsHot = [
+  says.guest(["is-thailand-hot", "cant-sleep#2"], "She asks if it is too hot for you."),
+  "She has tried it. Now she looks for water, and she talks about the weather.",
+  needed(answer("so-hot-today", { asks: "And how is it today?" })),
+  says.driver("so-hot-today#1"),
+  "Lung Chai has tried it, too, and Golf, and your landlady. They all drink a lot of water.",
+  large("Suddenly the whole table talks about the heat."),
+  told`And about your pies. Nobody talks about your ${food}.`,
+] as const;
+
+const atTheEnd = inTheEvening(at("dinner", "pies", "empty-chair"));
+
+export const shortDinner: Written = [
+  ...withPies,
+  lengths({
+    short: [answer(hereItIs, { asks: tellHerAboutThem, why: noEmptyHands })],
+    long: [answer(hereItIs, { asks: tellHerAboutThem, why: noEmptyHands })],
+    withoutNew: [listenFirst(hereItIs, tellHerAboutThem)],
+  }),
+  at("dinner", "pies"),
+  says.guest("my-name-sam#2"),
+  orBriefly(
+    told`Beside you sits a guest. She takes a big spoon of your ${food}.`,
+    told`A guest takes a big spoon of your ${food}.`,
+  ),
+  needed(you("from-uk")),
+  ...itIsHot,
+  go("Look at your plate"),
+  beat("comes-back"),
+  returnsWith("cook"),
+  beat("stays-open"),
+  atTheEnd,
+  "Late in the evening you take your plate. There is nothing left on it, and you had no time to try it yourself.",
+  large("Beside Lung Chai one chair has been empty all evening."),
+  closing("They ate it all, and nobody has said a word about it. The whole dinner waits for you."),
+  go("Good night"),
+];
 
 export const bigTalks: readonly BigTalk[] = [
   {
@@ -114,27 +176,54 @@ export const bigTalks: readonly BigTalk[] = [
   {
     id: "dinner-at-the-stall",
     title: "Dinner at the stall",
-    done: "Dinner at the stall is in My days.",
+    done: "They ate it all, and nobody has said a word about it. Dinner at the stall is in My days.",
     evening: 25,
     place: "dinner",
     turns: [
-      "Evening. Everybody sits at Bpâa Noi's long table. You sit down beside a guest.",
-      says.guest("hello#1"),
-      you("hello"),
-      says.guest("my-name-sam#2"),
-      you("from-uk"),
-      says.guest(
-        ["is-thailand-hot", "cant-sleep#2"],
-        "She wants to know whether Thailand is hot for you.",
+      ...withPies,
+      answer(hereItIs, { asks: tellHerAboutThem, why: noEmptyHands }),
+      at("dinner", "pies"),
+      quote(
+        says.cook("brought-you-something#2"),
+        "“Oh, you didn't have to!” says Bpâa Noi, and she is very pleased.",
       ),
-      you("so-hot-today"),
-      says.driver("so-hot-today#1"),
-      "Bpâa Noi comes to your table. You only need something to drink.",
-      you("bottle-of-water"),
+      says.guest("hello#1"),
+      "Beside you sits a guest. She once asked you if you live here.",
+      you("hello", "Say hello to her, too:"),
+      says.guest("my-name-sam#2"),
+      told`She takes a big spoon of your ${food}. And then she asks you something.`,
+      you("from-uk", "What do you tell her?"),
+      ...itIsHot,
+      go("Pour some more water"),
+      says.cook("eat-here#1"),
+      "Now there is only one bottle left for the whole table, and Lung Chai is still thirsty. Bpâa Noi comes with her pencil.",
+      you("bottle-of-water", "Order one more for him:"),
       says.cook("bottle-of-water#2"),
-      you("yes-please"),
-      says.cook("yes-please#2"),
-      you("thank-you"),
+      "She puts six bottles on the table. And Ploy has brought nothing but ice.",
+      you("yes-please", "Ploy looks at you. Say yes:"),
+      lengths({
+        short: [],
+        long: [],
+        longest: [
+          says.ploy("yes-please#2"),
+          "Ploy gets up at once and fills your glass to the top.",
+          you("thank-you", "What do you tell Ploy?"),
+        ],
+      }),
+      "“Next time we all eat at my home,” says Ploy.",
+      large("For a moment nobody says a word."),
+      "Ploy can't cook, and everybody here knows it. Somebody coughs.",
+      go("Look at the clock"),
+      atTheEnd,
+      "It is late, and they have come back to the weather. Beside Lung Chai one chair has been empty all evening. He looks at it, and not at his phone.",
+      answer("im-off-see-you", {
+        asks: "You have to get up early. Tell them all:",
+        why: "You don't just go.",
+      }),
+      says.cook("im-off-see-you#2"),
+      large("That was dinner with a whole street, in Thai."),
+      told`And you had no time to try your own ${food}.`,
+      go("Take your plate"),
     ],
   },
   {

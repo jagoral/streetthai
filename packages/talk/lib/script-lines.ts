@@ -61,6 +61,10 @@ export function linesIn(scripts: Scripts): readonly NamedLine[] {
   ];
 }
 
+export function ownLinesOfStory(story: StoryScript): readonly LineId[] {
+  return ownLinesIn(turnsOfStory(story)).flatMap(linesOf);
+}
+
 export function peopleIn(turns: Turns): readonly PersonId[] {
   return turns.flatMap(linesInTurn).flatMap(({ by }) => (by === "learner" ? [] : [by]));
 }
@@ -113,7 +117,7 @@ function turnsWrittenIn(written: Written): Turns {
       case "returns-here":
         return [];
       case "big-talk-here":
-        return turn.instead;
+        return turnsWrittenIn(turn.instead);
       case "lengths":
         return [turn.short, turn.long, turn.longest ?? [], turn.withoutNew ?? []].flatMap(
           turnsWrittenIn,
@@ -167,6 +171,7 @@ function linesInTurn(turn: Turn): readonly NamedLine[] {
       ].flatMap(linesInTurn);
     case "told":
     case "large":
+    case "brief":
     case "remember":
     case "closing":
     case "choice":

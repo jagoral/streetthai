@@ -64,6 +64,8 @@ const dinner = dayQuestion("dinner", {
   after: [],
 });
 
+const afterTheLast = street.evenings.length + 1;
+
 const choosing =
   (...wanted: readonly string[]): Learner =>
   (moment) =>
@@ -384,8 +386,8 @@ describe("the Learner's own life", () => {
   test("the questions about the day take turns", () => {
     const asked: string[] = [];
     let record = recordBefore(4);
-    for (let days = 0; days < 10; days += 1) {
-      const world = worldOf({ evening: 18, day: dayAfter(days) });
+    for (let days = 0; days < 12; days += 1) {
+      const world = worldOf({ evening: afterTheLast, day: dayAfter(days) });
       const played = visit({ record, world }, choosing("nobody"));
       asked.push(...of(played, "your-day").map((one) => one.questionId));
       record = { ...played.record, owed: [] };
@@ -464,7 +466,7 @@ describe("what later Evenings need", () => {
         like: "yes-i-like-it",
         walk: "out-for-walk",
       },
-      "known",
+      { offers: "known" },
     );
     const scripts: Scripts = {
       ...street,
@@ -839,7 +841,7 @@ test("every clip of the next visit is known ahead, whatever its length is and wh
     ["eaten-already", "order-khao-soi", "stop-here", "not-spicy", "hello"],
   );
   const learnNow = ["gecko-in-my-room"];
-  for (const evening of [...street.evenings.map((one) => one.evening), 18]) {
+  for (const evening of [...street.evenings.map((one) => one.evening), afterTheLast]) {
     const world = worldOf({ evening, memory });
     const record = recordBefore(evening);
     const ahead = new Set(

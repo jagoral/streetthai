@@ -1,6 +1,6 @@
 import { nextStory } from "./ending.ts";
 import type { Clip, LineId } from "./lines.ts";
-import type { Place, PlaceThing, Speaker } from "./people.ts";
+import type { Look, Place, PlaceThing, Speaker } from "./people.ts";
 import {
   bigTalksAhead,
   canBeHeld,
@@ -85,7 +85,7 @@ export function talkToday(record: TalkRecord, world: TalkWorld): TalkToday {
   const words = state === "done" ? undefined : before;
   const comeback = form && "afterDays" in form ? undefined : comebackFor(world, evening, away);
   const errand = state === "done" ? errandOf(record, world) : undefined;
-  const { things, isEvening } = left ?? before ?? {};
+  const { things, isEvening } = left ?? (before && lookBefore(before, street)) ?? {};
   return {
     state,
     place: left?.place ?? before?.place ?? form?.place ?? "desk",
@@ -190,6 +190,15 @@ function writtenFor(
   return line === undefined
     ? { question, last: last.replace(/:$/, ".") }
     : { question, last, said: line };
+}
+
+function lookBefore(
+  { things = [], isEvening = false }: BeforeVisit,
+  { answers }: TalkRecord["street"],
+): Look {
+  if (!("ways" in things)) return { things, isEvening };
+  const { choice, ways } = things;
+  return { things: ways[answers[choice]?.id ?? ""] ?? ways["unknown"] ?? [], isEvening };
 }
 
 function errandOf({ street }: TalkRecord, { scripts, memory }: TalkWorld): ErrandCard | undefined {

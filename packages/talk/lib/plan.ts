@@ -14,7 +14,7 @@ import type { LineId } from "./lines.ts";
 import type { PersonId } from "./people.ts";
 import type { TalkRecord } from "./record.ts";
 import { begin } from "./run.ts";
-import { ownLinesIn } from "./script-lines.ts";
+import { ownLinesIn, ownLinesOfStory } from "./script-lines.ts";
 import type { AfterAway, BigTalk, FramedStory, OpenQuestion, Turns, WholeStory } from "./script.ts";
 import {
   compileComeback,
@@ -126,6 +126,7 @@ export function openShop(options: StartOptions, metUpTo: number): Workshop {
     wishes: new Set(),
     mayBeNew: new Set(),
     course: [],
+    neededForTalks: [],
     keepsQuiet: keptQuietSince(world, metUpTo),
     leastTimes: new Map(),
     hasRoomForNew: hasRoomForNew(options, metUpTo),
@@ -146,13 +147,17 @@ export function openShop(options: StartOptions, metUpTo: number): Workshop {
     ...course,
   ];
   const wishes = learnNow.filter(isNew);
-  const mayBeNew = shop.hasRoomForNew ? [...wishes, ...planned.filter(isNew)] : wishes;
+  const neededForTalks = minutes === 1 || shop.isBack ? [] : linesNeededForTalks(trial);
+  const inAnyCase = [...wishes, ...neededForTalks.slice(0, 1)];
   return {
     ...shop,
     course,
+    neededForTalks,
     wishes: new Set(wishes),
-    mayBeNew: new Set(mayBeNew),
-    newLines: newLinesOf(options, metUpTo, wishes.length),
+    mayBeNew: new Set(
+      shop.hasRoomForNew ? [...wishes, ...planned.filter(isNew), ...inAnyCase] : inAnyCase,
+    ),
+    newLines: newLinesOf(options, metUpTo, inAnyCase.length),
   };
 }
 
@@ -345,7 +350,7 @@ function planFrame(
         : middleParts(shop, {
             newLines,
             newInStory,
-            answersMayBeNew: newLines > taughtIn(shop, script) && !isTalkInNeed(shop),
+            answersMayBeNew: newLines > taughtIn(shop, script) && shop.neededForTalks.length === 0,
             storyQuestion: script.yourDay,
             hasAskedNews: before.hasAskedNews,
             storyAsks: script.youAsk && storysQuestion(shop, script.youAsk),
@@ -376,15 +381,20 @@ function taughtIn(shop: Workshop, { teaches = [] }: FramedStory): number {
   return teaches.filter((lines) => shop.mayBeNew.has(ownLine(shop, lines) ?? "")).length;
 }
 
-function isTalkInNeed(shop: Workshop): boolean {
+function linesNeededForTalks(shop: Workshop): readonly LineId[] {
   const { world, metUpTo } = shop;
-  let missing = 0;
-  return bigTalksAhead(world)
-    .filter(({ evening }) => evening > metUpTo)
-    .some((talk) => {
-      missing += linesOfTalk(shop, talk).filter((line) => shop.mayBeNew.has(line)).length;
-      return missing >= talk.evening - metUpTo - 1;
-    });
+  const missing = new Set<LineId>();
+  let needed: readonly LineId[] = [];
+  for (const talk of bigTalksAhead(world).filter(({ evening }) => evening > metUpTo)) {
+    const inStory = world.scripts.evenings
+      .filter(({ evening }) => evening >= metUpTo && evening < talk.evening)
+      .flatMap(ownLinesOfStory);
+    for (const line of linesOfTalk(shop, talk)) {
+      if (world.memory.knownLine(line).isNew && !inStory.includes(line)) missing.add(line);
+    }
+    if (missing.size >= (talk.evening - metUpTo) * newLinesADay) needed = [...missing];
+  }
+  return needed;
 }
 
 function bigTalkParts(shop: Workshop, talk: BigTalk): readonly Part[] {
@@ -392,7 +402,6 @@ function bigTalkParts(shop: Workshop, talk: BigTalk): readonly Part[] {
     besides: new Set(linesOfTalk(shop, talk)),
     notTonight: [],
     askedInVisit: new Set(),
-    cameAlready: 0,
     placesLeft: 1,
     mistakes: 0,
     missing: new Set(),
@@ -415,7 +424,7 @@ function planWithoutStory(shop: Workshop, away: number): PlannedStoryOfVisit {
   const middle = middleParts(shop, {
     newLines,
     newInStory: 0,
-    answersMayBeNew: !isTalkInNeed(shop),
+    answersMayBeNew: shop.neededForTalks.length === 0,
     storyQuestion: undefined,
     hasAskedNews: ownLife !== undefined,
     storyAsks: undefined,
@@ -460,7 +469,7 @@ function planOneMore(options: StartOptions): Visit {
       ? middleParts(shop, {
           newLines,
           newInStory: 0,
-          answersMayBeNew: !isTalkInNeed(shop),
+          answersMayBeNew: shop.neededForTalks.length === 0,
           storyQuestion: undefined,
           hasAskedNews: true,
           storyAsks: undefined,
@@ -567,6 +576,8 @@ function newLinesOf(options: StartOptions, metUpTo: number, wishes: number): num
 const asManyAsWritten = 99;
 
 const mostDueBesideNewInOneMinute = 2;
+
+const newLinesADay = 0.6;
 
 const eveningsWithHints = 3;
 

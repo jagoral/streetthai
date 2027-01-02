@@ -66,6 +66,7 @@ export interface Workshop {
   readonly mayBeNew: ReadonlySet<LineId>;
   readonly wishes: ReadonlySet<LineId>;
   readonly course: readonly LineId[];
+  readonly neededForTalks: readonly LineId[];
   readonly keepsQuiet: ReadonlySet<PersonId>;
   readonly leastTimes: Map<string, number>;
   readonly hasRoomForNew: boolean;
@@ -384,6 +385,14 @@ function compileTurn(shop: Workshop, turn: Turn, setting: Setting): readonly Pla
       return typeof turn.text === "string"
         ? [story(turn.text, { isLarge: true })]
         : [{ is: "words", parts: turn.text.parts, isLarge: true }];
+    case "brief": {
+      const brief = partsOf(turn.brief);
+      return [
+        shop.minutes === 1
+          ? { is: "words", parts: brief, isLarge: false }
+          : { is: "words", parts: partsOf(turn.text), isLarge: false, brief },
+      ];
+    }
     case "note":
       return [story(turn.text, { isNote: true })];
     case "quote": {
@@ -624,10 +633,14 @@ function compileLineChoice(shop: Workshop, turn: LineChoice, setting: Setting) {
   });
   const known = all.filter(({ line }) => !shop.world.memory.knownLine(line).isNew);
   const offered = known.length > 0 ? known : all;
-  const options = (turn.offers === "all" ? all : offered.slice(0, mostKnownLines)).map(
-    ({ id, line }) => optionOf(id, { line, after: [spoken(shop, line, setting)] }),
+  const options = (turn.offers === "known" ? offered.slice(0, mostKnownLines) : all).map(
+    ({ id, line }) => {
+      const before = compile(shop, turn.before?.[id] ?? [], setting) ?? [];
+      return optionOf(id, { line, after: [...before, spoken(shop, line, setting)] });
+    },
   );
-  if (options.length === 0) return undefined;
+  const isWhole = turn.offers !== "every" || all.length === Object.keys(turn.options).length;
+  if (options.length === 0 || !isWhole) return undefined;
   return [{ is: "choice", id: turn.id, asks: turn.asks, options } as const];
 }
 
@@ -665,7 +678,7 @@ function wordsOfTheirs(
 }
 
 function voiceIn(shop: Workshop, says: Says): PlannedVoice | undefined {
-  const { who, lines, instead, isAgain, english, means, seenAs } = says;
+  const { who, lines, instead, isAgain, english, means, seenAs, isToFamily } = says;
   const speaker = speakerOn(who, shop.metUpTo);
   const voice = voiceOf(who);
   const isOwn = isLineOf(lines);
@@ -684,6 +697,7 @@ function voiceIn(shop: Workshop, says: Says): PlannedVoice | undefined {
     isAgain: isAgain ?? false,
     english: english ?? (shop.world.memory.knownLine(line).isNew ? "when-new" : "closed"),
     means: means?.[line] ?? null,
+    ...(isToFamily && { isToFamily }),
   };
 }
 

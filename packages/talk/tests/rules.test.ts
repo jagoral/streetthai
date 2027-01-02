@@ -68,6 +68,7 @@ const linesOftenMistaken = [
   "like-it-a-lot",
   "too-spicy",
 ];
+const withoutTalks = { ...shortStreet, bigTalks: [] };
 const someDue = ["stop-here", "no-bag", "check-bill"];
 const nineDue = memoryOf(
   Object.fromEntries(linesOftenMistaken.map((line) => [line, 1])),
@@ -90,15 +91,18 @@ const placesOfBeliefs = (world: TalkWorld) =>
 const returnsWhenDue = (count: number) =>
   lengths.map(
     (minutes) =>
-      of(visit({ minutes, world: shortWorld({ memory: due(count, 4) }) }), "line").filter(
-        ({ beat, clip }) => beat === "comes-back" && someLines.includes(clip.line),
-      ).length,
+      of(
+        visit({ minutes, world: shortWorld({ scripts: withoutTalks, memory: due(count, 4) }) }),
+        "line",
+      ).filter(({ beat, clip }) => beat === "comes-back" && someLines.includes(clip.line)).length,
   );
 
 describe("a length is kept", () => {
   test("somebody has something wrong once in one minute, twice in three, and three times in six", () => {
     const counts = lengths.map(
-      (minutes) => believed(visit({ minutes, world: shortWorld({ memory: nineDue }) })).length,
+      (minutes) =>
+        believed(visit({ minutes, world: shortWorld({ scripts: withoutTalks, memory: nineDue }) }))
+          .length,
     );
     expect(counts).toEqual([1, 2, 3]);
   });
@@ -161,7 +165,7 @@ describe("a length is kept", () => {
       opens: { turns: [], question: "And now?", recap: "You said a lot." },
     } as const;
     const scripts = {
-      ...shortStreet,
+      ...withoutTalks,
       evenings: [evening, { ...evening, evening: 6 }],
       exchanges: [],
     };
@@ -844,7 +848,13 @@ describe("a Big Talk", () => {
       answers: { no: { say: "no-bag", after: [] }, yes: { say: "yes-please", after: [] } },
       after: [],
     });
-    const scripts = { ...shortStreet, dayQuestions: [asked], course: ["no-bag"], smallTalks: [] };
+    const scripts = {
+      ...shortStreet,
+      bigTalks: street.bigTalks.slice(0, 1),
+      dayQuestions: [asked],
+      course: ["no-bag"],
+      smallTalks: [],
+    };
     const memory = memoryOf({ hello: 1, "eaten-yet": 1, "not-yet-hungry": 1 });
     const newOn = (evening: number) =>
       grown(visit({ world: shortWorld({ evening, scripts, memory }) }));

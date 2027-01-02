@@ -477,7 +477,11 @@ function play(stage: Stage, turn: Planned): Played {
     case "story":
       return tell(turn.sentence);
     case "words":
-      return tell({ ...sentence(stage, turn.parts), ...(turn.isLarge && { isLarge: true }) });
+      return tell({
+        ...sentence(stage, turn.parts),
+        ...(turn.isLarge && { isLarge: true }),
+        ...(turn.brief !== undefined && { brief: textOf(stage, turn.brief) }),
+      });
     case "voice": {
       const own = turn.asked === null ? undefined : answers[turn.asked];
       if (own?.id === ownWordId && own.words !== undefined) {
@@ -568,6 +572,7 @@ function withVoice(stage: Stage, turn: PlannedVoice): Stage {
     showsMeaning: turn.english === "open" || (turn.english === "when-new" && !isMet),
     isAgain: turn.isAgain,
     ...(means !== null && { means }),
+    ...(turn.isToFamily && { isToFamily: true }),
   };
   return withMet({ ...stage, visit: { ...visit, told: [...visit.told, voice] } }, line);
 }

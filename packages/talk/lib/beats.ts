@@ -40,8 +40,11 @@ import type {
 } from "./visit.ts";
 
 export function middleParts(shop: Workshop, middle: Middle): readonly Part[] {
-  const { minutes } = shop;
-  const room = roomBeside(shop, middle.newLines > 0);
+  const { minutes, hasRoomForNew } = shop;
+  const room = roomBeside(shop, {
+    ofStory: hasRoomForNew ? middle.newLines : 0,
+    forTalk: hasRoomForNew ? 0 : middle.newLines,
+  });
   const questions = questionsOf(shop, middle).slice(0, minutes === 6 ? 2 : 1);
   const asked = middle.storyAsks ?? askBack(shop, middle.besides);
   const besides = new Set([...middle.besides, ...asked.lines]);
@@ -56,7 +59,7 @@ export function middleParts(shop: Workshop, middle: Middle): readonly Part[] {
     beliefs: beliefsIn[minutes] - middle.newLines,
   });
   const onceMore = Array.from(
-    { length: minutes === 1 ? 0 : middle.newLines },
+    { length: minutes === 1 || !hasRoomForNew ? 0 : middle.newLines },
     () => ({ is: "once-more" }) as const,
   );
   const isLater = returning.length < 2;
@@ -128,7 +131,6 @@ export interface Due {
   readonly besides: ReadonlySet<LineId>;
   readonly notTonight: readonly LineId[];
   readonly askedInVisit: ReadonlySet<LineId>;
-  readonly cameAlready: number;
   readonly placesLeft: number;
   readonly mistakes: number;
   readonly missing: ReadonlySet<LineId>;
@@ -155,8 +157,16 @@ export function dueOn({ memory, scripts }: TalkWorld, evening: number): readonly
   return memory.due().filter((line) => (scripts.rests[line] ?? 0) <= evening);
 }
 
-export function roomBeside(shop: Workshop, teaches: boolean): number {
-  return shop.minutes === 1 && teaches ? 0 : roomForReturns(shop);
+export interface NewLines {
+  readonly ofStory: number;
+  readonly forTalk: number;
+}
+
+export function roomBeside(shop: Workshop, { ofStory, forTalk }: NewLines): number {
+  const room = roomForReturns(shop);
+  if (shop.minutes === 1) return shop.newLines > 0 && ofStory > 0 ? 0 : room;
+  const places = shop.hasRoomForNew ? forTalk : ofStory + forTalk * oldLinesForTalkLine;
+  return Math.max(0, room - places);
 }
 
 export function questionsIn(turns: readonly Planned[]): readonly LineId[] {
@@ -173,6 +183,8 @@ export const newLinesIn = { 1: 1, 3: 1, 6: 2 } as const satisfies Record<Minutes
 export const mostOldLines = 8;
 
 export const muchIsDue = 9;
+
+const oldLinesForTalkLine = 3;
 
 export const returnsBesideBigTalk = 1;
 
@@ -230,13 +242,13 @@ interface WaitingLines extends Returning {
 
 function waitingFor(
   shop: Workshop,
-  { besides, notTonight, mistakes, missing, room, cameAlready, placesLeft }: Due,
+  { besides, notTonight, mistakes, missing, room, placesLeft }: Due,
 ): WaitingLines {
   const wished = [...shop.mayBeNew].filter(
     (line) => (shop.wishes.has(line) || missing.has(line)) && !besides.has(line),
   );
   const waiting = neediestFirst(shop, [], new Set([...besides, ...wished, ...notTonight]));
-  const most = Math.max(0, Math.min(room, roomForReturns(shop) - cameAlready, waiting.length));
+  const most = Math.max(0, Math.min(room, waiting.length));
   return {
     wished: wished.slice(0, shop.newLines),
     lines: waiting.slice(0, mostOldLines),

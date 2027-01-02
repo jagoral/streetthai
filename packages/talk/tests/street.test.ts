@@ -162,7 +162,7 @@ describe("the scripts", () => {
     ];
     for (const list of lists) expect(new Set<unknown>(list).size).toBe(list.length);
     expect(street.evenings.map(({ evening }) => evening)).toEqual(
-      Array.from({ length: 17 }, (_, index) => index + 1),
+      Array.from({ length: 26 }, (_, index) => index + 1),
     );
   });
 

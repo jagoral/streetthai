@@ -6,6 +6,7 @@ export type Turn =
   | string
   | Told
   | Large
+  | Brief
   | Quote
   | Says
   | You
@@ -43,6 +44,7 @@ export interface Says {
   readonly english?: "open" | "closed";
   readonly means?: Meanings;
   readonly seenAs?: SeenAs;
+  readonly isToFamily?: true;
 }
 
 /** Other English for some of the lines, by their ids. */
@@ -86,8 +88,16 @@ export interface LineChoice<Option extends string = string> {
   readonly id: string;
   readonly asks: string;
   readonly options: Readonly<Record<Option, Lines>>;
-  readonly offers: "all" | "known";
+  readonly offers: Offers;
+  /** Told right before the line that they chose. */
+  readonly before?: Readonly<Partial<Record<Option, Turns>>>;
 }
+
+/**
+ * `all`: those that can be played. `every`: the same, and while one of them can't be played the next of `firstOf` comes.
+ * `known`: the first three that the Learner can say, or else the first three to say after the voice.
+ */
+export type Offers = "all" | "every" | "known";
 
 /** Something that the story keeps in mind without asking for it. `when` reads it like a choice. */
 export interface InMind<Option extends string = string> {
@@ -140,6 +150,13 @@ export interface Told {
 export interface Large {
   readonly type: "large";
   readonly text: string | Told;
+}
+
+/** A sentence that is too long for a low phone, with the one for it. A visit of one minute has only the shorter one. */
+export interface Brief {
+  readonly type: "brief";
+  readonly text: string | Told;
+  readonly brief: string | Told;
 }
 
 /** A sentence with a voice, for somebody who speaks on the screen of somebody else. */
@@ -322,7 +339,7 @@ export interface ReturnsHere {
 /** Here the Big Talk of this Evening is held, or else `instead` comes. */
 export interface BigTalkHere {
   readonly type: "big-talk-here";
-  readonly instead: Turns;
+  readonly instead: Written;
 }
 
 /** One visit of the story: written out whole, or both its ends, and the plan makes the middle. */
@@ -353,15 +370,21 @@ export interface FramedStory extends StoryBase {
 export interface BeforeVisit {
   /** Left out: the place where the visit begins. */
   readonly place?: Place;
-  readonly things?: readonly PlaceThing[];
+  readonly things?: readonly PlaceThing[] | ThingsAfter;
   readonly isEvening?: boolean;
   /** What happened last time. With a colon at the end `said` stands under it. */
   readonly last: string;
   /** What the Learner said there: a line, or their answer to this question. */
-  readonly said?: LineId | DayQuestion;
+  readonly said?: LineId | DayQuestion | LineChoice;
   readonly question: string;
   /** In their place when the Big Talk of this Evening can be held tonight. */
   readonly withBigTalk?: BeforeBigTalk;
+}
+
+/** What stands there after each answer. `unknown` is a phone that doesn't know it. */
+export interface ThingsAfter {
+  readonly choice: string;
+  readonly ways: Readonly<Record<string, readonly PlaceThing[]>>;
 }
 
 export interface BeforeBigTalk {
@@ -609,6 +632,11 @@ export function closed(line: Says): Says {
   return { ...line, english: "closed" };
 }
 
+/** They leave out the polite word, because nobody says it to their own child. */
+export function toFamily(line: Says): Says {
+  return { ...line, isToFamily: true };
+}
+
 /** The plan decides how the Learner says it: it grows, they hear it first, or it is checked. */
 export function you(lines: Lines | LineOf, asks?: string): You {
   return { type: "you", lines, ...(asks !== undefined && { asks }) };
@@ -648,6 +676,10 @@ export function large(text: string | Told): Large {
   return { type: "large", text };
 }
 
+export function orBriefly(text: Brief["text"], brief: Brief["brief"]): Brief {
+  return { type: "brief", text, brief };
+}
+
 export function quote(hears: Says, text: string): Quote {
   return { type: "quote", hears, text };
 }
@@ -683,7 +715,7 @@ export function returnsWith(who: PersonId): ReturnsHere {
   return { type: "returns-here", who };
 }
 
-export function bigTalkHere(instead: Turns): BigTalkHere {
+export function bigTalkHere(instead: Written): BigTalkHere {
   return { type: "big-talk-here", instead };
 }
 
@@ -726,17 +758,21 @@ export function choose<Option extends string>(
   return { type: "choice", id, asks, options };
 }
 
-/**
- * The Learner chooses by saying a line. `known` offers the first three that they can say. When they can say none, it
- * offers the first three to say after the voice.
- */
+/** The Learner chooses by saying a line. */
 export function chooseLine<Option extends string>(
   id: string,
   asks: string,
   options: Readonly<Record<Option, Lines>>,
-  offers: "all" | "known" = "all",
+  ways: ChoiceOfLines<Option> = {},
 ): LineChoice<Option> {
-  return { type: "line-choice", id, asks, options, offers };
+  return { type: "line-choice", id, asks, options, offers: "all", ...ways };
+}
+
+export function thingsAfter<Option extends string>(
+  choice: LineChoice<Option>,
+  ways: Readonly<Record<NoInfer<Option> | "unknown", readonly PlaceThing[]>>,
+): ThingsAfter {
+  return { choice: choice.id, ways };
 }
 
 export function inMind<Option extends string>(
@@ -781,7 +817,7 @@ export function when(
 }
 
 /** told`Only Ploy knows that you had ${word(dinner, "dinner")}.` */
-export function told(parts: TemplateStringsArray, ...words: readonly WordOf[]): Told {
+export function told(parts: TemplateStringsArray, ...words: readonly (WordOf | string)[]): Told {
   return {
     type: "told",
     parts: parts.flatMap((part, index) => {
@@ -825,6 +861,10 @@ interface StoryBase {
   /** `false`: he says nothing. Left out: one of `geckoLines`. */
   readonly gecko?: string | false;
 }
+
+type ChoiceOfLines<Option extends string> = Partial<
+  Pick<LineChoice<NoInfer<Option>>, "offers" | "before">
+>;
 
 interface NumberOfEvening {
   readonly evening: number;

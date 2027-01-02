@@ -565,7 +565,7 @@ test("the step line moves through the first talk, whoever it is with, and throug
     return new Set(moments.map(({ step }) => step.at)).size;
   });
   expect(firstTalks).toEqual([8, 8, 8, 8]);
-  const errand = on(18).moments;
+  const errand = on(street.evenings.length + 1).moments;
   const chosen = errand.findLast(({ kind }) => kind === "choice")?.step;
   const last = errand.at(-1)?.step;
   expect(last?.at).toBe(last?.of);
