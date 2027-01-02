@@ -19,15 +19,15 @@ export function GainCard({ title, line, use, more, moreTitle }: Gain) {
       className="rounded-3xl bg-card px-4 pt-2.5 pb-1 text-card-foreground compact:pt-2 compact:pb-0"
     >
       {(use !== undefined || more.length > 0) && (
-        <div className="flex items-start justify-between gap-3">
-          <p className="text-ui-note text-muted-foreground">{use}</p>
+        <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
+          <p className="min-w-32 flex-1 text-ui-note text-muted-foreground">{use}</p>
           {more.length > 0 && (
             <button
               type="button"
               onClick={() => setIsOpen(true)}
               className="-mt-3 -mr-1.5 -mb-3 flex min-h-11 shrink-0 items-center gap-0.5 text-ui-note font-medium touch-control transition-opacity duration-120 ease-settle active:opacity-60"
             >
-              {more.length} more
+              {more.length === 1 ? "1 more line" : `${more.length} more lines`}
               <Chevron direction="forward" className="size-4.5" />
             </button>
           )}

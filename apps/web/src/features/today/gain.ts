@@ -35,14 +35,13 @@ export function gainOf({ checked, wasSpoken, errand }: LinesOfToday): Gain | und
     .map(({ id }) => id);
   const line = errand?.line ?? inOrder[0];
   if (line === undefined) return undefined;
-  const verb = isSaid ? "You said" : "You know";
-  const when = isSaid ? " today" : "";
+  const verb = isSaid ? "You said" : "You knew";
   return {
-    title: inOrder.includes(line) ? `${verb} this${when}` : undefined,
+    title: inOrder.includes(line) ? `${verb} this today` : undefined,
     line,
     use: errand?.words ?? usesOfLines[line],
     more: inOrder.filter((id) => id !== line),
-    moreTitle: `${verb} these${when}`,
+    moreTitle: `${verb} these today`,
   };
 }
 

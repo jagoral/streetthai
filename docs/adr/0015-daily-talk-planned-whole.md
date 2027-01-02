@@ -63,7 +63,7 @@ Each place in a script names several lines, the best first, then an English sent
 
 *Today* (under `/new`) is where a visit begins and where it ends: the page of the talk has no start and no last page of its own, except for a whole talk that is held again. [`today-state.ts`](../../apps/web/src/features/today/today-state.ts) decides from the record, the **Diary** and the signal which of its states *Today* shows, and every word of it. [`first-today.ts`](../../apps/web/src/features/today/first-today.ts) has the four around the **First Visit**.
 
-After a talk it names one line of the day, when that line helps in real life, and then what stays open ([`gain.ts`](../../apps/web/src/features/today/gain.ts)). "You said this today" stands only over lines that were spoken. A right tap counts as much as a spoken line in the line memory, so the open app remembers which ones were spoken (`spoken-today.ts`) and stores nothing of it. After a reload the page says "You know this", which is true either way.
+After a talk it names one line of the day, when that line helps in real life, and then what stays open ([`gain.ts`](../../apps/web/src/features/today/gain.ts)). "You said this today" stands only over lines that were spoken. A right tap counts as much as a spoken line in the line memory, so the open app remembers which ones were spoken (`spoken-today.ts`) and stores nothing of it. After a reload the page says "You knew this today", which is true either way.
 
 While there is a signal, the phone loads the clips of the next visit ahead, about 90 to 230 of them or 2 to 6 MB, and keeps them until that visit is over. Without a signal only clips on the phone count. When too few are there to tell the story, the visit has none, and the **Evening** waits for the next one.
 

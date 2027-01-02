@@ -39,7 +39,7 @@ test("a whole evening is held without a signal, from Start on Today to its pictu
 
   const taps = await talkToTheEnd(page);
 
-  await expect(page.getByText("Done for now. Next time:")).toBeVisible();
+  await expect(page.getByText(/^Done for now\. You said this today:/)).toBeVisible();
   expect(taps.filter((name) => name === "Speak").length, "turns spoken").toBeGreaterThan(3);
   const done = await page.evaluate(() => localStorage.getItem("streetthai.talks-done.v1"));
   expect(JSON.parse(done ?? "[]")).toContain("evening:4");

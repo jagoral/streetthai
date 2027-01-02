@@ -225,16 +225,16 @@ describe("every state of Today", () => {
         more: [],
       });
       const tooShort = { ...old, result: "unsaid" } as const;
-      expect(gainAfter(["thank-you"], [tooShort])?.title).toBe("You know this");
+      expect(gainAfter(["thank-you"], [tooShort])?.title).toBe("You knew this today");
     });
 
     test("who only tapped knows the lines, except those that went wrong", () => {
       const wrong = { ...old, id: "hello", result: "failed" } as const;
       expect(gainAfter([], [old, fresh, wrong])).toMatchObject({
-        title: "You know this",
+        title: "You knew this today",
         line: "no-bag",
         more: ["thank-you"],
-        moreTitle: "You know these",
+        moreTitle: "You knew these today",
       });
       expect(gainAfter([], [wrong])).toBeUndefined();
     });

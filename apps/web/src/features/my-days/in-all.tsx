@@ -70,6 +70,6 @@ function useWhatCounts(): string {
   const lines = useLearnerLines();
   const isAllByTalk = lines?.learned.every((id) => lines.byTalk.has(id)) ?? true;
   return isAllByTalk
-    ? "You knew each one on two days."
-    : "You knew each one on two days, or learned it in a Topic.";
+    ? "You knew each one on two different days."
+    : "You knew each one on two different days, or learned it in a Topic.";
 }
