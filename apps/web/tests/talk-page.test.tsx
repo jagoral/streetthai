@@ -554,3 +554,19 @@ test("the click of the tap that ended a turn does not press the button that came
   await talk.press("Go on");
   expect(wordsOfScreen(talk)).not.toContain("Tap a word. It does what it says.");
 });
+
+test("the tip for a new letter waits until the whole line stands there", async () => {
+  const talk = new OpenTalk({ evening: 5 });
+  await talk.start(3);
+  const tips: boolean[] = [];
+  await walkToTheEnd(talk, undefined, () => {
+    for (const tip of talk.container.querySelectorAll('[data-slot="letter-note"]')) {
+      if (!tip.checkVisibility({ visibilityProperty: true })) continue;
+      const letter = tip.querySelector("[aria-hidden]")?.textContent?.trim() ?? "";
+      const line = [...talk.container.querySelectorAll('[data-slot="tone-syllable-text"]')];
+      tips.push(line.some((one) => one.textContent.normalize("NFD").includes(letter)));
+    }
+  });
+  expect(tips.length).toBeGreaterThan(0);
+  expect(tips).not.toContain(false);
+});

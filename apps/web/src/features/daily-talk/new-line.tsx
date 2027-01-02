@@ -1,6 +1,13 @@
 import type { LineWord, WordLine } from "@streetthai/content";
 import type { PicturedWord } from "@streetthai/content/word-pictures";
-import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useEffectEvent,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { cn } from "../../lib/utils.ts";
 import { LinePictureView } from "../acts/line-picture.tsx";
 import { useLinePicture, type MovedPictures } from "../acts/use-line-picture.ts";
@@ -47,6 +54,8 @@ export interface NewLineProps {
   /** Puts "Change" beside it, for a line that the Learner chose. */
   canChange?: boolean;
   onEvent?: (event: NewLineEvent) => void;
+  /** Whether the word with which it begins stands there alone, and the line is still to come. */
+  onAlone?: (isAlone: boolean) => void;
 }
 
 /**
@@ -70,6 +79,7 @@ function OpenLine({
   rows,
   canChange = false,
   onEvent = ignore,
+  onAlone = ignore,
 }: NewLineProps) {
   const [first] = useState<readonly Saying[]>(() => [
     ...(comes === "grows" ? [{ line, speed: "slow" } as const] : []),
@@ -80,6 +90,10 @@ function OpenLine({
   const [stage, setStage] = useState<Stage>(opening === undefined ? "line" : "opens");
   if (stage !== "line" && (isHushed || voice.isOff)) setStage("line");
   const isAlone = stage !== "line";
+  const tellAlone = useEffectEvent(() => onAlone(isAlone));
+  useLayoutEffect(() => {
+    tellAlone();
+  }, [isAlone]);
   const said = useLineVoice({
     line,
     voice,
@@ -143,7 +157,7 @@ function OpenLine({
       <GroundText
         over={over}
         size="line"
-        before={isAlone ? "One word of it first:" : undefined}
+        before={isAlone ? "First one word, then the whole line:" : undefined}
         beside={
           canChange && (
             <QuietButton isAnswer onPress={() => onEvent({ type: "change" })} className="shrink-0">

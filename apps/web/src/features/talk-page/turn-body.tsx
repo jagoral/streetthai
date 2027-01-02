@@ -1,3 +1,4 @@
+import { useLowPhone } from "./use-media.ts";
 import { lineWords, type Voice, type WordLine } from "@streetthai/content";
 import type { ChoiceOption, Clip, LineMoment, Move, MomentOf } from "@streetthai/talk";
 import {
@@ -31,7 +32,7 @@ import type { StoryNow } from "./scenes.ts";
 import { rowsOfLines } from "./stage-directions.ts";
 import { lineOf, useTalkNow } from "./talk-now.ts";
 import { timeToSee } from "./use-own-press.ts";
-import { startingLarge } from "../daily-talk/talk-text.ts";
+import { noEars, startingLarge } from "../daily-talk/talk-text.ts";
 import { sentencesOf, withAsked } from "./turn-words.ts";
 import { useAfter } from "../daily-talk/use-after.ts";
 
@@ -66,6 +67,7 @@ function LineTurn({ turn, after }: TurnBodyProps) {
     picturedIn,
     moved,
   } = useTalkNow();
+  const isLow = useLowPhone();
   const clip = clipOf(turn, talk.voice);
   const { line, meaning } = lineOf(talk, clip, turn.means);
   const [phase, setPhase] = useState<"ready" | "speaking">("ready");
@@ -73,6 +75,7 @@ function LineTurn({ turn, after }: TurnBodyProps) {
   const [end, setEnd] = useState<LineEnd>();
   const [isCardOver, setIsCardOver] = useState(!hasCard(turn.told));
   const [slowerTaps, setSlowerTaps] = useState(0);
+  const [isOneWord, setIsOneWord] = useState(false);
   const missed = turn.kind === "say-after" ? turn.missedWord : undefined;
   const helped = turn.kind === "speak" ? turn.helped : "none";
   const isSpeaking = phase === "speaking";
@@ -213,6 +216,7 @@ function LineTurn({ turn, after }: TurnBodyProps) {
               at={turn.at}
               told={turn.told}
               isHushed={isSpeaking || isOver}
+              isSmall={isLow && toChoose !== undefined}
               onHeard={hearCard}
             />
           )
@@ -231,6 +235,7 @@ function LineTurn({ turn, after }: TurnBodyProps) {
             slowerTaps={slowerTaps}
             rows={rowsOfLines[clip.line]}
             canChange={turn.change !== undefined}
+            onAlone={setIsOneWord}
             onEvent={(event) => {
               if (event.type === "heard") onHeard(event);
               else if (turn.change !== undefined) send(turn.change);
@@ -253,7 +258,7 @@ function LineTurn({ turn, after }: TurnBodyProps) {
               {justNod}
               {saysWhoHears(turn, story) && (
                 <p className="max-w-72 pt-1.5 text-ui-note text-balance text-muted-foreground">
-                  No microphone: only your room hears you.
+                  {noEars}
                 </p>
               )}
             </>,
@@ -268,7 +273,11 @@ function LineTurn({ turn, after }: TurnBodyProps) {
             {dots()}
           </LinesToChoose>
         )}
-        {turn.kind === "grow" && <LetterNote line={line} told={lettersTold} />}
+        {turn.kind === "grow" && standsThere && (
+          <div className={cn(isOneWord && "invisible")}>
+            <LetterNote line={line} told={lettersTold} />
+          </div>
+        )}
       </TalkGround>
       <TalkFoot
         form="turn"

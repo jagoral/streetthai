@@ -91,7 +91,7 @@ test("who left Bee halfway sees no soups, and their hello is not taught again", 
   await expect.element(page.getByText("Three of the four lines are new.")).toBeVisible();
   await button("Talk to Ploy").click();
   await expect.element(firstDay).toBeVisible();
-  expect(page.getByText("You know it").elements()).toHaveLength(1);
+  expect(page.getByText("Met before").elements()).toHaveLength(1);
   await expectNothingLost();
 });
 

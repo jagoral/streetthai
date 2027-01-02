@@ -30,14 +30,20 @@ interface SpokenTurnProps {
 }
 
 export interface TalkTurnProps extends SpokenTurnProps {
-  /** One more line that does not fit, for somebody who taps what they would say. */
+  /** Lines that do not fit, for somebody who taps what they would say. Beside a single line only the first one stands there. */
   others: readonly VisitLine[];
+  /** Takes the place of `before`, because the answers need the room. */
+  shortBefore?: ReactNode;
 }
 
 /** The Learner's turn in the talk, from memory. Help has two steps: the English, and then the whole line. */
-export function TalkTurn({ others, ...turn }: TalkTurnProps) {
+export function TalkTurn({ others, shortBefore, ...turn }: TalkTurnProps) {
   const { speaking } = useVisitNow();
-  return speaking === "aloud" ? <SpokenTurn {...turn} /> : <TappedTurn {...turn} others={others} />;
+  return speaking === "aloud" ? (
+    <SpokenTurn {...turn} />
+  ) : (
+    <TappedTurn {...turn} others={others} shortBefore={shortBefore} />
+  );
 }
 
 function SpokenTurn({ card, before, over, asks, showsMeaning, note, says }: SpokenTurnProps) {
@@ -144,14 +150,24 @@ function HelpLine({ said, isSaidFirst, slowerTaps, largest }: HelpLineProps) {
 }
 
 /** For "I can't talk here": the Learner taps the lines that they would say, in their order. */
-function TappedTurn({ card, before, over, asks, showsMeaning, note, says, others }: TalkTurnProps) {
+function TappedTurn({
+  card,
+  over,
+  asks,
+  showsMeaning,
+  note,
+  says,
+  others,
+  shortBefore,
+}: TalkTurnProps) {
   const { voice, speaking, send, onCanTalk } = useVisitNow();
   const isLow = useLowPhone();
   const [tapped, setTapped] = useState<readonly string[]>([]);
   const [hasMissed, setHasMissed] = useState(false);
   const [missed, setMissed] = useState<string>();
   const isDone = tapped.length === says.length;
-  const all = [...others, ...says].toSorted((one, other) => compare(idOf(one), idOf(other)));
+  const beside = says.length === 1 ? others.slice(0, 1) : others;
+  const all = [...beside, ...says].toSorted((one, other) => compare(idOf(one), idOf(other)));
 
   useAfter(voice.clock, isDone ? timeToSee : undefined, () => {
     send({ type: "turn", how: hasMissed ? "wrong" : "right", help: "none" });
@@ -171,8 +187,8 @@ function TappedTurn({ card, before, over, asks, showsMeaning, note, says, others
 
   return (
     <>
-      <TalkGround screen="tapped" card={card && <VisitCard {...card} />}>
-        {before}
+      <TalkGround screen="tapped" card={card && <VisitCard {...card} isSmall />}>
+        {shortBefore}
         <GroundText over={over} size={showsMeaning ? "line" : "question"}>
           {asks}
         </GroundText>
@@ -187,7 +203,7 @@ function TappedTurn({ card, before, over, asks, showsMeaning, note, says, others
         </div>
         <AnswerCards
           stands="below"
-          largest={isLow ? 22 : 28}
+          largest={isLow ? 20 : 24}
           onChoose={choose}
           cards={all.map((one) => ({
             id: idOf(one),

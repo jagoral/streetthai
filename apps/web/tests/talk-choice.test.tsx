@@ -208,26 +208,33 @@ test("on a low phone both lines stand there at once, also under somebody who has
 });
 
 test.each([
-  { width: 360, height: 640 },
-  { width: 320, height: 568 },
-  { width: 1024, height: 768 },
-])("every choice of an evening fits on $width x $height", async ({ width, height }) => {
-  await page.viewport(width, height);
-  const phone = new TalkPhone();
-  phone.open().switches.neverSpeak.set(true);
-  const talk = new OpenTalk({ phone, evening: 17 });
-  await talk.start(6);
-  let choices = 0;
-  await walkToTheEnd(talk, undefined, () => {
-    const middle = talk.container.querySelector('[data-slot="talk-middle"]');
-    if (rows(talk).length === 0 || middle === null) return;
-    choices += 1;
-    expectNoHorizontalOverflow(middle);
-    expectWordsWhole(middle);
-    expectTargets(middle);
-  });
-  expect(choices).toBeGreaterThan(1);
-});
+  { width: 360, height: 640, evening: 2 },
+  { width: 360, height: 640, evening: 7 },
+  { width: 360, height: 640, evening: 17 },
+  { width: 320, height: 568, evening: 17 },
+  { width: 1024, height: 768, evening: 17 },
+])(
+  "every choice of evening $evening fits on $width x $height",
+  async ({ width, height, evening }) => {
+    await page.viewport(width, height);
+    const phone = new TalkPhone();
+    phone.open().switches.neverSpeak.set(true);
+    const talk = new OpenTalk({ phone, evening });
+    await talk.start(6);
+    let choices = 0;
+    await walkToTheEnd(talk, undefined, () => {
+      const middle = talk.container.querySelector('[data-slot="talk-middle"]');
+      if (rows(talk).length === 0 || middle === null) return;
+      choices += 1;
+      const end = rows(talk).at(-1)?.getBoundingClientRect().bottom;
+      if (height === 640) expect(end).toBeLessThanOrEqual(middle.getBoundingClientRect().bottom);
+      expectNoHorizontalOverflow(middle);
+      expectWordsWhole(middle);
+      expectTargets(middle);
+    });
+    expect(choices).toBeGreaterThan(1);
+  },
+);
 
 class NoTurnError extends Error {
   override readonly name = "NoTurnError";

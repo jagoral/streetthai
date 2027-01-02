@@ -1,3 +1,4 @@
+import { useLowPhone } from "../talk-page/use-media.ts";
 import { useEffect, useState, type ReactNode } from "react";
 import { cn } from "../../lib/utils.ts";
 import { LetterHint } from "../daily-talk/letter-note.tsx";
@@ -5,7 +6,7 @@ import { LinePlay } from "../daily-talk/line-play.tsx";
 import { heardType, questionType, softLift } from "../daily-talk/talk-classes.ts";
 import { TalkFoot } from "../daily-talk/talk-foot.tsx";
 import { TalkIcon } from "../daily-talk/talk-icon.tsx";
-import { ThaiWord } from "../daily-talk/talk-screen.tsx";
+import { ScrollingMiddle, ThaiWord } from "../daily-talk/talk-screen.tsx";
 import { TalkWords } from "../daily-talk/talk-words.tsx";
 import { startingLarge } from "../daily-talk/talk-text.ts";
 import { VoiceWave } from "../daily-talk/voice-wave.tsx";
@@ -26,18 +27,16 @@ interface PlainMiddleProps {
 /** The middle of a screen without a place: what was heard at the top, and what to tap at the bottom. */
 function PlainMiddle({ children, below }: PlainMiddleProps) {
   return (
-    <div
-      data-slot="talk-middle"
-      data-ride-scroller=""
-      className="flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto overscroll-contain"
-    >
-      <div className="flex min-h-full flex-col justify-between gap-6 compact:gap-4">
+    <ScrollingMiddle>
+      <div className="flex min-h-full shrink-0 flex-col justify-between gap-6 compact:gap-4">
         <div className="shrink-0">{children}</div>
-        <div className="shrink-0 px-6 pb-[max(24px,env(safe-area-inset-bottom,0px))] compact:pb-4">
-          {below}
-        </div>
+        {below !== null && (
+          <div className="shrink-0 px-6 pb-[max(24px,env(safe-area-inset-bottom,0px))] compact:pb-4">
+            {below}
+          </div>
+        )}
       </div>
-    </div>
+    </ScrollingMiddle>
   );
 }
 
@@ -67,7 +66,7 @@ function OwnSoup({ soup, isSmall = false, children }: OwnSoupProps) {
   return (
     <>
       <div
-        className={cn("relative", isSmall ? "h-35 compact:h-24" : "h-[36dvh] compact:h-[30dvh]")}
+        className={cn("relative", isSmall ? "h-35 compact:h-20" : "h-[36dvh] compact:h-[30dvh]")}
       >
         <SoupPicture soup={soup} className="absolute inset-0" />
         <span
@@ -523,18 +522,25 @@ export function YouAnswered() {
   return (
     <>
       <PlainMiddle below={null}>
-        <div className={cn(cardClassName, "mx-3 px-3 py-3")}>
-          <p className="pb-1 text-ui-note text-muted-foreground">She</p>
-          <WordsThatSound said={isItSpicy} hasPlay largest={22} least={16} hasMeanings />
-        </div>
-        <div className="mt-2.5 mr-4 ml-14 rounded-[26px] bg-secondary px-4 py-3.5 text-secondary-foreground">
-          <p className="text-ui-note">You</p>
-          <div className="flex flex-wrap items-center gap-x-4">
-            <div className="min-w-44 flex-1">
-              <WordsThatSound said={lines.soup(yours, "female")} hasPlay isSaidFirst largest={28} />
-            </div>
-            <p className="text-ui-lead">{yours === "spicy" ? "Yes, it is." : "No, it isn't."}</p>
+        <div className={cn(cardClassName, "mx-3 px-3 py-2.5 compact:py-1.5")}>
+          <div className="flex items-baseline gap-x-2 pb-1">
+            <p className="text-ui-note text-muted-foreground">She</p>
+            <p className="text-ui-note">{isItSpicy.meaning}</p>
           </div>
+          <WordsThatSound said={isItSpicy} hasPlay largest={22} least={16} />
+        </div>
+        <div className="mt-2.5 mr-4 ml-14 rounded-[26px] bg-secondary px-4 py-2.5 text-secondary-foreground compact:mt-1.5 compact:py-1.5">
+          <div className="flex items-baseline gap-x-2 pb-1">
+            <p className="text-ui-note">You</p>
+            <p className="text-ui-note">{yours === "spicy" ? "Yes, it is." : "No, it isn't."}</p>
+          </div>
+          <WordsThatSound
+            said={lines.soup(yours, "female")}
+            hasPlay
+            isSaidFirst
+            largest={22}
+            least={16}
+          />
         </div>
         <div className="px-6 pt-5 compact:pt-3">
           <Title
@@ -549,7 +555,7 @@ export function YouAnswered() {
             She asked in Thai, and you answered.
           </Title>
         </div>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8.5rem),1fr))] gap-2.5 px-4 pt-4">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8.5rem),1fr))] gap-2.5 px-4 pt-4 pb-2 compact:pt-2.5">
           {asks !== undefined && (
             <ToneWord said={isItSpicy} word={asks}>
               goes up. After the word, it asks.
@@ -577,8 +583,8 @@ interface ToneWordProps {
 
 function ToneWord({ said, word, children }: ToneWordProps) {
   return (
-    <div className="rounded-3xl bg-card px-4 py-3 text-card-foreground">
-      <TalkWords line={wordAlone(said, word)} largest={28} isAsWideAsItself />
+    <div className="rounded-3xl bg-card px-4 py-3 text-card-foreground compact:py-2">
+      <TalkWords line={wordAlone(said, word)} largest={useLowPhone() ? 22 : 28} isAsWideAsItself />
       <p className="text-ui-note text-balance">{children}</p>
     </div>
   );

@@ -8,7 +8,7 @@ import { GroundText, TalkGround, ThaiWord } from "../daily-talk/talk-screen.tsx"
 import type { LineVoice } from "../daily-talk/use-line-voice.ts";
 import { AnswerCards, lineName } from "./answer-cards.tsx";
 import { useLowPhone } from "../talk-page/use-media.ts";
-import { NewWords, politeWordOf, HowToSpeak, WhoHeard } from "./new-words.tsx";
+import { NewWords, politeWordOf, HowToSpeak } from "./new-words.tsx";
 import { LinesInTurn } from "./lines-in-turn.tsx";
 import { Chip } from "./soup-screens.tsx";
 import { wordAlone, type VisitLine } from "./visit-lines.ts";
@@ -72,7 +72,7 @@ function LineToGet({ line }: LineToGetProps) {
       >
         <span className="text-ui-lead">{`${isHers ? "Ploy: " : ""}${said.meaning}`}</span>
         <span className="shrink-0 text-ui-note text-muted-foreground">
-          {visit.fresh.includes(line) ? "New" : "You know it"}
+          {visit.fresh.includes(line) ? "New" : "Met before"}
         </span>
       </button>
     </li>
@@ -150,7 +150,7 @@ export function CardsBelow({ children }: CardsBelowProps) {
 
 /** "Hello!", "Not yet." and "And you?", one after the other. */
 export function LineForPloy() {
-  const { visit, lines, own, speaking, send } = useVisitNow();
+  const { visit, lines, own, send } = useVisitNow();
   const [isFirst] = useState(visit.linesReady.length === 0);
   const [hasFound] = useState(!visit.hasMissedWord);
   const line = linesOfTurn(visit)[0] ?? "hello";
@@ -183,7 +183,6 @@ export function LineForPloy() {
           "Your polite word is always the same."
         )
       }
-      after={isFirst && speaking === "aloud" ? <WhoHeard /> : undefined}
       {...(line === "hello" && {
         change: {
           words: `Not ${politeWords[own].syllable.soundSpelling}? Change it`,
