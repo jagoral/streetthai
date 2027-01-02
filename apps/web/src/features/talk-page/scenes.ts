@@ -1,14 +1,10 @@
-import { view } from "./place-view.ts";
+import { view } from "../daily-talk/place-view.ts";
 import type { PersonId, Place, PlaceThing, Speaker, TalkToday } from "@streetthai/talk";
 import { street } from "@streetthai/talk/street";
-import type {
-  PlacePicture,
-  PlaceView,
-  StreetScene,
-  StreetSceneName,
-} from "../daily-talk/place.tsx";
+import type { PlacePicture, StreetScene, StreetSceneName } from "../daily-talk/place.tsx";
+import type { PlaceView } from "../daily-talk/place-view.ts";
 import type { Speaker as SpeakerShown } from "../daily-talk/speaker-card.tsx";
-import type { TalkPlaceName } from "../daily-talk/talk-screen.tsx";
+import type { TalkPlaceName } from "../daily-talk/talk-classes.ts";
 import type { TalkHeld } from "../days/diary-entry.ts";
 import { isWallThing, type GeckoMood } from "../street-pictures/gecko.tsx";
 import { isStreetThing } from "../street-pictures/street-picture.tsx";
@@ -75,12 +71,16 @@ export function bigTalkNamed(id: string | undefined): BigTalkNamed | undefined {
   return talk && { id: talk.id, name: talk.title, place: talk.place };
 }
 
+/** Where a Big Talk is held. One that starts at the desk is about the lunch after it. */
+export function sceneOfBigTalk(id: string): Scene {
+  const first = bigTalkNamed(id)?.place ?? "desk";
+  return scenes[first === "desk" ? "lunch-two" : first];
+}
+
 /** What *My Days* says about a Big Talk, and the picture that it has there. */
 export function bigTalkInDays(id: string): Pick<TalkHeld, "name" | "picture"> {
-  const talk = bigTalkNamed(id);
-  const first = talk?.place ?? "desk";
-  const { street: picture } = scenes[first === "desk" ? "lunch-two" : first].pictureWith({});
-  return { name: talk?.name ?? id, picture: picture ?? "ploy/lunch-two" };
+  const { street: picture } = sceneOfBigTalk(id).pictureWith({});
+  return { name: bigTalkNamed(id)?.name ?? id, picture: picture ?? "ploy/lunch-two" };
 }
 
 /** The round picture of a person. Nobody that the Learner only hears has one. */

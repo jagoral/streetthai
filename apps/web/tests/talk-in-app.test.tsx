@@ -6,20 +6,25 @@ import { useAppPage } from "./app-harness.tsx";
 import { mountDays } from "./days-device.ts";
 import { twoMonths } from "./told-days.ts";
 
+/** The app loads both pages late. A test doesn't wait for that. */
+await Promise.all([
+  import("../src/features/talk-page/talk-open.tsx"),
+  import("../src/features/today/today-open.tsx"),
+]);
+
 useAppPage("talk-in-app-test", [390, 844]);
 
 const button = (name: string | RegExp) => page.getByRole("button", { name });
 const title = (name: string) => page.getByRole("heading", { name, exact: true });
 const linesOfLunch = ["hello", "eaten-yet", "not-yet-hungry", "lets-go-eat#1", "delicious"];
 
-test("the talk opens when the server sent the page first, and after a reload in its middle it goes on", async () => {
+test("the talk opens when the server sent the page first, and after a reload in its middle it stands there", async () => {
   const first = await mountDays(where.talk, { isFromServer: true });
   await button("Start, 3 minutes").click();
   await expect.element(button("Leave the talk")).toBeVisible();
   await expect.poll(() => first.local.get(talkRecordKey)).toMatch(/"visit":\{/);
   await first.close();
   await mountDays(where.talk, { isFromServer: true, local: first.local });
-  await button(/^Go on/).click();
   await expect.element(button("Leave the talk")).toBeVisible();
 });
 
@@ -31,7 +36,6 @@ test("“Have this talk again” in My days leads to that talk, and its cross le
   await expect.element(title("Lunch with Ploy")).toBeVisible();
   await button("Start").click();
   await expect.element(page.getByText(/You know every line of it/)).toBeVisible();
-  await button("Leave the talk").click();
   await button("Leave the talk").click();
   await expect.element(page.getByRole("link", { name: "Have this talk again" })).toBeVisible();
   expect(app.address()).toBe(lunch);

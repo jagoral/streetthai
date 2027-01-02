@@ -1,0 +1,274 @@
+import type {
+  Clip,
+  ErrandCard,
+  LeftTalk,
+  Minutes,
+  Moment,
+  Place,
+  TalkToday,
+  ToldVoice,
+} from "@streetthai/talk";
+import type { DiaryDay, DiaryEntry, TalkHeld } from "../days/diary-entry.ts";
+import type { LocalDay } from "../old-lines/met-days.ts";
+import type { HowToBegin } from "../talk-page/use-talk.ts";
+
+/** All that decides what *Today* shows. */
+export interface TodayNow {
+  readonly today: TalkToday;
+  /** The screen of the last talk. */
+  readonly moment: Moment | undefined;
+  /** The Evening that comes next. */
+  readonly nextEvening: number;
+  /** The length that the Learner chose last. */
+  readonly length: Minutes;
+  /** `story-missing`: there is no signal, and a recording of the next Evening isn't on the phone. */
+  readonly signal: "there" | "none-needed" | "story-missing";
+  /** The day that it is for the Learner. It begins at 4 in the morning. */
+  readonly day: LocalDay;
+  /** The diary, the newest entry first. */
+  readonly entries: readonly DiaryEntry[];
+  readonly meaningOf: (clip: Clip) => string | undefined;
+  /** The voice of the Learner's own lines. */
+  readonly voice: Clip["voice"];
+}
+
+export type TodayName =
+  | "before"
+  | "big-talk-soon"
+  | "big-talk-ready"
+  | "left"
+  | "done"
+  | "done-whole-talk"
+  | "done-errand"
+  | "long-away"
+  | "no-signal"
+  | "story-missing"
+  | "all-told";
+
+/** *Today* as it shows now: one picture, one question, and one button. */
+export interface TodayShown {
+  readonly is: TodayName;
+  /** The gecko's wall in the place of what is open. */
+  readonly onWall: boolean;
+  /** What the gecko says. */
+  readonly gecko?: string;
+  /** What stands on the picture. */
+  readonly pill?: string;
+  readonly lead?: string;
+  /** What was said there, in ink. */
+  readonly said?: string;
+  readonly question: string;
+  readonly note?: string;
+  readonly large: TodayButton;
+  /** Between the large button and the small ones. */
+  readonly between?: string;
+  readonly small: readonly TodayButton[];
+  readonly errand?: ErrandCard;
+  /** What the Learner told today. It is in *My days* now. */
+  readonly told?: DiaryDay;
+  /** The whole talk that they held today. */
+  readonly held?: DiaryEntry & TalkHeld;
+}
+
+export interface TodayButton {
+  readonly words: string;
+  /** What a screen reader says, where the words alone are too short. */
+  readonly name?: string;
+  readonly minutes: Minutes;
+  readonly how: HowToBegin;
+  /** The Learner chose this length, so the large button has it next time. */
+  readonly keepsLength?: true;
+  /** It goes on where the Learner left. */
+  readonly goesOn?: true;
+}
+
+/** Says which state *Today* is in, and every word of it. */
+export function todayShown(now: TodayNow): TodayShown {
+  const { today } = now;
+  const left = today.left ?? today.oneMoreLeft;
+  if (left !== undefined) return leftInTheMiddle(now, left);
+  const told = now.entries.filter(({ day }) => day === now.day);
+  const held = told.find((entry): entry is DiaryEntry & TalkHeld => entry.kind === "talk");
+  if (held !== undefined) return afterWholeTalk(now, held);
+  if (today.state === "done") {
+    return afterTalk(
+      now,
+      told.find((entry): entry is DiaryDay => entry.kind === "day"),
+    );
+  }
+  return beforeTalk(now);
+}
+
+function beforeTalk(now: TodayNow): TodayShown {
+  const { today, nextEvening, signal, length } = now;
+  const { open, bigTalk, away } = today;
+  const pill = signal === "there" ? undefined : "No signal";
+  const ready = { onWall: false, ...starting(length) } as const;
+  if (today.isAllTold) {
+    return {
+      ...ready,
+      is: "all-told",
+      onWall: true,
+      ...(pill !== undefined && { pill }),
+      lead: "That is the story so far, and the whole street knows you now.",
+      question: "They still want to hear about your day.",
+    };
+  }
+  if (signal === "story-missing") {
+    return {
+      ...ready,
+      is: "story-missing",
+      pill: "No signal",
+      lead: "The story waits for the next signal. You can still talk with your street:",
+      question: "Somebody wants to hear about your day.",
+    };
+  }
+  const noSignal = signal === "none-needed" && { pill: "No signal, and none needed" };
+  if (away === "three-weeks") {
+    return {
+      ...starting(1),
+      ...noSignal,
+      is: "long-away",
+      onWall: true,
+      gecko: "You were away? I thought you were in the kitchen.",
+      ...(open !== undefined && { lead: `So far: ${open.recap}` }),
+      question: open?.question ?? firstQuestion,
+    };
+  }
+  if (bigTalk?.comes === "waiting") {
+    return {
+      ...noSignal,
+      is: "big-talk-ready",
+      onWall: false,
+      lead: "You have every line for this talk now.",
+      question: `${bigTalk.title}.`,
+      note: "From memory. Help is there if you get stuck.",
+      large: { words: `Start, ${minutesIn(6)}`, minutes: 6, how: "one more" },
+      between: "Or go on with the story:",
+      small: lengths.filter((one) => one < 6).map(startWith),
+    };
+  }
+  const note =
+    bigTalk?.soon !== undefined
+      ? `${bigTalk.missing.length === 1 ? "One more new line" : "Two more new lines"}, and ${bigTalk.soon}, all from memory.`
+      : nextEvening >= 2 && nextEvening <= 5
+        ? "You will hear it. Then somebody asks about your day, and you answer in Thai."
+        : undefined;
+  const said = open?.said && now.meaningOf({ line: open.said, voice: now.voice });
+  return {
+    ...ready,
+    ...noSignal,
+    is:
+      bigTalk?.soon !== undefined
+        ? "big-talk-soon"
+        : bigTalk?.comes === "tonight"
+          ? "big-talk-ready"
+          : signal === "there"
+            ? "before"
+            : "no-signal",
+    ...(open !== undefined && { lead: said ? open.last : open.last.replace(/:$/, ".") }),
+    ...(said && { said }),
+    question: open?.question ?? firstQuestion,
+    ...(note !== undefined && { note }),
+  };
+}
+
+function leftInTheMiddle(now: TodayNow, left: LeftTalk): TodayShown {
+  const { today, moment, length } = now;
+  const isEvening = today.left !== undefined;
+  const voice = moment?.told.findLast((one): one is ToldVoice => one.is === "voice");
+  const english = voice?.showsMeaning ? (voice.means ?? now.meaningOf(voice.clip)) : undefined;
+  const at = moment === undefined ? "" : `You were ${placeNames[moment.place]}.`;
+  const verb = english?.endsWith("?") ? "asked you" : "said";
+  const asks = moment !== undefined && "asks" in moment ? moment.asks : undefined;
+  return {
+    is: "left",
+    onWall: false,
+    lead:
+      voice === undefined || english === undefined ? at : `${at} ${voice.who.name} ${verb}:`.trim(),
+    ...(english !== undefined && { said: `“${english}”` }),
+    question: asks?.endsWith("?") ? asks : "The street waits for you.",
+    large: {
+      words: `Go on, ${minutesIn(left.minutes)}`,
+      minutes: length,
+      how: isEvening ? "evening" : "one more",
+      goesOn: true,
+    },
+    small: isEvening ? [{ words: "Begin again", minutes: length, how: "anew" }] : [],
+  };
+}
+
+function afterTalk(now: TodayNow, told: DiaryDay | undefined): TodayShown {
+  const { today, moment } = now;
+  const { open, errand } = today;
+  const gecko = moment?.kind === "done" ? moment.gecko : undefined;
+  return {
+    is: errand === undefined ? "done" : "done-errand",
+    onWall: errand === undefined,
+    ...(errand === undefined ? gecko !== undefined && { gecko } : { errand }),
+    ...(open !== undefined && { lead: "Done for now. Next time:" }),
+    question: open?.question ?? "Done for now.",
+    ...(told !== undefined && { told }),
+    large: oneMoreTalk(now),
+    small: [],
+  };
+}
+
+function afterWholeTalk(now: TodayNow, held: DiaryEntry & TalkHeld): TodayShown {
+  const { open } = now.today;
+  return {
+    is: "done-whole-talk",
+    onWall: false,
+    lead: "Done for now.",
+    question: held.isFromMemory ? "You held a whole talk from memory." : "You held a whole talk.",
+    held,
+    ...(open !== undefined && { note: `Next time: ${open.recap} ${open.question}` }),
+    large: oneMoreTalk(now),
+    small: [],
+  };
+}
+
+/** After a Big Talk that waited, the Evening of this day is still to come. */
+function oneMoreTalk({ today, length }: TodayNow): TodayButton {
+  const how = today.state === "done" ? "one more" : "evening";
+  return { words: "One more talk now", minutes: length, how };
+}
+
+function starting(minutes: Minutes): Pick<TodayShown, "large" | "small"> {
+  return {
+    large: { words: `Start, ${minutesIn(minutes)}`, minutes, how: "evening" },
+    small: lengths.filter((one) => one !== minutes).map(startWith),
+  };
+}
+
+function startWith(minutes: Minutes): TodayButton {
+  const words = minutesIn(minutes);
+  return { words, name: `Start with ${words}`, minutes, how: "evening", keepsLength: true };
+}
+
+function minutesIn(minutes: number): string {
+  return minutes === 1 ? "1 minute" : `${minutes} minutes`;
+}
+
+const lengths: readonly Minutes[] = [1, 3, 6];
+
+const firstQuestion = "Somebody on your street would like to say hello.";
+
+const placeNames: Readonly<Record<Place, string>> = {
+  desk: "at Ploy’s desk",
+  "lunch-two": "at lunch with Ploy",
+  "lunch-four": "at lunch for four",
+  market: "at the market",
+  rain: "at the stall, in the rain",
+  stall: "at the stall",
+  closed: "at the stall",
+  dinner: "at dinner at the stall",
+  motorbike: "at the motorbike",
+  "rain-ride": "on the motorbike, in the rain",
+  traffic: "at a red light",
+  door: "at the door",
+  boxing: "in front of the house",
+  "air-con": "at home",
+  saturday: "out with Golf",
+  "ploys-home": "at Ploy’s home",
+};

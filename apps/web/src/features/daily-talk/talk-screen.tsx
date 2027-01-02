@@ -2,7 +2,13 @@ import type { LineWord } from "@streetthai/content";
 import type { ReactNode } from "react";
 import { SpelledLine } from "../../components/spelled-line.tsx";
 import { cn } from "../../lib/utils.ts";
-import { heardType, lineType, questionType } from "./talk-classes.ts";
+import {
+  groundClassNames,
+  heardType,
+  lineType,
+  questionType,
+  type TalkPlaceName,
+} from "./talk-classes.ts";
 
 export interface TalkScreenProps {
   /** Whose place it is. It gives the page a light tint in the light theme. Without it the page is plain. */
@@ -14,9 +20,6 @@ export interface TalkScreenProps {
   /** From top to bottom a `Place`, a `TalkGround` and a `TalkFoot`, or a `SaidPage` instead of the last two. */
   children: ReactNode;
 }
-
-/** `stairs` is in front of the Learner's own door, and `door` is the door of somebody else. */
-export type TalkPlaceName = "desk" | "stairs" | "stall" | "ride" | "door";
 
 /**
  * One screen of a talk, as high as the phone. The foot never moves, the picture gives way first when there is much to
@@ -31,7 +34,7 @@ export function TalkScreen({ ground, isDark = false, moves, children }: TalkScre
       className={cn(
         "flex h-dvh flex-col overflow-hidden bg-background text-foreground compact:[--talk-largest-in-rows:25]",
         "lg:grid lg:grid-cols-[minmax(0,740fr)_minmax(0,700fr)] lg:grid-rows-[minmax(0,1fr)_auto] lg:*:data-[slot=place]:row-span-2",
-        ground !== undefined && grounds[ground],
+        ground !== undefined && groundClassNames[ground],
         isDark && "dark",
       )}
     >
@@ -133,11 +136,4 @@ export function ThaiWord({ word }: ThaiWordProps) {
   );
 }
 
-const grounds = {
-  desk: "[--background:var(--talk-desk)]",
-  stairs: "[--background:var(--talk-stairs)]",
-  stall: "[--background:var(--talk-stall)]",
-  ride: "[--background:var(--talk-ride)]",
-  door: "[--background:var(--talk-door)]",
-} as const satisfies Readonly<Record<TalkPlaceName, string>>;
 const mostLettersInLargeLine = 24;
