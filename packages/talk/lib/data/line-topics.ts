@@ -291,7 +291,10 @@ export const linesAbout: Readonly<Record<Topic, readonly LineId[]>> = {
   ],
 };
 
-/** Somebody can say these in nearly every moment, so only the English beside a turn can rule them out. */
+/**
+ * Somebody can say these in nearly every moment, so only the English beside a turn can rule them out. Short lines are
+ * among them that name nothing in Thai: "I live here." also says that a place is here.
+ */
 export const fitNearlyAnywhere: readonly LineId[] = [
   "add-on-line",
   "and-you",
@@ -305,8 +308,13 @@ export const fitNearlyAnywhere: readonly LineId[] = [
   "can-i-help",
   "can-you-do-it",
   "congratulations",
+  "core-going-to-work",
+  "core-have-to-work",
   "core-raining-again",
+  "core-that-one",
+  "core-try-this-one",
   "do-you-like-films#2",
+  "do-you-like-thailand#2",
   "dont-know",
   "dont-think-so",
   "dont-understand",
@@ -317,10 +325,12 @@ export const fitNearlyAnywhere: readonly LineId[] = [
   "good-idea",
   "happy-birthday",
   "have-an-umbrella",
+  "have-this-one",
   "have-to-go-now",
   "have-you-eaten-older",
   "hello",
   "how-do-you-say",
+  "how-long-here#2",
   "hows-it-going",
   "i-understand",
   "id-like-to-go",
@@ -333,6 +343,8 @@ export const fitNearlyAnywhere: readonly LineId[] = [
   "let-me-think",
   "lets-go-eat",
   "lets-go-eat#1",
+  "like-it-a-lot",
+  "live-here",
   "long-time-no-see",
   "maybe",
   "me-too",
@@ -380,12 +392,17 @@ export const fitNearlyAnywhere: readonly LineId[] = [
   "where-off-to",
   "where-toilet",
   "why",
+  "why#2",
   "word-noodles",
   "yes-i-have",
+  "yes-i-like-it",
   "yes-please",
   "yes-please#2",
   "you-can-do-it",
 ];
+
+/** What people ask each other anywhere. */
+export const smallTalk: readonly Topic[] = ["self", "likes", "day", "feeling"];
 
 /** What people say at a place without being asked. */
 export const topicsAt: Readonly<Record<Place, readonly Topic[]>> = {

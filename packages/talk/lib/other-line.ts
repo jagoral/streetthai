@@ -1,4 +1,10 @@
-import { fitNearlyAnywhere, linesAbout, topicsAt, type Topic } from "./data/line-topics.ts";
+import {
+  fitNearlyAnywhere,
+  linesAbout,
+  smallTalk,
+  topicsAt,
+  type Topic,
+} from "./data/line-topics.ts";
 import { isPlayable, type Workshop } from "./compile.ts";
 import type { LineId } from "./lines.ts";
 import type { Place } from "./people.ts";
@@ -203,7 +209,10 @@ function lineThatNeverFits(choosing: Choosing, { line }: Check, here: Heard): Li
   const open = [...topicsIn(shop, line), ...heard, ...(isAsked ? [] : topicsAt[here.place])];
   const unfit = known.filter(
     (one) =>
-      !inVisit.has(one) && !fitNearlyAnywhere.includes(one) && isAboutNoneOf(shop, one, open),
+      !inVisit.has(one) &&
+      !fitNearlyAnywhere.includes(one) &&
+      isAboutNoneOf(shop, one, open) &&
+      (isAsked || !library.isQuestion(one) || isAboutNoneOf(shop, one, smallTalk)),
   );
   return likeliest(choosing, line, unfit);
 }

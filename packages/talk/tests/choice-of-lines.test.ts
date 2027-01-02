@@ -68,6 +68,27 @@ describe("two lines to choose from", () => {
     expect(linesOf(firstTurn(tells(picks("own"), { memory: onlyAboutFood })))).toBeUndefined();
   });
 
+  test("have no small talk beside a question that nobody waited for, because it would fit, too", () => {
+    const atTheLight = [at("traffic"), answer("eaten-yet"), says.driver("sorry")];
+    const secondLine = (knows: LineId) => {
+      const memory = memoryOf({ "eaten-yet": 2, [knows]: 2 }, ["eaten-yet"]);
+      const played = tell(atTheLight, { memory }, picks("own"));
+      return linesOf(of(played, "speak").find(({ line }) => line === "eaten-yet"));
+    };
+    expect(secondLine("what-do-you-like-doing")).toBeUndefined();
+    expect(secondLine("how-much")).toEqual(["eaten-yet", "how-much"]);
+  });
+
+  test("never have a line that names nothing and so could answer, too", () => {
+    const memory = memoryOf({ "to-this-place": 2, "live-here": 2 }, ["to-this-place"]);
+    const played = tell(
+      [at("motorbike"), says.driver("to-this-place#1"), answer("to-this-place")],
+      { memory },
+      picks("own"),
+    );
+    expect(linesOf(of(played, "speak")[0])).toBeUndefined();
+  });
+
   test("have a line that means something else where the English says which one to take", () => {
     const withEnglish = tell(
       [at("stall"), says.cook("so-full#2"), you("delicious")],
