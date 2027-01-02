@@ -175,7 +175,13 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
   const localStorage = mapStorage(local);
   const own = openTestConnection(dbName, () => localStorage);
   const { db } = await own.open();
-  for (const id of saved) await db.memoryBank.save(id, day0);
+  await db.memoryBank.change({
+    save: saved.map((id, place) => ({
+      id,
+      savedAt: new Date(day0.getTime() + place).toISOString(),
+    })),
+    remove: [],
+  });
   const connection = device?.(own) ?? own;
   const server = new FakeBillingServer(signedInAs);
   serve?.(server);

@@ -4,10 +4,9 @@ import type { StudioPack } from "./schema.ts";
 /** By the id of the phrase, in the order of its card: the second one of `eaten-yet` is the line `eaten-yet#2`. */
 export type ReplyMeanings = Readonly<Record<string, readonly string[]>>;
 
-/** Loads the English of every reply in one small file. It rejects when that does not load. */
-export async function loadReplyMeanings(): Promise<ReplyMeanings> {
-  const stored = await import("../../../src/content/replies.json");
-  return replyMeaningsSchema.parse(stored.default);
+/** Reads what `loadReplies` of a library gives. */
+export function readReplyMeanings(stored: unknown): ReplyMeanings {
+  return replyMeaningsSchema.parse(stored);
 }
 
 /** What `src/content/replies.json` holds. */

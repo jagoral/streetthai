@@ -1,5 +1,4 @@
-import type { BuildUpSummary, WordSetSummary } from "@streetthai/content";
-import type { ReplyMeanings } from "@streetthai/content/replies";
+import type { BuildUpSummary, ReplyMeanings, WordSetSummary } from "@streetthai/content";
 import type { PhrasePlaceId } from "@streetthai/content/phrase-places";
 import type { Found, FoundPhrase } from "../words/find-words.ts";
 import { matchText } from "../words/matching.ts";

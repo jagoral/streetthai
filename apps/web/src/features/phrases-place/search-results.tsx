@@ -1,5 +1,9 @@
-import { loadReplyMeanings, type ReplyMeanings } from "@streetthai/content/replies";
-import { phraseGate, type Voice } from "@streetthai/content";
+import {
+  phraseGate,
+  type ContentCatalog,
+  type ReplyMeanings,
+  type Voice,
+} from "@streetthai/content";
 import { phrasePlace } from "@streetthai/content/phrase-places";
 import { useRouteContext } from "@tanstack/react-router";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
@@ -49,7 +53,7 @@ export function useFoundInPlace(
   { access, lines, phrases }: PhrasesPlace,
 ): FoundInPlace | undefined {
   const { content } = useRouteContext({ from: "__root__" });
-  const replies = useReplies(found !== undefined);
+  const replies = useReplies(content, found !== undefined);
   const ownIds = useMemo(() => [...new Set([...lines.learned, ...lines.taught])], [lines]);
   const { lineOf } = useRowLines(
     found === undefined ? none : ownIds.filter((id) => !phrases.has(id)),
@@ -403,12 +407,12 @@ function Group({ title, children }: GroupProps) {
 }
 
 /** The English of the replies, which loads with the first search. Without it no answer is found. */
-function useReplies(isNeeded: boolean): ReplyMeanings {
+function useReplies(content: ContentCatalog, isNeeded: boolean): ReplyMeanings {
   const [replies, setReplies] = useState<ReplyMeanings>(noReplies);
   useEffect(() => {
     if (!isNeeded || replies !== noReplies) return;
     let isCurrent = true;
-    loadReplyMeanings().then(
+    content.loadReplyMeanings().then(
       (came) => {
         if (isCurrent) setReplies(came);
       },
@@ -417,7 +421,7 @@ function useReplies(isNeeded: boolean): ReplyMeanings {
     return () => {
       isCurrent = false;
     };
-  }, [isNeeded, replies]);
+  }, [content, isNeeded, replies]);
   return replies;
 }
 

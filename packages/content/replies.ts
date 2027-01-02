@@ -1,2 +1,2 @@
-/** The English of the Reply Variants. It has its own entry point, because only a search needs all of them at once. */
-export { loadReplyMeanings, replyMeaningsOf, type ReplyMeanings } from "./lib/reply-meanings.ts";
+/** What `src/content/replies.json` holds of the packs. Apps use `loadReplyMeanings` of the catalog. */
+export { replyMeaningsOf } from "./lib/reply-meanings.ts";

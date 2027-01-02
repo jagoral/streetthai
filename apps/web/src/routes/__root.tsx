@@ -1,5 +1,5 @@
 import type { FoodText } from "../features/food/food-text.ts";
-import { designTokens } from "@streetthai/ui";
+import { pageColors } from "@streetthai/ui";
 import {
   HeadContent,
   Outlet,
@@ -111,12 +111,12 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       {
         name: "theme-color",
         media: "(prefers-color-scheme: light)",
-        content: designTokens.light.color.background,
+        content: pageColors.light,
       },
       {
         name: "theme-color",
         media: "(prefers-color-scheme: dark)",
-        content: designTokens.dark.color.background,
+        content: pageColors.dark,
       },
       { title: "StreetThai" },
     ],

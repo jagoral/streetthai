@@ -1,6 +1,5 @@
 import { createContentCatalog } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
-import { loadReplyMeanings } from "@streetthai/content/replies";
 import { expect, test } from "vitest";
 import {
   countFoundInPlace,
@@ -15,7 +14,7 @@ import { findWords } from "../src/features/words/find-words.ts";
 
 const content = createContentCatalog("internal", committedLibrary);
 const { dishes, wordSets } = await content.loadLists();
-const replies = await loadReplyMeanings();
+const replies = await content.loadReplyMeanings();
 const buildUps = content.topics.flatMap(({ scenes }) => scenes.flatMap((scene) => scene.buildUps));
 const free = new Set(content.phrases.filter(({ access }) => access === "free").map(({ id }) => id));
 

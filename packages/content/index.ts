@@ -78,6 +78,7 @@ export { libraryFrom } from "./lib/library-from.ts";
 export type { LibraryIndex, Stroke } from "./lib/library-index.ts";
 export { indexOf } from "./lib/make-index.ts";
 export type { OrderChange, ShortOrder, ShortOrders } from "./lib/order-lines.ts";
+export type { ReplyMeanings } from "./lib/reply-meanings.ts";
 export type { NearLine, TalkLine, TalkLineAccess, TalkLines } from "./lib/talk-lines.ts";
 export type { DayPicture } from "./lib/data/true-answers.ts";
 export type { PlaceOfDifference } from "./lib/near-lines.ts";
