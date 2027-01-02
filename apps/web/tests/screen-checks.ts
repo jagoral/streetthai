@@ -242,13 +242,13 @@ export function expectReadable(container: Element, largeText = ":not(*)"): void 
   }
 }
 
-/** How much the ring of the focus stands out from the page around the control, or 0 when there is none. */
+/** How much the ring of the focus, or the edge of a control, stands out from the page around it, or 0 without one. */
 export function ringContrast(control: Element): number {
   const { boxShadow, outlineStyle, outlineColor } = getComputedStyle(control);
   const around = surfacesUnder(control.parentElement);
   if (outlineStyle !== "none") return contrastOn(around, outlineColor);
   const rings = [
-    ...boxShadow.matchAll(/((?:rgb|color|oklab|oklch)a?\([^)]*\)) 0px 0px 0px (\d+)px/g),
+    ...boxShadow.matchAll(/((?:rgb|color|oklab|oklch)a?\([^)]*\)) 0px 0px 0px ([\d.]+)px/g),
   ];
   const ring = rings.find(([, , width]) => Number(width) > 0)?.[1];
   return ring === undefined ? 0 : contrastOn(around, ring);

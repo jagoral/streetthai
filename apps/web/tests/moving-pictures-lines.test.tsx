@@ -13,6 +13,7 @@ import {
   hear,
   line,
   lines,
+  next,
   open,
   picture,
   rowOf,
@@ -55,6 +56,17 @@ test("a line that is tapped before the voice of its verb plays alone", async () 
   clock.until = Infinity;
   await framesPassed();
   expect(app.audio.started).toEqual([clipOfUse(0)]);
+});
+
+test("a line that is tapped while its verb still loads leaves the picture as it stands", async () => {
+  await setMotion("no-preference");
+  const app = await open({ content: withUses }, actionsId);
+  await word("go").click();
+  await expect.poll(() => app.audio.started.length).toBe(1);
+  await line("What do you do?").click();
+  await expect.element(line("What do you do?")).toHaveAttribute("aria-current", "true");
+  await framesPassed();
+  expect([step(), next()]).toEqual(["0", "1"]);
 });
 
 test("a second tap stops a line, and so do its verb, another line and the head of the row", async () => {

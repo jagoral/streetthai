@@ -13,14 +13,17 @@ export interface ClipPlaybackOptions {
   turn?: number;
   /** Playback speed with the pitch kept, 1 by default. A change reaches a clip that already plays. */
   playbackRate?: number;
-  /** Called when a clip sounded to its end, not when it was stopped, replaced or refused. */
+  /** Called when a clip sounded to its end, and only then. */
   onEnd?: (() => void) | undefined;
-  /**
-   * Called when a clip did not come to its end: it could not load, or the browser refused or stopped it, as
-   * a call does. Not when this screen stopped it.
-   */
-  onBroken?: ((reason: "failed" | "stopped") => void) | undefined;
+  /** Called when a clip did not come to its end. Not when this component stopped it. */
+  onBroken?: ((reason: ClipBreak) => void) | undefined;
 }
+
+/**
+ * Why a clip did not come to its end. `failed`: it could not load. `stopped`: the browser refused or stopped it, as
+ * a call does. `replaced`: something else on the screen plays now, or silenced it.
+ */
+export type ClipBreak = "failed" | "stopped" | "replaced";
 
 export type ClipPlaybackStatus = "idle" | "playing" | "failed";
 
@@ -156,8 +159,10 @@ function start({ audio, url, playbackRate, current, show, ended, broken }: Start
   };
   show({ url, status: "playing" });
   audio.play(url, { playbackRate }).then(
-    () => {
-      if (settle("idle")) ended.current?.();
+    (end) => {
+      if (!settle("idle")) return;
+      if (end === "ended") ended.current?.();
+      else broken.current?.("replaced");
     },
     (error) => {
       const hasFailed = error instanceof ClipPlaybackError;
