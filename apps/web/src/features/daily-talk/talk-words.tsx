@@ -1,6 +1,13 @@
 import { lineWords, type LineWord, type WordLine } from "@streetthai/content";
 import { lineWidth, phraseSizeAt, type PhraseSize } from "@streetthai/ui";
-import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import {
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import { TextRuler } from "../../components/text-ruler.tsx";
 import {
   phraseGaps,
@@ -30,12 +37,21 @@ export interface TalkWordsProps {
   isAsWideAsItself?: boolean;
   /** How many syllables stand there already, all of them by default. */
   arrived?: number;
+  /** The words that stand there before the line comes, large and alone at first. */
+  first?: FirstWords | undefined;
   /** Puts dots where syllables are missing. They come from the row that counted the time, this far down, in px. */
   dotsFrom?: number | undefined;
   /** The first syllable of the word that sounds alone. The others step back. */
   sounding?: number | undefined;
   /** Makes each word a button. It gets the place of the word. */
   onWord?: ((word: LineWord, place: number) => void) | undefined;
+}
+
+export interface FirstWords {
+  /** Their first syllable in the line, and the one after their last. */
+  readonly from: number;
+  readonly to: number;
+  readonly isAlone: boolean;
 }
 
 /**
@@ -51,6 +67,7 @@ export function TalkWords({
   hasMeanings = false,
   isAsWideAsItself = false,
   arrived = line.syllables.length,
+  first,
   dotsFrom,
   sounding,
   onWord,
@@ -97,6 +114,17 @@ export function TalkWords({
   );
   const size = useMemo(() => phraseSizeAt(fitted.word), [fitted.word]);
   const isComing = arrived < line.syllables.length;
+  const isAlone = first?.isAlone === true;
+  const [front, setFront] = useState<readonly CSSProperties[]>([]);
+  const isFirst = ({ from }: LineWord) =>
+    first !== undefined && from >= first.from && from < first.to;
+
+  useLayoutEffect(() => {
+    const element = phrase.current;
+    if (isAlone && element !== null) setFront(placesAlone(element, fitted.word, width));
+  }, [fitted, isAlone, phrase, width]);
+
+  const places = words.flatMap((word, index) => (isFirst(word) ? [index] : []));
 
   return (
     <div
@@ -117,27 +145,36 @@ export function TalkWords({
           {row.map((index, inRow) => {
             const word = words[index];
             if (word === undefined) return null;
+            const isEarly = isFirst(word);
             return (
               <li
                 key={index}
                 data-slot="talk-word"
+                data-early={isEarly ? "" : undefined}
                 data-sounds={sounding === word.from ? "" : undefined}
                 className={cn(
-                  "shrink-0 transition-opacity duration-120 ease-linear",
+                  "shrink-0 origin-top-left transition-opacity duration-120 ease-linear",
+                  isEarly &&
+                    (isAlone
+                      ? "transition-none"
+                      : "motion-safe:transition-[opacity,translate,scale] motion-safe:duration-320 motion-safe:ease-settle"),
                   sounding !== undefined && sounding !== word.from && "opacity-40",
                 )}
-                style={inRow < row.length - 1 ? { minWidth: fitted.advances[index] } : undefined}
+                style={{
+                  ...(inRow < row.length - 1 && { minWidth: fitted.advances[index] }),
+                  ...(isAlone && isEarly && front[places.indexOf(index)]),
+                }}
               >
                 <WordFace
                   word={word}
                   meaning={meanings[index]}
-                  isThere={word.from < arrived}
+                  isThere={word.from < arrived || isEarly}
                   {...(onWord && { onPress: () => onWord(word, index) })}
                 >
                   <WordStrokes
                     word={word}
-                    arrived={arrived}
-                    isComing={isComing}
+                    arrived={isEarly ? line.syllables.length : arrived}
+                    isComing={isComing && !isEarly}
                     ride={ride}
                     size={size}
                   />
@@ -150,9 +187,27 @@ export function TalkWords({
       {ride !== undefined && dotsFrom !== undefined && isComing && (
         <BendingDots line={line} ride={ride} size={size} from={dotsFrom} layout={fitted} />
       )}
-      {ride !== undefined && <RidingBall ride={ride} size={size} />}
+      {ride !== undefined && !isAlone && <RidingBall ride={ride} size={size} />}
     </div>
   );
+}
+
+/** Puts the first words side by side at the start of the line, larger than they are in it. */
+function placesAlone(phrase: HTMLElement, size: number, width: number): readonly CSSProperties[] {
+  const words = [...phrase.querySelectorAll<HTMLElement>("[data-early]")];
+  const all = words.reduce((sum, { offsetWidth }) => sum + offsetWidth, 0);
+  const highest = Math.max(...words.map(({ offsetHeight }) => offsetHeight));
+  const scale = Math.min(
+    largestAlone / size,
+    (width * shareOfFirstWords) / all,
+    firstWordsHeight / highest,
+  );
+  let before = 0;
+  return words.map(({ offsetLeft, offsetTop, offsetWidth }) => {
+    const translate = `${before - offsetLeft}px ${-offsetTop}px`;
+    before += offsetWidth * scale;
+    return { translate, scale };
+  });
 }
 
 interface WordFaceProps {
@@ -242,4 +297,8 @@ function voiceAt(syllable: number, arrived: number, isComing: boolean): "ahead" 
 
 const meaningType = "font-interface text-ui-note";
 const onlyVoiceDraws = "[&_[data-slot=tone-stroke]>path:not([data-slot=tone-fill])]:opacity-0";
+/** How high a place the first words need when they stand alone, in px. */
+export const firstWordsHeight = 148;
+const largestAlone = 56;
+const shareOfFirstWords = 0.48;
 const pageUntilMeasured = { width: 342, largestInRows: 34 };
