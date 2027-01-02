@@ -313,3 +313,15 @@ test("one line that cannot be read takes no other one away", () => {
   phone.local.set(lineChecksKey, "{");
   expect(phone.start().read().due()).toEqual([]);
 });
+
+test("a check that is written a day late counts for its own day, and a second time changes nothing", () => {
+  const phone = new Phone();
+  const onTime = new Phone();
+  onTime.start().record("eaten-yet", "passed");
+  onTime.day = 5;
+  phone.day = 5;
+  const lines = phone.start();
+  for (const _ of ["once", "twice"]) lines.record("eaten-yet", "passed", "2027-01-04");
+  expect(lines.read().knownLine("eaten-yet")).toEqual(onTime.start().read().knownLine("eaten-yet"));
+  expect(phone.local).toEqual(onTime.local);
+});

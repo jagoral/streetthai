@@ -44,23 +44,26 @@ afterEach(async () => {
   forgetSignOut();
 });
 
+const paragraphs = [/^After you sign out/, /^Your days stay/, /^When we delete your account/];
+
 test.each([
-  ["a phone", [390, 844]],
-  ["a narrow phone", [320, 640]],
-  ["a laptop", [1280, 800]],
-] as const)("on %s the account page says what a sign-out and a deletion leave", async (_, size) => {
+  ["a phone", [390, 844], "phone"],
+  ["a narrow phone", [320, 640], "phone"],
+  ["a laptop", [1280, 800], "device"],
+] as const)("on %s the account page says what a sign-out and a deletion leave", async (...one) => {
+  const [, size, device] = one;
   await openAccount(size, true);
   const signOut = page.getByRole("button", { name: "Sign out" });
   await expect
     .element(signOut)
     .toHaveAccessibleDescription(
-      `After you sign out, the app starts empty. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again. If the app cannot send everything first, it tells you and keeps your progress here, hidden.`,
+      `After you sign out, the app starts empty. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again. Your days stay on this ${device}, hidden until you sign in again. If the app cannot send everything first, it tells you and keeps your progress here, too.`,
     );
   const words = document.body.textContent;
   expect(words).toContain(
     `To remove it, delete the website data of StreetThai in the browser there. We answer within one month.`,
   );
-  for (const start of [/^After you sign out/, /^When we delete your account/]) {
+  for (const start of paragraphs) {
     expectNoHorizontalOverflow(page.getByText(start).element());
   }
   expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(size[0]);
@@ -78,7 +81,7 @@ test.each([
   });
   await openAccount(size, true);
   await zoomText(2);
-  for (const start of [/^After you sign out/, /^When we delete your account/]) {
+  for (const start of paragraphs) {
     const sentence = page.getByText(start);
     sentence.element().scrollIntoView({ block: "nearest" });
     expectNoHorizontalOverflow(sentence.element());

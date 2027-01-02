@@ -143,9 +143,10 @@ function SignedIn({ title, session, detail, leaving, cannotReadSaved, children }
       <p className={cn(settingsTextClassName, "pt-5 snug:pt-6 roomy:pt-7 grand:pt-8")}>
         {cannotReadSaved ? accountCopy.device.cannotRead : accountCopy.device.keeps}
       </p>
-      <p id={signOutNoteId} className={cn(settingsTextClassName, "pt-3")}>
-        {accountCopy.device.signOut}
-      </p>
+      <div id={signOutNoteId}>
+        <p className={cn(settingsTextClassName, "pt-3")}>{accountCopy.device.signOut}</p>
+        <p className={cn(settingsTextClassName, "pt-3")}>{accountCopy.device.staysHere}</p>
+      </div>
       <button
         type="button"
         onClick={leaving.leave}

@@ -26,6 +26,8 @@ export interface TalkWordsProps {
   /** Where the sense breaks a long line: the places of the words of each row. */
   rows?: readonly WordRow[] | undefined;
   hasMeanings?: boolean;
+  /** Takes the place that it needs at its largest size, for one word inside a row of other things. */
+  isAsWideAsItself?: boolean;
   /** How many syllables stand there already, all of them by default. */
   arrived?: number;
   /** Puts dots where syllables are missing. They come from the row that counted the time, this far down, in px. */
@@ -47,6 +49,7 @@ export function TalkWords({
   least = 24,
   rows: bySense,
   hasMeanings = false,
+  isAsWideAsItself = false,
   arrived = line.syllables.length,
   dotsFrom,
   sounding,
@@ -84,13 +87,13 @@ export function TalkWords({
         words: words.map(({ syllables }) => lineWidth(syllables)),
         meanings: meaningWidths,
         wordGap: phraseGaps.word,
-        width,
+        width: isAsWideAsItself ? Number.POSITIVE_INFINITY : width,
         largest,
         largestInRows,
         least,
         rows: bySense,
       }),
-    [bySense, largest, largestInRows, least, meaningWidths, width, words],
+    [bySense, isAsWideAsItself, largest, largestInRows, least, meaningWidths, width, words],
   );
   const size = useMemo(() => phraseSizeAt(fitted.word), [fitted.word]);
   const isComing = arrived < line.syllables.length;

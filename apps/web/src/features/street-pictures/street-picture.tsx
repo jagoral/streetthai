@@ -51,6 +51,11 @@ export function StreetPicture<Name extends StreetPictureName>({
   );
 }
 
+/** Whether this picture has such a thing. */
+export function isStreetThing(name: StreetPictureName, thing: string): boolean {
+  return thing in (thingFiles[name] ?? {});
+}
+
 function filesOfThings(name: StreetPictureName, things: readonly string[]): readonly string[] {
   const fromBackToFront = Object.entries(thingFiles[name] ?? {});
   return fromBackToFront.flatMap(([thing, file]) => (things.includes(thing) ? [file] : []));

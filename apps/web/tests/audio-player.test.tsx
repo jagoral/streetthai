@@ -7,8 +7,9 @@ import {
   createHtmlAudioPlayer,
   type AudioPlayer,
   type ClipEnd,
+  type PlayedClips,
 } from "../src/audio/audio-player.ts";
-import { networkClips, type KeptClips } from "../src/audio/kept-clips.ts";
+import { networkClips } from "../src/audio/kept-clips.ts";
 import { silenced, withQuietPart } from "../src/audio/quiet-part.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { framesPassed } from "./screen-checks.ts";
@@ -560,7 +561,7 @@ interface RecordingPlayer {
   elements: HTMLAudioElement[];
 }
 
-function recordingPlayer(clips?: KeptClips): RecordingPlayer {
+function recordingPlayer(clips?: PlayedClips): RecordingPlayer {
   const elements: HTMLAudioElement[] = [];
   const createElement = () => {
     const element = new Audio();

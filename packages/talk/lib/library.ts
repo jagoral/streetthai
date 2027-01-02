@@ -7,7 +7,8 @@ import {
   type Voice,
 } from "@streetthai/content";
 import { startingSmall } from "./letters.ts";
-import type { AnswerToChoose, KindOfAnswer, LineId } from "./lines.ts";
+import type { AnswerToChoose, Clip, KindOfAnswer, LineId, NearLine } from "./lines.ts";
+import { clipKey } from "./visit.ts";
 import type { ClipLength, TalkLibrary } from "./world.ts";
 
 export interface LibraryOptions {
@@ -18,7 +19,7 @@ export interface LibraryOptions {
   /** The dishes of Food, by their slugs. */
   readonly dishes: readonly Dish[];
   readonly days: readonly Picture<DayPicture>[];
-  /** What may play now, by what the Learner can open and by what the phone has without a signal. */
+  /** What can play now: everything that is recorded, and without a signal only what the phone has. */
   readonly plays: (line: TalkLine) => boolean;
 }
 
@@ -36,10 +37,13 @@ export interface Dish extends Picture {
 export interface KindOfDish {
   readonly line: LineId;
   readonly name: string;
+  /** English that fits into a sentence, where "pad thai with" and the name don't: "plain pad thai". */
+  readonly words?: string;
 }
 
 export function talkLibrary(options: LibraryOptions): TalkLibrary {
   const { lines, voice, dishes, days, plays } = options;
+  const near = new Map<string, readonly NearLine[]>();
   return {
     lengthOf(clip) {
       const line = lines.find(clip.line, clip.voice);
@@ -47,14 +51,10 @@ export function talkLibrary(options: LibraryOptions): TalkLibrary {
     },
     isQuestion: (line) => lines.find(line, voice)?.meaning.endsWith("?") === true,
     near(clip) {
-      const own = lines.find(clip.line, clip.voice);
-      if (own === undefined) return [];
-      return lines
-        .nearLines(clip.line, clip.voice)
-        .filter(plays)
-        .map((line) => {
-          return { line: line.id, word: wordOnlyIn(line, own) };
-        });
+      const key = clipKey(clip);
+      const known = near.get(key) ?? linesLike(clip);
+      near.set(key, known);
+      return known;
     },
     answersIn: (list) =>
       list === "dishes"
@@ -67,6 +67,45 @@ export function talkLibrary(options: LibraryOptions): TalkLibrary {
           }),
   };
 
+  function linesLike(clip: Clip): readonly NearLine[] {
+    const own = lines.find(clip.line, clip.voice);
+    if (own === undefined) return [];
+    const otherKinds = (dishOf(clip.line)?.kinds ?? []).filter(
+      ({ line }) => line !== clip.line && isPlayed(lines.find(line, clip.voice)),
+    );
+    if (otherKinds.length > 0) {
+      return otherKinds.map(({ line, name, words = name.toLowerCase() }) => ({
+        line,
+        word: words,
+      }));
+    }
+    return lines
+      .nearLines(clip.line, clip.voice)
+      .filter(plays)
+      .map((line) => ({
+        line: line.id,
+        word: wordsOfOrder(line.id) ?? wordOnlyIn(line, own),
+      }));
+  }
+
+  function isPlayed(line: TalkLine | undefined): boolean {
+    return line !== undefined && plays(line);
+  }
+
+  function dishOf(line: LineId): Dish | undefined {
+    return dishes.find(
+      ({ id, kinds = [] }) =>
+        kinds.some((one) => one.line === line) ||
+        lines.dishAnswers(id, voice).some((one) => one.id === line),
+    );
+  }
+
+  function wordsOfOrder(line: LineId): string | undefined {
+    const dish = dishOf(line);
+    const kind = dish?.kinds?.find((one) => one.line === line);
+    return dish && kind ? wordsOfKind(dish, kind) : dish?.words;
+  }
+
   function dishToChoose({ id, words, kinds = [] }: Dish): AnswerToChoose {
     const said = lines.dishAnswers(id, voice).filter(plays);
     const orders = kinds.filter(({ line }) => said.some((one) => one.id === line));
@@ -76,7 +115,7 @@ export function talkLibrary(options: LibraryOptions): TalkLibrary {
       ...orders.map((kind) => ({
         id: kind.line,
         name: kind.name,
-        words: `${words} with ${kind.name.toLowerCase()}`,
+        words: wordsOfKind({ words }, kind),
         line: kind.line,
       })),
       ...(bare === undefined ? [] : [{ id, name: `Just ${words}`, words, line: bare.id }]),
@@ -88,6 +127,10 @@ export function talkLibrary(options: LibraryOptions): TalkLibrary {
       ...(all.length > 1 && { kinds: all }),
     };
   }
+}
+
+function wordsOfKind(dish: Pick<Dish, "words">, { name, words }: KindOfDish): string {
+  return words ?? `${dish.words} with ${name.toLowerCase()}`;
 }
 
 function wordOnlyIn(line: TalkLine, other: TalkLine): string {

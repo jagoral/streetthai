@@ -31,6 +31,10 @@ export function Gecko({ place, mood, things = [], isMovable = false, className }
   );
 }
 
+export function isWallThing(thing: string): thing is WallThing {
+  return thing in wallThingFiles;
+}
+
 type GeckoGround =
   | {
       place: "wall-small";

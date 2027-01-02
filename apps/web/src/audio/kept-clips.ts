@@ -9,6 +9,10 @@ export interface KeptClips {
   find(url: string): Promise<Blob | undefined>;
   /** Deletes a clip that does not play. */
   forget(url: string): Promise<void>;
+  /** The database, for `createClipsAhead`, which loads late. It rejects when the browser has none. */
+  open(): Promise<IDBDatabase>;
+  /** These go last when the device needs room, also those that come later. */
+  needed?: ReadonlySet<string>;
 }
 
 export interface KeptClipsOptions {
@@ -29,12 +33,13 @@ export const networkClips: KeptClips = {
   load: async (url, options) => (await fetchClip(url, options, fetch)).blob(),
   find: async () => undefined,
   forget: async () => {},
+  open: () => Promise.reject(new KeptClipsError(null)),
 };
 
 /**
  * Keeps every clip that the app loads from `address`, in a database of its own. What was not used for the
- * longest time goes first when `limit` is reached. The database holds no times, only the order. When the
- * browser is short of space, all clips go, so that the app itself, the saves and the Pass can stay. Whatever
+ * longest time goes first when `limit` is reached, and what is needed last. The
+ * database holds no times, only the order. When the browser is short of space, all clips go, so that the app itself, the saves and the Pass can stay. Whatever
  * the database does, a clip still loads from the network, and nobody waits until it is written.
  */
 export function createKeptClips({
@@ -84,14 +89,16 @@ export function createKeptClips({
       const size = bytes?.byteLength ?? known?.size;
       if (size === undefined) return;
       let all = others.reduce((sum, other) => sum + other.size, size);
-      for (const oldest of others) {
+      const isNeeded = clips.needed?.has(url) ?? known?.isNeeded ?? false;
+      for (const oldest of others.toSorted(neededLast)) {
         if (all <= limit) break;
         all -= oldest.size;
         sounds.delete(oldest.url);
         files.delete(oldest.url);
       }
       if (bytes !== undefined) sounds.put(bytes, url);
-      files.put({ url, size, turn: Math.max(0, ...others.map(({ turn }) => turn)) + 1 });
+      const turn = Math.max(0, ...others.map((other) => other.turn)) + 1;
+      files.put({ url, size, turn, ...(isNeeded && { isNeeded }) });
     });
     await done;
   }
@@ -117,7 +124,7 @@ export function createKeptClips({
     return (await Promise.race([look(url), patience()])) ?? undefined;
   }
 
-  return {
+  const clips: KeptClips = {
     async load(url, options) {
       const isOurs = new URL(url, address).origin === address;
       const kept = isOurs ? await find(url) : undefined;
@@ -131,6 +138,7 @@ export function createKeptClips({
       return clip;
     },
     find,
+    open,
     async forget(url) {
       try {
         const change = (await open()).transaction(["sounds", "files"], "readwrite");
@@ -143,6 +151,7 @@ export function createKeptClips({
       }
     },
   };
+  return clips;
 }
 
 /** Loads a clip from the network. */
@@ -166,15 +175,20 @@ export async function browserFreeSpace(): Promise<number> {
 }
 
 /** One recording is kept once: what stands after `#`, such as a part that must not sound, is not its address. */
-function keyOf(url: string): string {
+export function keyOf(url: string): string {
   return url.replace(/#.*$/u, "");
 }
 
-interface KeptFile {
+export interface KeptFile {
   readonly url: string;
   readonly size: number;
   /** The place in the order of use. The smallest goes first. */
   readonly turn: number;
+  readonly isNeeded?: boolean;
+}
+
+function neededLast(one: KeptFile, other: KeptFile): number {
+  return Number(one.isNeeded ?? false) - Number(other.isNeeded ?? false);
 }
 
 class ClipLoadError extends Error {
@@ -222,14 +236,14 @@ async function openDatabase(name: string, onClose: () => void): Promise<IDBDatab
   return database;
 }
 
-function answerOf<Value>(asking: IDBRequest<Value>): Promise<Value> {
+export function answerOf<Value>(asking: IDBRequest<Value>): Promise<Value> {
   return new Promise((resolve, reject) => {
     asking.addEventListener("success", () => resolve(asking.result));
     asking.addEventListener("error", () => reject(new KeptClipsError(asking.error)));
   });
 }
 
-function endOf(change: IDBTransaction): Promise<void> {
+export function endOf(change: IDBTransaction): Promise<void> {
   return new Promise((resolve, reject) => {
     change.addEventListener("complete", () => resolve());
     change.addEventListener("abort", () => reject(new KeptClipsError(change.error)));

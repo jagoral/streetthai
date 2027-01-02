@@ -59,6 +59,7 @@ import { focusNewTitles } from "./lib/title-focus.ts";
 import { holdArea } from "./sync/area-hold.ts";
 import { createLazySync, type ProgressSync } from "./sync/lazy-sync.ts";
 import { createStallVisits } from "./features/stall/stall-visits.ts";
+import { createLateDailyTalk } from "./features/talk-page/late-daily-talk.ts";
 import { findLaterAreas } from "./sync/later-areas.ts";
 import { createShowNews } from "./sync/show-news.ts";
 import { createStageMemory } from "./stage/stage-memory.ts";
@@ -186,6 +187,14 @@ export function getRouter() {
     highPoliteNote: createHighPoliteNote(area.openStorage),
     conversationStore: createConversationStore(area.openStorage),
     stallVisits: createStallVisits(area.openStorage),
+    dailyTalk: createLateDailyTalk({
+      openStorage: area.openStorage,
+      openDeviceStorage,
+      clock,
+      metDays,
+      clips,
+      hearOtherTabs,
+    }),
     movingPictures,
   };
   const { audio } = context;
