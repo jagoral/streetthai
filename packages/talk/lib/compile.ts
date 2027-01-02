@@ -27,6 +27,7 @@ import {
   type Lines,
   type Meanings,
   type Mistaken,
+  type MomentKind,
   type Plate,
   type Remember,
   type Says,
@@ -142,7 +143,7 @@ export interface PlacedTurns {
 }
 
 export function believed(shop: Workshop, line: LineId, here?: Here): PlacedTurns | undefined {
-  const found = beliefOf(shop, line, here?.who);
+  const found = beliefOf(shop, line, here);
   if (found === undefined) return undefined;
   const { belief, situation } = found;
   const where = here !== undefined && situation === undefined ? here.place : placeOf(belief.who.id);
@@ -804,7 +805,7 @@ interface Chosen {
 }
 
 /** All that chance decides about what somebody believes. */
-function chooseBelief(shop: Workshop, line: LineId, only?: PersonId): Chosen | undefined {
+function chooseBelief(shop: Workshop, line: LineId, only?: Here): Chosen | undefined {
   const { world, random, metUpTo } = shop;
   const all: readonly FoundBelief[] = [
     ...(world.scripts.beliefs[line] ?? []),
@@ -813,7 +814,8 @@ function chooseBelief(shop: Workshop, line: LineId, only?: PersonId): Chosen | u
   for (const one of all) {
     const speaking = one.who.filter(
       (who) =>
-        (only === undefined || who === only) &&
+        (only === undefined || who === only.who) &&
+        fitsMoment(one, world.scripts.kindOfMoment[only?.place ?? placeOf(who)]) &&
         !shop.keepsQuiet.has(who) &&
         isMet(who, metUpTo) &&
         isPlayable(shop, { line: one.line, voice: voiceOf(who) }),
@@ -827,7 +829,7 @@ function chooseBelief(shop: Workshop, line: LineId, only?: PersonId): Chosen | u
   return undefined;
 }
 
-function beliefOf(shop: Workshop, line: LineId, only?: PersonId): Found | undefined {
+function beliefOf(shop: Workshop, line: LineId, only?: Here): Found | undefined {
   const chosen = chooseBelief(shop, line, only);
   if (chosen === undefined) return undefined;
   const { one, who, right } = chosen;
@@ -843,6 +845,10 @@ function beliefOf(shop: Workshop, line: LineId, only?: PersonId): Found | undefi
     softNo: isRight ? null : wrong.softNo,
   };
   return { belief, situation: one.situation };
+}
+
+function fitsMoment({ fits }: Belief, moment: MomentKind): boolean {
+  return fits === undefined || fits.includes(moment);
 }
 
 interface FoundBelief extends Belief {

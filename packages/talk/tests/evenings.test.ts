@@ -479,16 +479,16 @@ test("somebody is there for a line without a reason, too, also in one minute", (
     const world = worldOf({ evening, memory: memoryOf({ hello: 1, ...levels }, due) });
     const played = on(evening, { minutes, world });
     const first = of(played, "speak").find(({ line }) => due.includes(line));
-    const told = textOf(played).filter((text) => text.endsWith("listens."));
+    const told = textOf(played).filter((text) => text.endsWith("are learning."));
     return [first?.place, first?.to?.id, ...told];
   };
-  const golf = "Golf has a moment, and he listens.";
+  const golf = "Golf asks what you are learning.";
   expect([reasons(4, 3), reasons(4, 6), reasons(4, 1), reasons(5, 6), reasons(17, 3)]).toEqual([
     ["door", "golf", golf],
     ["door", "golf", golf],
-    ["desk", "ploy", "Ploy has a minute, and she listens."],
+    ["desk", "ploy", "Ploy asks what you are learning."],
     ["boxing", "golf", golf],
-    ["traffic", "driver", "The driver turns off his engine and listens."],
+    ["traffic", "driver", "The driver asks what you are learning."],
   ]);
 });
 

@@ -145,7 +145,8 @@ function afterSpeaking(
     if (!("ms" in move)) return undefined;
     if (!now.isSecondTry) return show(stage, { ...now, isSecondTry: true });
   }
-  const turned: Turned = isLongEnough || isSilent ? "said" : "unsaid";
+  const isChosen = chosen === "take-line";
+  const turned: Turned = isLongEnough || isSilent || isChosen ? "said" : "unsaid";
   if (now.kind === "say-after") {
     const { line, counts, means } = now;
     if (line === null) return goOn(stage);
@@ -419,7 +420,7 @@ function goOn(from: Stage, first: readonly Planned[] = []): Stage {
     const [part, ...later] = now.visit.rest;
     const hasTold = now.visit.told.length > 0;
     if (part === undefined) {
-      return show(now, hasTold ? plainStory : { kind: "done", done: null });
+      return hasTold ? showStory(now) : show(now, { kind: "done", done: null });
     }
     const [turn, ...turns] = part.turns;
     if (turn === undefined) {
@@ -427,7 +428,7 @@ function goOn(from: Stage, first: readonly Planned[] = []): Stage {
       continue;
     }
     if (hasTold && (part.beat !== now.visit.beat || needsNewScreen(now.visit, turn))) {
-      return show(now, plainStory);
+      return showStory(now);
     }
     const rest = [{ ...part, turns }, ...later];
     const isBegun = part.beat === "big-talk" && now.visit.beat !== "big-talk";
@@ -439,6 +440,19 @@ function goOn(from: Stage, first: readonly Planned[] = []): Stage {
     if (played.isShown) return played.stage;
     now = played.stage;
   }
+}
+
+/** Nobody answers on a page without a word of story. */
+function showStory(stage: Stage, shown: Shown = plainStory): Stage {
+  const { visit } = stage;
+  const voice = visit.told.findLast((one) => one.is === "voice");
+  const isTold = visit.told.some((one) => one.is !== "voice");
+  if (voice === undefined || isTold) return show(stage, shown);
+  const { id, name } = voice.who;
+  const isOnThePhone = visit.place === "traffic" && id !== "driver";
+  const text = `${name} ${isOnThePhone ? "hangs up" : "nods"}.`;
+  const sentence = { is: "sentence", text, isNote: false } as const;
+  return show({ ...stage, visit: { ...visit, told: [...visit.told, sentence] } }, shown);
 }
 
 function needsNewScreen(visit: Visit, turn: Planned): boolean {
@@ -534,7 +548,13 @@ function play(stage: Stage, turn: Planned): Played {
     case "go":
       return visit.told.length === 0
         ? quiet(stage)
-        : shown({ kind: "story", go: startingLarge(textOf(stage, turn.words)) });
+        : {
+            stage: showStory(stage, {
+              kind: "story",
+              go: startingLarge(textOf(stage, turn.words)),
+            }),
+            isShown: true,
+          };
     case "line":
       return {
         stage: withHeading(playLine({ ...stage, visit: { ...visit, to: turn.to } }, turn), turn),

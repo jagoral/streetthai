@@ -517,6 +517,7 @@ export const firstWeek: readonly EveningScript[] = [
       last: "A girl of nine beat Golf. He told it to you, and only to you.",
       question: "How long does it stay a secret?",
     },
+    tellsOf: ["dish"],
     notTonight: notYet,
     whole: [
       says.ploy("lets-go-eat", "“Let's go eat!” says Ploy."),
@@ -621,6 +622,7 @@ export const firstWeek: readonly EveningScript[] = [
       last: "You told Golf that you had noodles, and your landlady that you had soup.",
       question: "Which story comes back?",
     },
+    tellsOf: ["dish", "meal"],
     whole: [
       says.golf("lets-go-eat", "“Let's go eat!” says Golf."),
       "The next evening Golf knocks at your door.",
@@ -819,7 +821,7 @@ function hungryPloy(situation: string): Deed {
 
 function fromTableToTable(after: string, button: string): Mistaken {
   const why = "One word is missing. You tell Bpâa Noi yourself.";
-  const gotLost = "She laughs. One small word got lost on the way.";
+  const gotLost = "She laughs. One small word got lost on the way: “not”.";
   return mistaken(seen(says.somebody("word-spicy"), "A man", "at the first table"), {
     believes: "You ordered it spicy.",
     situation: [

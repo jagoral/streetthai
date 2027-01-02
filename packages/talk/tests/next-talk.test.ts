@@ -216,7 +216,10 @@ describe("the next Big Talk", () => {
   });
 
   test("gets its line with a reason, from whoever stands there", () => {
-    expect(reasonAfter()).toEqual({ arrives: ["The cook: yes-i-have#1"], old: [] });
+    expect(reasonAfter()).toEqual({
+      arrives: ["Your box from the stall is empty.", "The cook: yes-i-have#1"],
+      old: [],
+    });
     const askedAlready = reasonAfter(says.cook("yes-i-have#1"), go("Go on"));
     expect(askedAlready.arrives).not.toContain("The cook: yes-i-have#1");
   });

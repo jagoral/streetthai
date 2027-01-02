@@ -17,14 +17,26 @@ import {
   type Workshop,
 } from "./compile.ts";
 import { beliefsIn, canBeBelieved, isBelievedAgain } from "./checks.ts";
-import { answerLists, type AnswerList, type LineId } from "./lines.ts";
-import { isMet, placeOf, placeOnWalk } from "./people.ts";
+import {
+  contradicts,
+  lasting,
+  lastingLines,
+  linesOfExchange,
+  noClaims,
+  toldLines,
+  withClaims,
+  type Claims,
+} from "./claims.ts";
+import { namedIn } from "./planned-lines.ts";
+import { answerLists, type AnswerList, type AnswerToChoose, type LineId } from "./lines.ts";
+import { isMet, placeOf, placeOnWalk, type Place } from "./people.ts";
 import { ownLinesIn, peopleIn, readOnce } from "./script-lines.ts";
 import {
   linesOf,
   says,
   type DayQuestion,
   type Exchange,
+  type LeadIn,
   type SmallTalk,
   type Turns,
 } from "./script.ts";
@@ -57,6 +69,7 @@ export function middleParts(shop: Workshop, middle: Middle): readonly Part[] {
     lines: [...waiting, ...practiceFor(shop, new Set([...besides, ...waiting]), waiting.length)],
     room,
     beliefs: beliefsIn[minutes] - middle.newLines,
+    said: saidIn(shop, [...middle.besides], [...questions.flat(), ...asked.turns]),
   });
   const onceMore = Array.from(
     { length: minutes === 1 || !hasRoomForNew ? 0 : middle.newLines },
@@ -83,7 +96,7 @@ export function middleParts(shop: Workshop, middle: Middle): readonly Part[] {
 }
 
 export function dueAnywhere(shop: Workshop, due: Due): readonly Planned[] {
-  const { wished, ...waiting } = waitingFor(shop, due);
+  const { wished, ...waiting } = { ...waitingFor(shop, due), said: due.said };
   return inExchanges(
     wished.map((line) => exchangeWith(shop, line) ?? { ...afterLeadIn(shop, line), line }),
     returnsOf(shop, waiting),
@@ -96,33 +109,64 @@ export function dueHere(shop: Workshop, due: Due, here: Here): readonly Planned[
   const heard = new Set(due.askedInVisit);
   const isNotHeard = ({ turns }: PlacedTurns) =>
     questionsIn(turns).every((line) => !heard.has(line));
+  let { said } = due;
+  const isToBeSaid = (one: PlacedTurns) => isNotHeard(one) && !isAgainst(shop, said, one);
   const hear = (reason: PlacedTurns | undefined) => {
     for (const question of questionsIn(reason?.turns ?? [])) heard.add(question);
+    said = withClaims(shop.world, said, linesOfExchange(reason?.turns ?? []));
   };
   const reasonsHere = (line: LineId) =>
-    [exchangeWith(shop, line, here), exchangeAnywhere(shop, line, here)].flatMap(
-      (way) => way ?? [],
-    );
+    [
+      exchangeWith(shop, line, { here, fits: isToBeSaid }),
+      exchangeAnywhere(shop, line, here),
+    ].flatMap((way) => way ?? []);
   const arriving = wished.map((line) => {
-    const made = reasonsHere(line).find(isNotHeard);
+    const made = reasonsHere(line).find(isToBeSaid);
     hear(made);
     return { line, made, away: made === undefined ? exchangeWith(shop, line) : undefined };
   });
+  const hearEarlier = (reason: PlacedTurns | undefined) => {
+    for (const question of questionsIn(reason?.turns ?? [])) heard.add(question);
+    said = withClaims(
+      shop.world,
+      said,
+      lastingLines(shop.world, linesOfExchange(reason?.turns ?? [])),
+    );
+  };
+  const isFromEarlier = (away: PlacedTurns) =>
+    shop.world.scripts.lookBack.to[away.place] !== undefined &&
+    away.place !== here.place &&
+    isNotHeard(away) &&
+    !isAgainst(shop, lasting(said), away);
   const atOnce: ReasonOfLine[] = [];
   const later: ReasonOfLine[] = [];
+  const isFull = () => atOnce.length + later.length >= room;
+  const addFromEarlier = (line: LineId, to: ReasonOfLine[]) => {
+    const away =
+      exchangeWith(shop, line, { fits: isFromEarlier }) ??
+      exchangeOfSomebody(shop, line, { from: to.length, fits: isFromEarlier });
+    if (away === undefined && !(leadInOf(shop, here) && hasNoReason(shop, line))) return;
+    hearEarlier(away);
+    to.push({ line, made: undefined, away });
+  };
   let left = beliefs;
+  const waiting: LineId[] = [];
   for (const line of lines) {
+    if (isFull()) break;
     const belief = left > 0 ? beliefBy(shop, line, here) : undefined;
     const ways = [...(belief === undefined ? [] : [belief]), ...reasonsHere(line)];
-    const made = ways.find(isNotHeard);
-    const away = made === undefined ? exchangeWith(shop, line) : undefined;
-    const hasToWait = ways.length > 0 || away?.place === here.place;
-    if (made === undefined && (hasToWait || (away && !isNotHeard(away)))) continue;
-    hear(made ?? away);
-    if (made?.turns.some(isBelieved)) left -= 1;
-    (made !== undefined || newest.includes(line) ? atOnce : later).push({ line, made, away });
+    const made = ways.find(isToBeSaid);
+    if (made !== undefined) {
+      hear(made);
+      if (made.turns.some(isBelieved)) left -= 1;
+      atOnce.push({ line, made, away: undefined });
+    } else if (newest.includes(line)) addFromEarlier(line, atOnce);
+    else waiting.push(line);
   }
-  const returning = [...atOnce, ...later].slice(0, room);
+  for (const line of waiting) {
+    if (!isFull()) addFromEarlier(line, later);
+  }
+  const returning = [...atOnce, ...later];
   return inExchanges(saidHere(shop, arriving, here), saidHere(shop, returning, here));
 }
 
@@ -130,6 +174,7 @@ export interface Due {
   readonly besides: ReadonlySet<LineId>;
   readonly notTonight: readonly LineId[];
   readonly askedInVisit: ReadonlySet<LineId>;
+  readonly said: Claims;
   readonly placesLeft: number;
   readonly mistakes: number;
   readonly missing: ReadonlySet<LineId>;
@@ -165,7 +210,7 @@ export function roomBeside(shop: Workshop, { ofStory, besideIt }: NewLines): num
   const room = roomForReturns(shop);
   if (shop.minutes === 1) return shop.newLines > 0 && ofStory + besideIt > 0 ? 0 : room;
   const places = shop.hasRoomForNew
-    ? besideIt
+    ? besideIt + Math.max(0, ofStory + besideIt - mostNewBesideAllOld[shop.minutes])
     : ofStory + besideIt * oldLinesForNewOne[shop.minutes];
   return Math.max(0, room - places);
 }
@@ -194,6 +239,9 @@ export const mostOldLines = 8;
 
 export const muchIsDue = 9;
 
+/** With more new lines than these, each one takes the place of an old line, so that the Evening keeps its length. */
+const mostNewBesideAllOld = { 3: 2, 6: 3 } as const;
+
 const oldLinesForNewOne = { 3: 4, 6: 2 } as const;
 
 export const returnsBesideBigTalk = 1;
@@ -219,13 +267,17 @@ function saidHere(
   lines: readonly ReasonOfLine[],
   here: Here,
 ): readonly ExchangeOfLine[] {
-  const { leadIns, elsewhere } = shop.world.scripts;
+  const { lookBack } = shop.world.scripts;
   const withReason = lines.flatMap(({ made }) => made ?? []);
   const others = lines.filter(({ made }) => made === undefined);
   const elsewhereAsked = others
     .flatMap(({ away }) => away ?? [])
     .toSorted((one, other) => placeOnWalk(one.place) - placeOnWalk(other.place));
-  const leadIn = leadIns.find(({ to }) => to === here.who);
+  const leadIn = leadInOf(shop, here);
+  const lookingBackTo = (where: Place) => {
+    const words = lookBack.to[where];
+    return words === undefined ? [] : [story(words)];
+  };
   const unasked = others
     .filter(({ away }) => away === undefined)
     .map(({ line }, index) => ({
@@ -241,12 +293,17 @@ function saidHere(
     ...unasked,
     ...elsewhereAsked.map((one, index) => ({
       ...one,
-      turns: [place(one.place), ...(index > 0 ? [] : [story(elsewhere)]), ...one.turns],
+      turns: [
+        place(one.place),
+        ...(one.place === elsewhereAsked[index - 1]?.place ? [] : lookingBackTo(one.place)),
+        ...one.turns,
+        ...(index === elsewhereAsked.length - 1 ? [story(lookBack.back)] : []),
+      ],
     })),
   ];
 }
 
-interface WaitingLines extends Returning {
+interface WaitingLines extends Omit<Returning, "said"> {
   readonly wished: readonly LineId[];
 }
 
@@ -259,7 +316,7 @@ function waitingFor(
   const most = Math.max(0, Math.min(room, waiting.length));
   return {
     wished,
-    lines: waiting.slice(0, mostOldLines),
+    lines: waiting,
     room: Math.ceil(most / placesLeft),
     beliefs: beliefsIn[shop.minutes] - mistakes,
   };
@@ -279,23 +336,41 @@ interface Returning {
   readonly lines: readonly LineId[];
   readonly room: number;
   readonly beliefs: number;
+  readonly said: Claims;
 }
 
 interface ExchangeOfLine extends PlacedTurns {
   readonly line: LineId;
 }
 
-function returnsOf(shop: Workshop, { lines, room, beliefs }: Returning): readonly ExchangeOfLine[] {
+function returnsOf(
+  shop: Workshop,
+  { lines, room, beliefs, said: before }: Returning,
+): readonly ExchangeOfLine[] {
   const newest = newLinesOfLastTime(shop);
   const returning: ExchangeOfLine[] = [];
   let left = beliefs;
-  for (const line of lines.slice(0, room)) {
+  let said = before;
+  for (const line of lines) {
+    if (returning.length >= room) break;
+    const isFitting = (one: PlacedTurns) => !isAgainst(shop, said, one);
     const belief =
       left > 0 && !newest.includes(line) && isToBeBelieved(shop, line)
         ? attempt(shop, (tried) => believed(tried, line))
         : undefined;
-    if (belief !== undefined) left -= 1;
-    const made = belief ?? exchangeWith(shop, line) ?? afterLeadIn(shop, line, returning.length);
+    const isBelief = belief !== undefined && isFitting(belief);
+    const reasons = isBelief
+      ? [belief]
+      : [
+          exchangeWith(shop, line, { fits: isFitting }),
+          exchangeOfSomebody(shop, line, { from: returning.length, fits: isFitting }),
+        ];
+    const made =
+      reasons.flatMap((one) => one ?? []).find(isFitting) ??
+      (hasNoReason(shop, line) ? afterLeadIn(shop, line, returning.length) : undefined);
+    if (made === undefined) continue;
+    if (isBelief) left -= 1;
+    said = withClaims(shop.world, said, linesOfExchange(made.turns));
     returning.push({ ...made, line });
   }
   const isNewest = ({ line }: ExchangeOfLine) => Number(newest.includes(line));
@@ -303,6 +378,43 @@ function returnsOf(shop: Workshop, { lines, room, beliefs }: Returning): readonl
     (one, other) =>
       isNewest(other) - isNewest(one) || placeOnWalk(one.place) - placeOnWalk(other.place),
   );
+}
+
+function exchangeOfSomebody(
+  shop: Workshop,
+  line: LineId,
+  { from, fits = () => true }: WantedOfSomebody,
+): ExchangeOfLine | undefined {
+  const { leadIns } = shop.world.scripts;
+  const met = leadIns.filter(({ to }) => isMet(to, shop.metUpTo) && !shop.keepsQuiet.has(to));
+  const start = (shop.street.visits + from) % Math.max(1, met.length);
+  for (const { place: where, to } of [...met.slice(start), ...met.slice(0, start)]) {
+    const made = exchangeAnywhere(shop, line, { place: where, who: to });
+    if (made !== undefined && fits(made)) {
+      return { ...made, turns: [place(where), ...made.turns] };
+    }
+  }
+  return undefined;
+}
+
+function leadInOf(shop: Workshop, { who }: Here): LeadIn | undefined {
+  return shop.world.scripts.leadIns.find(({ to }) => to === who);
+}
+
+/** No exchange that can be played has this line, so somebody asks what they are learning. */
+function hasNoReason(shop: Workshop, line: LineId): boolean {
+  return (
+    exchangeWith(shop, line) === undefined &&
+    exchangeOfSomebody(shop, line, { from: 0 }) === undefined
+  );
+}
+
+function isAgainst({ world }: Workshop, said: Claims, { turns }: PlacedTurns): boolean {
+  return contradicts(world, said, linesOfExchange(turns));
+}
+
+function saidIn({ world }: Workshop, lines: readonly LineId[], turns: readonly Planned[]): Claims {
+  return withClaims(world, noClaims, [...lines, ...toldLines(world.scripts, namedIn(turns))]);
 }
 
 function isToBeBelieved({ world, street }: Workshop, line: LineId): boolean {
@@ -423,7 +535,20 @@ function fitsNow(
   return before >= 0 && street.visits - before >= needs.visitsAgo;
 }
 
-function exchangeWith(shop: Workshop, line: LineId, here?: Here): ExchangeOfLine | undefined {
+interface Wanted {
+  readonly here?: Here;
+  readonly fits?: (one: PlacedTurns) => boolean;
+}
+
+interface WantedOfSomebody extends Pick<Wanted, "fits"> {
+  readonly from: number;
+}
+
+function exchangeWith(
+  shop: Workshop,
+  line: LineId,
+  { here, fits = () => true }: Wanted = {},
+): ExchangeOfLine | undefined {
   const setting: Setting = { grows: "wanted", only: line };
   const isHere = ({ place: where, turns }: Exchange) =>
     here === undefined ||
@@ -431,7 +556,8 @@ function exchangeWith(shop: Workshop, line: LineId, here?: Here): ExchangeOfLine
   for (const exchange of exchangesAround(shop, line).filter(isHere)) {
     const turns = attempt(shop, (tried) => compile(tried, exchange.turns, setting));
     if (turns === undefined) continue;
-    return { line, place: exchange.place, turns: [place(exchange.place), ...turns] };
+    const made = { line, place: exchange.place, turns: [place(exchange.place), ...turns] };
+    if (fits(made)) return made;
   }
   return undefined;
 }
@@ -441,21 +567,29 @@ function exchangeAnywhere(
   line: LineId,
   { place: where, who }: Here,
 ): ExchangeOfLine | undefined {
-  const { anywhere, aboutPictures } = shop.world.scripts;
-  const list = answerLists.find((one) => isAnswerIn(shop, one, line));
+  const { anywhere, aboutPictures, kindOfMoment } = shop.world.scripts;
+  const list = answerLists.find((one) => answerIn(shop, one, line) !== undefined);
+  const means = list && answerIn(shop, list, line)?.means;
   const hasPlace = exchangesAround(shop, line).length > 0;
   const around =
     anywhere[line] ?? (list === undefined || hasPlace ? undefined : aboutPictures[list](line));
-  if (around === undefined) return undefined;
-  const setting: Setting = { grows: "wanted", only: line, to: who };
-  const turns = attempt(shop, (tried) => compile(tried, around(says[who]), setting));
+  const script = around?.(says[who], kindOfMoment[where]);
+  if (script === undefined) return undefined;
+  const setting: Setting = {
+    grows: "wanted",
+    only: line,
+    to: who,
+    ...(means !== undefined && anywhere[line] === undefined && { means: { [line]: means } }),
+  };
+  const turns = attempt(shop, (tried) => compile(tried, script, setting));
   return turns && { line, place: where, turns };
 }
 
-function isAnswerIn({ world }: Workshop, list: AnswerList, line: LineId): boolean {
+function answerIn({ world }: Workshop, list: AnswerList, line: LineId): AnswerToChoose | undefined {
   return world.library
     .answersIn(list)
-    .some((one) => one.line === line || one.kinds?.some((kind) => kind.line === line));
+    .flatMap((one) => [one, ...(one.kinds ?? [])])
+    .find((one) => one.line === line);
 }
 
 function asExchange(

@@ -1,11 +1,12 @@
 import { beliefs } from "./lib/data/beliefs.ts";
 import { bigTalks } from "./lib/data/big-talks.ts";
+import { claims, kindOfMoment } from "./lib/data/claims.ts";
 import { comebacks } from "./lib/data/comebacks.ts";
 import { course } from "./lib/data/course.ts";
 import { dayQuestions } from "./lib/data/day-questions.ts";
 import { errands } from "./lib/data/errands.ts";
 import { evenings } from "./lib/data/evenings.ts";
-import { aboutPictures, anywhere, elsewhere } from "./lib/data/anywhere.ts";
+import { aboutPictures, anywhere, lookBack } from "./lib/data/anywhere.ts";
 import { exchanges, leadIns } from "./lib/data/exchanges.ts";
 import { geckoLines } from "./lib/data/gecko-lines.ts";
 import { smallTalks } from "./lib/data/small-talks.ts";
@@ -35,7 +36,9 @@ export const street: Scripts = {
   ],
   anywhere,
   aboutPictures,
-  elsewhere,
+  claims,
+  kindOfMoment,
+  lookBack,
   leadIns,
   geckoLines,
   course,
