@@ -43,9 +43,9 @@ Under the picture of a talk the page has a light tint of the place, so that one 
 | Token | Light | Dark | Role |
 | :--- | :--- | :--- | :--- |
 | `talkDesk` | `#f2eefb` | `#060607` | Ploy's desk |
-| `talkStairs` | `#eef7f5` | `#060607` | In front of the Learner's own door |
+| `talkStairs` | `#eff4fb` | `#060607` | In front of the Learner's own door |
 | `talkStall` | `#fdf1ee` | `#060607` | The food stall |
-| `talkRide` | `#f6fadb` | `#060607` | A ride, in the yellow-green of a taxi and not in beige |
+| `talkRide` | `#eff4fb` | `#060607` | A ride, in the blue of its picture |
 | `talkDoor` | `#f0f7e8` | `#060607` | The door of somebody else |
 | `answerEdge` | `#7c8aa1` | `#77777d` | The edge of an answer that one can tap. `input` reaches only 2.94 on `talkDesk` |
 

@@ -12,12 +12,10 @@ export interface Size {
 
 export const formats = {
   tile: { width: 164, height: 112, maxCompressedBytes: 4_700 },
-  wide: { width: 342, height: 168, maxCompressedBytes: 5_900 },
   "round-56": { width: 56, height: 56, maxCompressedBytes: 1_500 },
   "round-40": { width: 40, height: 40, maxCompressedBytes: 1_500 },
   "food-104": { width: 104, height: 88, maxCompressedBytes: 3_300 },
   "food-72": { width: 72, height: 64, maxCompressedBytes: 3_200 },
-  "food-44": { width: 44, height: 40, maxCompressedBytes: 2_750 },
   "small-72": { width: 72, height: 64, maxCompressedBytes: 1_400 },
   "small-44": { width: 44, height: 40, maxCompressedBytes: 1_350 },
 } as const satisfies Readonly<Record<string, Size>>;
@@ -63,7 +61,7 @@ export async function streetDrawings(): Promise<readonly Drawing[]> {
   const groups = Object.entries(formatsOfGroup).map(async ([group, its]) => {
     const { default: art }: ArtFile = await import(`./drawings/${group}.js`);
     return art.names.flatMap((name) =>
-      (formatsOfVariant[`${group}/${name}`] ?? its).map((kind) => {
+      its.map((kind) => {
         const [formatWithoutWidth = ""] = kind.split("-");
         const { width } = formats[kind];
         return {
@@ -127,7 +125,7 @@ export function geckoDrawings(): readonly Drawing[] {
   );
 }
 
-const scene = ["tile", "wide"] as const;
+const scene = ["tile"] as const;
 
 const formatsOfGroup: Readonly<Record<string, readonly Format[]>> = {
   ploy: scene,
@@ -137,15 +135,8 @@ const formatsOfGroup: Readonly<Record<string, readonly Format[]>> = {
   visits: scene,
   trips: scene,
   profiles: ["round-56", "round-40"],
-  food: ["food-104", "food-72", "food-44"],
+  food: ["food-104", "food-72"],
   days: ["small-72", "small-44"],
-};
-
-const formatsOfVariant: Readonly<Record<string, readonly Format[]>> = {
-  "ploy/lunch-two-not-spicy": ["tile"],
-  "ploy/umbrellas": ["tile"],
-  "stall/salt": ["tile"],
-  "trips/bus-station": ["tile"],
 };
 
 interface ArtWish {

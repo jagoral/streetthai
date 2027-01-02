@@ -133,9 +133,9 @@ test("the bus leaves and the evening comes without a walk, and each place keeps 
     view,
   });
   const station = part("place-shot");
-  const sky = [0.02, 0.4] as const;
+  const busOrWall = [0.7, 0.42] as const;
   expect(station.querySelectorAll("use")).toHaveLength(4);
-  expect(await paintedAt(part("place"), ...sky)).toEqual(channelsOf("#ffc08f"));
+  expect(await paintedAt(part("place"), ...busOrWall)).toEqual(channelsOf("#fdf0d8"));
   await holdAnimations();
 
   show({
@@ -144,7 +144,7 @@ test("the bus leaves and the evening comes without a walk, and each place keeps 
   });
   expect(shots()).toEqual([station]);
   expect(station.querySelectorAll("use")).toHaveLength(3);
-  expect(await paintedAt(part("place"), ...sky)).toEqual(channelsOf("#d98b6a"));
+  expect(await paintedAt(part("place"), ...busOrWall)).toEqual(channelsOf("#173e55"));
 
   show({ picture: stall, view: views.stall });
   expect(shots().map((shot) => shot.querySelectorAll("use").length)).toEqual([3, 1]);
