@@ -18,7 +18,7 @@ export interface TalkNow {
   readonly story: StoryNow;
   readonly shot: Shot;
   /** What the words of a line do in the picture that stands there now, and nothing where no word does anything. */
-  readonly actingOf: (line: string) => Acting | undefined;
+  readonly actingOf: (id: string, line: WordLine) => Acting | undefined;
   readonly speaking: TurnFoot["speaking"];
   readonly onCanTalk: (canTalk: boolean) => void;
   /** The moment whose card says "AI voice". */

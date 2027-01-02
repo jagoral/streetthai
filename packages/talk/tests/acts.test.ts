@@ -1,0 +1,72 @@
+import { lineWords } from "@streetthai/content";
+import { expect, test } from "vitest";
+import { actsOfWords, whoActsIn } from "../acts.ts";
+import { nobodyActs } from "../lib/data/nobody-acts.ts";
+import { whoActs } from "../lib/data/who-acts.ts";
+import { proposalFor } from "./act-questions.ts";
+import { linesToAsk } from "./lines-to-ask.ts";
+import { published } from "./real-library.ts";
+
+const lines = await linesToAsk();
+const acting = lines.filter(({ id }) => whoActsIn(id) !== undefined);
+const nobody: readonly string[] = Object.values(nobodyActs).flat();
+
+const ask = (meaning: string, id = "like-it-a-lot") => {
+  const spoken = published.find(id, "female")?.spoken;
+  return proposalFor({ id, meaning, words: spoken === undefined ? [] : lineWords(spoken) });
+};
+
+const actsOf = (id: string) => {
+  const line = published.find(id, "female");
+  return line && actsOfWords(line.spoken, whoActsIn(id));
+};
+
+test("somebody has decided for every line of the talks who acts, once, and for no other line", () => {
+  const decided = [...Object.keys(whoActs), ...nobody];
+  expect(lines.length).toBeGreaterThan(700);
+  expect(decided.toSorted()).toEqual(lines.map(({ id }) => id).toSorted());
+});
+
+test("nothing acts in a line about health, about what somebody feels or about a person", () => {
+  const delicate = acting.flatMap((line) => {
+    const proposal = proposalFor(line);
+    const isDelicate = "nobody" in proposal && proposal.nobody !== "nothing";
+    return isDelicate ? [`${line.id}: ${line.meaning}`] : [];
+  });
+  expect(delicate).toEqual([]);
+});
+
+test("the questions find what is delicate before they look at a small word", () => {
+  expect(ask("I like it a lot.")).toEqual({ does: ["like", "a-lot"] });
+  expect(ask("It hurts a lot.")).toEqual({ nobody: "health" });
+  expect(ask("Did they like it a lot?")).toEqual({ nobody: "feelings" });
+  expect(ask("I like my partner a lot.")).toEqual({ nobody: "people" });
+  expect(ask("No chili, please.", "no-chili")).toEqual({ does: ["not"] });
+  expect(ask("It doesn't work.", "no-chili")).toEqual({ nobody: "nothing" });
+});
+
+test("every small word that acts is said in its line", () => {
+  const missing = acting.flatMap(({ id, words }) => {
+    const acts = actsOf(id) ?? [];
+    const silent = (whoActsIn(id)?.does ?? []).filter((act) => !acts.includes(act));
+    return words === undefined ? [] : silent.map((act) => `${id}: ${act}`);
+  });
+  expect(missing).toEqual([]);
+});
+
+test("in the Learner's own line each word does what it says, and a denied word gets only “not”", () => {
+  expect(actsOf("like-it-a-lot")).toEqual(["like", "a-lot", "nod"]);
+  expect(actsOf("not-spicy")).toEqual(["not", undefined, "nod"]);
+  expect(actsOf("brought-you-something")).toEqual([
+    undefined,
+    undefined,
+    undefined,
+    "as-a-gift",
+    "nod",
+  ]);
+});
+
+test("where a thing moves or nobody acts, no word does anything, not even the polite one", () => {
+  expect(actsOf("its-raining")).toEqual([undefined, undefined, undefined]);
+  expect(new Set(actsOf("not-married-yet"))).toEqual(new Set([undefined]));
+});
