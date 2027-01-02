@@ -158,21 +158,24 @@ export const directions: Readonly<Record<string, Direction>> = {
   "He has eaten already. Now he asks you.": { view: view(2, 0.24, 0.62, 300) },
   "He says nothing. The light turns green.": { view: view(1.6, 0.74, 0.5) },
   "Late in the evening you come past the stall. Four tables are full, and everybody is listening.":
-    { place: "dinner", view: view(1.5, 0.2, 0.3, 540), moves: "goes-dark" },
+    {
+      view: view(1.5, 0.3, 0.3, 540),
+      moves: "goes-dark",
+      tells: "The power is out. A candle burns on the long table, between the bowl and the bottle.",
+    },
   "Somebody is on the phone in the dark. You catch a few words.": {
-    place: "dinner",
-    view: view(1.9, 0.2, 0.2, 300),
+    view: view(1.9, 0.32, 0.38, 300),
     shows: "pieces",
   },
   "You told that to one person.": {
-    place: "dinner",
-    view: view(1.9, 0.2, 0.2, 150),
+    view: view(1.9, 0.32, 0.42, 150),
     shows: "one-piece",
   },
   "There is no phone. Lung Chai tells it to his motorbike.": {
-    view: view(1, 0.68, 0.5, 540),
+    view: view(1, 0.55, 0.5, 540),
     moves: "comes-up",
-    tells: "A motorbike at night, with a yellow helmet in its basket.",
+    tells:
+      "A motorbike at night, with a yellow helmet in its basket. The lamp is off, and its headlight shines.",
   },
   "It was the one who never says a word.": envelope(),
   "And you told him everything all the same.": envelope(),
