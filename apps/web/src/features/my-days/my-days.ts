@@ -1,11 +1,12 @@
 import { useRouteContext } from "@tanstack/react-router";
 import { useEffect, useMemo, useSyncExternalStore } from "react";
 import type { RouterContext } from "../../routes/__root.tsx";
-import { createLineMemory, type LineMemory } from "../daily-talk/line-memory.ts";
-import { createTalkSwitches, type TalkSwitches } from "../daily-talk/talk-switches.ts";
+import type { LineMemory } from "../daily-talk/line-memory.ts";
+import { talkMemoryOfApp } from "../daily-talk/talk-memory.ts";
+import type { TalkSwitches } from "../daily-talk/talk-switches.ts";
 import { useTalkVoice, type TalkVoice } from "../daily-talk/talk-voice.ts";
-import { createTalksDone, type TalksDone } from "../daily-talk/talks-done.ts";
-import { createDiary, type Diary, type DiaryNow } from "../days/diary.ts";
+import type { TalksDone } from "../daily-talk/talks-done.ts";
+import type { Diary, DiaryNow } from "../days/diary.ts";
 import { createOpenedDays, type OpenedDaysStore } from "../days/opened-days.ts";
 import type { LocalDay } from "../old-lines/met-days.ts";
 import { createDaysNews, type DaysNews } from "./days-news.ts";
@@ -73,16 +74,15 @@ const all = new WeakMap<RouterContext["openStorage"], MyDays>();
 function myDaysOf({ openStorage, clock, metDays }: RouterContext): MyDays {
   const known = all.get(openStorage);
   if (known !== undefined) return known;
-  const diary = createDiary(openStorage, clock);
+  const { lineMemory, ...memory } = talkMemoryOfApp({
+    openStorage,
+    openDeviceStorage: () => window.localStorage,
+    clock,
+    metDays,
+  });
   const made: MyDays = {
-    diary,
-    memory: createLineMemory(openStorage, {
-      read: metDays.read,
-      daysAway: metDays.daysAway,
-      today: diary.today,
-    }),
-    talksDone: createTalksDone(openStorage),
-    switches: createTalkSwitches(() => window.localStorage),
+    ...memory,
+    memory: lineMemory,
     openedDays: createOpenedDays(openStorage),
     news: createDaysNews(),
     opened: new Set(),

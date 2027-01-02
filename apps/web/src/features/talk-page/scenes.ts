@@ -64,12 +64,22 @@ export function pictureOf(
   return pictureWith({ ...look, things: hasEnvelope ? ["envelope", ...things] : things }, mood);
 }
 
+export interface BigTalkNamed extends Pick<TalkHeld, "name"> {
+  readonly id: string;
+  readonly place: Place;
+}
+
+export function bigTalkNamed(id: string | undefined): BigTalkNamed | undefined {
+  const talk = street.bigTalks.find((one) => one.id === id);
+  return talk && { id: talk.id, name: talk.title, place: talk.place };
+}
+
 /** What *My Days* says about a Big Talk, and the picture that it has there. */
 export function bigTalkInDays(id: string): Pick<TalkHeld, "name" | "picture"> {
-  const talk = street.bigTalks.find((one) => one.id === id);
+  const talk = bigTalkNamed(id);
   const first = talk?.place ?? "desk";
   const { street: picture } = scenes[first === "desk" ? "lunch-two" : first].pictureWith({});
-  return { name: talk?.title ?? id, picture: picture ?? "ploy/lunch-two" };
+  return { name: talk?.name ?? id, picture: picture ?? "ploy/lunch-two" };
 }
 
 /** The round picture of a person. Nobody that the Learner only hears has one. */

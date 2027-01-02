@@ -4,6 +4,7 @@ import { TalkScreen } from "../features/daily-talk/talk-screen.tsx";
 import { AskPoliteWord } from "../features/learner/ask-polite-word.tsx";
 import { useLearnerVoice } from "../features/learner/use-learner-voice.ts";
 import { where } from "../features/three-places/where.ts";
+import { useOwnHash, useWayBack, type WayBack } from "../lib/came-from.tsx";
 import { pageTitle } from "../lib/page-title.ts";
 
 export const Route = createFileRoute("/new_/talk")({
@@ -38,9 +39,14 @@ function DailyTalk() {
   const { phrases } = useSyncExternalStore(saved.subscribe, saved.read, saved.read);
   const { country } = conversationStore.read();
   const navigate = useNavigate();
+  const talkAgain = useOwnHash() || undefined;
+  const { link: back } = useWayBack(toToday);
+  const leaveTo = talkAgain === undefined ? toToday.link : back;
   useEffect(() => void saved.load(), [saved]);
   return (
     <TalkPage
+      key={talkAgain}
+      talkAgain={talkAgain}
       dailyTalk={use(dailyTalk())}
       content={content}
       audio={audio}
@@ -48,7 +54,7 @@ function DailyTalk() {
       saved={useMemo(() => phrases.map(({ id }) => id), [phrases])}
       country={country === "another" ? undefined : country}
       random={random}
-      onLeave={useCallback(() => void navigate({ to: where.today }), [navigate])}
+      onLeave={useCallback(() => void navigate(leaveTo), [leaveTo, navigate])}
     />
   );
 }
@@ -56,5 +62,7 @@ function DailyTalk() {
 const TalkPage = lazy(async () => ({
   default: (await import("../features/talk-page/talk-page.tsx")).TalkPage,
 }));
+
+const toToday: WayBack = { name: "Today", link: { to: where.today } };
 
 const random = () => Math.random();

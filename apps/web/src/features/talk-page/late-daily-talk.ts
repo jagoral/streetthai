@@ -7,7 +7,7 @@ export type LateDailyTalk = () => Promise<DailyTalk>;
 export function createLateDailyTalk(options: DailyTalkOptions): LateDailyTalk {
   let opening: Promise<DailyTalk> | undefined;
   return () => {
-    opening ??= import("./daily-talk.ts").then(({ createDailyTalk }) => createDailyTalk(options));
+    opening ??= import("./daily-talk.ts").then(({ dailyTalkOfApp }) => dailyTalkOfApp(options));
     return opening;
   };
 }

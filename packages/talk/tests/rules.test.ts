@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest";
 import {
   startEvening,
   startOneMore,
+  startTalkAgain,
   talkToday,
   wholeTalk,
   type LineId,
@@ -892,6 +893,36 @@ describe("a Big Talk", () => {
     ]) {
       expect(beatsOf({ world })).not.toContain("big-talk");
     }
+  });
+
+  test("that was held before can be held again at any time, and changes neither the story nor what stays open", () => {
+    const held = new Set(["lunch-with-ploy"]);
+    const world = shortWorld({ evening: 12, memory: knows(1), held });
+    const options = { record: recordBefore(12), world, minutes: 3, random: chanceOf(0.5) } as const;
+    const again = startTalkAgain({ ...options, talk: "lunch-with-ploy" });
+    const played = play(again ?? options.record);
+    expect(new Set(played.moments.map(({ beat }) => beat))).toEqual(
+      new Set(["big-talk", "stays-open"]),
+    );
+    expect(heldIn(played)).toEqual(["lunch-with-ploy"]);
+    expect(of(played, "done")[0]).not.toHaveProperty("done");
+    expect(of(played, "done")[0]?.question).toBe(of(oneMore(world, 3), "done")[0]?.question);
+    expect(played.record.owed.map(({ kind }) => kind)).not.toContain("evening");
+  });
+
+  test("doesn't begin again without a line of it, and nobody knows another name of it", () => {
+    const again = (changes: Partial<TalkWorld>, talk = "lunch-with-ploy") =>
+      startTalkAgain({
+        record: recordBefore(12),
+        world: shortWorld({ evening: 12, memory: knows(1), ...changes }),
+        minutes: 3,
+        random: chanceOf(0.5),
+        talk,
+      });
+    expect(again({})).toBeDefined();
+    expect(again({ library: libraryOf((line) => line !== "delicious") })).toBeUndefined();
+    expect(again({ memory: memoryOf({ hello: 1 }) })).toBeUndefined();
+    expect(again({}, "lunch-with-nobody")).toBeUndefined();
   });
 
   test("that waits is a visit of its own in “One more talk now”, in every length", () => {
