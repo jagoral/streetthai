@@ -1,6 +1,7 @@
 """The pictures. Each takes lo=True for the simple drawing (44 and 56) and returns the inside of a 160 x 160 square."""
 import math
 from parts import *
+from one_hand import about_me,actions_set,dishes_set,foods_set,introducing,people_set,street_food
 RED,RED2,RED3='#e2583e','#b83f2c','#f58a70'
 YEL,YEL2,YEL3='#ffd83d','#e0c42c','#fff0a3'
 BLU,BLU2,BLU3='#6b8bb5','#506e98','#a9c0dd'
@@ -123,43 +124,6 @@ def first_days(lo=False):
     b+=T('translate(88 32) rotate(9)',hat)
     b=T('translate(25.500 13) rotate(2 80 111) scale(.9)',b)
     return floor(128)+(T('translate(-4 -5) scale(1.050)',o+b+cup(49,83,1.050)) if lo else o+b+cup(49,84.500,1.050)),'leaf'
-def introducing(lo=False):
-    "a name badge on a neck strap, and two speech bubbles: one speaks, one answers"
-    # neck strap, clip, badge
-    b=P('M22 -8H33L61 47H51Z',RED2)+P('M100 -8H89L61 47H71Z',RED)+R(54,42,14,13,V('k2'),3)
-    c=P('M-33 0H33C37 0 40 3 40 7V79C40 83 37 86 33 86H-33C-37 86 -40 83 -40 79V7C-40 3 -37 0 -33 0Z',V('w'))+P('M-33 0H33C37 0 40 3 40 7V19H-40V7C-40 3 -37 0 -33 0Z',BLU)+R(-9,5,18,5.500,V('g0'),2.700)
-    c+=P('M33 0C37 0 40 3 40 7V79C40 83 37 86 33 86H26C31 86 33 83 33 79V0Z',V('w2'))+P('M33 0C37 0 40 3 40 7V19H33Z',BLU2)
-    # portrait without a face, and lines where the name stands
-    c+=R(-31,27,30,36,YEL,4)+C(-16,40,7,BLU2)+P('M-28 63C-28 53 -23 49.500 -16 49.500S-4 53 -4 63Z',BLU2)
-    c+=R(6,31,21,6.500,BLU3,3.200)+R(6,43,15,5,V('w2'),2.500)+('' if lo else R(6,53,18,5,V('w2'),2.500)+R(-31,71,56,5,V('w2'),2.500))
-    b+=T('translate(61 52) rotate(-4)',c)
-    # the answer comes from the other side
-    q=P('M99 57H140C147 57 151 61 151 68V88C151 95 147 99 140 99H121C117 106 110 110 101 112C105 107 107 103 106.500 99H99C92 99 88 95 88 88V68C88 61 92 57 99 57Z',BLU2)
-    q+=''.join(C(x,78,4.600 if not lo else 5.600,'#ffffff') for x in(104.500,119.500,134.500))
-    p=P('M112 111H139C144 111 147 114 147 119V130C147 135 144 138 139 138H138C138.500 142 140.500 145 144 148C137 147 131 143.500 128.500 138H112C107 138 104 135 104 130V119C104 114 107 111 112 111Z','#e9836b')
-    p+=S('M116 122C120 129 131 129 135 122','#ffffff',4)
-    return b+q+p,'lilac'
-def street_food(lo=False):
-    "a food cart from the side: umbrella, glass case with skewers, steaming pot, two wheels"
-    o=E(80,146,60,4.500,V('sh'))
-    # umbrella pole and umbrella
-    o+=R(77,40,5,60,V('k2'))
-    o+=P('M14 46C18 20 46 10 80 10S142 20 146 46C140 41 131 41 124 46C117 41 105 41 97 46C91 41 69 41 63 46C55 41 43 41 36 46C29 41 20 41 14 46Z',GRN)
-    o+=P('M80 10C60 14 40 24 36 46C43 41 55 41 63 46C63 28 70 15 80 10Z','#f1f5d8')+P('M80 10C100 14 120 24 124 46C117 41 105 41 97 46C97 28 90 15 80 10Z','#f1f5d8')+P('M80 10C114 10 142 20 146 46C140 41 131 41 124 46C120 24 100 14 80 10Z',GRN2)+C(80,9.500,3,GRN2)
-    # glass case with grilled skewers
-    o+=R(18,62,56,36,V('b3'),3)+R(22,66,48,28,'#d3e8ef',2)
-    for x in(29,40.500,52,63.500) if not lo else (31,46,61):
-        w=1 if not lo else 1.35
-        o+=S(f'M{x} 66V93','#c98f4e',1.8*w)+''.join(R(x-3.800*w,y,7.600*w,6.400,c,2.600) for y,c in((70,'#b8623a'),(77.500,'#d08a4c'),(85,'#b8623a')))
-    # pot with steam
-    o+=P('M94 80H134V94C134 98 131 100 127 100H101C97 100 94 98 94 94Z',V('b'))+P('M121 80H134V94C134 98 131 100 127 100H116C120 97 121 92 121 88Z',V('b2'))+R(90,76,48,6.500,V('w2'),3)
-    if not lo:o+=''.join(P('M0 0C-6 -6 4 -9 1 -17C8 -10 -1 -6 0 0Z',V('w2'),f' transform="translate({x} 72) scale(1.150)"') for x in(105,113,121))
-    # counter, body, wheels
-    o+=R(12,98,136,8,YEL,3)+P('M18 106H142L139 132H21Z',RED)+P('M124 106H142L139 132H121Z',RED2)
-    o+=('' if lo else R(30,112,40,14,RED3,2.500)+R(82,112,32,14,RED3,2.500))
-    o+=S('M146 101H152',V('k2'),4.500)
-    for x in(44,116):o+=C(x,132,14,V('k'))+C(x,132,8.500,V('rim'))+C(x,132,3,V('k2'))
-    return floor(128)+o,'rose'
 def out_and_about(lo=False):
     "the front of a temple hall: a steep gable on white columns, orange roofs that step down on both sides; a camera waits at the side"
     TI,TI2='#d9643f','#b84c2e'
@@ -328,18 +292,6 @@ def cat_head(lo=False):
     for x in(-13,13):o+=(C(x,0,9.200,'#ffffff')+C(x,0,6.600,'#b9d36a') if not lo else C(x,0,8.500,'#d9ec9f'))+E(x+.5,0,3.500,5.200,'#1d2430')+(C(x-1.200,-2.300,1.500,'#ffffff') if not lo else '')
     glass=''.join(C(x,0,9.400,'none').replace('/>',' stroke="#35506f" stroke-width="2.800"/>') for x in(-13,13))
     return o+glass+S('M-4 -1.500C-2 -3.500 2 -3.500 4 -1.500','#35506f',2.800)+P('M-4 8.500H4C5 10.500 2 13 0 13S-5 10.500 -4 8.500Z','#d9705c')+S('M0 13V15M-5.500 15C-4.500 18 -1 18 0 15C1 18 4.500 18 5.500 15','#5d6b82',1.600)
-def about_me(lo=False):
-    "a cat with glasses thinks of the facts of its life: a home, a flight and a birthday"
-    o=P('M24 160C27 139 48 131 80 131S133 139 136 160Z',RED)+P('M104 133C124 137 134 145 136 160H116C118 150 114 140 104 133Z',RED2)+P('M64 133L80 150L96 133L90 128H70Z','#ffffff')+P('M80 150L96 133L90 128L80 135Z',V('w2'))
-    cloud=lambda f:P('M26 66C11 66 4 56 8 45C3 32 13 21 26 21C32 9 48 4 62 8C74 1 94 2 102 9C116 5 131 11 135 22C148 23 156 34 152 45C156 56 149 66 134 66Z',f)
-    o+=T('translate(0 3.500)',cloud(V('w2')))+cloud('#ffffff')+E(132,78,6.500,5.500,'#ffffff')+E(126,90,4,3.500,'#ffffff')
-    o+=T('translate(78 109) scale(1.200)',cat_head(lo))
-    house=P('M0 -20L23 1H17V18H-17V1H-23Z',GRN)+P('M0 -20L23 1H-23Z',RED)+R(-5.500,4,11,14,'#f6e3c4')
-    cake=P('M-20 4C-20 0 -18 -2 -14 -2H14C18 -2 20 0 20 4V18H-20Z','#f4ab95')+P('M-20 6C-15 12 -12 6 -7 10C-2 13 2 6 7 10C12 13 15 6 20 6V4C20 0 18 -2 14 -2H-14C-18 -2 -20 0 -20 4Z',RED)+''.join(R(x-1.700,-12,3.400,10,BLU2,1)+P(f'M{x} -21C{x+4} -17 {x+3.500} -12.500 {x} -12.500S{x-3.500} -17 {x} -21Z',YEL) for x in(-8,8))
-    plane=T('rotate(-35)',P('M-20 -3.500H8C15 -3.500 21 -1.500 21 0S15 3.500 8 3.500H-20C-22 3.500 -22 -3.500 -20 -3.500Z',BLU2)+P('M0 0L-9 -19H-3L10 0L-3 19H-9Z',BLU)+P('M-17 0L-22 -9H-17.500L-11.500 0L-17.500 9H-22Z',BLU))
-    at=lambda x,y,k,d:T(f'translate({x} {y}) scale({k})',d)
-    if lo:return o+at(44,42,1.180,house)+at(114,43,1.180,cake),'lilac'
-    return o+at(37,42,.900,house)+at(80,34,.920,plane)+at(123,43,.900,cake),'lilac'
 def special_days(lo=False):
     "two presents with bows, and three balloons tied to the large one"
     o=floor(124)+E(80,147,68,5,V('sh'))
@@ -555,18 +507,6 @@ def family_set(lo=False):
     if not lo:o+=E(118,150,17,2.500,'#4f98a8')+E(76,150,17,2.500,'#4f98a8')+E(34,150,17,2.500,'#4f98a8')+''.join(T(f'translate({x} 136) scale(.520)',duck(False)) for x in(118,76,34))
     else:o+=T('translate(36 126) scale(.780)',duck(False,True))+T('translate(100 134) scale(.780)',duck(False,True))
     return o,'blue'
-def foods_set(lo=False):
-    "a plate of rice with a fried egg on top, a shrimp and green vegetables"
-    o=floor(118)+E(80,142,58,6,V('sh'))
-    o+=E(80,112,70,29,BLU)+E(80,108,70,29,BLU3)+E(80,107,57,22,'#e3edf7')
-    slice_=lambda x,y,k:T(f'translate({x} {y}) scale({k})',E(0,0,14,11,GRN),E(0,-1,11.500,8.800,'#dcebb4'),'' if lo else E(-4,-2,1.600,1.100,'#a6bf5f')+E(3.500,-3,1.600,1.100,'#a6bf5f')+E(0,2.500,1.600,1.100,'#a6bf5f'))
-    o+=slice_(130,108,1)+slice_(116,116,1.050)+slice_(99,120,1.050) if not lo else slice_(126,111,1.250)+slice_(104,118,1.250)
-    o+=P('M26 110C24 84 38 62 62 62S100 84 98 110C92 122 32 122 26 110Z','#ffffff')+P('M78 66C92 74 99 92 98 110C95 116 80 119 62 119C82 108 88 86 78 66Z',V('w2'))
-    egg='M22 76C18 66 26 57 38 58C42 48 56 50 62 50C72 46 84 50 86 58C98 58 106 68 99 77C101 88 92 98 86 92C82 86 76 84 70 87C64 98 54 96 50 88C42 84 38 92 31 90C23 88 20 82 22 76Z'
-    o+=T('translate(0 2.200)',P(egg,'#d9a650'))+P(egg,'#ffffff')+E(61,69,16,12.500,YEL2)+E(60,67.500,15.500,12,YEL)+E(54,63,4.500,2.800,YEL3,-20)
-    sh=P('M97 70C91 48 98 30 115 28C130 26 140 37 138 50C131 45 123 43 119 49C115 56 118 64 121 71C124 81 101 84 97 70Z','#f58a70')+P('M138 50C131 45 123 43 119 49C115 56 118 64 121 71C122.500 77 116 80 110 79C114 72 108 62 109 53C110 40 126 36 138 50Z','#d9705c')+E(143,56,5,10,RED,-38)+E(133,61,5,10,RED,10)
-    sh+='' if lo else S('M97 60L106 57M98 46L108 48M106 34L113 41M119 29L121 38','#fbd0c2',2.600)
-    return o+T('translate(118 90) rotate(38) scale(.860) translate(-117 -54)',sh),'rose'
 def coffee_set(lo=False):
     "a cup of coffee with a leaf in the foam, and a glass of iced Thai tea"
     o=floor(126)+E(80,146,64,5,V('sh'))
@@ -669,21 +609,6 @@ def useful_set(lo=False):
     if not lo:o+=R(73,98,14,17,YEL,4)+R(73,109,14,6,YEL2,3)+C(56,115,5,'#33201c')+C(104,115,5,'#33201c')+C(57.600,113.200,1.700,'#ffffff')+C(105.600,113.200,1.700,'#ffffff')+P('M71 122H89C89 129 85.500 133 80 133S71 129 71 122Z','#ffffff')
     else:o+=R(73,100,14,15,YEL,4)+C(53,116,6.500,'#33201c')+C(107,116,6.500,'#33201c')+P('M68 122H92C92 131 87 136 80 136S68 131 68 122Z','#ffffff')
     return floor(126)+(o if lo else T('translate(4.800 7.500) scale(.940)',o)),'blue'
-def actions_set(lo=False):
-    "four fields, one for each thing done every day: a cat eats, a puppy drinks, a duckling walks and a cat sleeps"
-    ginger=lambda x:x.replace('#93a2b8','#f0b368').replace('#76869f','#d2914a').replace('#d3dbe6','#fdf0d8')
-    eat=P('M8 80C8 58 20 48 40 48S72 58 72 80Z',GRN3)+T('translate(43 31) scale(1.080)',ginger(face('cat',lo)))+E(43,43.500,4.200,3,'#7a2b2a')
-    eat+=P('M22 63C25 49 61 49 64 63Z','#ffffff')+P('M15 61H71C70 72 64 80 55 80H31C22 80 16 72 15 61Z',RED)
-    if not lo:eat+=P('M60 61H71C70 72 64 80 55 80H45C55 76 60 69 60 61Z',RED2)+P('M24 51C14 53 4 62 4 72C4 77 8 80 12 80H19C16 74 17 68 25 61Z','#7f9d42')
-    eat+=S('M12 64L30 48',V('b2'),4.400)+E(33,45,5,7,V('b2'),42)+E(34,43.500,4,4.800,'#ffffff',42)+E(13,63,6,5.500,'#f0b368')
-    drink=P('M2 80C2 60 12 48 30 48S58 60 58 80Z',BLU)+T('translate(30 30) scale(1.150)',face('puppy',lo))+('' if lo else E(32,43.500,3.600,2.600,'#7a2b2a'))
-    drink+=S('M60 50L55 37L35 43',RED,4.400)+P('M42 46H77L72 76C71.500 79 70 80 67 80H52C49 80 47.500 79 47 76Z','#a9d3e0')+P('M43.500 55H75.500L72 76C71.500 79 70 80 67 80H52C49 80 47.500 79 47 76Z','#c9814a')
-    if not lo:drink+=R(48,51,10,10,'#fbe3c6',2.500,' transform="rotate(-10 53 56)"')+R(61,52,10,10,'#fbe3c6',2.500,' transform="rotate(14 66 57)"')+P('M8 80C5 70 14 64 22 68L46 66V76L28 80Z',BLU2)+E(47,70.500,5.500,5.500,'#b9783c')
-    else:drink+=R(52,51,14,10,'#fbe3c6',2.500)
-    walk=P('M0 66H80V80H0Z',V('leaf2'))+('' if lo else E(42,71,24,3,V('sh')))+T('translate(41 40) scale(.800)',S('M-5 22L-19 33L-24 27M9 22L21 35H30','#e0944a',5.500),duck(False,lo))
-    sleep=R(4,24,72,36,'#ffffff',13)+T('translate(40 38) scale(1.180)',face('cat',lo,True))+P('M0 80V62C16 55 30 58 44 52C58 46 70 50 80 58V80Z',BLU)+('' if lo else P('M60 49C70 49.500 76 54 80 58V80H68C73 68 70 57 60 49Z',BLU2))
-    o=R(80,0,80,80,V('blue2'))+R(0,80,80,80,V('leaf'))+R(80,80,80,80,V('lilac2'))
-    return o+eat+T('translate(81 0)',drink)+T('translate(0 80)',walk)+T('translate(80 80)',sleep),'rose'
 def elephant(lo,shirt='#e9836b',shirt1='#cf6650'):
     g,g1,g2='#93a2b8','#76869f','#b3bfd0'
     ear=P('M-24 -30C-40 -48 -68 -40 -70 -12C-71 12 -54 30 -34 24C-28 22 -24 16 -24 8Z',g1)+P('M-30 -24C-42 -37 -60 -31 -61 -10C-62 7 -49 20 -36 16C-30 14 -28 8 -28 2Z','#e8aca0')
@@ -842,13 +767,6 @@ def pronouns_set(lo=False):
     say=lambda f:P('M34 9H126C134 9 139 14 139 22V49C139 57 134 62 126 62H70C66 70 58 76 46 78C50 73 51 68 50 62H34C26 62 21 57 21 49V22C21 14 26 9 34 9Z',f)
     o+=T('translate(0 3)',say(BLU))+say(BLU3)
     return o+T('translate(55 38) scale(.680)',frog_head(True))+T('translate(105 36.500) scale(.680)',panda_head(True)),'lilac'
-def people_set(lo=False):
-    "three friends dressed for the day: an elephant in a sun hat, a cat with glasses and a small rabbit with a school bag"
-    o=P('M34 160C34 118 52 100 80 100S126 118 126 160Z',GRN3)+T('translate(80 68) scale(.800)',elephant(lo,None))
-    o+=E(80,34,41,8,'#e0b66c')+P('M56 33C56 6 104 6 104 33C94 39 66 39 56 33Z','#efc985')+P('M55.500 26C68 32 92 32 104.500 26V34C94 40 66 40 55.500 34Z','#e9836b')
-    o+=P('M0 160C0 142 14 134 40 134S80 142 80 160Z',RED)+P('M86 160C86 146 98 140 118 140S150 146 150 160Z',BLU)+('' if lo else P('M66 138C76 142 80 149 80 160H68C70 151 70 144 66 138Z',RED2)+R(100,142,7,18,YEL,2)+R(129,142,7,18,YEL,2))
-    r=rabbit(lo,lo)
-    return o+T('translate(39 113) scale(1.060)',cat_head(lo).replace('#93a2b8','#f0b368').replace('#76869f','#d2914a').replace('#d3dbe6','#fdf0d8'))+T('translate(118 126) scale(.500)',r),'leaf'
 def animals_set(lo=False):
     "an elephant walks through grass, and a monkey hangs from a branch above it"
     e='#33201c';g,g1='#93a2b8','#76869f'
@@ -908,24 +826,6 @@ def tastes_set(lo=False):
     o+=T('translate(54 78) rotate(-4)',ch)
     lime=C(0,0,29,GRN)+C(0,0,25,'#eef5cd')+''.join(P('M0 -4C-9 -10 -10 -20 -5 -22.500C-2 -23.700 2 -23.700 5 -22.500C10 -20 9 -10 0 -4Z',GRN3,f' transform="rotate({a})"') for a in range(0,360,60 if not lo else 72))
     return o+T('translate(112 117)',lime),'blue'
-def dishes_set(lo=False):
-    "a plate of pad thai with prawns and lime, and two sticks of satay"
-    N,N1='#dd9a52','#c47e36'
-    o=E(80,68,70,52,V('w2'))+E(80,64,70,52,V('w'))+E(80,64,60,43,V('b3'))
-    d=''
-    d+=P('M32 80C30 58 50 42 78 42S126 56 128 78C128 98 108 110 80 110S34 100 32 80Z',N)
-    L='#f3cf98'
-    # flat rice noodles: bundles of strands that run side by side, over the edge of the heap
-    strand=lambda d,n,w,g:''.join(S(d,c,w,f' transform="translate({q*g} {q*g*.8:.1f})"') for q,c in zip(range(n),(L,N1,L,N1,L)))
-    if not lo:d+=strand('M31 78C38 50 66 40 92 47',4,4,5)+strand('M84 104C104 106 118 96 126 74',3,4,-5.500)+strand('M46 98C54 106 70 110 86 106',2,4,-6)+strand('M54 86C60 74 74 72 82 80',3,4,5)
-    else:d+=strand('M32 78C40 50 66 42 92 49',3,6,8)+strand('M88 106C106 106 120 94 126 76',2,6,-9)
-    prawn=P('M-20 6C-20 -14 -2 -22 12 -14C22 -8 24 6 16 14C12 18 6 16 8 11C11 4 8 -2 1 -3C-7 -4 -11 2 -10 9C-10 14 -20 14 -20 6Z','#f58a70')+('' if lo else S('M-3 -16L-1 -5M8 -15L5 -4M17 -7L9 1','#d9705c',2.400))+P('M12 10L24 18L14 24L6 16Z','#d9705c')
-    d+=T('translate(62 66) rotate(-14) scale(.880)',prawn)+T('translate(99 84) rotate(30) scale(.880)',prawn)
-    d+=''.join(S(a,c,3.400) for a,c in(('M66 100L78 96',GRN),('M50 92L56 102',GRN)))
-    d+=T('translate(116 48) rotate(20)',P('M-20 0C-20 26 20 26 20 0Z',GRN)+P('M-16 0C-16 20 16 20 16 0Z','#eef5cd')+P('M-13 2H-2V13C-8 12 -12 8 -13 2ZM2 2H13C12 8 8 12 2 13Z',GRN3))
-    o+=T('translate(-2 -13) scale(1.030)',d)
-    st=R(-24,-1.800,78,3.600,'#e3c08a',1.800)+P('M-64 -4C-56 -12 -46 -7 -36 -9S-14 -12 -4 -8S16 -10 24 -3C27 1 24 6 18 7C6 10 -4 6 -14 8S-36 10 -46 8S-68 6 -64 -4Z','#c4883a')+S('M-48 -7L-52 6M-30 -8L-34 7M-12 -8L-16 7M6 -8L2 6','#6d5139',3)
-    return o+T('translate(55 139) rotate(-7) scale(-.860 .860)',st)+E(137,137,18,11,V('b2'))+E(137,133,18,10,BLU3)+E(137,133,13.500,7,'#b9783c'),'rose'
 def table_set(lo=False):
     "a laid table from above: a fork on the left, a spoon on the right, a glass with ice and a small bowl of fish sauce"
     o=R(0,0,160,160,'#cf9f6b')+R(0,51,160,3,'#b98853')+R(0,106,160,3,'#b98853')
