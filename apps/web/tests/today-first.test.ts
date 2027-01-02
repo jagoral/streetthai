@@ -109,6 +109,14 @@ describe("rule 14: in the middle of it", () => {
     expect(left({ step: "his-order" }).note).toBeUndefined();
     expect(left({ step: "her-word" })).toMatchObject({ onWall: true });
   });
+
+  test("a visit that is over while its evening is still open goes on, and never starts anew", () => {
+    const now = left({ step: "done", linesReady: ["hello", "there-yet#1", "and-you"] });
+    expect(now).toMatchObject({
+      is: "first-visit-left",
+      large: { words: "Go on", goesTo: "first visit" },
+    });
+  });
 });
 
 describe("after it, until the day changes", () => {

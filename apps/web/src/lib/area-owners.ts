@@ -211,14 +211,16 @@ function areasOf(all: AreaStorage, learnerId: string): readonly string[] {
 }
 
 /**
- * What somebody has before they learn anything. It may go to whoever signs in. A soup of the first visit is one of them:
- * what its lines leave behind is kept elsewhere.
+ * What goes along into the new area of somebody who says that the progress here is not theirs: that Start was pressed,
+ * and the polite word, which they can change. Nothing else is copied there, or they would stand in what somebody else did.
  */
-export const beforeLearning: ReadonlySet<string> = new Set([
-  startedKey,
-  politeWordKey,
-  firstVisitKey,
-]);
+export const goesAlong: ReadonlySet<string> = new Set([startedKey, politeWordKey]);
+
+/**
+ * What somebody has before they learn anything. Nobody is asked about it, and it stays in the area that it is in. A soup
+ * of the first visit is part of it, because what its lines leave behind is kept elsewhere.
+ */
+export const beforeLearning: ReadonlySet<string> = new Set([...goesAlong, firstVisitKey]);
 
 /**
  * Whether an area holds more than that. Then the app looks into it for something to ask about. What Food keeps is never

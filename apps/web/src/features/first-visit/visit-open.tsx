@@ -7,16 +7,15 @@ import { loadTalkTexts, type LearnerNow } from "../talk-page/talk-world.ts";
 import { where } from "../three-places/where.ts";
 import { talkChange } from "../today/talk-change.ts";
 import { idsOfVisit, visitLines } from "./visit-lines.ts";
-import { VisitPage, type VisitStart } from "./visit-page.tsx";
+import { VisitPage, type VisitPageProps, type VisitStart } from "./visit-page.tsx";
 import { knownBefore } from "./known-before.ts";
 
-export interface VisitOpenProps {
-  onOpenChange: (isOpen: boolean) => void;
+export interface VisitOpenProps extends Pick<VisitPageProps, "onOpenChange" | "onSoundOffChange"> {
   start: Ref<VisitStart>;
 }
 
 /** The first visit of the person who uses this browser. It suspends until the lines are there. */
-export function VisitOpen({ onOpenChange, start }: VisitOpenProps) {
+export function VisitOpen({ onOpenChange, onSoundOffChange, start }: VisitOpenProps) {
   const context = useRouteContext({ from: "__root__" });
   const { dailyTalk: open, content, audio, db, metDays, openStorage, places } = context;
   const dailyTalk = use(open());
@@ -25,7 +24,10 @@ export function VisitOpen({ onOpenChange, start }: VisitOpenProps) {
   const [known] = useState(
     () => createLearnerLines({ openStorage, metDays, places, content }).read().taught,
   );
-  const [wasThere] = useState(() => dailyTalk.firstVisit.read() === undefined && known.size > 0);
+  const [before] = useState(() => ({
+    hasLearned: known.size > 0,
+    knows: knownBefore(known, dailyTalk.lineMemory.read()),
+  }));
   const learner = useMemo<LearnerNow>(
     () => ({
       ...dailyTalk,
@@ -58,10 +60,10 @@ export function VisitOpen({ onOpenChange, start }: VisitOpenProps) {
       polite={polite}
       choosePolite={db.learner.choose}
       hasSignal={useSignal(dailyTalk)}
-      isOfOldApp={wasThere}
-      knows={knownBefore(known, dailyTalk.lineMemory.read())}
+      before={before}
       onStart={db.learner.start}
       onOpenChange={onOpenChange}
+      onSoundOffChange={onSoundOffChange}
       onLeave={leave}
       start={start}
     />

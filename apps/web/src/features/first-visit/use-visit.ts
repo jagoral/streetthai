@@ -68,6 +68,7 @@ export function useVisit({ dailyTalk, texts, learner, polite, choosePolite }: Vi
             met: [...taughtLines, ...heardThere],
           }),
         );
+        dailyTalk.talksDone.finishEvening(1);
     }
   }
 }

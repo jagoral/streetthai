@@ -62,6 +62,25 @@ test("rule 15: a soup is not learning, so nobody is asked about it after a sign-
   expect(isLearnedIn(mapStorage(phone.local), "")).toBe(false);
 });
 
+test("the two soups say that the sound is off", async () => {
+  const phone = new TalkPhone();
+  phone.open().switches.soundOff.set(true);
+  await openStart(phone);
+  await expect.element(button("Sound off")).toBeVisible();
+  expect(soups()).not.toBeNull();
+});
+
+test("who tapped a soup on a new phone and then signs in finds what they know", async () => {
+  const phone = fromOldApp(["hello", "and-you"]);
+  phone.open().firstVisit.save({ ...startVisit("spicy", phone.day), step: "her-order" });
+  await openToday(phone);
+  await expect.element(page.getByText(/Your 2 phrases came along/)).toBeVisible();
+  await button("Talk to Ploy").click();
+  await expect.element(title("Your first day at work. Ploy sits beside you.")).toBeVisible();
+  await expect.element(page.getByText("You know it").first()).toBeVisible();
+  expect(phone.open().firstVisit.read()).toMatchObject({ from: "old-app" });
+});
+
 test("after a reload the same screen stands there, and not the soups", async () => {
   const phone = new TalkPhone();
   phone.open().firstVisit.save({ ...startVisit("spicy", phone.day), step: "her-order" });

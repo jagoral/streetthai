@@ -3,7 +3,7 @@ import { useEffect, useMemo, useSyncExternalStore } from "react";
 import { useLearnerSession } from "../../billing/use-entitlement.ts";
 import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
 import { knownBefore } from "../first-visit/known-before.ts";
-import { linesOfPloysTalk } from "../first-visit/visit-run.ts";
+import { linesOfPloysTalk, withWhatCameAlong } from "../first-visit/visit-run.ts";
 import { useLearnerLinesStore } from "../lines/use-learner-lines.tsx";
 import type { DailyTalk } from "../talk-page/daily-talk.ts";
 import type { FirstNow } from "./first-today.ts";
@@ -14,11 +14,19 @@ export function useFirstNow(
   saved: number,
 ): FirstNow {
   const { billingApi } = useRouteContext({ from: "__root__" });
-  const visit = useSyncExternalStore(firstVisit.subscribe, firstVisit.read, firstVisit.read);
+  const stored = useSyncExternalStore(firstVisit.subscribe, firstVisit.read, firstVisit.read);
   const { subscribe, read } = useLearnerLinesStore();
   const lines = useSyncExternalStore(subscribe, read, read);
   const neverSpeaks = useDeviceSwitch(switches.neverSpeak);
   const isSignedIn = useLearnerSession(billingApi.session) !== null;
+  const before = useMemo(
+    () => ({
+      hasLearned: lines.taught.size > 0,
+      knows: knownBefore(lines.taught, lineMemory.read()),
+    }),
+    [lineMemory, lines],
+  );
+  const visit = useMemo(() => stored && withWhatCameAlong(stored, before), [before, stored]);
 
   useEffect(() => {
     const isOver = visit?.step === "done" && visit.day !== diary.today();
@@ -26,14 +34,13 @@ export function useFirstNow(
   }, [diary, firstVisit, talksDone, visit]);
 
   const brought = useMemo(() => {
-    const knows = knownBefore(lines.taught, lineMemory.read());
     return {
-      hasLearned: visit === undefined ? lines.taught.size > 0 : visit.from === "old-app",
+      hasLearned: visit === undefined ? before.hasLearned : visit.from === "old-app",
       learned: lines.learned.length,
       saved,
-      newForPloy: linesOfPloysTalk.filter((line) => !knows(line)).length,
+      newForPloy: linesOfPloysTalk.filter((line) => !before.knows(line)).length,
     };
-  }, [lineMemory, lines, saved, visit]);
+  }, [before, lines, saved, visit]);
   return useMemo(
     () => ({ visit, brought, neverSpeaks, isSignedIn }),
     [brought, isSignedIn, neverSpeaks, visit],

@@ -50,7 +50,7 @@ export function firstShown({
   const { visit, brought } = first;
   const pill = signal !== "there" && { pill: "No signal" };
   if (nextEvening === 1) {
-    if (visit === undefined || visit.step === "done") return { ...notBegun(brought), ...pill };
+    if (visit === undefined) return { ...notBegun(brought), ...pill };
     return { ...inTheMiddle(visit, day), ...pill };
   }
   if (nextEvening !== 2 || visit?.step !== "done" || visit.day !== day) return undefined;
@@ -180,4 +180,5 @@ const onStairs: ReadonlySet<FirstVisit["step"]> = new Set([
   "her-word",
   "was-it-good",
   "go-inside",
+  "done",
 ]);

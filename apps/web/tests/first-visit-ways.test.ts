@@ -7,6 +7,7 @@ import {
   startVisit,
   taughtLines,
   visitSteps,
+  withWhatCameAlong,
   type FirstVisit,
   type TaughtLine,
   type VisitEvent,
@@ -247,6 +248,11 @@ describe("rules of the first visit", () => {
     }
   });
 
+  test("rule 5: who signed in at that question has a word, and goes on", () => {
+    expect(comeBack(at("polite-word"), { ...firstDay, voice: "male" }).step).toBe("say-hello");
+    expect(comeBack(at("polite-word"), firstDay).step).toBe("polite-word");
+  });
+
   test("rule 6: after Change it, the question about ká is there again", () => {
     const hello = afterEvent(at("polite-word"), krap, firstDay).visit;
     const change = afterEvent(hello, ka, { ...firstDay, voice: "male" });
@@ -318,6 +324,29 @@ describe("rules of the first visit", () => {
       step: "her-word",
     } as const;
     expect(comeBack(asOld, now).step).toBe("stairs-by-ear");
+  });
+
+  test("who stored the end of a visit but not its evening gets its last button again", () => {
+    const now = { ...firstDay, voice: "female" } as const;
+    const back = comeBack(at("done"), now);
+    expect(back.step).toBe("go-inside");
+    expect(afterEvent(back, go, now)).toMatchObject({
+      visit: { step: "done" },
+      facts: [{ is: "evening-done" }],
+    });
+  });
+
+  test("what came along with a sign-in is no longer new, and a line of this visit stays new", () => {
+    const before = { hasLearned: true, knows: knowing("hello", "and-you") };
+    const ready = { ...at("find-not-yet"), linesReady: ["hello"] } as const;
+    const now = withWhatCameAlong(ready, before);
+    expect(now?.fresh).toEqual(taughtLines.filter((line) => line !== "and-you"));
+    const soups = stepsFrom("your-word", "before-talk");
+    expect(soups.map((step) => withWhatCameAlong(at(step), before))).toEqual(
+      soups.map(() => undefined),
+    );
+    const nobody = { hasLearned: false, knows: () => false };
+    for (const step of visitSteps) expect(withWhatCameAlong(at(step), nobody)).toEqual(at(step));
   });
 
   test("rule 17: only who never met her question answers it by ear", () => {

@@ -1,4 +1,7 @@
 import { describe, expect, test } from "vitest";
+import { talksDoneKey } from "../src/features/daily-talk/talks-done.ts";
+import { talkRecordKey } from "../src/features/talk-page/talk-record-key.ts";
+import type { AreaStorage } from "../src/lib/area.ts";
 import { useAppPage } from "./app-harness.tsx";
 import { OpenVisit, type FirstVisitSetup } from "./first-visit-harness.tsx";
 import {
@@ -8,8 +11,23 @@ import {
   walkUntil,
   type Walker,
 } from "./first-visit-walk.ts";
+import { mapStorage } from "./map-storage.ts";
 import { nameOf } from "./talk-in-hand.ts";
 import { TalkPhone } from "./talk-phone.ts";
+
+/** A phone that refuses to write these keys. */
+class FullPhone extends TalkPhone {
+  refused: readonly string[] = [];
+  override readonly openStorage = (): AreaStorage => {
+    const storage = mapStorage(this.local);
+    return Object.assign(storage, {
+      setItem: (key: string, value: string) => {
+        if (this.refused.includes(key)) throw new DOMException("full", "QuotaExceededError");
+        this.local.set(key, value);
+      },
+    });
+  };
+}
 
 useAppPage("first-visit-test", [390, 844]);
 
@@ -118,6 +136,28 @@ describe("the whole visit", () => {
     expect(steps).toContain("thanks-from-memory");
     expect(visit.chosen).toEqual([]);
     expect(visit.results).toContain("thank-you passed");
+  });
+});
+
+describe("a phone whose storage is full at the last tap", () => {
+  test.each([
+    ["nothing but the visit", [talkRecordKey, talksDoneKey]],
+    ["everything but the mark of the evening", [talksDoneKey]],
+  ] as const)("when it still writes %s, the visit goes on and ends", async (_, refused) => {
+    const phone = new FullPhone();
+    const visit = await begun(red, { phone });
+    await walkUntil(visit, red, "go-inside");
+    phone.refused = refused;
+    await visit.press("Go inside");
+    visit.close();
+    expect(phone.open().firstVisit.read()?.step).toBe("done");
+    expect(phone.open().talksDone.nextEvening()).toBe(1);
+
+    phone.refused = [];
+    const again = new OpenVisit({ phone, polite: "female", learned: ["hello"] });
+    await again.press("Go inside");
+    await again.until(() => again.hasLeft);
+    expect(phone.open().talksDone.nextEvening()).toBe(2);
   });
 });
 

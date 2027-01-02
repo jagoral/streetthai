@@ -59,9 +59,10 @@ import {
   startAfterOldApp,
   startVisit,
   visitSteps,
+  withWhatCameAlong,
   type FirstVisit,
+  type KnownBefore,
   type Soup,
-  type TaughtLine,
   type VisitEvent,
   type VisitStep,
 } from "./visit-run.ts";
@@ -78,13 +79,13 @@ export interface VisitPageProps extends VisitSource {
   readonly audio: AudioPlayer;
   readonly clock?: TalkClock;
   readonly hasSignal: boolean;
-  /** They learned here before, so they never see the two bowls at the start. */
-  readonly isOfOldApp: boolean;
-  readonly knows: (line: TaughtLine) => boolean;
+  readonly before: KnownBefore;
   /** Marks that somebody has gone past the landing page. */
   readonly onStart: () => void;
   /** Whether a screen of the visit stands over the two bowls now. */
   readonly onOpenChange: (isOpen: boolean) => void;
+  /** Whether the two bowls say that the sound is off. */
+  readonly onSoundOffChange: (isSoundOff: boolean) => void;
   /** To *Today*, by the cross and at the end. */
   readonly onLeave: () => void;
   readonly start: Ref<VisitStart>;
@@ -92,8 +93,8 @@ export interface VisitPageProps extends VisitSource {
 
 /** The first visit from the tap on a soup until "Go inside". */
 export function VisitPage(props: VisitPageProps) {
-  const { dailyTalk, lines, audio, clock, polite, hasSignal, isOfOldApp, knows } = props;
-  const { onStart, onOpenChange, onLeave, start } = props;
+  const { dailyTalk, lines, audio, clock, polite, hasSignal, before } = props;
+  const { onStart, onOpenChange, onSoundOffChange, onLeave, start } = props;
   const { firstVisit, switches, lettersTold, clips } = dailyTalk;
   const { visit, now, send: change } = useVisit(props);
   const voice = useTalkVoice(audio, switches, clock);
@@ -102,7 +103,7 @@ export function VisitPage(props: VisitPageProps) {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const [findsSound, setFindsSound] = useState(false);
   const [isReady, setIsReady] = useState(false);
-  const [isAtSoups, setIsAtSoups] = useState(!isOfOldApp && visit === undefined);
+  const [isAtSoups, setIsAtSoups] = useState(!before.hasLearned && visit === undefined);
   const middle = useRef<HTMLDivElement>(null);
   const { onPointerDownCapture, isStray } = useOwnPress();
 
@@ -128,14 +129,16 @@ export function VisitPage(props: VisitPageProps) {
       back.leave();
       return;
     }
-    const kept = firstVisit.read();
+    const stored = firstVisit.read();
+    const kept = stored && withWhatCameAlong(stored, before);
     if (kept !== undefined) firstVisit.save(comeBack(kept, now()));
-    else if (isOfOldApp) firstVisit.save(startAfterOldApp(knows, now().day));
+    else if (before.hasLearned) firstVisit.save(startAfterOldApp(before.knows, now().day));
     setIsReady(true);
   }, []);
 
   const isOpen = !isAtSoups;
   useLayoutEffect(() => onOpenChange(isOpen), [isOpen, onOpenChange]);
+  useLayoutEffect(() => onSoundOffChange(voice.isOff), [onSoundOffChange, voice.isOff]);
 
   const soup = visit?.soup ?? null;
   useEffect(() => {
@@ -172,11 +175,11 @@ export function VisitPage(props: VisitPageProps) {
   const { focus } = useScreenFocus(middle, screen, isOpen && (voice.isOff || !speaksFirst(visit)));
 
   function send(event: VisitEvent): void {
-    const before = firstVisit.read();
+    const left = firstVisit.read();
     const next = change(event);
-    if (before === undefined || next === undefined || next.step === before.step) return;
+    if (left === undefined || next === undefined || next.step === left.step) return;
     if (next.step === "done") back.leave();
-    else if (isBeforeTalk(next.step)) back.goDeeper(before);
+    else if (isBeforeTalk(next.step)) back.goDeeper(left);
   }
 
   const sheet = (

@@ -24,7 +24,7 @@ import {
   AnsweredElsewhereError,
   MoreLearnedError,
 } from "../features/account/answered-elsewhere.ts";
-import { beforeLearning, type SharedBrowser } from "../lib/area-owners.ts";
+import { goesAlong, type SharedBrowser } from "../lib/area-owners.ts";
 import type { InTurn } from "../lib/in-turn.ts";
 import { PaymentOpenError } from "../lib/payment-hold.ts";
 import {
@@ -154,7 +154,7 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
     const { kept, now } = await record.look();
     const to = beginArea(options, signedIn.learnerId);
     let theirs: string | undefined;
-    for (const name of beforeLearning) {
+    for (const name of goesAlong) {
       const value = all.getItem(from + name);
       if (value !== null) all.setItem(to + name, value);
     }

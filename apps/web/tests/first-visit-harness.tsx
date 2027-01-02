@@ -41,15 +41,21 @@ function Start({ visit, learned, first }: StartProps) {
   const { talk, audio, clock, phone } = visit;
   const [isOpen, setIsOpen] = useState(false);
   const [polite, setPolite] = useState(first);
+  const [isSoundOff, setIsSoundOff] = useState(false);
   const start = useRef<VisitStart>(null);
   const learner = useMemo(
     () => ({ ...phone.learner(talk), voice: polite ?? "female" }),
     [phone, polite, talk],
   );
+  const [before] = useState(() => ({
+    hasLearned: learned !== undefined,
+    knows: knownBefore(learned ?? new Set(), talk.lineMemory.read()),
+  }));
   return (
     <>
       {!isOpen && (
         <SoupsPage
+          isSoundOff={isSoundOff}
           onChoose={(soup) => start.current?.choose(soup)}
           onSound={() => start.current?.openSound()}
         />
@@ -67,10 +73,10 @@ function Start({ visit, learned, first }: StartProps) {
           setPolite(voice);
         }}
         hasSignal={phone.hasSignal}
-        isOfOldApp={learned !== undefined && talk.firstVisit.read() === undefined}
-        knows={knownBefore(learned ?? new Set(), talk.lineMemory.read())}
+        before={before}
         onStart={() => (visit.hasStarted = true)}
         onOpenChange={setIsOpen}
+        onSoundOffChange={setIsSoundOff}
         onLeave={() => (visit.hasLeft = true)}
         start={start}
       />

@@ -132,6 +132,13 @@ export function startAfterOldApp(knows: (line: TaughtLine) => boolean, day: stri
   return { ...begun(day), from: "old-app", soup: null, step: "before-talk", fresh };
 }
 
+/** What somebody had met before this visit, as far as the phone knows now. */
+export interface KnownBefore {
+  /** They met a line here in any way, so they see no soups at the start. */
+  readonly hasLearned: boolean;
+  readonly knows: (line: TaughtLine) => boolean;
+}
+
 export function afterEvent(visit: FirstVisit, event: VisitEvent, now: VisitNow): VisitChange {
   const today = { ...visit, day: now.day };
   const goOn = (facts: readonly VisitFact[] = [], changed: Partial<FirstVisit> = {}) =>
@@ -162,7 +169,25 @@ export function afterEvent(visit: FirstVisit, event: VisitEvent, now: VisitNow):
   }
 }
 
-/** Where "Go on" on *Today* opens the visit: after the last line that is ready, and a talk from its start. */
+/**
+ * The visit with what came along since it began, as by a sign-in on a new phone: a line that somebody knew before is no
+ * longer new. `undefined` for somebody who has learned here before and only saw the soups: they begin as they do.
+ */
+export function withWhatCameAlong(
+  visit: FirstVisit,
+  { hasLearned, knows }: KnownBefore,
+): FirstVisit | undefined {
+  const { from, step, fresh, linesReady } = visit;
+  const isAtSoups = visitSteps.indexOf(step) <= visitSteps.indexOf("before-talk");
+  if (hasLearned && from === "start" && isAtSoups && linesReady.length === 0) return undefined;
+  const stillFresh = fresh.filter((line) => linesReady.includes(line) || !knows(line));
+  return stillFresh.length === fresh.length ? visit : { ...visit, fresh: stillFresh };
+}
+
+/**
+ * Where "Go on" on *Today* opens the visit: after the last line that is ready, and a talk from its start. A visit that is
+ * over opens only while its evening could not be written, and then its last button writes it.
+ */
 export function comeBack(visit: FirstVisit, now: VisitNow): FirstVisit {
   const { step, linesReady } = visit;
   const isAnotherDay = visit.day !== now.day;
@@ -178,6 +203,8 @@ export function comeBack(visit: FirstVisit, now: VisitNow): FirstVisit {
     const next = stepAfter({ ...back, step: from }, [], now).visit;
     return { ...next, hearsAgain: isAnotherDay && linesReady.length > 0 };
   }
+  if (step === "polite-word" && now.voice !== undefined) return stepAfter(back, [], now).visit;
+  if (step === "done") return { ...back, step: "go-inside" };
   if (isIn("stairs", "go-inside")) return stepAfter({ ...back, step: "buy-soup" }, [], now).visit;
   return back;
 }
