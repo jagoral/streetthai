@@ -26,6 +26,8 @@ Before building `packages/api`, read the [TOM-32](https://linear.app/tomasz-gora
 
 `apps/web/src/routes/api/$.ts` declares `server.handlers.ANY`, which passes the request to `api.fetch(request)`. The Elysia app owns the `/api/v1` prefix, so routing, validation, auth and errors all live in `packages/api`, and TanStack Start only forwards. Elysia lands only in the server bundle (0 client files), and the service worker precaches no `/api` URL.
 
+The app has no server functions of TanStack Start. Their client would still go to every page, 11 kB compressed with the code that packs the answers, because an adapter inside TanStack Start can ask for it. So [`no-server-functions.ts`](../../apps/web/src/no-server-functions.ts) leaves it out of the build. The build stops when somebody writes a server function, and when a new version of TanStack Start keeps that client in another place.
+
 ```mermaid
 flowchart LR
   PWA["apps/web PWA"] -->|"same-origin /api/v1"| R["apps/web src/routes/api/$.ts (ANY)"]
