@@ -11,6 +11,7 @@ bun tools/street-art/sheet.ts stall ride   # writes sheet.html: these drawings, 
 |---|---|
 | `drawings/<group>.js` | The drawings of one group, such as `stall` or `days`. Each gives `names` and `draw({ name, format, theme, width })`, which returns one whole `<svg>`. |
 | `drawings/gecko.js` | The gecko: `draw({ place, size, mood, theme })`. |
+| `drawings/wall.js` | What the story puts on his small wall: the envelope, the suitcase, the oranges, and one to three bags. |
 | `drawings.ts` | The formats with their sizes and largest files, and which group has which format. |
 | `check.ts` | The rules that a machine can check. |
 | `both-themes.ts` | Makes one file of the light and the dark drawing. |
@@ -42,6 +43,8 @@ The app shows them with [`StreetPicture`](../../apps/web/src/features/street-pic
 
 `tile` and `wide` are one scene in two cuts: compose each, and never squeeze one into the other. A small size gets a simpler drawing with larger things where the large one is not clear enough. The gecko is `wall`, `wall-small`, `picture` (a circle of 56) or `alone`, in five moods.
 
+**The small wall is bare until the story puts something on it:** `<Gecko place="wall-small" mood="asks" things={["envelope", "oranges"]} />`, and the same `things` in the picture of a `Place`. Each thing is one file in the coordinates of that wall and lies over it, so the five moods don't store it five times. That is why a thing never touches the gecko, and why it brings the knob with it when it hangs there.
+
 ## The style
 
 The gecko sets it.
@@ -68,7 +71,7 @@ The gecko sets it.
 | A guest at the stall | a plastic stool, and a pink bowl with the chopsticks across its rim | rose |
 | The Learner | purple slippers | turquoise |
 
-The colour is the mood of their place, not one flat pastel. Golf's gloves never hang: in Thai, too, hanging up the gloves means that somebody stops boxing. Chopsticks never stand in a bowl, because incense for the dead stands like that.
+The colour is the mood of their place, not one flat pastel. Golf's gloves never hang: in Thai, too, hanging up the gloves means that somebody stops boxing. Chopsticks never stand in a bowl, because incense for the dead stands like that. Golf has a second portrait, `profiles/golf-door`, for as long as nobody knows about the gloves.
 
 ## Every picture keeps these rules
 

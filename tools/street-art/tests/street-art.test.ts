@@ -3,25 +3,26 @@ import { join } from "node:path";
 import { expect, test } from "vitest";
 import { mergeThemes, parseDrawing, type Shape } from "../both-themes.ts";
 import { faultsOf } from "../check.ts";
-import { geckoDrawings, streetDrawings, type Drawing } from "../drawings.ts";
+import { allDrawings, type Drawing } from "../drawings.ts";
 import { appDirectory, appFiles } from "../export.ts";
 
 const themes = ["light", "dark"] as const;
-const drawings = [...(await streetDrawings()), ...geckoDrawings()];
+const drawings = await allDrawings();
 
 test("there is a drawing of every picture in each of its formats", () => {
   const groups = Map.groupBy(drawings, ({ file }) => file.split("-")[0]);
   expect(Object.fromEntries([...groups].map(([group, { length }]) => [group, length]))).toEqual({
-    ploy: 3 * 2,
+    ploy: 3 * 2 + 1,
     stall: 4 * 2,
     ride: 4 * 2,
     home: 4 * 2,
     visits: 3 * 2,
     trips: 3 * 2,
-    profiles: 9 * 2,
+    profiles: 10 * 2,
     food: 9 * 3,
     days: 50 * 2,
     gecko: 4 * 5,
+    wall: 6,
   });
 });
 

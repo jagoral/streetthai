@@ -107,6 +107,23 @@ test("the gecko on the wall keeps its place when its mood changes", async () => 
   expect(shots()).toHaveLength(1);
 });
 
+test("what the story puts on the wall is there without a walk, and stays on the wall that leaves", async () => {
+  await allowMotion();
+  const bare = { picture: { gecko: "asks" }, view: views.wall } as const;
+  const show = await openPlace(bare);
+  const wall = part("place-shot");
+  expect(wall.querySelectorAll("use")).toHaveLength(1);
+  await holdAnimations();
+  show({ ...bare, picture: { gecko: "asks", things: ["suitcase"] } });
+  expect(shots()).toEqual([wall]);
+  expect(wall.querySelectorAll("use")).toHaveLength(2);
+
+  show({ picture: stall, view: views.stall });
+  const [before] = shots();
+  expect(shots()).toHaveLength(2);
+  expect(before?.querySelectorAll("use")).toHaveLength(2);
+});
+
 test("a picture tells a screen reader something only where the story needs it", async () => {
   const show = await openPlace({ picture: stall, view: views.stall });
   await expect.element(page.getByRole("img")).not.toBeInTheDocument();

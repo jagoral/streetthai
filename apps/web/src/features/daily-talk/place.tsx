@@ -1,7 +1,7 @@
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
 import { cn } from "../../lib/utils.ts";
-import { Gecko, type GeckoMood } from "../street-pictures/gecko.tsx";
+import { Gecko, type GeckoMood, type WallThing } from "../street-pictures/gecko.tsx";
 import {
   StreetPicture,
   type StreetPictureFormat,
@@ -10,8 +10,13 @@ import {
 import { cameraTime } from "./talk-classes.ts";
 
 export type PlacePicture =
-  | { readonly street: StreetSceneName; readonly gecko?: never }
-  | { readonly gecko: GeckoMood; readonly street?: never };
+  | { readonly street: StreetSceneName; readonly gecko?: never; readonly things?: never }
+  | {
+      readonly gecko: GeckoMood;
+      /** What the story puts on the wall behind him. Without it the wall is bare. */
+      readonly things?: readonly WallThing[];
+      readonly street?: never;
+    };
 
 export type StreetSceneName = {
   [Name in StreetPictureName]: "tile" extends StreetPictureFormat<Name> ? Name : never;
@@ -52,7 +57,7 @@ export function Place({ picture, view, tells, isMovable = false, children }: Pla
   if (isAnother) {
     setHere({ id: here.id + 1, picture, view });
     setLeft(prefersReducedMotion() ? undefined : here);
-  } else if (here.view !== view) {
+  } else if (here.view !== view || here.picture !== picture) {
     setHere({ ...here, picture, view });
   }
 
@@ -73,7 +78,7 @@ export function Place({ picture, view, tells, isMovable = false, children }: Pla
       )}
       <ShotView
         key={here.id}
-        shot={{ ...here, picture }}
+        shot={here}
         walks={here.id === 0 ? undefined : "in"}
         isMovable={isMovable}
         tells={tells}
@@ -129,6 +134,7 @@ function ShotView({ shot: { picture, view }, walks, isMovable, tells, onGone }: 
           <Gecko
             place="wall-small"
             mood={picture.gecko}
+            things={picture.things}
             isMovable={isMovable}
             className="size-full rounded-none"
           />
