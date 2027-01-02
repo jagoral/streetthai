@@ -28,7 +28,8 @@ The app shows them with [`StreetPicture`](../../apps/web/src/features/street-pic
 2. **Draw it in `drawings/<group>.js`,** in each format of its group, and add its name to `names`. The first test in `tests/` counts the drawings of each group.
 3. **Run `export.ts`.** It writes nothing while a rule is broken, and says which one.
 4. **Look at it on the sheet,** at its real size, in both themes, beside the others of its group. When it is new, look at it beside the gecko too.
-5. **Score it with the `expert-loop` skill:** average 9.0, no score under 8.5.
+5. **Ask somebody who doesn't know it "What is this?",** with the thing alone in the picture and a file name that says nothing. Repair what they can't name.
+6. **Score it with the `expert-loop` skill:** average 9.0, no score under 8.5.
 
 ## One file for both themes
 
@@ -56,7 +57,7 @@ A scene is one drawing. The page of a talk moves a camera over it ([`stage-direc
 
 The picture of a `Place` takes the same `things`. Each thing is one small file in the coordinates of its wall or its tile, and lies over it. So a thing that should stand behind something draws that once more, as the pies do with the helmet. In a street scene the order of `street-things.js` counts, from the back to the front.
 
-On the wall a thing never touches the gecko or the slippers, and brings the knob with it when it hangs there.
+On the wall a thing never touches the gecko or the slippers, and brings the knob with it when it hangs there. What the street brings stands on the floor under the lamp, beside the door, and four of them stand in a row, so that somebody can count them.
 
 ## Evening
 
@@ -66,7 +67,7 @@ On the wall a thing never touches the gecko or the slippers, and brings the knob
 
 ## The style
 
-**One hand for every picture, and the moving pictures of words lead.** The gecko and what hangs on his wall have a style of their own, which stands below.
+**One hand for every picture, and the moving pictures of words lead.** The gecko alone keeps his own look, which stands below. His wall and everything that the story puts there follow this hand.
 
 - **One sentence, one picture.** An animal does one thing. It is slightly impossible, and the animal looks friendly and does not find it funny: no laughing, no stars. The joke comes from size, weight or speed.
 - **Air.** The animal and its thing take about half of the picture. Behind them is one plain wall and one strip of ground, in blue, leaf, rose or lilac, and nothing else.
@@ -83,13 +84,10 @@ On the wall a thing never touches the gecko or the slippers, and brings the knob
 
 ### The gecko and his wall
 
-- **Flat shapes without outlines.** Each thing has two or three tones of one colour: its light side, its body and its shaded side. No gradients and no texture.
-- **One light, and you see it:** a lamp with its cone, the sun through a shutter. Things throw one flat, soft shadow away from it. Mix colours by hand, and lay no see-through yellow over blue.
-- **One large warm thing on a cool, calm ground.** It takes about half of the picture, with at most two helpers.
-- **A place, not a sign.** Things run out of the frame. Near things are large, and far ones small and pale.
-- **One small discovery** that makes an adult smile the second time. Dry, never cute, and no faces on things.
-- **True in its details.** Somebody who lives in Bangkok should say "yes, exactly".
-- **Dark is the same place in the evening:** deep but coloured walls, a warm light, and the main thing in nearly the same colours as by day. Not a dimmed copy, and never grey or black.
+- **He keeps his look:** his colours, his pale marks, his cream iris, and his own small shadow on the wall.
+- **His wall is a plain one,** with one lamp, one door and the slippers of the Learner.
+- **His lamp is the one light that you see,** in thin layers that get weaker towards the floor. Nothing there throws a shadow away from it: what stands has one flat ellipse under it, as everywhere.
+- **Dark is the same place in the evening.** The things keep their colours.
 
 ## The same thing looks the same everywhere
 

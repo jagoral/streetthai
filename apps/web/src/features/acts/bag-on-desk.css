@@ -1,0 +1,122 @@
+/* Where the bag stands is always the end of a movement. `data-moves` names the one act that may still be on its way. */
+@property --desk-bag-way {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+[data-slot="bag-on-desk"] {
+  --yours: 38.3px;
+  --far: 69.7px;
+  --over-lunch: -36px;
+  --plate: 118.5px;
+  --table: 90px;
+
+  & g {
+    transform-box: view-box;
+  }
+
+  & :is(.desk-bag, .desk-bag-way) {
+    --from-middle: calc(2 * var(--desk-bag-way) - 1);
+    --lift: calc(
+      1 - var(--from-middle) * var(--from-middle) * var(--from-middle) * var(--from-middle)
+    );
+  }
+
+  & .desk-bag {
+    transform: translate(
+      calc(var(--yours) + var(--desk-bag-way) * var(--far)),
+      calc(var(--table) + var(--lift) * var(--over-lunch))
+    );
+  }
+
+  &[data-at="hers"] .desk-bag {
+    --desk-bag-way: 1;
+  }
+
+  & .desk-bag-way {
+    transform: translate(
+      calc(-1 * var(--desk-bag-way) * var(--far)),
+      calc(var(--lift) * var(--over-lunch))
+    );
+  }
+
+  & .desk-plate-place {
+    transform: translate(var(--plate), var(--table));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &[data-at="hers"][data-moves] .desk-bag {
+      transition: --desk-bag-way 620ms cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    &[data-moves="comes-again"] .desk-bag-way {
+      animation: desk-bag-comes-again 620ms cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    &[data-moves="hops"] .desk-bag-acts {
+      animation: desk-bag-hops 300ms ease-out;
+    }
+
+    &[data-moves="rocks"] .desk-bag-acts {
+      animation: desk-bag-rocks 560ms ease-in-out;
+    }
+
+    &[data-moves="is-given"] .desk-bag-acts {
+      animation: desk-bag-is-given 460ms ease-out;
+    }
+
+    &[data-moves="bows"] .desk-bag-acts {
+      animation: desk-bag-bows 430ms ease-in-out;
+    }
+
+    &[data-moves="is-eaten"] .desk-plate {
+      animation: desk-plate-comes 280ms cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+  }
+}
+
+@keyframes desk-bag-hops {
+  45% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes desk-bag-comes-again {
+  from {
+    --desk-bag-way: 1;
+  }
+}
+
+@keyframes desk-bag-rocks {
+  25% {
+    transform: rotate(12deg);
+  }
+
+  62% {
+    transform: rotate(-9deg);
+  }
+}
+
+@keyframes desk-bag-is-given {
+  from {
+    transform: translateX(-7px);
+  }
+
+  45% {
+    transform: translateX(1px) rotate(8deg);
+  }
+}
+
+@keyframes desk-bag-bows {
+  40% {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes desk-plate-comes {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
