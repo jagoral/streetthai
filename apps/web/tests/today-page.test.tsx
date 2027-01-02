@@ -17,6 +17,10 @@ const state = () => today()?.dataset["state"];
 const start = () => document.querySelector<HTMLButtonElement>('[data-slot="today-start"]');
 
 const names: readonly TodayName[] = [
+  "new",
+  "from-old-app",
+  "first-visit-left",
+  "first-visit-done",
   "before",
   "big-talk-soon",
   "big-talk-ready",

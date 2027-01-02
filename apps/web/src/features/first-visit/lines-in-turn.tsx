@@ -97,7 +97,7 @@ function Row({ by, said, onPress, isPlaying = false }: RowProps) {
       aria-label={isYours ? "You" : "Ploy"}
       className={cn(
         "flex max-w-[92%] items-center gap-3 rounded-[22px] py-2 pr-2 pl-4 [--background:transparent]",
-        isYours ? "bg-secondary text-secondary-foreground" : "bg-card text-card-foreground",
+        isYours ? "bg-secondary/70 text-secondary-foreground" : "bg-card text-card-foreground",
       )}
     >
       <div className="min-w-0 flex-1">
