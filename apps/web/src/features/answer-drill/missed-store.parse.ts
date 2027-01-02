@@ -5,8 +5,10 @@ import type { Missed } from "./missed-store.ts";
 export function parseMissed(kept: string | null): Missed | undefined {
   if (kept === null) return undefined;
   try {
-    return z.array(z.tuple([z.string(), z.string()])).parse(JSON.parse(kept));
+    return missedSchema.parse(JSON.parse(kept));
   } catch {
     return undefined;
   }
 }
+
+const missedSchema = z.array(z.tuple([z.string(), z.string()]));

@@ -5,7 +5,7 @@ import * as z from "zod/mini";
 export function parseLineChecks(kept: string | null): ReadonlyMap<string, LineChecks> {
   if (kept === null) return new Map();
   try {
-    const lines = z.array(z.unknown()).parse(JSON.parse(kept));
+    const lines = listSchema.parse(JSON.parse(kept));
     return new Map(
       lines.flatMap((line) => {
         const { data } = lineSchema.safeParse(line);
@@ -17,6 +17,7 @@ export function parseLineChecks(kept: string | null): ReadonlyMap<string, LineCh
   }
 }
 
+const listSchema = z.array(z.unknown());
 const day = z.iso.date();
 const days = z.array(day);
 

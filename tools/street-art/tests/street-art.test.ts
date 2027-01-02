@@ -39,7 +39,7 @@ test("everything that the story puts somewhere lies over a picture that is there
 });
 
 test("the app has the files that `bun tools/street-art/export.ts` writes, and no others", async () => {
-  const files = await appFiles();
+  const files = await appFiles(drawings);
   const there = readdirSync(appDirectory);
   expect(there.toSorted()).toEqual([...files.keys()].toSorted());
   const isOld = (name: string) =>
@@ -124,7 +124,7 @@ test("shapes of both themes stand once, a colour that changes is a pair, and the
 });
 
 test("a drawing that goes on outside of its box still does so in its file, as every day, scene and dish does", async () => {
-  const files = await appFiles();
+  const files = await appFiles(drawings);
   const closed = drawings
     .filter(({ name }) => /^(?:days|food|ploy|stall|ride|home|visits|trips)\//.test(name))
     .filter(({ file }) => files.get(`${file}.svg`)?.includes(' overflow="visible">') !== true);

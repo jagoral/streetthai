@@ -99,16 +99,17 @@ function readSounds(spoken: WordedLine): Sounds {
 }
 
 function editDistance(from: readonly string[], to: readonly string[]): number {
-  let row = Array.from({ length: to.length + 1 }, (_, index) => index);
+  const row = Array.from({ length: to.length + 1 }, (_, index) => index);
   for (const [index, letter] of from.entries()) {
     let last = index + 1;
-    const next = [last];
+    let before = index;
+    row[0] = last;
     for (let place = 0; place < to.length; place += 1) {
-      const changed = (row[place] ?? 0) + (letter === to[place] ? 0 : 1);
-      last = Math.min(changed, (row[place + 1] ?? 0) + 1, last + 1);
-      next.push(last);
+      const above = row[place + 1] ?? 0;
+      last = Math.min(before + (letter === to[place] ? 0 : 1), above + 1, last + 1);
+      before = above;
+      row[place + 1] = last;
     }
-    row = next;
   }
   return row.at(-1) ?? 0;
 }
@@ -128,9 +129,15 @@ function holdsAll(one: readonly string[], two: readonly string[]): boolean {
   return shorter.every((word) => longer.includes(word));
 }
 
+const tellingByMeaning = new Map<string, readonly string[]>();
+
 function tellingWords({ meaning }: HeardLine): readonly string[] {
+  const before = tellingByMeaning.get(meaning);
+  if (before !== undefined) return before;
   const words = meaning.toLowerCase().match(/[a-z0-9]+(?:['’][a-z]+)?/g) ?? [];
-  return words.filter((word) => !wordsThatTellNothing.has(word));
+  const telling = words.filter((word) => !wordsThatTellNothing.has(word));
+  tellingByMeaning.set(meaning, telling);
+  return telling;
 }
 
 const wordsThatTellNothing = new Set(

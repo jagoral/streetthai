@@ -8,6 +8,7 @@ export function currentPhraseId(
   id: string,
   retired: ReadonlyMap<string, string> = retiredPhrases,
 ): string {
+  if (!retired.has(id)) return id;
   const passed = new Set<string>();
   let current = id;
   while (!passed.has(current)) {

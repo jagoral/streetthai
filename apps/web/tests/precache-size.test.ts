@@ -249,7 +249,7 @@ test("no page asks for more code than its ceiling before it can be used", () => 
   const tooLarge = Object.entries(mostCodeBeforeUse).flatMap(([route, most]) => {
     const html = builtFile(route).toString("utf8");
     const scripts = new Set([...html.matchAll(scriptInPage)].flatMap(([, url]) => url ?? []));
-    const bytes = total([...scripts].map((url) => gzipSync(builtFile(url)).length));
+    const bytes = total([...scripts].map((url) => compressedSize(url)));
     expect(scripts.size).toBeGreaterThan(1);
     noteLargest(`Code before ${route} can be used`, [{ route, bytes }], most);
     return bytes <= most ? [] : [`${route}: ${bytes} bytes of ${most}. ${codeCeilingHelp}`];
@@ -264,7 +264,7 @@ test("only the landing page asks for its own code, which stays under its ceiling
   const asked = [...list.matchAll(/"([^"]+)"/g)].map(([, file]) => `assets/${file}`);
   expect(asked[0]).toMatch(/^assets\/landing-here-/);
   expect(named.filter((url) => asked.includes(url))).toEqual([]);
-  const bytes = total(asked.map((url) => gzipSync(builtFile(url)).length));
+  const bytes = total(asked.map((url) => compressedSize(url)));
   noteLargest("Code that only the landing page needs", [{ route: "/", bytes }], mostLandingCode);
   expect(bytes).toBeLessThanOrEqual(mostLandingCode);
 });
@@ -362,7 +362,7 @@ test("the app a Learner installs stays under its ceiling", () => {
     total(wordSets.map(({ access }) => wordSet[access]));
   const size = {
     raw: total(files.map((file) => file.length)),
-    compressed: total(files.map((file) => gzipSync(file).length)),
+    compressed: total(urls.map(compressedSize)),
   };
   console.log(
     `Precache of ${phrases.length} phrases: ${files.length} files, ${size.raw} bytes of ${allowed(ceiling.raw)}, compressed ${size.compressed} of ${allowed(ceiling.compressed)}.`,
@@ -469,7 +469,7 @@ interface FileSize {
 function largerThan(largest: FileSize): (url: string) => boolean {
   return (url) => {
     const file = builtFile(url);
-    return file.length > largest.raw || gzipSync(file).length > largest.compressed;
+    return file.length > largest.raw || compressedSize(url) > largest.compressed;
   };
 }
 
@@ -509,6 +509,15 @@ function builtFile(url: string): Buffer {
     );
   }
   return readFileSync(path);
+}
+
+const compressedSizes = new Map<string, number>();
+
+/** The size of a built file as it is sent. Several tests ask for the same files. */
+function compressedSize(url: string): number {
+  const size = compressedSizes.get(url) ?? gzipSync(builtFile(url)).length;
+  compressedSizes.set(url, size);
+  return size;
 }
 
 function total(sizes: readonly number[]): number {

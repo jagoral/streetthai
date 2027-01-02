@@ -19,6 +19,7 @@ import { secondReadsSchema, type SecondRead } from "./parse/second-reads.ts";
 import { parseLibraryTexts, type LibraryTexts } from "./parse/library-texts.ts";
 import { parseManifest, type Manifest } from "./parse/manifest.ts";
 import { replyMeaningsSchema, type ReplyMeanings } from "./parse/reply-meanings.ts";
+import { repeated } from "./repeated.ts";
 
 /** Everything known about the library at one moment. */
 export interface Library {
@@ -128,8 +129,7 @@ export async function readLibrary(source: LibrarySource): Promise<Library> {
 }
 
 function oneTextEach(texts: readonly (readonly [string, string])[]): LibraryTexts {
-  const ids = texts.map(([id]) => id);
-  const twice = ids.filter((id, index) => ids.indexOf(id) !== index);
+  const twice = repeated(texts.map(([id]) => id));
   if (twice.length > 0) throw new DoubleTextError(twice);
   return new Map(texts);
 }

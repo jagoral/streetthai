@@ -148,8 +148,16 @@ export interface Answer {
   readonly isShort: boolean;
 }
 
-/** The answers to a phrase that have a clip in both voices. */
-export function answersOf({ id, topicId, replyVariants }: AskedPhrase): Answer[] {
+/** The answers to a phrase that have a clip in both voices. They are kept, because a run asks for them many times. */
+export function answersOf(phrase: AskedPhrase): readonly Answer[] {
+  const answers = answersByPhrase.get(phrase) ?? readAnswers(phrase);
+  answersByPhrase.set(phrase, answers);
+  return answers;
+}
+
+const answersByPhrase = new WeakMap<AskedPhrase, readonly Answer[]>();
+
+function readAnswers({ id, topicId, replyVariants }: AskedPhrase): readonly Answer[] {
   return replyVariants
     .filter(({ lines }) => voices.every((voice) => lines[voice].clip !== undefined))
     .map(({ meaning, lines }) => ({
@@ -269,7 +277,8 @@ function wordsOf(meaning: string): Set<string> {
 }
 
 function overlaps(one: ReadonlySet<string>, other: ReadonlySet<string>): boolean {
-  return [...one].some((item) => other.has(item));
+  for (const item of one) if (other.has(item)) return true;
+  return false;
 }
 
 /**

@@ -146,12 +146,12 @@ const clausesOf = remembered((english: string): readonly Clause[] =>
 );
 
 /** The words of a text without short forms, so that "what's" is "what is", and every "not" is a "no". */
-export function wordsOf(text: string): readonly string[] {
-  return plain(text)
+export const wordsOf = remembered((text: string): readonly string[] =>
+  plain(text)
     .split(" ")
     .filter((word) => word !== "")
-    .flatMap((word) => fullForms.get(word) ?? [word]);
-}
+    .flatMap((word) => fullForms.get(word) ?? [word]),
+);
 
 /** Every "not", "without" and "never" in the words of a text. */
 export const no = "no";
@@ -206,16 +206,33 @@ export const smallWords: ReadonlySet<string> = new Set(
   ].flatMap((line) => line.split(" ")),
 );
 
+/** What a text may have, as `hasOne` asks for it. */
+interface Parts {
+  /** How all parts begin. Most texts of the app lack it, and then no part has to be looked for. */
+  readonly start: string;
+  readonly parts: readonly string[];
+}
+
 /** Whether a text with a space at both ends has one of `parts`, which begin with a space too. */
-function hasOne(said: string, parts: readonly string[]): boolean {
+function hasOne(said: string, { start, parts }: Parts): boolean {
+  if (!said.includes(start)) return false;
   for (const part of parts) if (said.includes(part)) return true;
   return false;
 }
 
 /** `parts` without those that hold another one, because a text with the longer part has the shorter one too. */
-function leastOf(parts: readonly string[]): readonly string[] {
-  const single = [...new Set(parts)];
-  return single.filter((part) => !single.some((other) => other !== part && part.includes(other)));
+function leastOf(all: readonly string[]): Parts {
+  const single = [...new Set(all)];
+  const parts = single.filter(
+    (part) => !single.some((other) => other !== part && part.includes(other)),
+  );
+  return { start: sharedStart(parts), parts };
+}
+
+function sharedStart([first = "", ...others]: readonly string[]): string {
+  let { length } = first;
+  while (!others.every((other) => other.startsWith(first.slice(0, length)))) length -= 1;
+  return first.slice(0, length);
 }
 
 function asWhole(word: string): string {
@@ -230,9 +247,9 @@ function hasWhole(english: string, part: string): boolean {
   return spaced(english).includes(` ${part} `);
 }
 
-export function formsOf(wanted: string): readonly string[] {
-  return [wanted, ...singlesOf(wanted)].flatMap(withPlurals);
-}
+export const formsOf = remembered((wanted: string): readonly string[] =>
+  [wanted, ...singlesOf(wanted)].flatMap(withPlurals),
+);
 
 /** "bag" for "bags" and "class" for "classes", from four letters, because "bus" and "gas" are no plurals. */
 function singlesOf(wanted: string): readonly string[] {

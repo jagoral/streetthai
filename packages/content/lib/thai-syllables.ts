@@ -36,14 +36,31 @@ export class SyllableSplitError extends Error {
  * that consonant, although it is said in the next one.
  */
 export function thaiSyllables(thai: string, syllables: readonly Syllable[]): readonly ThaiSpan[] {
+  const known = divided.get(syllables);
+  if (known?.thai === thai) return known.spans;
+  const spans = divideLine(thai, syllables);
+  divided.set(syllables, { thai, spans });
+  return spans;
+}
+
+interface DividedLine {
+  readonly thai: string;
+  readonly spans: readonly ThaiSpan[];
+}
+
+/** The division of each line by its Sound Spelling, because the checks and the pages ask for the same line many times. */
+const divided = new WeakMap<readonly Syllable[], DividedLine>();
+
+function divideLine(thai: string, syllables: readonly Syllable[]): readonly ThaiSpan[] {
   const spellings = syllables.map(({ soundSpelling }) => soundSpelling);
-  const written = spellings.map(writtenAs);
+  const written = spellings.map(factsOf);
 
   function divide(index: number, after: number, vowel = ""): readonly (readonly ThaiSpan[])[] {
     const from = vowel === "" ? skipSpaces(thai, after) : after;
-    const pattern = written[index];
-    if (pattern === undefined) return from === thai.length && vowel === "" ? [[]] : [];
-    const spans = vowel === "" ? spansFrom(index, from, pattern) : spansAfter(vowel, from, pattern);
+    const spelled = written[index];
+    if (spelled === undefined) return from === thai.length && vowel === "" ? [[]] : [];
+    const { pattern } = spelled;
+    const spans = vowel === "" ? spansFrom(index, from, spelled) : spansAfter(vowel, from, pattern);
     const whole = spans.flatMap((span) =>
       divide(index + 1, span.to).map((rest) => [span, ...rest]),
     );
@@ -51,7 +68,7 @@ export function thaiSyllables(thai: string, syllables: readonly Syllable[]): rea
     const isInside =
       vowel === "" &&
       aLeadingVowel.test(leading) &&
-      isShortOpenA(spellings[index]) &&
+      spelled.isShortOpenA &&
       pattern.test(thai.charAt(from + 1));
     if (!isInside) return whole;
     const span = { from, to: from + 2 };
@@ -60,24 +77,28 @@ export function thaiSyllables(thai: string, syllables: readonly Syllable[]): rea
 
   /** The spans that write a syllable whose vowel stands before the consonant at `from`. */
   function spansAfter(vowel: string, from: number, pattern: RegExp): readonly ThaiSpan[] {
-    return spansOf(from).filter(({ to }) => pattern.test(`${vowel}${thai.slice(from, to)}`));
+    return spansThat(from, (to) => pattern.test(`${vowel}${thai.slice(from, to)}`));
   }
 
-  function spansOf(from: number): ThaiSpan[] {
-    return Array.from({ length: longestSyllable }, (_, extra) => ({
-      from,
-      to: from + extra + 1,
-    })).filter(({ to }) => to <= thai.length);
+  function spansThat(from: number, fits: (to: number) => boolean): ThaiSpan[] {
+    const spans: ThaiSpan[] = [];
+    const last = Math.min(from + longestSyllable, thai.length);
+    for (let to = from + 1; to <= last; to += 1) if (fits(to)) spans.push({ from, to });
+    return spans;
   }
 
-  function spansFrom(index: number, from: number, pattern: RegExp): readonly ThaiSpan[] {
-    const spans = spansOf(from).filter(({ to }) => pattern.test(thai.slice(from, to)));
+  function spansFrom(
+    index: number,
+    from: number,
+    { pattern, isLinker }: SpellingFacts,
+  ): readonly ThaiSpan[] {
+    const spans = spansThat(from, (to) => pattern.test(thai.slice(from, to)));
     if (thai[from] === repeatMark && spellings[index] === spellings[index - 1]) {
       spans.push({ from, to: from + 1 });
     }
     if (
-      isClosed(spellings[index - 1]) &&
-      isLinker(spellings[index]) &&
+      isLinker &&
+      written[index - 1]?.isClosed === true &&
       pattern.test(thai.slice(from - 1, from))
     ) {
       spans.push({ from: from - 1, to: from });
@@ -101,33 +122,35 @@ function skipSpaces(thai: string, from: number): number {
   return next;
 }
 
-function isClosed(spelling: string | undefined): boolean {
-  return spelling !== undefined && /[ptkmng]$/u.test(spelling);
+/** What the spelling of a syllable says about the Thai that can write it. */
+interface SpellingFacts {
+  readonly pattern: RegExp;
+  readonly isClosed: boolean;
+  /** A syllable such as `sà` or `à`, which one consonant without a vowel can write. */
+  readonly isShortOpenA: boolean;
+  /** A syllable such as `sà` that can be said on a letter the syllable before it ends with. */
+  readonly isLinker: boolean;
 }
 
-/** A syllable such as `sà` that can be said on a letter the syllable before it ends with. */
-function isLinker(spelling: string | undefined): boolean {
-  return isShortOpenA(spelling) && !withoutMarks(spelling ?? "").startsWith("a");
-}
+const facts = new Map<string, SpellingFacts>();
 
-/** A syllable such as `sà` or `à`, which one consonant without a vowel can write. */
-function isShortOpenA(spelling: string | undefined): boolean {
-  return spelling !== undefined && /^[^aeiouɔəɛʉ]*a$/u.test(withoutMarks(spelling));
-}
-
-const patterns = new Map<string, RegExp>();
-
-function writtenAs(spelling: string): RegExp {
-  const known = patterns.get(spelling);
+function factsOf(spelling: string): SpellingFacts {
+  const known = facts.get(spelling);
   if (known !== undefined) return known;
-  const pattern = patternFor(spelling);
-  patterns.set(spelling, pattern);
-  return pattern;
+  const letters = withoutMarks(spelling);
+  const isShortOpenA = /^[^aeiouɔəɛʉ]*a$/u.test(letters);
+  const found = {
+    pattern: patternFor(letters),
+    isClosed: /[ptkmng]$/u.test(spelling),
+    isShortOpenA,
+    isLinker: isShortOpenA && !letters.startsWith("a"),
+  };
+  facts.set(spelling, found);
+  return found;
 }
 
-/** A pattern for every way Thai can write one Sound Spelling syllable. Tone marks are not compared. */
-function patternFor(spelling: string): RegExp {
-  const letters = withoutMarks(spelling);
+/** A pattern for every way Thai can write a syllable with these letters. Tone marks are not compared. */
+function patternFor(letters: string): RegExp {
   const [, onset = "", rhyme = ""] = /^([^aeiouɔəɛʉ]*)(.*)$/u.exec(letters) ?? [];
   const ways = Object.entries(finalLetters).flatMap(([final, closing]) => {
     if (!rhyme.endsWith(final)) return [];
