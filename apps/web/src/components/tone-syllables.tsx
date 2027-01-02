@@ -424,6 +424,7 @@ function WaitingRing({ ride, size, left, top }: WaitingRingProps) {
           data-slot="ball-handle"
           className="absolute z-20 size-13 -translate-1/2 touch-none rounded-full select-none"
           style={{ left, top }}
+          onClick={(event) => event.stopPropagation()}
         />
       )}
     </>

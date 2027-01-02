@@ -4,24 +4,17 @@ import {
   syllableAt,
   type ClipTiming,
   type TopicPhrase,
-  type PhraseLine,
   type SpokenLine,
   type SyllableMoment,
 } from "@streetthai/content";
 import { designTokensCss, toneStrokePoint, tones } from "@streetthai/ui";
-import { useParams } from "@tanstack/react-router";
-import { useState } from "react";
-import { flushSync } from "react-dom";
 import { afterEach, beforeAll, beforeEach, expect } from "vitest";
 import { page } from "vitest/browser";
-import { createSlowerStore } from "../src/audio/slower-store.ts";
-import type { RideMotion } from "../src/ride/ride-motion.ts";
 import globalCss from "../src/styles.css?inline";
-import { FakeAudioPlayer } from "./fake-audio-player.ts";
+import type { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { frozenCatalog, frozenPack } from "./frozen-pack.ts";
-import { FakeRideMotion } from "./fake-ride-motion.ts";
+import type { FakeRideMotion } from "./fake-ride-motion.ts";
 import { pageReady } from "./page-changed.ts";
-import { PhraseCardPage } from "./phrase-card-page.tsx";
 import { mountRoutes, type MountedRoutes, type MountRoutesOptions } from "./router-harness.tsx";
 import type { PageSize } from "./screen-checks.ts";
 
@@ -58,53 +51,15 @@ export function useRidePage(size: PageSize = [360, 740]): void {
   });
 
   afterEach(async () => {
-    for (const routes of mounted.splice(0)) routes.unmount();
-    await resetZoom();
+    await clearPage();
     document.documentElement.classList.remove("dark");
   });
 }
 
-export interface MountedCard {
-  audio: FakeAudioPlayer;
-  motion: FakeRideMotion;
-  line: PhraseLine;
-  /** Puts another phrase on the open card at once, as a swipe does, and returns its line. */
-  change: (card: TopicPhrase) => PhraseLine;
-}
-
-export async function mountCard(
-  card: TopicPhrase,
-  motion: FakeRideMotion | undefined = new FakeRideMotion(),
-  audio = new FakeAudioPlayer(),
-): Promise<MountedCard> {
-  const injected: RideMotion | undefined = arguments.length === 3 ? undefined : motion;
-  const slowerStore = createSlowerStore();
-  let open: ((card: TopicPhrase) => void) | undefined;
-  const routes = mountRoutes({
-    initialPath: "/phrases/card",
-    routes: [
-      { path: "/topics/$id", component: () => <p>the list</p> },
-      {
-        path: "/phrases/$id",
-        component: function Card() {
-          useParams({ strict: false });
-          const [shown, setShown] = useState(card);
-          open = setShown;
-          return (
-            <PhraseCardPage card={shown} audio={audio} slower={slowerStore} motion={injected} />
-          );
-        },
-      },
-    ],
-  });
-  mounted.push(routes);
-  await pageReady(() => document.querySelector('[data-slot="tone-syllables"]') !== null);
-  slot("tone-syllables");
-  const change = (next: TopicPhrase) => {
-    flushSync(() => open?.(next));
-    return next.lines.male;
-  };
-  return { audio, motion, line: card.lines.male, change };
+/** Unmounts every screen of a test, and sets its text back. */
+export async function clearPage(): Promise<void> {
+  for (const routes of mounted.splice(0)) routes.unmount();
+  await resetZoom();
 }
 
 export function mountScreen(component: () => React.ReactNode): void {
@@ -249,7 +204,7 @@ export function isShown(name: string): boolean {
 }
 
 export function fills(): (string | null)[] {
-  return [...document.querySelectorAll('[data-slot="tone-fill"]')].map((path) =>
+  return [...openPhrase().querySelectorAll('[data-slot="tone-fill"]')].map((path) =>
     path.getAttribute("d"),
   );
 }
@@ -272,13 +227,17 @@ export function paintedSyllables() {
 }
 
 export function strokeOpacities(): string[] {
-  return [...document.querySelectorAll('[data-slot="tone-stroke"] path:first-child')].map(
+  return [...openPhrase().querySelectorAll('[data-slot="tone-stroke"] path:first-child')].map(
     (path) => getComputedStyle(path).opacity,
   );
 }
 
 export function syllableElements(): HTMLElement[] {
-  return [...(onlyPhraseWithBall() ?? document).querySelectorAll<HTMLElement>("[data-tone]")];
+  return [...openPhrase().querySelectorAll<HTMLElement>("[data-tone]")];
+}
+
+function openPhrase(): HTMLElement | Document {
+  return onlyPhraseWithBall() ?? document;
 }
 
 function onlyPhraseWithBall(): HTMLElement | null {
@@ -298,7 +257,7 @@ export function wordOffsets(): number[][] {
 }
 
 export function wordBoxes(): DOMRect[] {
-  return [...document.querySelectorAll('[data-slot="tone-syllable-text"]')].map((text) =>
+  return [...openPhrase().querySelectorAll('[data-slot="tone-syllable-text"]')].map((text) =>
     text.getBoundingClientRect(),
   );
 }

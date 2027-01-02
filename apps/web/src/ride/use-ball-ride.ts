@@ -1,6 +1,8 @@
 import type { SpokenLine } from "@streetthai/content";
 import {
+  createContext,
   useCallback,
+  useContext,
   useEffect,
   useMemo,
   useRef,
@@ -26,6 +28,9 @@ export interface BallRideOptions {
   /** Lets the learner carry the ball along the strokes with a finger, and plays each syllable it enters. */
   carry?: AudioPlayer | undefined;
 }
+
+/** What every ride under it moves with, unless a ride is given its own. */
+export const RideMotionContext = createContext(browserMotion);
 
 /** One phrase and its ball. Give it to `ToneSyllables`, and to the `PlayButton` that is the ball. */
 export interface BallRide {
@@ -54,11 +59,13 @@ export type BallHandle = Pick<
 export function useBallRide({
   playback: { status, clipTime },
   line,
-  motion = browserMotion,
+  motion: own,
   from = "home",
   turn = 0,
   carry,
 }: BallRideOptions): BallRide {
+  const inherited = useContext(RideMotionContext);
+  const motion = own ?? inherited;
   const phrase = useRef<HTMLDivElement>(null);
   const ball = useRef<HTMLSpanElement>(null);
   const home = useRef<HTMLButtonElement>(null);

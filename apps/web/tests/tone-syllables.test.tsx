@@ -10,16 +10,14 @@ import {
   toneStrokePoint,
   type Tone,
 } from "@streetthai/ui";
-import { afterEach, beforeAll, beforeEach, describe, expect, test } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, onTestFinished, test } from "vitest";
 import { page } from "vitest/browser";
 import { ToneSyllables } from "../src/components/tone-syllables.tsx";
+import { TalkWords } from "../src/features/daily-talk/talk-words.tsx";
 import globalCss from "../src/styles.css?inline";
-import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { allPhrases } from "./all-phrases.ts";
-import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
 import { lineExtremes } from "./line-extremes.ts";
-import { PhraseCardPage } from "./phrase-card-page.tsx";
 import { worstCaseCard } from "./phrase-content.ts";
 import { pageReady } from "./page-changed.ts";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
@@ -32,6 +30,8 @@ const prices = await frozenCatalog.listPrices();
 const extremes = await newExtremes();
 const steps = Array.from({ length: 21 }, (_, index) => index / 20);
 const mounted: MountedRoutes[] = [];
+/** A line as most pages draw it, or as the talk and the page of a phrase do. */
+const anyPhrase = '[data-slot="tone-syllables"], [data-slot="talk-words"]';
 
 beforeAll(async () => {
   const style = document.createElement("style");
@@ -134,7 +134,9 @@ describe("every line of the frozen pack, and the extremes of newer content, at 3
     ...phrases.map((card) => ({
       name: card.id,
       screen: (
-        <PhraseCardPage card={card} audio={new FakeAudioPlayer()} slower={createSlowerStore()} />
+        <main className="px-6">
+          <TalkWords line={card.lines.male} largest={46} hasMeanings />
+        </main>
       ),
     })),
     ...prices.flatMap(({ id, lines }) =>
@@ -185,6 +187,30 @@ describe("every line of the frozen pack, and the extremes of newer content, at 3
     }
   });
 });
+
+test.each([1, 1.5, 2])(
+  "at zoom %s the lines of the talks keep their space where a browser rounds each letter up by half a px",
+  async (zoom) => {
+    await zoomText(zoom);
+    const wider = document.createElement("style");
+    wider.textContent = '[data-slot="tone-syllable-text"] { letter-spacing: 0.5px; }';
+    document.head.append(wider);
+    onTestFinished(() => wider.remove());
+    for (const { id, lines } of phrases) {
+      await mountScreen(
+        <main className="px-6">
+          <TalkWords line={lines.male} largest={46} hasMeanings />
+        </main>,
+      );
+      for (const element of toneElements()) {
+        expect(getComputedStyle(textOf(element)).letterSpacing).toBe("0.5px");
+      }
+      expectNothingCut(id);
+      expectStrokesApart(id);
+      unmountAll();
+    }
+  },
+);
 
 interface DishLineProps {
   readonly dish: Dish;
@@ -277,7 +303,7 @@ async function mountPhrase(syllables: readonly Syllable[]): Promise<void> {
 
 async function mountScreen(screen: React.ReactNode): Promise<void> {
   mounted.push(mountRoutes({ initialPath: "/", routes: [{ path: "/", component: () => screen }] }));
-  await pageReady(() => document.querySelector('[data-slot="tone-syllables"]') !== null);
+  await pageReady(() => document.querySelector(anyPhrase) !== null);
   phraseElement();
 }
 
@@ -294,7 +320,7 @@ function syllableOf(tone: Tone): Syllable {
 }
 
 function phraseElement(): HTMLElement {
-  const element = document.querySelector<HTMLElement>('[data-slot="tone-syllables"]');
+  const element = document.querySelector<HTMLElement>(anyPhrase);
   if (element === null) throw new Error("no phrase is mounted");
   return element;
 }
@@ -324,7 +350,7 @@ function strokeOf(element: HTMLElement): SVGSVGElement {
 }
 
 function brokenWords(): Element[] {
-  return [...phraseElement().children].filter(
+  return [...phraseElement().querySelectorAll('[data-slot="tone-word"]')].filter(
     (word) =>
       new Set([...word.children].map((child) => child.getBoundingClientRect().top)).size > 1,
   );
@@ -360,7 +386,8 @@ function expectNothingCut(name = ""): void {
 function expectStrokesApart(name: string): void {
   const size = sizeOf(phraseElement());
   const named = Object.entries(phraseSizes).find(([key]) => key === size)?.[1];
-  const { stroke: strokeWidth } = named ?? phraseSizeAt(Number(size));
+  const fitted = Number(size ?? Number.parseFloat(getComputedStyle(phraseElement()).fontSize));
+  const { stroke: strokeWidth } = named ?? phraseSizeAt(fitted);
   expect(strokeWidth, `${name}: known size`).toBeGreaterThan(0);
   const zoom = Number(document.documentElement.style.getPropertyValue("zoom") || "1");
   const lines = toneElements().map((element) => {

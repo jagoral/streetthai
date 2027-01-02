@@ -91,6 +91,8 @@ import { Route as settingsRoute } from "../src/routes/_tabs/settings.tsx";
 import { where } from "../src/features/three-places/where.ts";
 import { createFoodText } from "../src/features/food/food-text.ts";
 import { focusNewTitles } from "../src/lib/title-focus.ts";
+import { browserMotion, type RideMotion } from "../src/ride/ride-motion.ts";
+import { RideMotionContext } from "../src/ride/use-ball-ride.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 import globalCss from "../src/styles.css?inline";
 import {
@@ -167,6 +169,8 @@ export interface AppSetup {
   talkPhone?: TalkPhoneParts;
   /** The page comes from the server first, as after a reload. */
   isFromServer?: boolean;
+  /** What the ball rides with, unless it is the browser. */
+  rideMotion?: RideMotion;
 }
 
 type TalkPhoneParts = Pick<DailyTalk, "clips" | "signal">;
@@ -307,7 +311,11 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
   }
   const router = routerAt(...before, path);
   focusNewTitles(router);
-  const app = () => <RouterProvider router={router} />;
+  const app = () => (
+    <RideMotionContext value={setup.rideMotion ?? browserMotion}>
+      <RouterProvider router={router} />
+    </RideMotionContext>
+  );
   const isFromServer = setup.isFromServer === true;
   if (isFromServer) await router.load();
   const root = isFromServer

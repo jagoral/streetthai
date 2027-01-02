@@ -67,3 +67,15 @@ test("on a large answer nothing removes the saved phrase, and Save comes back wi
 function heading(name: string) {
   return page.getByRole("heading", { level: 1, name, exact: true });
 }
+
+test("it says that the voice is an AI voice, beside whoever speaks", async () => {
+  await mountPlaces(phrase("not-spicy"));
+  await expect.poll(whoSays).toBe("You say · AI voice");
+  await key("Play: This dish isn't spicy.").click();
+  await expect.poll(whoSays).toBe("The cook may say · AI voice");
+});
+
+function whoSays(): string | null | undefined {
+  const heads = [...document.querySelectorAll('[data-slot="card-head"] > p')];
+  return heads.find((one) => one.closest("[inert]") === null)?.textContent;
+}

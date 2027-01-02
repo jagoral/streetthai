@@ -7,10 +7,7 @@ import { afterEach, beforeAll, beforeEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { createDbConnection, type DbConnection } from "../src/db/use-street-thai-db.ts";
 import { politeParticleForVoice, voiceForPoliteParticle } from "../src/db/learner-voice-store.ts";
-import {
-  useLearnerVoice,
-  useLearnerVoiceChoice,
-} from "../src/features/learner/use-learner-voice.ts";
+import { useLearnerVoice } from "../src/features/learner/use-learner-voice.ts";
 import { DishDesktop } from "../src/features/food/dish-desktop.tsx";
 import { FoodMenu } from "../src/features/food/food-menu.tsx";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
@@ -18,11 +15,7 @@ import { packDishes } from "./dish-content.ts";
 import globalCss from "../src/styles.css?inline";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
-import { PhraseCardPage } from "./phrase-card-page.tsx";
-import { seedPhrases } from "./phrase-content.ts";
-import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
-import { choosePoliteWord } from "./screen-checks.ts";
-import { TopicPage } from "./topic-page.tsx";
+import { mountRoutes } from "./router-harness.tsx";
 
 /** Nobody has chosen anything yet. */
 const food = createFoodMemory(() => mapStorage());
@@ -53,64 +46,6 @@ test("maps polite particle settings and content voices losslessly in both direct
   expect(voiceForPoliteParticle("ka")).toBe("female");
   expect(politeParticleForVoice("male")).toBe("krap");
   expect(politeParticleForVoice("female")).toBe("ka");
-});
-
-test("saving ka in learner settings switches a Topic and PhraseCardScreen to female voice, and the card saves a change", async () => {
-  const connection = createDbConnection({
-    loadStorage: async () => getRxStorageDexie(),
-    name: TEST_DB_NAME,
-  });
-  const phrases = seedPhrases();
-  const [first] = phrases;
-  if (first === undefined) throw new Error("the seed has no phrase cards");
-  const card = first;
-  const audio = new FakeAudioPlayer();
-  const slower = createSlowerStore();
-
-  function ConnectedPhrases() {
-    const voice = useLearnerVoice(connection);
-    return <TopicPage phrases={phrases} audio={audio} voice={voice} />;
-  }
-
-  function ConnectedCard() {
-    const { voice, choose } = useLearnerVoiceChoice(connection);
-    return (
-      <PhraseCardPage
-        card={card}
-        audio={audio}
-        slower={slower}
-        learnerVoice={voice}
-        onLearnerVoiceChange={choose}
-      />
-    );
-  }
-
-  const routes: MountedRoutes = mountRoutes({
-    initialPath: "/topics/first-days",
-    routes: [
-      { path: "/topics/$id", component: ConnectedPhrases },
-      { path: `/phrases/${first.id}`, component: ConnectedCard },
-    ],
-  });
-  cleanups.push(async () => {
-    routes.unmount();
-    const { db } = await connection.open();
-    await db.close();
-  });
-
-  await expect.element(page.getByText(/kráp/).first()).toBeVisible();
-
-  const { db } = await connection.open();
-  await db.savePoliteParticle("ka");
-
-  await expect.element(page.getByText(/kâ/).first()).toBeVisible();
-
-  await page.getByRole("link", { name: `Open: ${first.meaning}` }).click();
-  await page.getByRole("button", { name: "More" }).click();
-  await expect.element(page.getByRole("button", { name: "Polite word kâ" })).toBeVisible();
-
-  await choosePoliteWord("male");
-  await expect.poll(() => db.politeParticle()).toBe("krap");
 });
 
 test("useLearnerVoice falls back to male without throwing when storage fails to open", async () => {

@@ -14,6 +14,8 @@ export interface ThreeKeysProps {
   label: string;
   playback: ClipPlayback;
   ride: BallRide;
+  /** Whether the line has a recording. Without one there is only Show. */
+  hasClip: boolean;
   onShow: (button: HTMLElement) => void;
   /** Whether they stand in the page under the line, as `useKeysInPage` says. */
   isInPage: boolean;
@@ -23,7 +25,7 @@ export interface ThreeKeysProps {
  * The three keys at the thumb: "Slower", Play, and "Show", which holds the Thai out to somebody. Slower stays on for every
  * line until it is tapped again.
  */
-export function ThreeKeys({ label, playback, ride, onShow, isInPage }: ThreeKeysProps) {
+export function ThreeKeys({ label, playback, ride, hasClip, onShow, isInPage }: ThreeKeysProps) {
   const { audio, slower } = useRouteContext({ from: "__root__" });
   const isSlower = useSlower(slower);
   return (
@@ -36,20 +38,24 @@ export function ThreeKeys({ label, playback, ride, onShow, isInPage }: ThreeKeys
           : "sticky bottom-0 z-20 bg-background pt-1.5 pb-[max(26px,env(safe-area-inset-bottom,0px))] scroll-fade-bottom compact:pb-[max(14px,env(safe-area-inset-bottom,0px))]",
       )}
     >
-      <SideKey
-        isOn={isSlower}
-        onPress={() =>
-          slowerThatPlays(slower, {
-            audio,
-            isSounding: playback.status === "playing",
-            play: playback.toggle,
-          }).set(!isSlower)
-        }
-        drawing={<SlowerIcon className="size-6.5" />}
-      >
-        Slower
-      </SideKey>
-      <PlayButton playback={playback} label={label} ride={ride} />
+      {hasClip ? (
+        <SideKey
+          isOn={isSlower}
+          onPress={() =>
+            slowerThatPlays(slower, {
+              audio,
+              isSounding: playback.status === "playing",
+              play: playback.toggle,
+            }).set(!isSlower)
+          }
+          drawing={<SlowerIcon className="size-6.5" />}
+        >
+          Slower
+        </SideKey>
+      ) : (
+        <span />
+      )}
+      {hasClip ? <PlayButton playback={playback} label={label} ride={ride} /> : <span />}
       <SideKey
         onPress={({ currentTarget }) => onShow(currentTarget)}
         drawing={<ShowIcon className="size-6.5" />}

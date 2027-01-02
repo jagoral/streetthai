@@ -19,7 +19,7 @@ import { cn } from "../../lib/utils.ts";
 import type { BallRide } from "../../ride/use-ball-ride.ts";
 import { meaningOf } from "../phrases/word-meanings.ts";
 import { BendingDots } from "./bending-dots.tsx";
-import { fitWords, type WordRow } from "./fit-words.ts";
+import { fitWords, type WordRow, type WordsFit } from "./fit-words.ts";
 import { nameOf } from "./line-part.ts";
 
 export interface TalkWordsProps {
@@ -32,6 +32,8 @@ export interface TalkWordsProps {
   least?: number;
   /** Where the sense breaks a long line: the places of the words of each row. */
   rows?: readonly WordRow[] | undefined;
+  /** Sets the size and the rows of the words, `fitWords` by default. */
+  fit?: WordsFit;
   hasMeanings?: boolean;
   /** Takes the place that it needs at its largest size, for one word inside a row of other things. */
   isAsWideAsItself?: boolean;
@@ -43,6 +45,8 @@ export interface TalkWordsProps {
   dotsFrom?: number | undefined;
   /** The first syllable of the word that sounds alone. The others step back. */
   sounding?: number | undefined;
+  /** Whether a ring waits on the first stroke for a finger to carry the ball. */
+  hasRing?: boolean;
   /** Makes each word a button. It gets the place of the word. */
   onWord?: ((word: LineWord, place: number) => void) | undefined;
 }
@@ -64,12 +68,14 @@ export function TalkWords({
   largest,
   least = 24,
   rows: bySense,
+  fit = fitWords,
   hasMeanings = false,
   isAsWideAsItself = false,
   arrived = line.syllables.length,
   first,
   dotsFrom,
   sounding,
+  hasRing = false,
   onWord,
 }: TalkWordsProps) {
   const ownPhrase = useRef<HTMLDivElement>(null);
@@ -100,8 +106,9 @@ export function TalkWords({
 
   const fitted = useMemo(
     () =>
-      fitWords({
+      fit({
         words: words.map(({ syllables }) => lineWidth(syllables)),
+        spare: words.map(({ syllables }) => spareOf(syllables)),
         meanings: meaningWidths,
         wordGap: phraseGaps.word,
         width: isAsWideAsItself ? Number.POSITIVE_INFINITY : width,
@@ -110,7 +117,7 @@ export function TalkWords({
         least,
         rows: bySense,
       }),
-    [bySense, isAsWideAsItself, largest, largestInRows, least, meaningWidths, width, words],
+    [bySense, fit, isAsWideAsItself, largest, largestInRows, least, meaningWidths, width, words],
   );
   const size = useMemo(() => phraseSizeAt(fitted.word), [fitted.word]);
   const isComing = arrived < line.syllables.length;
@@ -177,6 +184,8 @@ export function TalkWords({
                     isComing={isComing && !isEarly}
                     ride={ride}
                     size={size}
+                    hasRing={hasRing}
+                    isLastOfRow={inRow === row.length - 1}
                   />
                 </WordFace>
               </li>
@@ -257,11 +266,24 @@ interface WordStrokesProps {
   isComing: boolean;
   ride: BallRide | undefined;
   size: PhraseSize;
+  hasRing: boolean;
+  isLastOfRow: boolean;
 }
 
-function WordStrokes({ word, arrived, isComing, ride, size }: WordStrokesProps) {
+function WordStrokes({
+  word,
+  arrived,
+  isComing,
+  ride,
+  size,
+  hasRing,
+  isLastOfRow,
+}: WordStrokesProps) {
   return (
-    <span className="flex">
+    <span
+      className="flex"
+      style={isLastOfRow ? undefined : { paddingRight: phraseGaps.word * size.word }}
+    >
       {word.syllables.map((syllable, place) => {
         const voice = voiceAt(word.from + place, arrived, isComing);
         return (
@@ -281,12 +303,20 @@ function WordStrokes({ word, arrived, isComing, ride, size }: WordStrokesProps) 
               size={size}
               gaps={phraseGaps}
               ride={ride}
-              isFirst={false}
+              isFirst={hasRing && word.from + place === 0}
             />
           </span>
         );
       })}
     </span>
+  );
+}
+
+function spareOf(syllables: LineWord["syllables"]): number {
+  return syllables.reduce(
+    (sum, { soundSpelling, joinsNext }) =>
+      sum + (soundSpelling.normalize("NFC").length + Number(joinsNext)) * roundingOfALetter,
+    0,
   );
 }
 
@@ -299,6 +329,7 @@ const meaningType = "font-interface text-ui-note";
 const onlyVoiceDraws = "[&_[data-slot=tone-stroke]>path:not([data-slot=tone-fill])]:opacity-0";
 /** How high a place the first words need when they stand alone, in px. */
 export const firstWordsHeight = 148;
+const roundingOfALetter = 0.5;
 const largestAlone = 56;
 const shareOfFirstWords = 0.48;
 const pageUntilMeasured = { width: 342, largestInRows: 34 };

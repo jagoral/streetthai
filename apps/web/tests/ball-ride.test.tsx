@@ -5,10 +5,11 @@ import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { useClipPlayback } from "../src/audio/use-clip-playback.ts";
 import { ToneSyllables } from "../src/components/tone-syllables.tsx";
+import { browserMotion } from "../src/ride/ride-motion.ts";
 import { useBallRide } from "../src/ride/use-ball-ride.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
+import { frozenCatalog } from "./frozen-pack.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
-import { cardWithClip } from "./phrase-content.ts";
 import { changeSize, choosePoliteWord, rgb } from "./screen-checks.ts";
 import { zoomText } from "./zoom-text.ts";
 import {
@@ -18,15 +19,10 @@ import {
   growth,
   hop,
   phrases,
-  mountCard,
   mountScreen,
   phraseCard,
   shortCard,
-  play,
   slower,
-  playButton,
-  startLeaving,
-  startRiding,
   sound,
   playTo,
   timingOf,
@@ -51,10 +47,17 @@ import {
   widthOf,
   distance,
   expectNear,
-  useRidePage,
 } from "./ball-ride-harness.tsx";
+import {
+  mountCard,
+  play,
+  playButton,
+  startLeaving,
+  startRiding,
+  useRideOnPage,
+} from "./ride-on-page.ts";
 
-useRidePage();
+useRideOnPage("ball-ride-test");
 
 test("the ring waits on the first stroke and the ball stays in Play until the clip sounds", async () => {
   const { audio, motion, line } = await mountCard(shortCard());
@@ -274,10 +277,10 @@ test("the ball stays on its stroke when the page scrolls or the phrase steps dow
   const { audio, motion, line } = await mountCard(card);
   await startRiding({ audio, motion, line });
   playTo({ audio, motion, line, position: 1.5 });
-  const wide = slot("tone-syllables").dataset["size"];
+  const wide = sizeOfWords();
 
   await changeSize(360, 500);
-  await expect.poll(() => slot("tone-syllables").dataset["size"]).not.toBe(wide);
+  await expect.poll(sizeOfWords).not.toBe(wide);
   window.scrollBy(0, 40);
   playTo({ audio, motion, line, position: 1.55 });
 
@@ -317,8 +320,7 @@ test("with reduced motion the ball stands on each syllable in turn and the strok
 });
 
 test("a learner whose device asks for reduced motion gets the standing ball", async () => {
-  const audio = new FakeAudioPlayer();
-  const { line } = await mountCard(shortCard(), undefined, audio);
+  const { audio, line } = await mountCard(shortCard(), browserMotion);
   const { starts, length } = timingOf(line);
   const target = (starts[1] ?? 0) + 0.02;
   await play().click();
@@ -328,7 +330,7 @@ test("a learner whose device asks for reduced motion gets the standing ball", as
       () => {
         audio.setClipTime({ position, length });
         position = Math.min(target, position + 0.02);
-        return slot("tone-syllables").dataset["ride"];
+        return slot("talk-words").dataset["ride"];
       },
       { interval: 4 },
     )
@@ -357,7 +359,15 @@ test("a clip that fails sends the ball home and shows the error line", async () 
 });
 
 test("without a clip the strokes show and there is no Play, ring or ball", async () => {
-  await mountCard(cardWithClip("female"));
+  const card = shortCard();
+  const { clip: _clip, ...silent } = card.lines.male;
+  const silentCard = { ...card, lines: { ...card.lines, male: silent } };
+  await mountCard(silentCard, new FakeRideMotion(), {
+    content: {
+      ...frozenCatalog,
+      getPhrase: async (id) => (id === card.id ? silentCard : frozenCatalog.getPhrase(id)),
+    },
+  });
 
   expect(document.querySelectorAll('[data-slot="tone-stroke"]').length).toBeGreaterThan(0);
   await expect.element(play()).not.toBeInTheDocument();
@@ -470,9 +480,9 @@ test("leaving the screen while the ball grows stops the clip and every frame", a
   await startLeaving({ audio, motion, line });
   motion.advance(100);
 
-  await page.getByRole("link", { name: "Back to First days" }).click();
+  await page.getByRole("link", { name: /^Back to / }).click();
 
-  await expect.element(page.getByText("the list")).toBeVisible();
+  await expect.poll(() => document.querySelector('[data-slot="one-phrase"]')).toBeNull();
   expect(audio.stops).toBe(1);
   expect(motion.running).toBe(false);
   expect(document.querySelector('[data-slot="ball"]')).toBeNull();
@@ -512,9 +522,9 @@ test("a phrase without a Play button grows its ball on the first stroke and shri
 });
 
 describe("the ball never crosses a word and the words never move", () => {
-  const longestFirst = phrases.toSorted(
-    (one, other) => other.lines.male.syllables.length - one.lines.male.syllables.length,
-  );
+  const longestFirst = phrases
+    .filter(({ id }) => frozenCatalog.currentId(id) === id)
+    .toSorted((one, other) => other.lines.male.syllables.length - one.lines.male.syllables.length);
 
   /** A phrase whose every way of the ball another one has shown already at this zoom is not played again. */
   test.each([1, 1.5, 2])("at zoom %s, on every way from tone to tone", async (zoom) => {
@@ -522,7 +532,7 @@ describe("the ball never crosses a word and the words never move", () => {
     const shown = new Set<string>();
     const { audio, motion, change } = await mountCard(shortCard());
     for (const card of longestFirst) {
-      const line = change(card);
+      const line = await change(card);
       const ways = waysOfBall(line);
       if (ways.every((way) => shown.has(way))) continue;
       for (const way of ways) shown.add(way);
@@ -584,4 +594,8 @@ function waysOfBall({ syllables }: PhraseLine): readonly string[] {
     const isNewRow = rowTop(index) !== rowTop(index - 1);
     return `${before.tone} to ${tone}${isNewRow ? " on a new row" : ""}`;
   });
+}
+
+function sizeOfWords(): string {
+  return getComputedStyle(slot("talk-words")).fontSize;
 }

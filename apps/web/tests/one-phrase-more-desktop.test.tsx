@@ -60,3 +60,13 @@ test("a clip that cannot play says so under the keys, and the next try takes tha
 function heading(name: string) {
   return page.getByRole("heading", { level: 2, name, exact: true });
 }
+
+test("the dots lead to how to read the sounds, and the way back leads to them", async () => {
+  await mountPlaces(phrase("not-spicy"));
+  await key("More").click();
+  await page.getByRole("dialog").getByRole("link", { name: "How to read the sounds" }).click();
+  await expect.element(heading("Not spicy, please.")).not.toBeInTheDocument();
+  await key("Close").click();
+  await expect.element(heading("Not spicy, please.")).toBeVisible();
+  await expect.element(key("More")).toHaveFocus();
+});
