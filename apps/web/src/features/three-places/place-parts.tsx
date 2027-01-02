@@ -1,11 +1,12 @@
-import { Link, useRouteContext, useRouter } from "@tanstack/react-router";
-import { useId, useLayoutEffect, type ReactNode } from "react";
+import { Link, useRouteContext } from "@tanstack/react-router";
+import { useId, type ReactNode } from "react";
 import { NavGlyph, settingsItem } from "../../components/nav-items.tsx";
 import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
-import { useHere, useOwnHref, useWayBack, type WayBack as Way } from "../../lib/came-from.tsx";
+import { useHere, useWayBack, type WayBack as Way } from "../../lib/came-from.tsx";
 import { useOpener } from "../../lib/focus-return.ts";
 import { cn } from "../../lib/utils.ts";
+import { usePlaceOnPage } from "./use-place-on-page.ts";
 
 export interface PlacePageProps {
   children: ReactNode;
@@ -13,13 +14,7 @@ export interface PlacePageProps {
 
 /** A page of the three places on a phone, under which the bar stands. It opens again where the Learner left it. */
 export function PlacePage({ children }: PlacePageProps) {
-  const { listScroll } = useRouteContext({ from: "__root__" });
-  const router = useRouter();
-  const href = useOwnHref();
-  useLayoutEffect(() => {
-    if (router.state.location.state.isWayBack === true) listScroll.returnTo(href);
-    return listScroll.follow(href);
-  }, [href, listScroll, router]);
+  usePlaceOnPage();
   return (
     <main className="min-h-dvh bg-background pt-[env(safe-area-inset-top,0px)] pr-[max(24px,env(safe-area-inset-right,0px))] pb-(--tab-clear) pl-[max(24px,env(safe-area-inset-left,0px))] text-foreground wrap-anywhere">
       {children}
@@ -71,12 +66,14 @@ export interface WayBackProps {
   to: Way;
   /** A quiet note at the other end, such as "AI voice". */
   note?: string | undefined;
+  /** What else stands at the other end, such as Save. */
+  children?: ReactNode;
 }
 
-export function WayBack({ to, note }: WayBackProps) {
+export function WayBack({ to, note, children }: WayBackProps) {
   const { name, link } = useWayBack(to);
   return (
-    <header className="flex min-h-15 items-center justify-between gap-3 pt-1">
+    <header className="flex min-h-15 flex-wrap items-center justify-between gap-x-3 pt-1">
       <Link
         {...link}
         aria-label={`Back to ${name}`}
@@ -88,6 +85,7 @@ export function WayBack({ to, note }: WayBackProps) {
         {name}
       </Link>
       {note !== undefined && <span className="text-ui-sm text-muted-foreground">{note}</span>}
+      {children}
     </header>
   );
 }

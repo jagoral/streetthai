@@ -155,6 +155,7 @@ export class OpenTalk {
         clock={this.clock}
         voice={phone.voice}
         saved={[]}
+        learnNow={[]}
         country={undefined}
         random={random}
       />,

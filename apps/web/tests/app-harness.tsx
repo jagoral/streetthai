@@ -68,6 +68,10 @@ import { Route as soundsRoute } from "../src/routes/sounds.tsx";
 import { Route as topicRoute } from "../src/routes/topics.$id.tsx";
 import { Route as placesRoute } from "../src/routes/new.tsx";
 import { Route as todayRoute } from "../src/routes/new.index.tsx";
+import { Route as placesFoodRoute } from "../src/routes/new.food.index.tsx";
+import { Route as placesDishRoute } from "../src/routes/new.food.$slug.tsx";
+import { Route as placesPhraseRoute } from "../src/routes/new.phrases.$id.tsx";
+import { Route as placesTopicRoute } from "../src/routes/new.topics.$id.tsx";
 import { Route as daysRoute } from "../src/routes/new.days.index.tsx";
 import { Route as dayRoute } from "../src/routes/new.days.told.tsx";
 import { Route as monthRoute } from "../src/routes/new.days.hear.tsx";
@@ -372,6 +376,10 @@ function joinRoutes() {
     [linesRoute, where.lines],
     [placeRoute, where.place],
     [practiseRoute, where.practise],
+    [placesPhraseRoute, where.phrase],
+    [placesFoodRoute, where.dishes],
+    [placesDishRoute, where.dish],
+    [placesTopicRoute, where.topic],
   ] as const) {
     const inPlaces = path.slice(where.today.length);
     place(route, placesRoute, { id: inPlaces, path: inPlaces });
@@ -389,6 +397,10 @@ function joinRoutes() {
       linesRoute,
       placeRoute,
       practiseRoute,
+      placesPhraseRoute,
+      placesFoodRoute,
+      placesDishRoute,
+      placesTopicRoute,
     ]),
     talkRoute,
     dishRoute,

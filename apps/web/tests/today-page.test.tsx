@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { learnNextKey } from "../src/features/lines/learn-next.ts";
 import { talkRecordKey } from "../src/features/talk-page/talk-record-key.ts";
 import type { TodayName } from "../src/features/today/today-state.ts";
 import { useAppPage, type MountedApp } from "./app-harness.tsx";
@@ -125,6 +126,16 @@ test("before the phone has read its data, nothing can be pressed", async () => {
   words.resolve();
   await expect.poll(() => start()?.disabled).toBe(false);
   expect(start()?.textContent).toContain("Start, 3 minutes");
+});
+
+test("the talk of today brings the line that the Learner chose with “Learn it next”", async () => {
+  const phone = phoneBefore({ evening: 4 });
+  phone.local.set(learnNextKey, JSON.stringify({ taken: ["wifi-password"] }));
+  const app = await openToday(phone);
+  await button("Start, 3 minutes").click();
+  await expect.poll(app.address).toBe("/new/talk");
+  await expect.element(button("Leave the talk")).toBeVisible();
+  expect(phone.local.get(talkRecordKey)).toContain("wifi-password");
 });
 
 test("Enter starts the talk while nothing else has the focus", async () => {

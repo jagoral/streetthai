@@ -16,6 +16,11 @@ const addresses = [
   [`${where.lines}?show=saved`, "Your lines"],
   [`${where.lines}?show=learned`, "Your lines"],
   [`${where.lines}?show=nonsense`, "Your lines"],
+  [where.phrase.replace("$id", "not-spicy"), "Not spicy, please."],
+  [where.dishes, "Dishes"],
+  [where.dish.replace("$slug", "pad-thai"), "Pad Thai"],
+  [where.topic.replace("$id", "street-food"), "Street food and drinks"],
+  [where.topic.replace("$id", "first-days"), "First days"],
   ...phrasePlaces
     .filter(({ id }) => id !== "words")
     .map((place) => [where.place.replace("$id", place.id), place.title] as const),
@@ -24,7 +29,7 @@ const addresses = [
 test.each(addresses)("rule 2: %s has a page called %s", async (address, name) => {
   await mountPlaces(address);
   await expect.element(title(name)).toBeVisible();
-  expect(document.querySelectorAll("h1")).toHaveLength(1);
+  expect(page.getByRole("heading", { level: 1 }).elements()).toHaveLength(1);
 });
 
 test("rule 24: Your lines leads back to Phrases or to My days, where it was opened", async () => {
@@ -54,18 +59,17 @@ test("rule 24: a phrase leads back to the list that opened it, and that list to 
   });
   await page.getByRole("link", { name: /^Learned/ }).click();
   await page.getByRole("link", { name: "The bill, please. Open" }).click();
-  await expect.poll(app.address).toMatch(/^\/phrases\/check-bill/);
+  await expect.poll(app.address).toBe(`${where.phrase.replace("$id", "check-bill")}?list=learned`);
   await page.getByRole("link", { name: "Back to Your lines" }).click();
   await expect.poll(app.address).toBe(`${where.lines}?show=learned`);
   await page.getByRole("link", { name: "Back to Phrases" }).click();
   await expect.poll(app.address).toBe(where.phrases);
 });
 
-test("rule 24: the dishes and a dish lead back to Eat and drink, without the bar of today", async () => {
+test("rule 24: the dishes and a dish lead back to Eat and drink, where they were opened", async () => {
   const app = await mountPlaces(where.place.replace("$id", "eat"));
   await page.getByRole("link", { name: "All 30 dishes" }).click();
-  await expect.element(title("Food")).toBeVisible();
-  await expect.element(barOfToday()).not.toBeVisible();
+  await expect.element(title("Dishes")).toBeVisible();
   await page.getByRole("link", { name: "Back to Eat and drink" }).click();
   await expect.element(title("Eat and drink")).toBeVisible();
   await page.getByRole("link", { name: "Som tam" }).click();
@@ -78,7 +82,7 @@ test("rule 24: a Topic, a phrase in it, a Word Set and an exercise lead back to 
   const buy = where.place.replace("$id", "buy");
   const app = await mountPlaces(buy);
   await page.getByRole("link", { name: /^Paying and shopping/ }).click();
-  await expect.poll(app.address).toBe("/topics/shopping");
+  await expect.poll(app.address).toBe(where.topic.replace("$id", "shopping"));
   await page.getByRole("link", { name: "Back to Buy and pay" }).click();
   await expect.poll(app.address).toBe(buy);
   await page.getByRole("link", { name: /^Listen to prices/ }).click();

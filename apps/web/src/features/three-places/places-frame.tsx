@@ -8,7 +8,7 @@ import { useTabChange } from "../../lib/use-tab-change.ts";
 import { RailAccount } from "../account/rail-account.tsx";
 import { placeItems } from "./place-items.tsx";
 import { tellAgain } from "./tapped-again.ts";
-import { hasBar, where } from "./where.ts";
+import { hasBar, isBehindPhrases, where } from "./where.ts";
 
 export interface PlacesFrameProps {
   children: ReactNode;
@@ -16,7 +16,8 @@ export interface PlacesFrameProps {
 
 /**
  * The frame of the three places: the bar on a phone, which stands on solid ground so that no text shines through it,
- * and the rail on a laptop, with the account and Settings at its foot.
+ * and the rail on a laptop, with the account and Settings at its foot. One phrase and one dish have keys of their own in
+ * the place of the bar.
  */
 export function PlacesFrame({ children }: PlacesFrameProps) {
   const { billingApi, clock, db } = useRouteContext({ from: "__root__" });
@@ -73,6 +74,7 @@ export function PlacesFrame({ children }: PlacesFrameProps) {
 }
 
 function placeOf(path: string): number {
-  const at = placeItems.findLastIndex(({ to }) => path === to || path.startsWith(`${to}/`));
+  const place = isBehindPhrases(path) ? where.phrases : path;
+  const at = placeItems.findLastIndex(({ to }) => place === to || place.startsWith(`${to}/`));
   return Math.max(at, 0);
 }

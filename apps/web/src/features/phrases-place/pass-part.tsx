@@ -3,6 +3,7 @@ import { useRouteContext } from "@tanstack/react-router";
 import { LockIcon } from "../../components/lock-icon.tsx";
 import { passHeading } from "../phrases/pass-heading.ts";
 import { PlacePart } from "../three-places/place-parts.tsx";
+import { where } from "../three-places/where.ts";
 import { countWords } from "../topics/topic-words.ts";
 import { LinkRow } from "./link-row.tsx";
 import { passPrice, setsInShort } from "./phrases-words.ts";
@@ -44,7 +45,7 @@ export function PassPart({ shown, place: { freeDays, listAccess } }: PassPartPro
             key={topic.id}
             name={`topic/${topic.id}`}
             from={shown.title}
-            way={{ to: "/topics/$id", params: { id: topic.id } }}
+            way={{ to: where.topic, params: { id: topic.id } }}
             picture={<RowPicture topic={topic.id} />}
             title={topic.title}
             detail={countWords(topic)}

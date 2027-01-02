@@ -1,49 +1,22 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
-import { EarlyTapSound, useEarlyTap } from "../audio/early-tap-sound.tsx";
-import { DishDesktop } from "../features/food/dish-desktop.tsx";
-import { dishListName } from "../features/food/dish-list-name.ts";
-import { DishScreen } from "../features/food/dish-screen.tsx";
-import { foodMemoryOf } from "../features/food/food-memory.ts";
+import { createFileRoute } from "@tanstack/react-router";
+import { DishPage } from "../features/food/dish-page.tsx";
 import { readDishSearch } from "../features/food/dish-search.parse.ts";
+import { loadDish } from "../features/food/load-dish.ts";
 import { AskPoliteWord } from "../features/learner/ask-polite-word.tsx";
-import { useLearner, useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
-import { ByWidth } from "../stage/by-width.tsx";
 import { pageTitle } from "../lib/page-title.ts";
 
 export const Route = createFileRoute("/food/$slug")({
   validateSearch: readDishSearch,
-  loader: async ({ params, context }) => {
-    const dish = await context.content.getDish(params.slug);
-    if (dish === undefined) throw notFound();
-    const [changes, short, dishes] = await Promise.all([
-      context.content.getOrderChanges(params.slug),
-      context.content.getShortOrders(params.slug),
-      context.content.listDishes(),
-    ]);
-    return { dish, changes, short, dishes };
-  },
+  loader: ({ params, context }) => loadDish(context.content, params.slug),
   head: ({ loaderData }) => pageTitle(loaderData?.dish.name),
-  component: DishPage,
+  component: Dish,
 });
 
-function DishPage() {
-  const { dish, changes, short, dishes } = Route.useLoaderData();
-  const { audio, db, food, listScroll, slower, stage } = Route.useRouteContext();
-  const { voice } = useLearnerVoiceChoice(db);
-  const learner = useLearner(db);
-  useEarlyTap(learner.isKnown ? learner.voice !== undefined : undefined);
-  const memory = foodMemoryOf(food);
-  const search = readDishSearch({ ...Route.useSearch() });
-  const onBack = () => listScroll.returnTo(search.list ?? dishListName);
-  const order = { search, dish, changes, short, audio, slower, voice, onBack };
+function Dish() {
   return (
     <>
-      <EarlyTapSound />
       <AskPoliteWord />
-      <ByWidth
-        phone={<DishScreen key={dish.slug} {...order} food={memory} />}
-        desktop={<DishDesktop {...order} dishes={dishes} memory={stage} food={memory} />}
-      />
+      <DishPage loaded={Route.useLoaderData()} search={readDishSearch({ ...Route.useSearch() })} />
     </>
   );
 }

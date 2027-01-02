@@ -4,7 +4,7 @@ import { createLineMemory } from "../src/features/daily-talk/line-memory.ts";
 import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
 import { placesKey } from "../src/features/topics/places.ts";
 import { mountApp, type AppSetup, type MountedApp } from "./app-harness.tsx";
-import { day0, daysAfter } from "./billing-harness.ts";
+import { day0, daysAfter, learner } from "./billing-harness.ts";
 import { mapStorage } from "./map-storage.ts";
 
 export const wholeLibrary = createContentCatalog("internal", committedLibrary);
@@ -36,6 +36,12 @@ export function deviceAfterTalks({
   if (inTopics.length > 0) local.set(placesKey, JSON.stringify({ opened: inTopics, recent: [] }));
   return local;
 }
+
+/** Somebody who has the Thailand Pass for a month more. */
+export const withPass: AppSetup = {
+  signedInAs: learner,
+  serve: (server) => server.passUntil(daysAfter(30)),
+};
 
 export interface PlacesSetup extends AppSetup, Talked {}
 

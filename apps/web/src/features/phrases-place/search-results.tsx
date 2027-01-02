@@ -19,6 +19,7 @@ import { LockedLineRow, ReplyRow } from "../lines/line-row.tsx";
 import { useRowLines } from "../lines/use-row-lines.ts";
 import { usePhraseCards } from "../phrases/use-phrase-cards.ts";
 import { soundsTitle } from "../sounds/sounds-link.tsx";
+import { where } from "../three-places/where.ts";
 import { buildUpLink, countWords } from "../topics/topic-words.ts";
 import { howDishesAreFound, whatIsInDishes } from "../words/dish-search-words.ts";
 import type { Found } from "../words/find-words.ts";
@@ -97,7 +98,7 @@ export function SearchResults({ found, text, place }: SearchResultsProps) {
       )}
       {found.yours.length > 0 && (
         <Group title={yourLines}>
-          <LineList ids={found.yours} place={place} from={phrasesName} />
+          <LineList ids={found.yours} place={place} from={phrasesName} search={asFound} />
         </Group>
       )}
       {found.phrases.length > 0 && (
@@ -108,6 +109,7 @@ export function SearchResults({ found, text, place }: SearchResultsProps) {
                 ids={shown.map(({ phrase }) => phrase.id)}
                 place={place}
                 from={phrasesName}
+                search={asFound}
                 lockedNote={lockedNote}
               />
             )}
@@ -158,7 +160,7 @@ export function SearchResults({ found, text, place }: SearchResultsProps) {
                 key={scene?.id ?? topic.id}
                 name={`topic/${scene?.id ?? topic.id}`}
                 from={phrasesName}
-                way={{ to: "/topics/$id", params: { id: topic.id } }}
+                way={{ to: where.topic, params: { id: topic.id } }}
                 picture={<RowPicture topic={topic.id} />}
                 title={(scene ?? topic).title}
                 detail={scene === undefined ? countWords(topic) : topic.title}
@@ -313,7 +315,7 @@ function FoundDishes({ library }: FoundDishesProps) {
           <LinkRow
             name="taste"
             from={phrasesName}
-            way={{ to: "/food" }}
+            way={{ to: where.dishes }}
             picture={taste.dishes.slice(0, 1).map(({ slug }) => (
               <RowDish key={slug} slug={slug} />
             ))}
@@ -329,7 +331,7 @@ function FoundDishes({ library }: FoundDishesProps) {
           <LinkRow
             name="food"
             from={phrasesName}
-            way={{ to: "/food" }}
+            way={{ to: where.dishes }}
             picture={<RowDish slug={first.slug} />}
             title={allDishes}
             detail={`${everyDish.length} dishes`}
@@ -343,7 +345,7 @@ function FoundDishes({ library }: FoundDishesProps) {
             key={slug}
             name={`dish/${slug}`}
             from={phrasesName}
-            way={{ to: "/food/$slug", params: { slug } }}
+            way={{ to: where.dish, params: { slug } }}
             picture={<RowDish slug={slug} />}
             title={name}
             detail={description}
@@ -461,6 +463,7 @@ function withPass(title: string | undefined): string {
   return title === undefined ? "With the Thailand Pass" : `${title}, with the Thailand Pass`;
 }
 
+const asFound = { list: "found" } as const;
 const noReplies: ReplyMeanings = {};
 const none: readonly string[] = [];
 const mostAtFirst = 8;

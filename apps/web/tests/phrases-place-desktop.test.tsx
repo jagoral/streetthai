@@ -54,7 +54,7 @@ test("the first result opens on the stage while somebody types, and Enter goes i
   await expect.element(show).toHaveFocus();
   await page.getByRole("searchbox").click();
   await userEvent.keyboard("{Enter}");
-  await expect.poll(app.address).toMatch(/^\/phrases\/check-bill/);
+  await expect.poll(app.address).toBe(`${where.phrase.replace("$id", "check-bill")}?list=found`);
   await page.getByRole("link", { name: "Back to Phrases" }).click();
   await expect.poll(app.address).toBe(where.phrases);
   await expect.element(page.getByRole("searchbox")).toHaveValue("bill");
@@ -64,7 +64,7 @@ test("rule 24: on a laptop a Topic, the words and Settings lead back to the plac
   const buy = where.place.replace("$id", "buy");
   const app = await mountPlaces(buy);
   await page.getByRole("link", { name: /^Paying and shopping/ }).click();
-  await expect.poll(app.address).toBe("/topics/shopping");
+  await expect.poll(app.address).toBe(where.topic.replace("$id", "shopping"));
   await page.getByRole("link", { name: "Back to Buy and pay" }).click();
   await expect.poll(app.address).toBe(buy);
   await page.getByRole("link", { name: /^Everyday words/ }).click();
@@ -111,7 +111,7 @@ test("another place opens at its top, and the way back where the Learner left th
   await expect.poll(stageTop).toBeGreaterThan(200);
   const left = stageTop();
   await wayDown.click();
-  await expect.poll(app.address).toBe("/topics/street-food");
+  await expect.poll(app.address).toBe(where.topic.replace("$id", "street-food"));
   await page.getByRole("link", { name: "Back to Eat and drink" }).click();
   await expect.element(onStage("Eat and drink")).toBeVisible();
   await expect.poll(stageTop).toBe(left);

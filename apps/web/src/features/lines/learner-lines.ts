@@ -22,9 +22,16 @@ export interface LearnerLines {
   readonly lately: readonly string[];
 }
 
+/**
+ * What the talks know of one line. `new`: none of them has it yet, so that "Learn it next" can bring it. `returns`: a talk
+ * brings it back by itself. `said`: the Learner has said it from memory in a talk.
+ */
+export type LineStanding = "new" | "returns" | "said";
+
 export interface LearnerLinesStore {
   /** The same object until something has changed. */
   read(): LearnerLines;
+  standingOf(id: string): LineStanding;
   /** Call it when a line was played or shown outside a talk. It changes `lately` and the order of `learned`. */
   note(id: string): void;
   /** Looks again, as after a talk or when another tab has written. */
@@ -77,6 +84,11 @@ export function createLearnerLines({
   return {
     read,
     refresh,
+    standingOf(id) {
+      const known = memory.read();
+      if (known.asked().some((line) => line.id === id && line.passedOn > 0)) return "said";
+      return known.knownLine(id).isNew ? "new" : "returns";
+    },
     note(id) {
       if (!read().taught.has(id)) return;
       lately.note(id);

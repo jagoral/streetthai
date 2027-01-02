@@ -38,7 +38,8 @@ export async function loadPhrases(content: ContentCatalog) {
   return { dayOne, eat };
 }
 
-async function loadLines(
+/** The lines of `ids` as a page can bring them with it. One that the library does not have is left out. */
+export async function loadLines(
   content: ContentCatalog,
   ids: readonly string[],
 ): Promise<readonly StoredLine[]> {

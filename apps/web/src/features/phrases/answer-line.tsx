@@ -13,6 +13,8 @@ export interface AnswerRowProps {
   answer: AnswerToQuestion;
   /** Says the line of the Learner. */
   voice: Voice;
+  /** Whether the clip loads before somebody plays it. */
+  preload?: boolean | undefined;
 }
 
 /** What the Learner can say to a question, ready to be shown and played. */
@@ -27,7 +29,11 @@ export interface AnswerLine {
 }
 
 /** The answer to a question. `undefined` while it waits for the recording of the Learner's own job. */
-export function useAnswerLine({ answer, voice }: AnswerRowProps): AnswerLine | undefined {
+export function useAnswerLine({
+  answer,
+  voice,
+  preload = true,
+}: AnswerRowProps): AnswerLine | undefined {
   const { audio, clock, content, slower } = useRouteContext({ from: "__root__" });
   const isSlower = useSlower(slower);
   const { phrase } = answer;
@@ -38,6 +44,7 @@ export function useAnswerLine({ answer, voice }: AnswerRowProps): AnswerLine | u
   const clip = useClipPlayback({
     audio,
     url: line?.clip?.url,
+    preload,
     playbackRate: isSlower ? slowerRate : 1,
   });
   const playback = useCardPlayback({ playback: clip, isMissing: line === undefined, cards });

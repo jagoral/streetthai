@@ -6,10 +6,10 @@ import {
   useRouter,
   type LinkProps,
 } from "@tanstack/react-router";
-import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import { LockIcon } from "../../components/lock-icon.tsx";
 import { NavGlyph } from "../../components/nav-items.tsx";
-import { useHere } from "../../lib/came-from.tsx";
+import { useHere, type WayBack } from "../../lib/came-from.tsx";
 import { cn } from "../../lib/utils.ts";
 import { ListPane, ListStage, listStageRowClassName } from "../../stage/list-stage.tsx";
 import { StageFrame } from "../../stage/stage-frame.tsx";
@@ -19,6 +19,7 @@ import { useSavedRows } from "../saved/use-saved.tsx";
 import { soundsTitle } from "../sounds/sounds-link.tsx";
 import { PassNoticeInList } from "../topics/pass-notice-in-list.tsx";
 import { passNotice } from "../topics/pass-notice.ts";
+import { StageBack } from "../three-places/stage-back.tsx";
 import { useTappedAgain } from "../three-places/tapped-again.ts";
 import { where } from "../three-places/where.ts";
 import { WordField } from "../words/word-field.tsx";
@@ -38,6 +39,10 @@ export interface PhrasesDesktopProps {
   title: string;
   /** Whether lines play on the stage. */
   hasVoice: boolean;
+  /** What stands in the place of the title, such as a picture beside it. */
+  head?: ReactNode;
+  /** Where a page that lies deeper than the rows of the list leads back. */
+  back?: WayBack | undefined;
   children: ReactNode;
 }
 
@@ -45,7 +50,15 @@ export interface PhrasesDesktopProps {
  * Phrases on a laptop: the list with the own lines, the places and the rest, and the open one on the stage. While the
  * Learner types, the results stand in the list and the first of them on the stage.
  */
-export function PhrasesDesktop({ place, openId, title, hasVoice, children }: PhrasesDesktopProps) {
+export function PhrasesDesktop({
+  place,
+  openId,
+  title,
+  hasVoice,
+  head,
+  back,
+  children,
+}: PhrasesDesktopProps) {
   const { stage } = useRouteContext({ from: "__root__" });
   const search = usePlaceSearch(place);
   const field = useRef<HTMLDivElement>(null);
@@ -63,7 +76,12 @@ export function PhrasesDesktop({ place, openId, title, hasVoice, children }: Phr
   const here = useHere(phrasesName);
   const notice = passNotice(place.listAccess);
   const scroller = useScrollOf(`places/${title}`);
+  const router = useRouter();
   useTappedAgain(toField);
+  useEffect(() => {
+    if (router.state.location.state.opensSearch === true)
+      field.current?.querySelector("input")?.focus();
+  }, [router]);
   useStageKeys(
     isFinding ? { "/": toField } : { ArrowDown: step(1), ArrowUp: step(-1), "/": toField },
   );
@@ -130,7 +148,8 @@ export function PhrasesDesktop({ place, openId, title, hasVoice, children }: Phr
       >
         {first === undefined ? (
           <div className="pb-9 wrap-anywhere">
-            <h2 className="text-ui-title text-balance">{title}</h2>
+            {back !== undefined && <StageBack to={back} />}
+            {head ?? <h2 className="text-ui-title text-balance">{title}</h2>}
             {children}
           </div>
         ) : (

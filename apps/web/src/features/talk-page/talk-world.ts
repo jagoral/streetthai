@@ -30,6 +30,8 @@ export interface LearnerNow {
   readonly voice: Voice;
   /** The phrases that they saved, the last one first. */
   readonly saved: readonly string[];
+  /** The lines that they want to learn next, the next one first. */
+  readonly learnNow: readonly string[];
   /** The line that says where they are from, once they chose it. */
   readonly country: string | undefined;
 }
@@ -75,7 +77,8 @@ export function hasLinesOfVisit(
 }
 
 function linesNamed(record: TalkRecord, learner: LearnerNow): readonly string[] {
-  return linesToLoad({ record, world: worldBeforeLines(learner) });
+  const { learnNow } = learner;
+  return linesToLoad({ record, world: worldBeforeLines(learner), learnNow });
 }
 
 /**
@@ -89,6 +92,11 @@ export function talkWorld(
 ): TalkWorld {
   const world = onlyWith(lines.has, worldBeforeLines(learner));
   return { ...world, library: library(learner.voice, onPhone) };
+}
+
+/** The lines to learn next that these texts have. One that waits since they were loaded is for the next visit. */
+export function wishesIn({ lines }: Pick<TalkTexts, "lines">, { learnNow }: LearnerNow) {
+  return learnNow.filter(lines.has);
 }
 
 function onlyWith(isThere: (line: string) => boolean, world: WorldBeforeLines): WorldBeforeLines {
@@ -132,8 +140,9 @@ export function addressesAhead(
   record: TalkRecord,
   world: TalkWorld,
   { lines }: TalkTexts,
+  learnNow: readonly string[],
 ): readonly string[] {
-  const urls = clipsAhead({ record, world }).flatMap(
+  const urls = clipsAhead({ record, world, learnNow }).flatMap(
     ({ line, voice }) => lines.find(line, voice)?.spoken.clip?.url ?? [],
   );
   return [...new Set(urls)];
