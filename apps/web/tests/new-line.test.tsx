@@ -225,22 +225,27 @@ test("the page with tones says the line once and then waits, and Play says it ag
   expect(meaningsShown()).toHaveLength(3);
 });
 
-test("a tap on a missed word plays it to its end before the page hears of it", async () => {
+const onceMore = page.getByRole("button", { name: "Say it once more" });
+
+test("a tap on a word only sounds, and the line comes once more with the word that was tapped last", async () => {
   const { world, events } = await openSaid();
   await expectStarted(world, 1);
   await finishClip(world);
-  const { starts = [], ends = [] } = like.spoken.clip?.timing ?? {};
-  const ms = ((ends[0] ?? 0) - (starts[0] ?? 0)) * 1000;
+  await expect.element(page.getByText("Tap a word to hear it.")).toBeVisible();
+  await expect.element(onceMore).not.toBeInTheDocument();
 
+  await word("mâak").click();
   await word("chɔ̂ɔp").click();
-  pass(world, ms - 20);
+  expect(soundingWords()).toEqual(["like"]);
+  pass(world, 2000);
+  expect(soundingWords()).toEqual([]);
   expect(events.map(({ type }) => type)).toEqual(["heard"]);
-  pass(world, 40);
 
-  expect(events.slice(1)).toEqual([{ type: "missed", word: 0 }]);
+  await onceMore.click();
+  expect(events.slice(1)).toEqual([{ type: "again", word: 0 }]);
 });
 
-test("Play instead of the rest of a missed word says the line, and the word does not count as missed", async () => {
+test("Play instead of the rest of a word says the line", async () => {
   const { world, events } = await openSaid();
   await expectStarted(world, 1);
   await finishClip(world);
@@ -253,7 +258,7 @@ test("Play instead of the rest of a missed word says the line, and the word does
   expect(soundingWords()).toEqual([]);
 });
 
-test("the page with tones works without a sound: all words stand there, and each can be missed", async () => {
+test("the page with tones works when no clip loads: all words stand there, and the line can come once more", async () => {
   const { world, events } = await openSaid();
   await expectStarted(world, 1);
   world.audio.fail(new ClipPlaybackError("no signal"));
@@ -261,25 +266,27 @@ test("the page with tones works without a sound: all words stand there, and each
   expect(meaningsShown()).toHaveLength(3);
 
   await word("mâak").click();
-  pass(world, 1000);
+  await onceMore.click();
   await page.getByRole("button", { name: "Go on" }).click();
   expect(events).toEqual([
     { type: "heard", hasFailed: true },
-    { type: "missed", word: 1 },
+    { type: "again", word: 1 },
     { type: "go" },
   ]);
 });
 
-test("with the sound off the page with tones has no Play, and a missed word is known at once", async () => {
+test("with the sound off the page with tones has no Play, and a tap asks for the word once more", async () => {
   const world = talkWorld();
   world.switches.soundOff.set(true);
   const { events } = await openSaid(world);
 
   await expect.element(page.getByRole("button", { name: "Play" })).not.toBeInTheDocument();
+  await expect.element(page.getByText("Tap a word that you missed.")).toBeVisible();
   await word("mâak").click();
+  await onceMore.click();
   expect(events).toEqual([
     { type: "heard", hasFailed: false },
-    { type: "missed", word: 1 },
+    { type: "again", word: 1 },
   ]);
 });
 

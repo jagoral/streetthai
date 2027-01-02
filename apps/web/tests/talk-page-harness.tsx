@@ -180,7 +180,7 @@ export class OpenTalk {
 
   buttons(): readonly HTMLButtonElement[] {
     return [...this.container.querySelectorAll<HTMLButtonElement>("main button")].filter(
-      (one) => one.closest("[inert]") === null && one.checkVisibility(),
+      (one) => one.closest("[inert]") === null && one.checkVisibility({ visibilityProperty: true }),
     );
   }
 
