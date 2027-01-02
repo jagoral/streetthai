@@ -29,4 +29,4 @@ export const sellerLine = `${seller.name}, ${seller.taxId}, ${seller.address}`;
 export const legalTextDate = "28 Dec 2026";
 
 /** The date of the Privacy Policy. */
-export const privacyTextDate = "2 Jan 2027";
+export const privacyTextDate = "3 Jan 2027";
