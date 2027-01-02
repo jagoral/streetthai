@@ -13,6 +13,7 @@ import { Route as TabsRouteImport } from './routes/_tabs'
 import { Route as AnswersRouteImport } from './routes/answers'
 import { Route as EarlierRouteImport } from './routes/earlier'
 import { Route as HelloRouteImport } from './routes/hello'
+import { Route as NewRouteImport } from './routes/new'
 import { Route as PlansRouteImport } from './routes/plans'
 import { Route as PoliteWordRouteImport } from './routes/polite-word'
 import { Route as PricesRouteImport } from './routes/prices'
@@ -28,6 +29,8 @@ import { Route as TabsPhrasesRouteImport } from './routes/_tabs/phrases'
 import { Route as TabsSettingsRouteImport } from './routes/_tabs/settings'
 import { Route as ApiSplatRouteImport } from './routes/api/$'
 import { Route as FoodSlugRouteImport } from './routes/food.$slug'
+import { Route as NewIndexRouteImport } from './routes/new.index'
+import { Route as NewDaysRouteImport } from './routes/new.days'
 import { Route as PhrasesIdRouteImport } from './routes/phrases.$id'
 import { Route as PhrasesAppShellRouteImport } from './routes/phrases.app-shell'
 import { Route as SettingsAccountRouteImport } from './routes/settings.account'
@@ -35,10 +38,14 @@ import { Route as SettingsHelpRouteImport } from './routes/settings.help'
 import { Route as SettingsPassRouteImport } from './routes/settings.pass'
 import { Route as SettingsPoliteRouteImport } from './routes/settings.polite'
 import { Route as TopicsIdRouteImport } from './routes/topics.$id'
+import { Route as NewPhrasesIndexRouteImport } from './routes/new.phrases.index'
+import { Route as NewPhrasesLinesRouteImport } from './routes/new.phrases.lines'
+import { Route as NewPhrasesPractiseRouteImport } from './routes/new.phrases.practise'
 import { Route as PhrasesIdRepliesRouteImport } from './routes/phrases.$id.replies'
 import { Route as PhrasesBuildIdRouteImport } from './routes/phrases.build.$id'
 import { Route as PhrasesWordsIndexRouteImport } from './routes/phrases.words.index'
 import { Route as PhrasesWordsIdRouteImport } from './routes/phrases.words.$id'
+import { Route as NewPhrasesPlacesIdRouteImport } from './routes/new.phrases.places.$id'
 import { Route as PhrasesBuildIdRepliesRouteImport } from './routes/phrases.build.$id.replies'
 
 const TabsRoute = TabsRouteImport.update({
@@ -58,6 +65,11 @@ const EarlierRoute = EarlierRouteImport.update({
 const HelloRoute = HelloRouteImport.update({
   id: '/hello',
   path: '/hello',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewRoute = NewRouteImport.update({
+  id: '/new',
+  path: '/new',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PlansRoute = PlansRouteImport.update({
@@ -135,6 +147,16 @@ const FoodSlugRoute = FoodSlugRouteImport.update({
   path: '/food/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewIndexRoute = NewIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => NewRoute,
+} as any)
+const NewDaysRoute = NewDaysRouteImport.update({
+  id: '/days',
+  path: '/days',
+  getParentRoute: () => NewRoute,
+} as any)
 const PhrasesIdRoute = PhrasesIdRouteImport.update({
   id: '/phrases/$id',
   path: '/phrases/$id',
@@ -170,6 +192,21 @@ const TopicsIdRoute = TopicsIdRouteImport.update({
   path: '/topics/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewPhrasesIndexRoute = NewPhrasesIndexRouteImport.update({
+  id: '/phrases/',
+  path: '/phrases/',
+  getParentRoute: () => NewRoute,
+} as any)
+const NewPhrasesLinesRoute = NewPhrasesLinesRouteImport.update({
+  id: '/phrases/lines',
+  path: '/phrases/lines',
+  getParentRoute: () => NewRoute,
+} as any)
+const NewPhrasesPractiseRoute = NewPhrasesPractiseRouteImport.update({
+  id: '/phrases/practise',
+  path: '/phrases/practise',
+  getParentRoute: () => NewRoute,
+} as any)
 const PhrasesIdRepliesRoute = PhrasesIdRepliesRouteImport.update({
   id: '/replies',
   path: '/replies',
@@ -190,6 +227,11 @@ const PhrasesWordsIdRoute = PhrasesWordsIdRouteImport.update({
   path: '/phrases/words/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewPhrasesPlacesIdRoute = NewPhrasesPlacesIdRouteImport.update({
+  id: '/phrases/places/$id',
+  path: '/phrases/places/$id',
+  getParentRoute: () => NewRoute,
+} as any)
 const PhrasesBuildIdRepliesRoute = PhrasesBuildIdRepliesRouteImport.update({
   id: '/replies',
   path: '/replies',
@@ -201,6 +243,7 @@ export interface FileRoutesByFullPath {
   '/answers': typeof AnswersRoute
   '/earlier': typeof EarlierRoute
   '/hello': typeof HelloRoute
+  '/new': typeof NewRouteWithChildren
   '/plans': typeof PlansRoute
   '/polite-word': typeof PoliteWordRoute
   '/prices': typeof PricesRoute
@@ -215,6 +258,7 @@ export interface FileRoutesByFullPath {
   '/settings': typeof TabsSettingsRoute
   '/api/$': typeof ApiSplatRoute
   '/food/$slug': typeof FoodSlugRoute
+  '/new/days': typeof NewDaysRoute
   '/phrases/$id': typeof PhrasesIdRouteWithChildren
   '/phrases/app-shell': typeof PhrasesAppShellRoute
   '/settings/account': typeof SettingsAccountRoute
@@ -222,10 +266,15 @@ export interface FileRoutesByFullPath {
   '/settings/pass': typeof SettingsPassRoute
   '/settings/polite': typeof SettingsPoliteRoute
   '/topics/$id': typeof TopicsIdRoute
+  '/new/': typeof NewIndexRoute
+  '/new/phrases/lines': typeof NewPhrasesLinesRoute
+  '/new/phrases/practise': typeof NewPhrasesPractiseRoute
   '/phrases/$id/replies': typeof PhrasesIdRepliesRoute
   '/phrases/build/$id': typeof PhrasesBuildIdRouteWithChildren
   '/phrases/words/$id': typeof PhrasesWordsIdRoute
+  '/new/phrases/': typeof NewPhrasesIndexRoute
   '/phrases/words/': typeof PhrasesWordsIndexRoute
+  '/new/phrases/places/$id': typeof NewPhrasesPlacesIdRoute
   '/phrases/build/$id/replies': typeof PhrasesBuildIdRepliesRoute
 }
 export interface FileRoutesByTo {
@@ -246,6 +295,7 @@ export interface FileRoutesByTo {
   '/settings': typeof TabsSettingsRoute
   '/api/$': typeof ApiSplatRoute
   '/food/$slug': typeof FoodSlugRoute
+  '/new/days': typeof NewDaysRoute
   '/phrases/$id': typeof PhrasesIdRouteWithChildren
   '/phrases/app-shell': typeof PhrasesAppShellRoute
   '/settings/account': typeof SettingsAccountRoute
@@ -254,10 +304,15 @@ export interface FileRoutesByTo {
   '/settings/polite': typeof SettingsPoliteRoute
   '/topics/$id': typeof TopicsIdRoute
   '/': typeof TabsIndexRoute
+  '/new': typeof NewIndexRoute
+  '/new/phrases/lines': typeof NewPhrasesLinesRoute
+  '/new/phrases/practise': typeof NewPhrasesPractiseRoute
   '/phrases/$id/replies': typeof PhrasesIdRepliesRoute
   '/phrases/build/$id': typeof PhrasesBuildIdRouteWithChildren
   '/phrases/words/$id': typeof PhrasesWordsIdRoute
+  '/new/phrases': typeof NewPhrasesIndexRoute
   '/phrases/words': typeof PhrasesWordsIndexRoute
+  '/new/phrases/places/$id': typeof NewPhrasesPlacesIdRoute
   '/phrases/build/$id/replies': typeof PhrasesBuildIdRepliesRoute
 }
 export interface FileRoutesById {
@@ -266,6 +321,7 @@ export interface FileRoutesById {
   '/answers': typeof AnswersRoute
   '/earlier': typeof EarlierRoute
   '/hello': typeof HelloRoute
+  '/new': typeof NewRouteWithChildren
   '/plans': typeof PlansRoute
   '/polite-word': typeof PoliteWordRoute
   '/prices': typeof PricesRoute
@@ -280,6 +336,7 @@ export interface FileRoutesById {
   '/_tabs/settings': typeof TabsSettingsRoute
   '/api/$': typeof ApiSplatRoute
   '/food/$slug': typeof FoodSlugRoute
+  '/new/days': typeof NewDaysRoute
   '/phrases/$id': typeof PhrasesIdRouteWithChildren
   '/phrases/app-shell': typeof PhrasesAppShellRoute
   '/settings/account': typeof SettingsAccountRoute
@@ -288,10 +345,15 @@ export interface FileRoutesById {
   '/settings/polite': typeof SettingsPoliteRoute
   '/topics/$id': typeof TopicsIdRoute
   '/_tabs/': typeof TabsIndexRoute
+  '/new/': typeof NewIndexRoute
+  '/new/phrases/lines': typeof NewPhrasesLinesRoute
+  '/new/phrases/practise': typeof NewPhrasesPractiseRoute
   '/phrases/$id/replies': typeof PhrasesIdRepliesRoute
   '/phrases/build/$id': typeof PhrasesBuildIdRouteWithChildren
   '/phrases/words/$id': typeof PhrasesWordsIdRoute
+  '/new/phrases/': typeof NewPhrasesIndexRoute
   '/phrases/words/': typeof PhrasesWordsIndexRoute
+  '/new/phrases/places/$id': typeof NewPhrasesPlacesIdRoute
   '/phrases/build/$id/replies': typeof PhrasesBuildIdRepliesRoute
 }
 export interface FileRouteTypes {
@@ -301,6 +363,7 @@ export interface FileRouteTypes {
     | '/answers'
     | '/earlier'
     | '/hello'
+    | '/new'
     | '/plans'
     | '/polite-word'
     | '/prices'
@@ -315,6 +378,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/api/$'
     | '/food/$slug'
+    | '/new/days'
     | '/phrases/$id'
     | '/phrases/app-shell'
     | '/settings/account'
@@ -322,10 +386,15 @@ export interface FileRouteTypes {
     | '/settings/pass'
     | '/settings/polite'
     | '/topics/$id'
+    | '/new/'
+    | '/new/phrases/lines'
+    | '/new/phrases/practise'
     | '/phrases/$id/replies'
     | '/phrases/build/$id'
     | '/phrases/words/$id'
+    | '/new/phrases/'
     | '/phrases/words/'
+    | '/new/phrases/places/$id'
     | '/phrases/build/$id/replies'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -346,6 +415,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/api/$'
     | '/food/$slug'
+    | '/new/days'
     | '/phrases/$id'
     | '/phrases/app-shell'
     | '/settings/account'
@@ -354,10 +424,15 @@ export interface FileRouteTypes {
     | '/settings/polite'
     | '/topics/$id'
     | '/'
+    | '/new'
+    | '/new/phrases/lines'
+    | '/new/phrases/practise'
     | '/phrases/$id/replies'
     | '/phrases/build/$id'
     | '/phrases/words/$id'
+    | '/new/phrases'
     | '/phrases/words'
+    | '/new/phrases/places/$id'
     | '/phrases/build/$id/replies'
   id:
     | '__root__'
@@ -365,6 +440,7 @@ export interface FileRouteTypes {
     | '/answers'
     | '/earlier'
     | '/hello'
+    | '/new'
     | '/plans'
     | '/polite-word'
     | '/prices'
@@ -379,6 +455,7 @@ export interface FileRouteTypes {
     | '/_tabs/settings'
     | '/api/$'
     | '/food/$slug'
+    | '/new/days'
     | '/phrases/$id'
     | '/phrases/app-shell'
     | '/settings/account'
@@ -387,10 +464,15 @@ export interface FileRouteTypes {
     | '/settings/polite'
     | '/topics/$id'
     | '/_tabs/'
+    | '/new/'
+    | '/new/phrases/lines'
+    | '/new/phrases/practise'
     | '/phrases/$id/replies'
     | '/phrases/build/$id'
     | '/phrases/words/$id'
+    | '/new/phrases/'
     | '/phrases/words/'
+    | '/new/phrases/places/$id'
     | '/phrases/build/$id/replies'
   fileRoutesById: FileRoutesById
 }
@@ -399,6 +481,7 @@ export interface RootRouteChildren {
   AnswersRoute: typeof AnswersRoute
   EarlierRoute: typeof EarlierRoute
   HelloRoute: typeof HelloRoute
+  NewRoute: typeof NewRouteWithChildren
   PlansRoute: typeof PlansRoute
   PoliteWordRoute: typeof PoliteWordRoute
   PricesRoute: typeof PricesRoute
@@ -450,6 +533,13 @@ declare module '@tanstack/react-router' {
       path: '/hello'
       fullPath: '/hello'
       preLoaderRoute: typeof HelloRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/new': {
+      id: '/new'
+      path: '/new'
+      fullPath: '/new'
+      preLoaderRoute: typeof NewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/plans': {
@@ -557,6 +647,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FoodSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/new/': {
+      id: '/new/'
+      path: '/'
+      fullPath: '/new/'
+      preLoaderRoute: typeof NewIndexRouteImport
+      parentRoute: typeof NewRoute
+    }
+    '/new/days': {
+      id: '/new/days'
+      path: '/days'
+      fullPath: '/new/days'
+      preLoaderRoute: typeof NewDaysRouteImport
+      parentRoute: typeof NewRoute
+    }
     '/phrases/$id': {
       id: '/phrases/$id'
       path: '/phrases/$id'
@@ -606,6 +710,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TopicsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/new/phrases/': {
+      id: '/new/phrases/'
+      path: '/phrases'
+      fullPath: '/new/phrases/'
+      preLoaderRoute: typeof NewPhrasesIndexRouteImport
+      parentRoute: typeof NewRoute
+    }
+    '/new/phrases/lines': {
+      id: '/new/phrases/lines'
+      path: '/phrases/lines'
+      fullPath: '/new/phrases/lines'
+      preLoaderRoute: typeof NewPhrasesLinesRouteImport
+      parentRoute: typeof NewRoute
+    }
+    '/new/phrases/practise': {
+      id: '/new/phrases/practise'
+      path: '/phrases/practise'
+      fullPath: '/new/phrases/practise'
+      preLoaderRoute: typeof NewPhrasesPractiseRouteImport
+      parentRoute: typeof NewRoute
+    }
     '/phrases/$id/replies': {
       id: '/phrases/$id/replies'
       path: '/replies'
@@ -634,6 +759,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PhrasesWordsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/new/phrases/places/$id': {
+      id: '/new/phrases/places/$id'
+      path: '/phrases/places/$id'
+      fullPath: '/new/phrases/places/$id'
+      preLoaderRoute: typeof NewPhrasesPlacesIdRouteImport
+      parentRoute: typeof NewRoute
+    }
     '/phrases/build/$id/replies': {
       id: '/phrases/build/$id/replies'
       path: '/replies'
@@ -659,6 +791,26 @@ const TabsRouteChildren: TabsRouteChildren = {
 }
 
 const TabsRouteWithChildren = TabsRoute._addFileChildren(TabsRouteChildren)
+
+interface NewRouteChildren {
+  NewDaysRoute: typeof NewDaysRoute
+  NewIndexRoute: typeof NewIndexRoute
+  NewPhrasesLinesRoute: typeof NewPhrasesLinesRoute
+  NewPhrasesPractiseRoute: typeof NewPhrasesPractiseRoute
+  NewPhrasesIndexRoute: typeof NewPhrasesIndexRoute
+  NewPhrasesPlacesIdRoute: typeof NewPhrasesPlacesIdRoute
+}
+
+const NewRouteChildren: NewRouteChildren = {
+  NewDaysRoute: NewDaysRoute,
+  NewIndexRoute: NewIndexRoute,
+  NewPhrasesLinesRoute: NewPhrasesLinesRoute,
+  NewPhrasesPractiseRoute: NewPhrasesPractiseRoute,
+  NewPhrasesIndexRoute: NewPhrasesIndexRoute,
+  NewPhrasesPlacesIdRoute: NewPhrasesPlacesIdRoute,
+}
+
+const NewRouteWithChildren = NewRoute._addFileChildren(NewRouteChildren)
 
 interface PhrasesIdRouteChildren {
   PhrasesIdRepliesRoute: typeof PhrasesIdRepliesRoute
@@ -689,6 +841,7 @@ const rootRouteChildren: RootRouteChildren = {
   AnswersRoute: AnswersRoute,
   EarlierRoute: EarlierRoute,
   HelloRoute: HelloRoute,
+  NewRoute: NewRouteWithChildren,
   PlansRoute: PlansRoute,
   PoliteWordRoute: PoliteWordRoute,
   PricesRoute: PricesRoute,

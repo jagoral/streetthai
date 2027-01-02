@@ -11,6 +11,7 @@ import { isVoiced, stepId, type IndexedPack, type Stroke } from "./library-index
 import type { StoredLists } from "./library-lists.ts";
 import { isLiveReady } from "./live-ready.ts";
 import type { DishLines, OrderChange, ShortOrders } from "./order-lines.ts";
+import type { ReplyMeanings } from "./reply-meanings.ts";
 import type { TalkLines } from "./talk-lines.ts";
 import type { TopicLine } from "./topic-lines.ts";
 import type { VerbUse } from "./verb-lines.ts";
@@ -242,6 +243,8 @@ export interface ContentCatalog {
    * a file that does not load rejects, and the next call asks for it again.
    */
   loadTalkLines(this: void, ids: readonly string[]): Promise<TalkLines>;
+  /** Loads the English of every reply by the phrase that it answers, in one small file. A search needs all at once. */
+  loadReplyMeanings(this: void): Promise<ReplyMeanings>;
 }
 
 /**
@@ -258,6 +261,7 @@ export function createContentCatalog(
     loadTopicLines,
     loadLists: loadStoredLists,
     loadTalkLines: loadStoredTalkLines,
+    loadReplies,
   }: PackLibrary,
   waiting: readonly string[] = notYetLive,
   retired: ReadonlyMap<string, string> = retiredPhrases,
@@ -542,6 +546,14 @@ export function createContentCatalog(
     return (await talkLines)(ids);
   }
 
+  async function loadReplyMeanings(): Promise<ReplyMeanings> {
+    const [{ readReplyMeanings }, stored] = await Promise.all([
+      import("./reply-meanings.ts"),
+      loadReplies(),
+    ]);
+    return readReplyMeanings(stored);
+  }
+
   const listDishes = () =>
     loadAll(
       ({ dishes }) => dishes,
@@ -585,6 +597,7 @@ export function createContentCatalog(
     getVerbUses,
     getTopicLines,
     loadTalkLines,
+    loadReplyMeanings,
   };
 }
 

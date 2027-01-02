@@ -1,4 +1,4 @@
-import { designTokens } from "@streetthai/ui";
+import { textSizeNames } from "@streetthai/ui";
 import { clsx, type ClassValue } from "clsx";
 import { extendTailwindMerge } from "tailwind-merge";
 
@@ -14,7 +14,7 @@ export function cn(...inputs: ClassValue[]): string {
 const twMerge = extendTailwindMerge({
   extend: {
     theme: {
-      text: Object.keys(designTokens.light.text).map((name) =>
+      text: textSizeNames.map((name) =>
         name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`),
       ),
     },

@@ -9,6 +9,7 @@ import { Chevron } from "../../components/chevron.tsx";
 import { LockIcon } from "../../components/lock-icon.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { asTitle } from "../../lib/as-title.ts";
+import { useWayBack } from "../../lib/came-from.tsx";
 import { openerIn, useOpener, type FocusReturn } from "../../lib/focus-return.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
@@ -82,7 +83,7 @@ export function WordSetScreen({
 }: WordSetScreenProps) {
   const gate = phraseGate(set, access);
   const state = gate === "open" ? words.state : gate;
-  const back = wayBack(phrase, from === "topic" ? topic : undefined);
+  const back = useWayBack(wayBack(phrase, from === "topic" ? topic : undefined));
   const passButton = useOpener(focusReturn, openerIn(wordsOf(set.id), "pass"));
   const hint = useRef<HTMLParagraphElement>(null);
   const page = useRef<HTMLDivElement>(null);

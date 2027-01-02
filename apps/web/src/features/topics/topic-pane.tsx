@@ -7,6 +7,7 @@ import { learnName } from "../../components/learn-name.ts";
 import { asTitle } from "../../lib/as-title.ts";
 import type { FocusReturn } from "../../lib/focus-return.ts";
 import { useIsFromLearn } from "../../lib/from-learn.ts";
+import { useCameFrom, wayTo } from "../../lib/came-from.tsx";
 import { cn } from "../../lib/utils.ts";
 import {
   ListPane,
@@ -92,15 +93,17 @@ export function TopicPane({
   ]);
   const leadsToTopic = set === undefined && simple === undefined && foundIn === undefined;
   const isFromLearn = useIsFromLearn() && leadsToTopic;
-  const back = isFromLearn ? toLearn : wayBack({ topic, set, simple, foundIn });
+  const place = useCameFrom();
+  const toPlace = place && wayTo(place);
+  const back = toPlace?.link ?? (isFromLearn ? toLearn : wayBack({ topic, set, simple, foundIn }));
   const placeBehind = foundIn === undefined ? (set ?? topic).title : wayToFound(foundIn).name;
   const behindOne = simple === undefined ? placeBehind : asTitle(simple.meaning);
   const isFound = foundIn !== undefined && !isFromLearn;
   const nameBehind = isFromLearn ? learnName : behindOne;
-  const behind = isFound ? "your search" : nameBehind;
-  const shown = isFound ? "Your search" : isFromLearn && learnName;
+  const behind = toPlace?.name ?? (isFound ? "your search" : nameBehind);
+  const shown = toPlace?.name ?? (isFound ? "Your search" : isFromLearn && learnName);
   const goBack = () => {
-    if (isFromLearn) return;
+    if (isFromLearn || toPlace !== undefined) return;
     if (simple !== undefined) {
       memory.returnsTo = { id: simple.id, step: undefined };
       return;

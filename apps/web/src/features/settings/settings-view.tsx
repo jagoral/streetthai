@@ -7,6 +7,7 @@ import type { Clock } from "../../billing/clock.ts";
 import { refreshEntitlementFromServer } from "../../billing/entitlement-sync.ts";
 import { useLearnerSession, useOfflineEntitlement } from "../../billing/use-entitlement.ts";
 import { AppShell } from "../../components/app-shell.tsx";
+import { ToThePlaces } from "../../components/to-the-places.tsx";
 import { useStreetThaiDb, type DbConnection } from "../../db/use-street-thai-db.ts";
 import type { FocusReturn } from "../../lib/focus-return.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
@@ -44,7 +45,7 @@ export interface SettingsViewProps {
  */
 export function SettingsView(props: SettingsViewProps) {
   return (
-    <AppShell title="Settings" gutter="close">
+    <AppShell title="Settings" gutter="close" back={<ToThePlaces className="-ml-3" />}>
       <Suspense fallback={null}>
         <SettingsRows {...props} />
       </Suspense>

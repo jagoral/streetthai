@@ -5,6 +5,7 @@ import type { ListAccess } from "../../billing/last-access.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { DeviceMarks, hiddenForAccess } from "../../components/device-marks.tsx";
 import { asTitle } from "../../lib/as-title.ts";
+import { useWayBack } from "../../lib/came-from.tsx";
 import { cn } from "../../lib/utils.ts";
 import { ListPane, ListRow, isPlainClick, useRowSteps } from "../../stage/list-stage.tsx";
 import { KeyHint } from "../../stage/stage-controls.tsx";
@@ -85,7 +86,7 @@ export function WordsPane({
         resetScroll: false,
       }),
   );
-  const back = wayBack(phraseBehind, topicBehind);
+  const back = useWayBack(wayBack(phraseBehind, topicBehind));
   const goBack = (by: "key" | "click") => {
     if (phraseBehind !== undefined) memory.returnsTo = { id: phraseBehind.id, step: undefined };
     else if (topicBehind === undefined) memory.leftList = { name: "words", by };

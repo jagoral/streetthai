@@ -27,5 +27,9 @@ export function libraryFrom(packs: readonly StudioPack[]): PackLibrary {
       const { talkLinesOf } = await import("./talk-lines-file.ts");
       return talkLinesOf(packs);
     },
+    async loadReplies() {
+      const { replyMeaningsOf } = await import("./reply-meanings.ts");
+      return replyMeaningsOf(packs);
+    },
   };
 }

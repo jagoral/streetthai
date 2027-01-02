@@ -1,4 +1,4 @@
-import type { Tone } from "./design-tokens.ts";
+import type { Tone } from "./start-tokens.ts";
 
 export type PhraseSizeName = keyof typeof phraseSizes;
 

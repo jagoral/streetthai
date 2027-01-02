@@ -1,4 +1,4 @@
-import { designTokens } from "@streetthai/ui";
+import { pageColors } from "@streetthai/ui";
 import { ScriptOnce } from "@tanstack/react-router";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
@@ -84,7 +84,7 @@ export function shownTheme(): PaintedTheme {
 
 export function paintAroundPage(): void {
   const isAlwaysLight = document.querySelector("[data-always-light]") !== null;
-  const { background } = designTokens[isAlwaysLight ? "light" : shownTheme()].color;
+  const background = pageColors[isAlwaysLight ? "light" : shownTheme()];
   const own = document.head.querySelector<HTMLMetaElement>('meta[name="theme-color"]:not([media])');
   const bar = own ?? document.createElement("meta");
   bar.name = "theme-color";

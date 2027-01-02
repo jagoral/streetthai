@@ -5,6 +5,7 @@ import {
   standingOf,
   withDaysMet,
   type CheckResult,
+  type LineChecks,
   type LineSteps,
   type MetLine,
 } from "@streetthai/progress";
@@ -38,6 +39,16 @@ export interface KnownLines {
    * start of a visit: a line that is noted as `unsaid` in it is still in this list, and would be asked again and again.
    */
   due(): readonly string[];
+  /** Every line that a talk has asked for, whatever came of it. */
+  asked(): readonly AskedLine[];
+}
+
+export interface AskedLine {
+  readonly id: string;
+  /** On how many different days it was passed. A day on which it was also unsure or failed is none of them. */
+  readonly passedOn: number;
+  /** The last day on which a talk asked for it. */
+  readonly last: string;
 }
 
 export interface KnownLine {
@@ -109,7 +120,22 @@ function knownLines(
       const away = Math.min(daysAway, daysSinceCheckBeforeToday(lines, today));
       return inOrderOfReturn(all, today, away).map(({ id }) => id);
     },
+    asked: () =>
+      [...lines].flatMap(([id, line]) => {
+        const last = lastCheck(line);
+        const isPassed = (day: string) => !line.unsure.includes(day) && !line.failed.includes(day);
+        return last === undefined
+          ? []
+          : [{ id, passedOn: line.passed.filter(isPassed).length, last }];
+      }),
   };
+}
+
+function lastCheck(line: LineChecks): string | undefined {
+  return checkResults
+    .flatMap((result) => line[result])
+    .toSorted()
+    .at(-1);
 }
 
 function daysSinceCheckBeforeToday(lines: KeptLines, today: string): number {

@@ -19,6 +19,8 @@ export interface PackLibrary {
   loadLists(): Promise<unknown>;
   /** Loads the lines that the talks, the days and the dishes name. */
   loadTalkLines(): Promise<unknown>;
+  /** Loads the English of every reply. */
+  loadReplies(): Promise<unknown>;
   readonly index: LibraryIndex;
   readonly entries: readonly PackEntry[];
 }
@@ -511,6 +513,10 @@ export const committedLibrary: PackLibrary = {
   },
   async loadTalkLines() {
     const module = await import("../../../src/content/talk-lines.json");
+    return module.default;
+  },
+  async loadReplies() {
+    const module = await import("../../../src/content/replies.json");
     return module.default;
   },
 };
