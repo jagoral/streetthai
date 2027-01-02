@@ -387,7 +387,7 @@ const views = {
   /** While a line is learned the words need the room. */
   strip: view(1, 0.5, 0.62, 165),
   ploy: view(2, 0.86, 0.5),
-  banana: view(1.9, 0.62, 0.9, 300),
+  banana: { ...view(2.2, 0.1, 0.71, 300), isWhole: true },
   stairs: view(1, 0.36, 0.5),
 } as const;
 

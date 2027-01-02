@@ -498,7 +498,7 @@ export function BananaPicture() {
       <StreetPicture
         name="ploy/desk"
         format="tile"
-        className="absolute right-0 bottom-0 h-auto w-[230%] max-w-none translate-x-[18%] rounded-none"
+        className="absolute top-1/2 left-0 h-auto w-[330%] max-w-none -translate-y-[71%] rounded-none"
       />
     </span>
   );

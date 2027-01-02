@@ -1,5 +1,7 @@
 import { expect, onTestFinished, test } from "vitest";
 import { page } from "vitest/browser";
+import desk from "../src/features/street-pictures/pictures/ploy-desk-tile.svg?raw";
+import { streetPictureSizes } from "../src/features/street-pictures/pictures/files.ts";
 import { useAppPage } from "./app-harness.tsx";
 import { OpenVisit } from "./first-visit-harness.tsx";
 import { soupButtons, walkToEnd, type Walker } from "./first-visit-walk.ts";
@@ -47,6 +49,7 @@ test.each(Object.entries(looks))(
     });
     const visit = new OpenVisit({ learned, ...(learned && { polite: walker.voice }) });
     const screens: string[] = [];
+    const withBanana = new Set<string>();
     const look = () => {
       const { container } = visit;
       screens.push(visit.words());
@@ -57,6 +60,10 @@ test.each(Object.entries(looks))(
         expectTargets(container);
         if (textSize === undefined) expectWordsWhole(container);
         expectReadable(words);
+        for (const frame of framesWithBanana(container, visit.visit?.step)) {
+          expect(shareOfBananas(frame), "how much of the bananas can be seen").toBeGreaterThan(0.5);
+          withBanana.add(visit.visit?.step ?? "");
+        }
       } catch (error) {
         throw new Error(`At ${visit.visit?.step ?? "the soups"}`, { cause: error });
       }
@@ -68,5 +75,66 @@ test.each(Object.entries(looks))(
     }
     await walkToEnd(visit, walker, look);
     expect(screens.length).toBeGreaterThan(12);
+    expect([...withBanana]).toEqual(
+      expect.arrayContaining(learned === undefined ? ["banana", "her-word"] : ["her-word"]),
+    );
   },
 );
+
+/** Where the desk of Ploy has to show her bananas: while they are given, and on the answer "Your banana". */
+function framesWithBanana(container: Element, step: string | undefined): readonly Element[] {
+  const isGiven = step === "banana" || step === "say-thanks";
+  return [
+    ...container.querySelectorAll(`[data-slot="banana"]${isGiven ? ', [data-slot="place"]' : ""}`),
+  ];
+}
+
+/** How much of the bananas stands inside the frame, and not behind the card or the button that leaves. From 0 to 1. */
+function shareOfBananas(frame: Element): number {
+  const picture = frame.querySelector('[data-slot="street-picture"]')?.getBoundingClientRect();
+  const { left, right, top, bottom } = frame.getBoundingClientRect();
+  if (picture === undefined) return 0;
+  const over = [
+    ...document.querySelectorAll('[data-slot="speaker-card"], [aria-label="Leave the talk"]'),
+  ];
+  const covers = over.map((one) => one.getBoundingClientRect());
+  const steps = Array.from({ length: 20 }, (_, index) => (index + 0.5) / 20);
+  const points = steps.flatMap((across) =>
+    steps.map((down) => ({
+      x: picture.left + picture.width * (bananas.x + bananas.width * across),
+      y: picture.top + picture.height * (bananas.y + bananas.height * down),
+    })),
+  );
+  const seen = points.filter(
+    ({ x, y }) =>
+      x > left &&
+      x < right &&
+      y > top &&
+      y < bottom &&
+      !covers.some((one) => x > one.left && x < one.right && y > one.top && y < one.bottom),
+  );
+  return seen.length / points.length;
+}
+
+/** Where the bananas lie on the drawing of the desk, as shares of its width and height. */
+const bananas = placeOnDrawing("bananas");
+
+function placeOnDrawing(part: string): DOMRect {
+  const { width, height } = streetPictureSizes.tile;
+  const host = document.createElement("div");
+  host.innerHTML = desk.replace("<symbol", "<svg").replace("</symbol>", "</svg>");
+  document.body.append(host);
+  const file = host.querySelector("svg");
+  file?.setAttribute("width", `${width}`);
+  file?.setAttribute("height", `${height}`);
+  const all = file?.getBoundingClientRect();
+  const thing = host.querySelector(`[data-part="${part}"]`)?.getBoundingClientRect();
+  host.remove();
+  if (thing === undefined || all === undefined) throw new Error(`The desk has no ${part}`);
+  return new DOMRect(
+    (thing.x - all.x) / width,
+    (thing.y - all.y) / height,
+    thing.width / width,
+    thing.height / height,
+  );
+}
