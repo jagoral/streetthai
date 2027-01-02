@@ -1,0 +1,111 @@
+/* What stands here with "acts" is the end of the movement, so whatever plays next ends it at once. */
+.eaten-meal {
+  transform: translate(206px, 58px);
+
+  [data-eats]:not([data-eats="waits"]) > & {
+    transform: translate(206px, 58px) scale(0);
+  }
+}
+
+[data-eats]:not([data-eats="waits"]) .tortoise-head {
+  transform: translate(-21px, 5px);
+}
+
+/* It sits in its shell and not on the floor. */
+[data-stands="young"] .moving-shadow {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-eats="acts"] {
+    & .tortoise-head {
+      animation: eaten-head 2100ms backwards;
+    }
+
+    & .eaten-meal {
+      animation: eaten-meal 1100ms backwards;
+    }
+  }
+}
+
+@keyframes eaten-head {
+  0% {
+    transform: translate(0px, 0px);
+    animation-timing-function: linear;
+  }
+
+  14.29% {
+    transform: translate(0px, 0px);
+    animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  20.48% {
+    transform: translate(16px, 3px);
+    animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  27.14% {
+    transform: translate(0px, 0px);
+    animation-timing-function: linear;
+  }
+
+  28.57% {
+    transform: translate(0px, 0px);
+    animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  34.76% {
+    transform: translate(16px, 3px);
+    animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  41.43% {
+    transform: translate(0px, 0px);
+    animation-timing-function: linear;
+  }
+
+  42.86% {
+    transform: translate(0px, 0px);
+    animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  49.05% {
+    transform: translate(16px, 3px);
+    animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  55.71% {
+    transform: translate(0px, 0px);
+    animation-timing-function: linear;
+  }
+
+  90.48% {
+    transform: translate(0px, 0px);
+    animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  100% {
+    transform: translate(-21px, 5px);
+  }
+}
+
+@keyframes eaten-meal {
+  0% {
+    transform: translate(206px, 58px) scale(1);
+    animation-timing-function: step-end;
+  }
+
+  37.27% {
+    transform: translate(206px, 58px) scale(0.66);
+    animation-timing-function: step-end;
+  }
+
+  64.55% {
+    transform: translate(206px, 58px) scale(0.4);
+    animation-timing-function: step-end;
+  }
+
+  91.82% {
+    transform: translate(206px, 58px) scale(0);
+  }
+}

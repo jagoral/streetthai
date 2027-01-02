@@ -7,9 +7,9 @@ import { Part } from "./part.tsx";
 export function GoToTheGym() {
   return (
     <>
-      <path d="M-20 -90H186V0H-20Z" fill="#e3e6f4" />
-      <path d="M-20 -12H186V0H-20Z" fill="#8791ad" />
-      <path d="M-20 -12H186V-9.500H-20Z" fill="#a3acc6" />
+      <path d="M-70 -90H236V0H-70Z" fill="#e3e6f4" />
+      <path d="M-70 -12H236V0H-70Z" fill="#8791ad" />
+      <path d="M-70 -12H236V-9.500H-70Z" fill="#a3acc6" />
       <path d="M-2 -46H34M-2 -28H34" stroke="#6b7590" strokeWidth="3" strokeLinecap="round" />
       <path d="M0 -52V-9M32 -52V-9" stroke="#6b7590" strokeWidth="3.600" strokeLinecap="round" />
       <g transform="translate(9 -52) scale(.8)">

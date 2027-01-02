@@ -6,7 +6,7 @@ import { Part } from "./part.tsx";
 export function WatchFilm() {
   return (
     <>
-      <path d="M-20 -90H186V0H-20Z" fill="#f2d9dd" />
+      <path d="M-70 -90H236V0H-70Z" fill="#f2d9dd" />
       <path d="M20 -83H146V-24H20Z" fill="#33425c" />
       <clipPath id="film-screen">
         <path d="M23 -80H143V-27H23Z" />
@@ -61,10 +61,10 @@ export function WatchFilm() {
         </Part>
       </g>
       <path
-        d="M-20 -90H186V-79Q176 -72 166 -79Q156 -72 145 -79Q135 -72 124 -79Q114 -72 104 -79Q93 -72 83 -79Q72 -72 62 -79Q52 -72 42 -79Q31 -72 21 -79Q10 -72 0 -79Q-10 -72 -20 -79Z"
+        d="M-70 -90H236V-79Q176 -72 166 -79Q156 -72 145 -79Q135 -72 124 -79Q114 -72 104 -79Q93 -72 83 -79Q72 -72 62 -79Q52 -72 42 -79Q31 -72 21 -79Q10 -72 0 -79Q-10 -72 -20 -79Z"
         fill="#b23a48"
       />
-      <path d="M-20 -16H186V0H-20Z" fill="#c98f98" />
+      <path d="M-70 -16H236V0H-70Z" fill="#c98f98" />
       <Viewer name="mouse" at={[33, 4]} neck="#a7a9b8">
         <Part is="mouse-ears" at={[0, -29]}>
           <circle cx="-13" cy="-9" r="9.500" fill="#a7a9b8" />

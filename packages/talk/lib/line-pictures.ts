@@ -10,3 +10,8 @@ import type { LineId } from "./lines.ts";
 export function pictureBeside(id: LineId, line: WordedLine): PicturedWord | undefined {
   return linesWithPicture.includes(id) ? pictureOf(line) : undefined;
 }
+
+/** Whether such a picture may stand beside the line, for a page that hasn't loaded the words of the line yet. */
+export function hasPictureBeside(id: LineId): boolean {
+  return linesWithPicture.includes(id);
+}

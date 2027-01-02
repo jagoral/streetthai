@@ -7,10 +7,10 @@ import { Part } from "./part.tsx";
 export function GoToCafes() {
   return (
     <>
-      <path d="M-20 -90H186V0H-20Z" fill="#dcecf3" />
-      <path d="M40 -90H186V-10H40Z" fill="#f3d9c4" />
-      <path d="M-20 -12H186V0H-20Z" fill="#c9c4d6" />
-      <path d="M-20 -12H186V-10H-20Z" fill="#dcd8e6" />
+      <path d="M-70 -90H236V0H-70Z" fill="#dcecf3" />
+      <path d="M40 -90H236V-10H40Z" fill="#f3d9c4" />
+      <path d="M-70 -12H236V0H-70Z" fill="#c9c4d6" />
+      <path d="M-70 -12H236V-10H-70Z" fill="#dcd8e6" />
       <path d="M118 -56H156V-10H118Z" fill="#7a4f38" />
       <path d="M122 -52H152V-26H122Z" fill="#fdf0c4" />
       <circle cx="150" cy="-20" r="1.800" fill="#f4c23c" />
