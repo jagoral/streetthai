@@ -27,7 +27,7 @@ export function still(
     }),
   );
   const wanted = only?.map(partClass);
-  const unwanted = new Set([...without.map(partClass), "moving-shadow"]);
+  const unwanted = new Set([...without.map(partClass), "moving-shadow", "cat-asleep"]);
 
   const write = (node: ReactNode, isShown: boolean): string => {
     if (Array.isArray(node)) return node.map((one: ReactNode) => write(one, isShown)).join("");

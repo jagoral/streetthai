@@ -1,6 +1,8 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "vitest";
+import { CatFace } from "../../../apps/web/src/features/words/moving/cat-face.tsx";
+import { still } from "../../../apps/web/src/features/words/moving/still.ts";
 import { mergeThemes, parseDrawing, type Shape } from "../both-themes.ts";
 import { faultsOf } from "../check.ts";
 import { allDrawings, type Drawing } from "../drawings.ts";
@@ -56,6 +58,12 @@ test("a file shows in each theme exactly what was drawn for that theme", () => {
 
 test("every drawing keeps the rules", () => {
   expect(drawings.flatMap(faultsOf)).toEqual([]);
+});
+
+test("the cat looks out of round eyes, without the line of its sleeping eyes over them", () => {
+  const face = still(CatFace);
+  expect(face.match(/<circle[^>]* r="2.9"/g)).toHaveLength(2);
+  expect(face).not.toContain("M-12 -2C-10 1");
 });
 
 test.each([

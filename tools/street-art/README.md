@@ -67,10 +67,11 @@ On the wall a thing never touches the gecko or the slippers, and brings the knob
 
 **One hand for every picture, and the moving pictures of words lead.** The days are drawn this way. The scenes, the people and the dishes of a talk still have the older style below, until they are drawn again.
 
-- **One sentence, one picture.** An animal does one thing. It is slightly impossible, and the animal keeps a straight face: no laughing, no stars. The joke comes from size, weight or speed.
+- **One sentence, one picture.** An animal does one thing. It is slightly impossible, and the animal looks friendly and does not find it funny: no laughing, no stars. The joke comes from size, weight or speed.
 - **Air.** The animal and its thing take about half of the picture. Behind them is one plain wall and one strip of ground, in blue, leaf, rose or lilac, and nothing else.
 - **About 30 large, round shapes that you could cut from paper,** in two tones. No outline, no perspective and no beam of light, only one flat ellipse under what stands.
 - **The cast comes from the code.** `still` in [`still.ts`](../../apps/web/src/features/words/moving/still.ts) gives one moment of a moving picture as SVG. Take an animal from there before you draw a new one.
+- **Eyes are round and open.** They are shut only when the animal sleeps or is happy, and never half shut, which looks bored. The joke comes from what it does.
 - **The picture says the same as the sentence.** "I missed my bus" is a bus that leaves, not an animal that rides in it.
 - **Only things stand beside words about a person,** because an animal there would be that person. The same goes for an illness.
 - **Evening changes the wall, the ground and the lit windows.** Animals and things keep their colours. `inTheme` moves the few that come too close to a tone.

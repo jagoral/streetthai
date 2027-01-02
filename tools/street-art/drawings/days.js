@@ -117,7 +117,7 @@ const dachshund = still(WalkAroundMarkets, { acts: walkAroundMarketsActs, step: 
 const giraffe = still(TakePhotos, { acts: takePhotosActs, step: 0, only: ["giraffe"] });
 const fox = still(WatchFilm, { acts: watchFilmActs, step: 1, only: ["fox"] });
 const bucket = still(WatchFilm, { acts: watchFilmActs, step: 1, only: ["bucket"] });
-const hot = still(Hot, { acts: hotActs, step: 1, without: ["sun"] });
+const hot = still(Hot, { acts: hotActs, step: 1, without: ["sun", "lids"] });
 const rain = still(Rain, { acts: rainActs, step: 1 });
 const typist = still(WorkCat).replaceAll("#dfe8f4", "#a9bddb").replaceAll("#c3d3e8", "#86a0c6");
 
@@ -513,11 +513,11 @@ const pictures = {
     at(31, 32, 0.9, cat.face) +
     P(
       "#7a4a33",
-      "M14 25C12 15 20 11 30 11C31 4 38 1 41 5C47 1 54 6 51 11C57 14 54 21 50 25Q48 21 45 24Q42 20 38 23H16Z",
+      "M19 22C16 13 22 9 28 9C29 3 36 0 40 4C46 0 53 3 51 9C49 13 46 14 43 15C44 18 43 20 42 21Q39 18 36 20.500Q32 17.500 28 21Q24 18.500 19 22Z",
     ) +
     P(
       "#63392a",
-      "M41 5C47 1 54 6 51 11C57 14 54 21 50 25Q48 21 45 24Q42 20 38 23C43 17 44 10 41 5Z",
+      "M40 4C46 0 53 3 51 9C49 13 46 14 43 15C44 18 43 20 42 21Q39 18 36 20.500C41 15 42 9 40 4Z",
     ) +
     P("#ffffff", "M31 46C45 46 54 53 54 64V140H8V64C8 53 17 46 31 46Z") +
     P("#8fb6dc", "M16 51L22 48.500V140H16ZM28 46H34V140H28ZM40 48.500L46 51V140H40Z") +
