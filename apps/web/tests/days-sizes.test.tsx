@@ -91,6 +91,16 @@ async function show({ address, ends, setup = hers, act }: Shown): Promise<Mounte
 const bars = () =>
   [...document.querySelectorAll("nav")].filter((bar) => bar.checkVisibility()).length;
 
+/** The moment of the next frame after the page was laid out and its observers were called, and before it is painted. */
+const beforePaint = () =>
+  new Promise<void>((resolve) => {
+    const observer = new ResizeObserver(() => {
+      observer.disconnect();
+      resolve();
+    });
+    observer.observe(document.body);
+  });
+
 const shownWords = () => document.body.innerText.split(/\s+/).filter((word) => word !== "");
 
 test.each(Object.entries(pages))(
@@ -108,6 +118,18 @@ test.each(Object.entries(pages))(
     expectTargets(document.body);
   },
 );
+
+test("the words of a line fit in the very frame in which the text grows, so nobody sees them jump", async () => {
+  await show(saidDay);
+  document.documentElement.style.fontSize = "200%";
+  onTestFinished(() => {
+    document.documentElement.style.removeProperty("font-size");
+  });
+  await beforePaint();
+  const line = document.querySelector('[data-slot="talk-words"]');
+  expect(line?.scrollWidth).toBe(line?.clientWidth);
+  expectTextInside(document.body);
+});
 
 test.each(Object.entries(pages))("%s holds on a phone of 320 by 568", async (_name, shown) => {
   await page.viewport(320, 568);
