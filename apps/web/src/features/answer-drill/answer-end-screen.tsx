@@ -7,9 +7,10 @@ import { ExitLink } from "../price-drill/exit-link.tsx";
 import { PillButton, pillLook, quietLook } from "../price-drill/price-question-screen.tsx";
 import type { PricesExit } from "../price-drill/prices-search.ts";
 import { answersToHear, countsOf, lineOf, missedAnswers, type AnswerRun } from "./answer-run.ts";
-import { endNote, endTitle, moreAnswers, toNextPhrase } from "./answers-words.ts";
+import { endNote, endTitle, moreAnswers } from "./answers-words.ts";
 import { usePeek } from "./use-peek.ts";
 import { keepOnDoubleTap, MissedAnswers, RunBars, unlessDoubleTap } from "./missed-answers.tsx";
+import { useWayOn } from "./use-way-on.ts";
 
 export interface AnswerEndProps {
   run: AnswerRun;
@@ -37,6 +38,7 @@ export function AnswerEndScreen({ run, audio, exit, onRetry, onAgain, motion }: 
   const counts = countsOf(run);
   const note = endNote(counts);
 
+  const wayOn = useWayOn();
   useEffect(() => {
     title.current?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
@@ -52,8 +54,8 @@ export function AnswerEndScreen({ run, audio, exit, onRetry, onAgain, motion }: 
         isUnderstood ? (
           <>
             {onAgain === undefined ? (
-              <Link to="/" onClick={keepOnDoubleTap} className={pillLook}>
-                {toNextPhrase}
+              <Link to={wayOn.to} onClick={keepOnDoubleTap} className={pillLook}>
+                {wayOn.words}
               </Link>
             ) : (
               <PillButton onClick={unlessDoubleTap(onAgain)}>{moreAnswers}</PillButton>

@@ -34,6 +34,13 @@ export function hasOwnKeys(path: string): boolean {
   return /^\/new\/(food|topics|phrases(?!\/(lines|places|practise)(\/|$)))\/[^/]+\/?$/.test(path);
 }
 
+/** The place in the bar and the rail that a page belongs to. What opens from the three places and has no place of its own belongs to Phrases. */
+export function placeOf(path: string): number {
+  const at = tops.findLastIndex((top) => path === top || path.startsWith(`${top}/`));
+  if (isBehindPhrases(path) || (!isInPlaces(path) && path !== "/")) return tops.length - 1;
+  return Math.max(at, 0);
+}
+
 /** Whether a page opens from Phrases, although its address does not begin with that one. */
 export function isBehindPhrases(path: string): boolean {
   return /^\/new\/(food|topics)(\/|$)/.test(path);
@@ -50,5 +57,8 @@ export function depthInPlaces(path: string): number {
   if (path === where.dishes || path.startsWith("/new/topics/")) return -0.4;
   return hasOwnKeys(path) ? -0.2 : -0.5;
 }
+
+/** In the order of the bar and the rail. */
+const tops: readonly string[] = [where.today, where.days, where.phrases];
 
 const wholePhone: readonly string[] = [where.day, where.month, where.held];

@@ -54,6 +54,31 @@ test("a dish does all that it does today: wishes, the meat, Learn to say it, the
   await expect.element(wish("Fried egg")).toHaveAttribute("aria-pressed", "true");
 });
 
+test("rule 22: on a small phone the sounds of every order can be read over the keys", async () => {
+  await page.viewport(360, 640);
+  const app = await mountPlaces(where.dishes);
+  const covered: string[] = [];
+  for (const { slug, name } of dishes) {
+    await app.router.navigate({ to: where.dish, params: { slug } });
+    await expect.element(title(name)).toBeVisible();
+    const keys = document.querySelector('[data-slot="screen-footer"]')?.getBoundingClientRect();
+    const sounds = largeWords();
+    expect(sounds.length, slug).toBeGreaterThan(0);
+    const isOver = (one: Element) => one.getBoundingClientRect().bottom <= (keys?.top ?? 0);
+    if (!sounds.every(isOver)) covered.push(slug);
+  }
+  expect(covered).toEqual([]);
+});
+
+/** The sounds of the order, which are larger than the meanings under them. */
+function largeWords(): readonly Element[] {
+  return [...document.querySelectorAll('[data-slot="order-lines"] *')].filter(
+    (one) =>
+      [...one.childNodes].some(({ nodeType }) => nodeType === Node.TEXT_NODE) &&
+      Number.parseFloat(getComputedStyle(one).fontSize) > 20,
+  );
+}
+
 test("rule 21: the sentence on allergies stands in full with each of the 30 dishes, and ends Dishes", async () => {
   const app = await mountPlaces(where.dishes);
   await expect.element(title("Dishes")).toBeVisible();

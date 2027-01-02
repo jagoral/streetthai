@@ -1,4 +1,4 @@
-import { Link, type HistoryState } from "@tanstack/react-router";
+import { Link, type HistoryState, type LinkProps } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { isRendered } from "../lib/is-rendered.ts";
 import { useOneShotEnd } from "../lib/one-shot.ts";
@@ -14,19 +14,21 @@ export interface SideRailProps {
   current: number;
   /** What stands at the bottom, such as signing in. */
   foot?: ReactNode;
+  /** Where the logo leads, unless it is Learn. */
+  home?: LinkProps["to"];
 }
 
 /**
  * The desktop rail, on every screen from 1024px: each root tab is an icon over its name with a soft pill
  * behind the current one, which swells and plays its icon once when it opens.
  */
-export function SideRail({ items, current, foot }: SideRailProps) {
+export function SideRail({ items, current, foot, home }: SideRailProps) {
   return (
     <nav
       aria-label="Main"
       className="fixed inset-y-0 left-0 z-40 hidden w-24 flex-col items-center gap-3 overflow-x-hidden overflow-y-auto border-r border-border bg-background py-5 [scrollbar-width:none] lg:flex landing:hidden"
     >
-      <RailLogo />
+      <RailLogo to={home} />
       <ul className="flex flex-col gap-2">
         {items.map((item, index) => (
           <li key={item.to}>

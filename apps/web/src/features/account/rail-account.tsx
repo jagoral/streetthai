@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate, type HistoryState } from "@tanstack/react-router";
 import { useRef, useState, type ComponentType } from "react";
 import type { BillingApiClient } from "../../billing/api-client.ts";
 import type { Clock } from "../../billing/clock.ts";
@@ -18,6 +18,8 @@ export interface RailAccountProps {
   readonly connection: DbConnection;
   readonly billingApi: BillingApiClient;
   readonly clock: Clock;
+  /** What Settings learns when it opens from here, such as the way back. */
+  readonly state?: HistoryState;
   readonly loadSignIn?: () => Promise<ComponentType<RailSignInProps>>;
 }
 
@@ -29,6 +31,7 @@ export function RailAccount({
   connection,
   billingApi,
   clock,
+  state,
   loadSignIn = loadRailSignIn,
 }: RailAccountProps) {
   const navigate = useNavigate();
@@ -46,7 +49,7 @@ export function RailAccount({
       setSignIn(() => Loaded);
       setIsOpen(true);
     } catch {
-      await navigate({ to: "/settings" });
+      await navigate({ to: "/settings", ...(state && { state }) });
     }
   }
 
@@ -69,6 +72,7 @@ export function RailAccount({
         <Link
           ref={holdItem}
           to="/settings/account"
+          {...(state && { state })}
           activeProps={{}}
           onPointerMove={followPointer}
           className={cn(railItemClassName, quietWhenCurrentClassName)}
