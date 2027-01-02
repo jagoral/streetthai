@@ -1,13 +1,10 @@
-/** The laid table of Food: white plates in both themes, and a checked tablecloth for each kind of dish. */
-.on-table {
-  --dish-rim: #ffffff;
-  --dish-plate: #e4eaf3;
-  --dish-bowl: #aebdd6;
-  --dish-spoon: #a9bad3;
-  --dish-white: #ffffff;
-  --dish-rice: #a9bad3;
-  --dish-rice2: #dfe6f0;
-  --dish-gap: #c9d5e6;
+/** A white plate needs a shadow on a light page. The laid table of Food has a checked tablecloth for each kind of dish. */
+.dish-picture {
+  filter: drop-shadow(0 0.0625rem 0.1875rem rgb(17 45 78 / 0.28));
+}
+
+.dark .dish-picture {
+  filter: none;
 }
 
 .tablecloth {
