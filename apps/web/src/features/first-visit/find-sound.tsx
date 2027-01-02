@@ -3,7 +3,7 @@ import { LinePlay } from "../daily-talk/line-play.tsx";
 import { TalkFoot } from "../daily-talk/talk-foot.tsx";
 import { GroundText, TalkGround } from "../daily-talk/talk-screen.tsx";
 import { useLineVoice } from "../daily-talk/use-line-voice.ts";
-import { useAfter } from "../talk-page/use-after.ts";
+import { useAfter } from "../daily-talk/use-after.ts";
 import { useVisitNow } from "./visit-now.ts";
 
 export interface FindSoundProps {

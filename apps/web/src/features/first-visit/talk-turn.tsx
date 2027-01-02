@@ -4,7 +4,7 @@ import { LetterNote } from "../daily-talk/letter-note.tsx";
 import { TalkFoot, type TurnFootEvent } from "../daily-talk/talk-foot.tsx";
 import { GroundText, TalkGround } from "../daily-talk/talk-screen.tsx";
 import { VoiceDots } from "../daily-talk/voice-dots.tsx";
-import { useAfter } from "../talk-page/use-after.ts";
+import { useAfter } from "../daily-talk/use-after.ts";
 import { AnswerCards } from "./answer-cards.tsx";
 import { WordLink } from "./plain-screen.tsx";
 import { VisitCard, type VisitCardProps } from "./visit-card.tsx";

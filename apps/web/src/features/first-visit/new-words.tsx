@@ -6,7 +6,7 @@ import { NewLine } from "../daily-talk/new-line.tsx";
 import { TalkFoot, type TurnFootEvent } from "../daily-talk/talk-foot.tsx";
 import { TalkGround } from "../daily-talk/talk-screen.tsx";
 import { VoiceDots } from "../daily-talk/voice-dots.tsx";
-import { useAfter } from "../talk-page/use-after.ts";
+import { useAfter } from "../daily-talk/use-after.ts";
 import { WordLink } from "./plain-screen.tsx";
 import type { VisitLine } from "./visit-lines.ts";
 import { useVisitNow } from "./visit-now.ts";
