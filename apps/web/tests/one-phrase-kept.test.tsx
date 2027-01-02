@@ -3,7 +3,7 @@ import { page } from "vitest/browser";
 import { useAppPage } from "./app-harness.tsx";
 import { where } from "../src/features/three-places/where.ts";
 import { key, phrase } from "./one-phrase-page.ts";
-import { mountPlaces, wholeLibrary } from "./places-device.ts";
+import { mountPlaces, wholeLibrary, withPass } from "./places-device.ts";
 import { refusing } from "./refusing-device.ts";
 import { choosePoliteWord } from "./screen-checks.ts";
 
@@ -72,14 +72,24 @@ test("the phone keeps that the meanings are off, also for an answer", async () =
   expect(meanings()).toHaveLength(0);
 });
 
-test("the dots change the polite word for the whole app", async () => {
-  const app = await mountPlaces(phrase("not-spicy"));
+test("the dots change the polite word for the whole app, also when it opens again", async () => {
+  const local = new Map<string, string>();
+  const app = await mountPlaces(phrase("not-spicy"), { local });
   await key("More").click();
   await choosePoliteWord("female");
   await expect.poll(lastSound).toBe("kâ");
   await app.router.navigate({ to: phrase("no-chili") });
   await expect.element(heading("No chili, please.")).toBeVisible();
   await expect.poll(lastSound).toBe("kâ");
+  await app.close();
+  await mountPlaces(where.place.replace("$id", "eat"), { local });
+  await expect.element(page.getByText("kâ", { exact: false }).first()).toBeVisible();
+});
+
+test("in an answer of two sentences the second one starts a row", async () => {
+  await mountPlaces(phrase("eaten-yet"), withPass);
+  await key("Play: Not yet. Have you?").click();
+  await expect.poll(rows).toEqual(["yang ləəi", "lɛ́ɛo pîi lâ kráp"]);
 });
 
 test("the call for help says that it is only for real danger", async () => {
@@ -126,4 +136,18 @@ function lastSound(): string | null | undefined {
 /** The words of the large line, by the rows in which they stand. */
 function heading(name: string) {
   return page.getByRole("heading", { level: 1, name, exact: true });
+}
+
+/** The sounds of the open line, row by row. */
+function rows(): readonly string[] {
+  return [...document.querySelectorAll('[data-slot="talk-words"][data-ride] [data-row]')].map(
+    (row) =>
+      [...row.querySelectorAll('[data-slot="talk-word"]')]
+        .map((word) =>
+          [...word.querySelectorAll('[data-slot="tone-syllable-text"]')]
+            .map(({ textContent }) => textContent)
+            .join("-"),
+        )
+        .join(" "),
+  );
 }

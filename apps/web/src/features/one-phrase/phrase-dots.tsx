@@ -19,7 +19,12 @@ import type { PhraseVoices } from "../phrases/phrase-voices.tsx";
 import { TheirVoiceInMenu, otherVoice } from "../phrases/their-voice.tsx";
 import { meantWords } from "../phrases/word-meanings.ts";
 import { WordByWordRow } from "../phrases/word-by-word-row.tsx";
-import { OpensSounds, soundsTitle, useSoundsOpener } from "../sounds/sounds-link.tsx";
+import {
+  OpensSounds,
+  soundsTitle,
+  useSoundsOpener,
+  type OpensSoundsProps,
+} from "../sounds/sounds-link.tsx";
 
 export interface PhraseDotsProps {
   card: TopicPhrase;
@@ -68,15 +73,7 @@ export function PhraseDots({ card, voices, explained }: PhraseDotsProps) {
             <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
           </button>
           {meantWords(explained.line).length > 0 && <MeaningsRow className={rowClassName} />}
-          {sounds !== undefined && (
-            <OpensSounds onClick={sounds.onClick} className={rowClassName}>
-              <RowIcon>
-                <path d="M3.5 15c2.5-7 5.5-7 8.5-1.5s5.5 5 8.5-3.5" />
-              </RowIcon>
-              <span className="min-w-0 flex-1">{soundsTitle}</span>
-              <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
-            </OpensSounds>
-          )}
+          {sounds !== undefined && <SoundsRow onClick={sounds.onClick} className={rowClassName} />}
         </BottomSheetContent>
       </BottomSheet>
       <ChangePoliteWord
@@ -171,6 +168,21 @@ export function MeaningsRow({ shortcut, className }: MeaningsRowProps) {
         </span>
       </span>
     </button>
+  );
+}
+
+export interface SoundsRowProps extends MoreRowProps, Pick<OpensSoundsProps, "onClick"> {}
+
+/** The way to "How to read the sounds". The button that opened the menu takes the focus on the way back. */
+export function SoundsRow({ onClick, className }: SoundsRowProps) {
+  return (
+    <OpensSounds onClick={onClick} className={className}>
+      <RowIcon>
+        <path d="M3.5 15c2.5-7 5.5-7 8.5-1.5s5.5 5 8.5-3.5" />
+      </RowIcon>
+      <span className="min-w-0 flex-1">{soundsTitle}</span>
+      <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
+    </OpensSounds>
   );
 }
 

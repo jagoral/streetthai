@@ -3,14 +3,16 @@ import { useRouteContext } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { Chevron } from "../../components/chevron.tsx";
 import { Popover, PopoverContent, PopoverTrigger } from "../../components/ui/popover.tsx";
+import { openerIn } from "../../lib/focus-return.ts";
 import { cn } from "../../lib/utils.ts";
 import { keepFocus } from "../../stage/stage-keys.ts";
 import { ChangePoliteWord, PoliteWordInMenu } from "../learner/change-polite-word.tsx";
 import type { ExplainedLine } from "../phrases/phrase-more-sheet.tsx";
 import type { PhraseVoices } from "../phrases/phrase-voices.tsx";
 import { edgePillClassName } from "../lines/edge-pill.ts";
+import { useSoundsOpener } from "../sounds/sounds-link.tsx";
 import { meantWords } from "../phrases/word-meanings.ts";
-import { HearEachWord, MeaningsRow, PersonIcon, TheirVoice } from "./phrase-dots.tsx";
+import { HearEachWord, MeaningsRow, PersonIcon, SoundsRow, TheirVoice } from "./phrase-dots.tsx";
 
 export interface PhraseDotsOnStageProps {
   card: TopicPhrase;
@@ -28,6 +30,7 @@ export function PhraseDotsOnStage({ card, voices, explained }: PhraseDotsOnStage
   const [open, setOpen] = useState<"menu" | "polite" | undefined>(undefined);
   const menu = useRef<HTMLDivElement>(null);
   const before = useRef<Element>(null);
+  const sounds = useSoundsOpener(openerIn("more", card.id));
   const back = () =>
     before.current instanceof HTMLElement && before.current !== document.body
       ? before.current
@@ -42,6 +45,7 @@ export function PhraseDotsOnStage({ card, voices, explained }: PhraseDotsOnStage
         }}
       >
         <PopoverTrigger
+          ref={sounds?.ref}
           aria-label="More"
           onMouseDown={keepFocus}
           className={cn(edgePillClassName, "w-11 px-0 data-popup-open:bg-secondary")}
@@ -73,6 +77,7 @@ export function PhraseDotsOnStage({ card, voices, explained }: PhraseDotsOnStage
             <PoliteWordInMenu voice={voices.voice} />
             <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
           </button>
+          {sounds !== undefined && <SoundsRow onClick={sounds.onClick} className={rowClassName} />}
         </PopoverContent>
       </Popover>
       <ChangePoliteWord

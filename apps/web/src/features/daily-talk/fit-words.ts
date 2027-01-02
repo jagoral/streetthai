@@ -27,19 +27,21 @@ export interface FittedWords {
   readonly advances: readonly number[];
 }
 
+/** Sets the size and the rows of a line. */
+export type WordsFit = (options: FitWordsOptions) => FittedWords;
+
 /**
  * The size and the rows of a line in a talk. A meaning starts where its word starts, so a wide one moves the next word
  * on. One row wins as long as its words are not smaller than `least`.
  */
 export function fitWords(options: FitWordsOptions): FittedWords {
-  const { words, width, largest, largestInRows, least, rows: bySense } = options;
+  const { words, largest, largestInRows, least, rows: bySense } = options;
   const at = (word: number, rows: readonly WordRow[]): FittedWords => ({
     word,
     rows,
     advances: words.map((_, index) => advanceOf(options, index, word)),
   });
-  const isWithin = (rows: readonly WordRow[], word: number) =>
-    rows.every((row) => rowWidth(options, row, word) <= width);
+  const isWithin = (rows: readonly WordRow[], word: number) => areWithin(options, rows, word);
 
   const oneRow = [words.map((_, index) => index)];
   const single = sizesDown(largest, least).find((word) => isWithin(oneRow, word));
@@ -58,6 +60,26 @@ export function fitWords(options: FitWordsOptions): FittedWords {
     isWithin(rowsAt(options, word), word),
   );
   return at(any ?? smallest, rowsAt(options, any ?? smallest));
+}
+
+/** Whether each row of a line has room at a size. */
+export function areWithin(
+  options: FitWordsOptions,
+  rows: readonly WordRow[],
+  word: number,
+): boolean {
+  return rows.every((row) => rowWidth(options, row, word) <= options.width);
+}
+
+/** How far a word of a size moves the next one on, in px. Its meaning may be wider than the word. */
+export function advanceOf(
+  { words, meanings, wordGap }: FitWordsOptions,
+  index: number,
+  word: number,
+): number {
+  const meaning = meanings[index] ?? 0;
+  const spoken = ((words[index] ?? 0) + wordGap) * word;
+  return Math.ceil(Math.max(spoken, meaning > 0 ? meaning + meaningGap : 0));
 }
 
 function sizesDown(from: number, to: number): readonly number[] {
@@ -95,16 +117,6 @@ function rowWidth(options: FitWordsOptions, row: WordRow, word: number): number 
     if (place < row.length - 1) return sum + advanceOf(options, index, word);
     return sum + Math.max((options.words[index] ?? 0) * word, options.meanings[index] ?? 0);
   }, 0);
-}
-
-function advanceOf(
-  { words, meanings, wordGap }: FitWordsOptions,
-  index: number,
-  word: number,
-): number {
-  const meaning = meanings[index] ?? 0;
-  const spoken = ((words[index] ?? 0) + wordGap) * word;
-  return Math.ceil(Math.max(spoken, meaning > 0 ? meaning + meaningGap : 0));
 }
 
 const meaningGap = 10;
