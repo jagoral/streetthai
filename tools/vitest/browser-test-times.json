@@ -164,6 +164,7 @@
   "apps/web/tests/stage-keys.test.tsx": 0.3,
   "apps/web/tests/stage-scroll.test.tsx": 0.1,
   "apps/web/tests/stall-row.test.tsx": 2.9,
+  "apps/web/tests/line-picture.test.tsx": 1.8,
   "apps/web/tests/stall-talk.test.tsx": 13.1,
   "apps/web/tests/stay-without-signal.browser.test.ts": 0,
   "apps/web/tests/step-by-step.test.tsx": 3,

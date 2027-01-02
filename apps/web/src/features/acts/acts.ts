@@ -1,5 +1,5 @@
 import type { WordLine } from "@streetthai/content";
-import { actsOfWords, whoActsIn, type WordAct } from "@streetthai/talk/acts";
+import { actsOfWords, whoActsIn, type ActingThing, type WordAct } from "@streetthai/talk/acts";
 
 /** What a word of a line does on the table: one meaning has one picture, whatever the line is about. */
 export type Act = Extract<WordAct, (typeof actsOnTable)[number]>;
@@ -23,6 +23,38 @@ export function answerWithMango(id: string): Act | undefined {
   const first = who?.with === "mango" ? who.does[0] : undefined;
   return actsOnTable.find((one) => one === first);
 }
+
+/** What a thing does at somebody's own place, where no animal stands, because it would be taken for that person. */
+export type ThingAct =
+  | "bag-comes"
+  | "chilli-comes"
+  | "chilli-goes-back"
+  | "chillies-tip"
+  | "glass-gets-ice"
+  | "rain-falls"
+  | "umbrella-opens";
+
+/** What happens there after somebody has said this line, and nothing where only an animal could do it. */
+export function thingAfter(id: string): ThingAct | undefined {
+  const who = whoActsIn(id);
+  if (who === undefined || id === "rain-has-stopped") return undefined;
+  if (who.moves !== undefined) return movesOfThings[who.moves];
+  return thingsThatAct[`${who.does[0]} ${who.with}`];
+}
+
+const movesOfThings: Readonly<Partial<Record<ActingThing, ThingAct>>> = {
+  bag: "bag-comes",
+  chilli: "chilli-comes",
+  glass: "glass-gets-ice",
+  rain: "rain-falls",
+  umbrella: "umbrella-opens",
+};
+
+const thingsThatAct: Readonly<Record<string, ThingAct>> = {
+  "as-a-gift bag": "bag-comes",
+  "not chilli": "chilli-goes-back",
+  "too-much chilli": "chillies-tip",
+};
 
 /** What stands on the Learner's table. It is always the end of what moves, so to stop a movement is to show this. */
 export interface TablePose {

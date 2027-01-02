@@ -38,7 +38,11 @@ interface AskingProps {
 
 function Asking({ voice, isHushed = false }: AskingProps) {
   const { pose, tell } = useTable();
-  const after = useActAfterVoice({ answering: { act: "not", tell }, voice, isHushed });
+  const answering = {
+    act: () => tell({ type: "answer", act: "not" }),
+    rest: () => tell({ type: "rest" }),
+  };
+  const after = useActAfterVoice({ answering, voice, isHushed });
   return (
     <TalkScreen ground="stairs">
       <Place

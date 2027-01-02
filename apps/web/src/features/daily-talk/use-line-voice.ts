@@ -19,6 +19,8 @@ export interface LineVoiceOptions {
   first: readonly Saying[];
   /** While this is true nothing sounds, because the Learner speaks. */
   isHushed: boolean;
+  /** While this is true the first saying is still to come, and no syllable has arrived. */
+  isWaiting?: boolean;
   /** Called each time that what was asked for is over, however it ended, so that a talk never waits for a sound. */
   onOver: (end: LineEnd) => void;
   /**
@@ -57,6 +59,7 @@ export function useLineVoice({
   voice: { audio, clock, isOff, isSlower, onSound },
   first,
   isHushed,
+  isWaiting = false,
   onOver,
   onInterrupted,
 }: LineVoiceOptions): LineVoice {
@@ -96,7 +99,7 @@ export function useLineVoice({
   } = useClipPlayback({
     audio,
     url: isOff ? undefined : said.clip?.url,
-    autoPlay: isBusy && !isHushed,
+    autoPlay: isBusy && !isHushed && !isWaiting,
     turn: asked.turn,
     playbackRate: isSlower || now?.speed === "slow" ? slowerRate : 1,
     onEnd: goOn,

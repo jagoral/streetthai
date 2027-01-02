@@ -18,7 +18,7 @@ class VisitPhone extends Household {
       await this.steps[what]?.(who);
       await this.loadWhenAsked();
       this.check();
-      expect(this.faults.join("; "), `after ${what}`).toBe("");
+      if (this.faults.length > 0) throw new Error(`After ${what}: ${this.faults.join("; ")}`);
     }
   }
 

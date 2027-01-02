@@ -341,10 +341,8 @@ describe("rules of the first visit", () => {
     const ready = { ...at("find-not-yet"), linesReady: ["hello"] } as const;
     const now = withWhatCameAlong(ready, before);
     expect(now?.fresh).toEqual(taughtLines.filter((line) => line !== "and-you"));
-    const soups = stepsFrom("your-word", "before-talk");
-    expect(soups.map((step) => withWhatCameAlong(at(step), before))).toEqual(
-      soups.map(() => undefined),
-    );
+    for (const step of stepsFrom("your-word", "before-talk"))
+      expect(withWhatCameAlong(at(step), before)).toBeUndefined();
     const nobody = { hasLearned: false, knows: () => false };
     for (const step of visitSteps) expect(withWhatCameAlong(at(step), nobody)).toEqual(at(step));
   });

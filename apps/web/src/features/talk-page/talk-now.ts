@@ -1,4 +1,5 @@
 import type { WordLine } from "@streetthai/content";
+import type { PicturedWord } from "@streetthai/content/word-pictures";
 import type { Clip, Move } from "@streetthai/talk";
 import { createContext, use } from "react";
 import type { LettersTold } from "../daily-talk/letters-told.ts";
@@ -22,6 +23,8 @@ export interface TalkNow {
   readonly shot: Shot;
   /** What the words of a line do in the picture that stands there now, and nothing where no word does anything. */
   readonly actingOf: (id: string, line: WordLine) => Acting | undefined;
+  /** The word of a line whose Moving Picture stands beside it, where no word does anything in the place itself. */
+  readonly picturedIn: (id: string, line: WordLine) => PicturedWord | undefined;
   /** The word of somebody else's line that is acted there after their voice. */
   readonly answeringTo: (id: string) => Answering | undefined;
   readonly speaking: TurnFoot["speaking"];

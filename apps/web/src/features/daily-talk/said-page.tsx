@@ -1,6 +1,9 @@
 import type { LineWord, WordLine } from "@streetthai/content";
+import type { PicturedWord } from "@streetthai/content/word-pictures";
 import { useState, type ReactNode } from "react";
+import { LinePictureView } from "../acts/line-picture.tsx";
 import { useActsAlong, type Acting } from "../acts/use-acting.ts";
+import { useLinePicture } from "../acts/use-line-picture.ts";
 import type { WordRow } from "./fit-words.ts";
 import { LinePlay } from "./line-play.tsx";
 import { NoSound } from "./no-sound.tsx";
@@ -30,6 +33,8 @@ export interface SaidPageProps {
   acting?: Acting | undefined;
   /** What stands under the words, such as a `LetterNote`. */
   children?: ReactNode;
+  /** The word of this line that has a Moving Picture, where no word acts. */
+  pictured?: PicturedWord | undefined;
   onEvent: (event: SaidPageEvent) => void;
 }
 
@@ -42,7 +47,8 @@ export function SaidPage(props: SaidPageProps) {
   return <OpenPage key={props.line.clip?.url ?? props.line.thai} {...props} />;
 }
 
-function OpenPage({ line, meaning, voice, rows, acting, children, onEvent }: SaidPageProps) {
+function OpenPage(props: SaidPageProps) {
+  const { line, meaning, voice, rows, acting, pictured, children, onEvent } = props;
   const [first] = useState(() => [{ line, speed: "usual" } as const]);
   const said = useLineVoice({
     line,
@@ -51,22 +57,32 @@ function OpenPage({ line, meaning, voice, rows, acting, children, onEvent }: Sai
     isHushed: false,
     onOver(end) {
       along.end();
+      picture.reach();
       onEvent({ type: "heard", ...end });
     },
   });
   const along = useActsAlong({ line, acting, motion: voice.clock, syllable: said.syllable });
+  const picture = useLinePicture({
+    word: pictured,
+    motion: voice.clock,
+    syllable: said.syllable,
+  });
   const parts = useSpokenParts(voice);
   const [tapped, setTapped] = useState<number>();
 
   function play() {
     parts.stop();
-    if (!said.isPlaying) along.begin();
+    if (!said.isPlaying) {
+      along.begin();
+      picture.begin();
+    }
     said.toggle();
   }
 
   function hear({ from, syllables }: LineWord, word: number) {
     said.stop();
     along.tap(word);
+    picture.tap(from);
     parts.say([{ line, from, to: from + syllables.length }]);
     setTapped(word);
   }
@@ -94,7 +110,19 @@ function OpenPage({ line, meaning, voice, rows, acting, children, onEvent }: Sai
           sounding={parts.sounding?.from}
           onWord={hear}
         />
-        <p className="text-ui-lead text-muted-foreground">{tip(acting, voice)}</p>
+        <div className="flex items-center gap-4">
+          {pictured !== undefined && picture.status !== "none" && (
+            <LinePictureView
+              picture={picture}
+              word={pictured}
+              timing={line.clip?.timing}
+              className="w-44 shrink-0 compact:w-36 lg:w-64"
+            />
+          )}
+          <p className="text-ui-lead text-balance text-muted-foreground">
+            {tip(picture.status !== "none" || hasActs(acting), voice)}
+          </p>
+        </div>
         {said.hasFailed && <NoSound />}
         {children}
       </TalkGround>
@@ -112,8 +140,12 @@ function OpenPage({ line, meaning, voice, rows, acting, children, onEvent }: Sai
   );
 }
 
-function tip(acting: Acting | undefined, { isOff }: TalkVoice): string {
-  if (acting?.acts.some((act) => act !== undefined)) return "Tap a word. It does what it says.";
+function hasActs(acting: Acting | undefined): boolean {
+  return acting?.acts.some((act) => act !== undefined) === true;
+}
+
+function tip(doesWhatItSays: boolean, { isOff }: TalkVoice): string {
+  if (doesWhatItSays) return "Tap a word. It does what it says.";
   return isOff ? "Tap a word that you missed." : "Tap a word to hear it.";
 }
 

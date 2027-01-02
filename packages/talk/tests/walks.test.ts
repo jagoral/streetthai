@@ -165,10 +165,22 @@ function worldFor(one: Visit): TalkWorld {
   });
 }
 
+const started = new Map<string, TalkRecord>();
+
+/** The properties of one seed get the same visits, and the same visit always starts alike. */
 function startOf(one: Visit, world: TalkWorld): TalkRecord {
-  const record = recordBefore(one.evening);
+  const key = JSON.stringify(one);
   const start = one.more ? startOneMore : startEvening;
-  return start({ record, world, minutes: one.minutes, random: seeded(one.seed) });
+  const record =
+    started.get(key) ??
+    start({
+      record: recordBefore(one.evening),
+      world,
+      minutes: one.minutes,
+      random: seeded(one.seed),
+    });
+  started.set(key, record);
+  return record;
 }
 
 const runs = { seed: 20_270_102, numRuns: 300 } as const;

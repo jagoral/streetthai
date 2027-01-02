@@ -133,7 +133,9 @@ export function createMetDaysStore(
   function keep(next: MetRecord): void {
     known = next;
     try {
-      openStorage().setItem(metDaysKey, JSON.stringify({ ...next, lines: [...next.lines] }));
+      const written = JSON.stringify({ ...next, lines: [...next.lines] });
+      openStorage().setItem(metDaysKey, written);
+      text = written;
     } catch {
       isFull = true;
     }
