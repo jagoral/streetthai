@@ -4,8 +4,10 @@ import { street } from "@streetthai/talk/street";
 import { you } from "@streetthai/talk/write";
 import { beforeEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { MangoTable } from "../src/features/acts/mango-table.tsx";
 import { createLearnNext } from "../src/features/lines/learn-next.ts";
 import { pageGate } from "../src/features/lines/line-gate.ts";
+import { actingParts, type PartLoaders } from "../src/features/talk-page/acting-parts.ts";
 import { talkRecordKey } from "../src/features/talk-page/talk-record-key.ts";
 import { talkWorld } from "../src/features/talk-page/talk-world.ts";
 import { linesOfFirstWeeks, OpenTalk } from "./talk-page-harness.tsx";
@@ -59,6 +61,22 @@ function namesOf(talk: OpenTalk): readonly string[] {
   return waysOn(talk).map(nameOf);
 }
 
+const lost = () => Promise.reject(new TypeError("Importing a module script failed."));
+
+const nothingLoads: PartLoaders = {
+  WalkingGecko: lost,
+  BagsAtDoor: lost,
+  PlaceThing: lost,
+  MangoTable: lost,
+  BagOnDesk: lost,
+};
+
+async function saidAfterHelp(talk: OpenTalk): Promise<void> {
+  await talk.press("Help");
+  await talk.press("Help");
+  await talk.speak();
+}
+
 function tableIn({ container }: OpenTalk): Element | null {
   return container.querySelector('[data-slot="mango-table"]');
 }
@@ -78,6 +96,48 @@ test("rule 10: a strong line said without help goes straight on, and after Help 
   await helped.press("Go on");
   expect(helped.results).toEqual(["like-it-a-lot failed"]);
   expect(tableIn(helped)).toBeNull();
+});
+
+test("while the table is still on its way nothing says that a word acts, and early taps are there when it comes", async () => {
+  const { promise, resolve } = Promise.withResolvers<typeof MangoTable>();
+  const talk = await opened(4, 3, { parts: { MangoTable: () => promise } });
+  await saidAfterHelp(talk);
+  expect(wordsOfScreen(talk)).toContain("Tap a word to hear it.");
+  await talk.press(/^mâak/);
+  await talk.press(/^mâak/);
+  expect(tableIn(talk)).toBeNull();
+
+  resolve(MangoTable);
+  await expect.poll(() => tableIn(talk), { interval: 4 }).toBeInstanceOf(SVGElement);
+  expect(wordsOfScreen(talk)).toContain("Tap a word. It does what it says.");
+  expect(tableIn(talk)?.querySelectorAll('[data-slot="fallen-mango"]')).toHaveLength(16);
+});
+
+test("when nothing that moves can load, the words still sound and the talk goes on", async () => {
+  const talk = await opened(4, 3, { parts: nothingLoads });
+  await saidAfterHelp(talk);
+  expect(wordsOfScreen(talk)).toContain("Tap a word to hear it.");
+  await talk.press(/^mâak/);
+  expect(talk.audio.parts).toHaveLength(1);
+  await talk.press("Go on");
+  expect(talk.results).toEqual(["like-it-a-lot failed"]);
+});
+
+test("the table and the bag are asked for before a page needs them, and not before the first voice or the second screen", async () => {
+  const asked: string[] = [];
+  const talk = new OpenTalk({
+    evening: 1,
+    parts: {
+      MangoTable: () => (asked.push("table"), actingParts.MangoTable()),
+      BagOnDesk: () => (asked.push("bag"), actingParts.BagOnDesk()),
+    },
+  });
+  await talk.start(3);
+  await talk.settle();
+  expect([talk.audio.started, asked]).toEqual([[], []]);
+  waysOn(talk)[0]?.click();
+  await expect.poll(() => new Set(asked), { interval: 4 }).toEqual(new Set(["table", "bag"]));
+  expect(tableIn(talk)).toBeNull();
 });
 
 test("rule 11: no page with tones comes in a Big Talk, also after Help", async () => {

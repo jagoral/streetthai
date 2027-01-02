@@ -2,6 +2,7 @@ import type { Minutes } from "@streetthai/talk";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { onTestFinished } from "vitest";
+import { actingParts, type PartLoaders } from "../src/features/talk-page/acting-parts.ts";
 import type { DailyTalk } from "../src/features/talk-page/daily-talk.ts";
 import {
   TalkPage,
@@ -25,6 +26,8 @@ export interface TalkPageSetup {
   /** The lines that are published, where a test needs others. */
   content?: TalkPageProps["content"];
   hasMotion?: boolean;
+  /** What moves in the pictures, where it comes late or not at all. */
+  parts?: Partial<PartLoaders>;
 }
 
 /** Everything that the first evenings teach. */
@@ -126,6 +129,7 @@ export class OpenTalk extends TalkInHand {
     random = () => 0.5,
     content = catalog,
     hasMotion = false,
+    parts,
   }: TalkPageSetup = {}) {
     super(hasMotion);
     this.phone = phone;
@@ -157,6 +161,7 @@ export class OpenTalk extends TalkInHand {
         saved={[]}
         country={undefined}
         random={random}
+        parts={parts === undefined ? actingParts : { ...actingParts, ...parts }}
       />
     );
     this.root.render(this.shown);

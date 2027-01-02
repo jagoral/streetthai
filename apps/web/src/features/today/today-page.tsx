@@ -7,6 +7,7 @@ import {
   useSyncExternalStore,
   type ComponentType,
 } from "react";
+import { loadTalk } from "../talk-page/load-talk.ts";
 import { useTalk, type TalkSource } from "../talk-page/use-talk.ts";
 import type { DiaryEntry } from "../days/diary-entry.ts";
 import { useDiaryNow } from "../days/use-diary.ts";
@@ -43,7 +44,6 @@ export function TodayPage({
   const talk = useTalk(source);
   const navigate = useNavigate();
   const router = useRouter();
-  useEffect(() => void router.preloadRoute({ to: where.talk }), [router]);
   const { diary, length } = source.dailyTalk;
   const minutes = useSyncExternalStore(length.subscribe, length.read, length.read);
   const entries = useDiaryNow(diary)?.entries ?? nothingTold;
@@ -52,6 +52,12 @@ export function TodayPage({
     () => talk && lookOf(talk, { length: minutes, entries, first }),
     [entries, first, minutes, talk],
   );
+  const ahead = look && (look.shown.large.goesTo ?? "talk");
+  useEffect(() => {
+    if (ahead === undefined) return;
+    void router.preloadRoute({ to: ahead === "talk" ? where.talk : where.start });
+    if (ahead === "talk") loadTalk().catch(() => undefined);
+  }, [ahead, router]);
   const start = useCallback(
     ({ minutes: chosen, how, keepsLength, goesTo }: TodayButton) => {
       if (goesTo === "first visit") {

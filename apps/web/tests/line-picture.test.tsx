@@ -14,6 +14,7 @@ import {
   allowMotion,
   expectStarted,
   finishClip,
+  momentOf,
   mountTalk,
   pass,
   soundTo,
@@ -141,6 +142,15 @@ async function openSaid(world: TalkWorld = talkWorld(), moved = new Set<string>(
   await expect.poll(picture, { interval: 4 }).not.toBeNull();
   return world;
 }
+
+test("nothing says that the word acts before its picture is there", async () => {
+  const opened = openSaid();
+  await momentOf(() => document.querySelector("[data-slot=line-picture]") !== null);
+  expect(picture()).toBeNull();
+  expect(document.body.innerText).toContain("Tap a word to hear it.");
+  await opened;
+  expect(document.body.innerText).toContain("Tap a word. It does what it says.");
+});
 
 test("the picture of a line moves with its word, and again with a tap on that word only", async () => {
   await allowMotion();

@@ -124,7 +124,7 @@ function OpenPage(props: SaidPageProps) {
             />
           )}
           <p className="text-ui-lead text-balance text-muted-foreground">
-            {tip(picture.status !== "none" || hasActs(acting), voice)}
+            {tip(picture.status === "there" || hasActs(acting), voice)}
           </p>
         </div>
         {said.hasFailed && <NoSound />}
@@ -145,7 +145,7 @@ function OpenPage(props: SaidPageProps) {
 }
 
 function hasActs(acting: Acting | undefined): boolean {
-  return acting?.acts.some((act) => act !== undefined) === true;
+  return acting?.isThere === true && acting.acts.some((act) => act !== undefined);
 }
 
 function tip(doesWhatItSays: boolean, { isOff }: TalkVoice): string {

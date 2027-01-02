@@ -49,7 +49,7 @@ function TableAndLine({ voice, onEvent }: TableAndLineProps) {
         line={like.spoken}
         meaning={like.meaning}
         voice={voice}
-        acting={actingOnTable(acts, { tell })}
+        acting={actingOnTable(acts, { tell }, true)}
         onEvent={onEvent}
       />
     </TalkScreen>

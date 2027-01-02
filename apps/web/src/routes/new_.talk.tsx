@@ -2,6 +2,7 @@ import { createFileRoute, useHydrated } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
 import { TalkScreen } from "../features/daily-talk/talk-screen.tsx";
 import { AskPoliteWord } from "../features/learner/ask-polite-word.tsx";
+import { loadTalk } from "../features/talk-page/load-talk.ts";
 import { pageTitle } from "../lib/page-title.ts";
 
 export const Route = createFileRoute("/new_/talk")({
@@ -30,6 +31,4 @@ function Waiting() {
   );
 }
 
-const TalkOpen = lazy(async () => ({
-  default: (await import("../features/talk-page/talk-open.tsx")).TalkOpen,
-}));
+const TalkOpen = lazy(async () => ({ default: await loadTalk() }));
