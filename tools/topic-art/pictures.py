@@ -1,7 +1,7 @@
 """The pictures. Each takes lo=True for the simple drawing (44 and 56) and returns the inside of a 160 x 160 square."""
 import math
 from parts import *
-from one_hand import about_me,actions_set,dishes_set,foods_set,introducing,people_set,street_food
+from one_hand import about_me,actions_set,dishes_set,foods_set,getting_around,introducing,muay_thai,people_set,street_food,where_set
 RED,RED2,RED3='#e2583e','#b83f2c','#f58a70'
 YEL,YEL2,YEL3='#ffd83d','#e0c42c','#fff0a3'
 BLU,BLU2,BLU3='#6b8bb5','#506e98','#a9c0dd'
@@ -15,30 +15,6 @@ def wheel(x,y,r,lo):
 def cup(x,y,s=1):
     "iced milk tea to go: clear cup, flat lid, straw, hung from the hook by its carry strap"
     return T(f'translate({x} {y}) scale({s})',P('M4 -2L8 -17L11.500 -16L7.500 -1Z',V('w')),S('M-9.500 1L-1 -15H1L9.500 1',GRN,2.6),P('M-11 3H11L9 26C8.700 28 7.500 29 5.500 29H-5.500C-7.500 29 -8.700 28 -9 26Z',V('w2')),P('M-10.500 8.500H10.500L9 26C8.700 28 7.500 29 5.500 29H-5.500C-7.500 29 -8.700 28 -9 26Z','#d9713c'),R(-7,11,6.500,6.500,'#f3b48c',2,' transform="rotate(-14 -3 14)"'),R(1,16,6,6,'#f3b48c',2,' transform="rotate(16 4 19)"'),R(-12.500,-1,25,5,V('w'),2.5))
-def getting_around(lo=False):
-    w=20
-    o=floor(126)+E(80,137,66,5,V('sh'))
-    o+=S('M57 45L65 27',V('k2'),3 if not lo else 5)+E(67,22,8.5 if not lo else 10,6 if not lo else 7,V('k'),-24)
-    o+=S('M53 56L37 116',V('b2'),6)
-    o+=wheel(36,117,w,lo)+wheel(126,117,w,lo)
-    # engine and belt cover, ending at the rear hub
-    o+=P('M92 108C100 101 114 103 121 108C130 108 136 112 136 118C136 125 129 128 122 127L100 124C93 123 88 113 92 108Z',V('k2'))+('' if lo else E(124,117.500,6,5.500,V('b'))+S('M101 110L113 112M101 115L113 117',V('b2'),2.2))
-    o+=S('M92 121L85 137',V('k2'),3.6)
-    # body behind the seat
-    o+=P('M96 88C100 80 112 80 126 79L150 71C156 72 154 82 149 89C140 100 126 99 115 106C110 111 108 116 100 118L92 117C97 107 94 98 96 88Z',RED)
-    o+=P('M115 106C126 99 140 100 149 89C151 86 152.500 83 153 80C140 88 118 89 107 98C101 103 100 111 100 118C108 116 110 111 115 106Z',RED2)
-    o+=P('M58 112L102 111V122H70C63 122 59 118 58 112Z',V('k2'))
-    # leg shield and front mudguard
-    o+=P('M40 60C42 50 55 46 61 54C66 66 67 92 74 107C75 111 72 114 68 114H61C51 104 42 82 40 60Z',RED)
-    o+=P('M61 54C66 66 67 92 74 107C75 111 72 114 68 114H65C59 98 58 72 54 50C57 50.500 59.500 52 61 54Z',RED2)
-    o+=P('M13 112C14 95 28 86 43 91C50 94 54 100 55 105C45 97 28 98 13 112Z',RED)+('' if lo else S('M22 100C27 95.500 33 94 38 94.500',RED3,2.6))
-    o+=P('M38 52C38 42 50 38 60 42L72 44V49L60 51C58 58 48 60 42 59C39 58 38 55 38 52Z',RED)+S('M64 46.500L77 47.500',V('k'),6)
-    o+=E(42.500,51.500,5,6.500,YEL3)+('' if lo else S('M47 45C51 43 55 43.500 58 45',RED3,2.6)+P('M43 67L53 72L48 76C45 74 44 71 43 67Z',YEL3))
-    # seat, helmet
-    o+=P('M93 81C94 74 102 72 112 73C124 75 136 68 149 66C155 67 153 74 148 77C134 83 118 83 106 86C98 88 92 87 93 81Z',V('k'))
-    o+=T('translate(120 57) rotate(-4) scale(%s)'%('.94' if not lo else '1.1'),P('M-21 14C-24 -8 -10 -20 3 -19C17 -18 24 -6 21 12C20 16 14 17 8 17H-14C-18 17 -21 17 -21 14Z',YEL),P('M3 -19C17 -18 24 -6 21 12C20 16 14 17 8 17H2C14 8 14 -10 3 -19Z',YEL2),P('M-23 11C-23 2 -20 -4 -15 -6C-8 -5 -1 -3 0 2C0 7 -2 10 -5 12C-11 12 -19 13 -23 11Z','#35506f'),'' if lo else S('M-19 3C-18 0 -16 -2 -14 -2.500','#ffffff',2.4)+S('M-9 -12C-6 -14.500 -3 -15 0 -15',YEL3,3))
-    if not lo:o+=S('M66 63H77C80 63 80 67 78 67.500',V('k2'),3.2)+cup(79.500,81,.92)
-    return o,'blue'
 def pineapple(lo):
     leaf=((-58,24,-3,GRN2),(58,24,3,GRN2),(-36,32,-3,GRN),(36,32,3,GRN),(-15,40,-2,GRN3),(17,38,2,GRN),(0,30,0,GRN3))
     o=''.join(P(f'M0 5C-8 -5 -7 -{l*.6:g} {b} -{l}C7 -{l*.55:g} 8 -5 0 5Z',c,f' transform="rotate({a})"') for a,l,b,c in leaf)
@@ -173,22 +149,6 @@ def home(lo=False):
     p=P('M0 14L10 0H58L48 14Z','#e0b07a')+R(0,14,48,40,'#cf9a62',1.500)+P('M48 14L58 0V40L48 54Z','#a97744')+P('M19 14L29 0H37L29 14V28L24 25L19 28Z','#f3dfc0')+('' if lo else R(6,42,14,7,'#f7ead6',1.200))
     o+=T('translate(101 101) scale(.8)' if not lo else 'translate(96 94) scale(.940)',p)
     return o,'lilac'
-def muay_thai(lo=False):
-    "a pair of blue gloves hangs by its laces from the rope of a boxing ring"
-    G,G1,G2=BLU2,'#3d5779',BLU
-    o=R(0,124,160,36,V('g2'))
-    # corner post with its pad, and three ropes
-    for y,c in((36,RED),(74,V('b2')),(112,RED)):o+=R(0,y,160,6,c)+R(0,y+4,160,2,{RED:RED2,YEL:YEL2}.get(c,V('b2')))
-    o+=E(138,143,20,3.600,V('sh'))+R(124,134,28,8,V('b2'),2)+R(128,16,20,120,V('b'),3)+R(140,16,8,120,V('b2'),3)+R(124,26,28,30,YEL,5)+P('M143 26H147C150 26 152 28 152 31V51C152 54 150 56 147 56H143Z',YEL2)
-    glove=P('M-13 -30H13V-12H-13Z',YEL)+P('M5 -30H13V-12H5Z',YEL2)+S('M-13 -21H13',RED,3.500)
-    glove+=P('M-15 -13H15C22 -4 25 8 23 20C21 34 11 41 -1 41C-14 41 -22 33 -23 20C-24 8 -21 -4 -15 -13Z',G)+P('M8 -13H15C22 -4 25 8 23 20C21 34 11 41 -1 41C10 36 16 28 16 14C16 2 13 -6 8 -13Z',G1)
-    glove+=P('M-17 -9C-27 -7 -33 2 -32 13C-31 21 -24 24 -19 20C-14 16 -15 8 -14 2Z',G2)+S('M-14 1C-14 9 -14 16 -19 20.500',G1,2.400)
-    if not lo:glove+=S('M-9 28C-4 32 4 32 9 28',G2,2.600)+S('M-8 -5C-3 -3 3 -3 8 -5',G2,2.400)
-    # laces over the top rope
-    o+=S('M49 62C54 50 61 41 68 36M80 66C79 54 75 43 70 36',V('k2'),3.200)
-    o+=T('translate(88 97) rotate(-13) scale(-1.02 1.02)',glove)+T('translate(42 92) rotate(11) scale(1.02)',glove)
-    o+=R(61,33,17,11,V('k2'),3)+('' if lo else S('M64 44L60 53M76 43L84 51',V('k2'),2.800))
-    return o,'rose'
 def greetings(lo=False):
     "two birds chat on a wire; one lifts a wing to say hello"
     def bird(x,y,s,flip,c,c1,c2,wave):
@@ -660,14 +620,6 @@ def places_set(lo=False):
     if not lo:o+=P('M122 100L140 93.600V74L122 80Z','#e8b98f')+T('translate(130 92) scale(.620)',pin(BLU,BLU2))
     o+=T(f'translate(32 {84 if not lo else 88}) scale({.800 if not lo else 1.050})',pin(YEL,YEL2))
     return o+T(f'translate({82 if not lo else 100} {100 if not lo else 100}) scale({1.350 if not lo else 1.450})',pin(RED,RED2)),'blue'
-def where_set(lo=False):
-    "a cat inside a box, a duckling in front of it and a bird on top"
-    o=floor(126)+E(80,147,62,5,V('sh'))
-    o+=P('M34 78L20 60L52 66ZM126 78L142 58L108 66Z','#c08a55')+P('M34 74H126V92H34Z','#7d5a3e' if False else '#8f6038')
-    o+=T('translate(80 66) scale(1.250)',cat_head(lo).replace('#35506f','#35506f'))
-    o+=P('M34 88H126V138C126 142 124 144 120 144H40C36 144 34 142 34 138Z','#e0b07a')+P('M108 88H126V138C126 142 124 144 120 144H108Z','#c08a55')+P('M34 88L14 100L18 106L40 96ZM126 88L146 98L142 105L118 96Z','#efcf9c')
-    if not lo:o+=E(62,90,7,5,'#d3dbe6')+E(96,90,7,5,'#d3dbe6')
-    return o+T(f'translate({44 if not lo else 46} {130 if not lo else 126}) scale({.660 if not lo else .860})',duck(False,lo)),'rose'
 def toiletries_set(lo=False):
     "a toothbrush and toothpaste in a glass, soap with bubbles and a bottle of sun cream"
     o=floor(124)+E(80,146,64,5,V('sh'))

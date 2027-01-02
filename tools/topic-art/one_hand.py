@@ -71,6 +71,28 @@ def foods_set(lo=False):
     o+=at(4.500,4,.94,f)
     o+=P('M52 42C50 30 66 28 76 29C88 24 108 32 102 43C98 54 86 48 78 52C68 56 56 52 52 42Z',V('w'))+E(78,38,11,8,YEL)
     return o,'rose'
+def getting_around(lo=False):
+    "the tortoise rides a motorbike, and for once it is fast"
+    o=ground(124,(80,140,60))
+    o+=at(80,140,1.15,MOTORBIKE)+at(50,92,1.3,SHELL)+at(84,52,1,RIDER_HEAD)+S('M72 84L101 72','#b0a862',9)
+    return o,'blue'
+def worn_glove():
+    "a boxing glove on a raised paw, 32 wide. Gloves never hang: in Thai that says that somebody stops boxing"
+    return P('M-11 8C-20 -6 -18 -25 -2 -25C14 -25 19 -9 11 8Z','#e2583e')+P('M5 -24.500C16 -21 17 -8 11 8H2C8 -2 9 -15 5 -24.500Z','#b83f2c')+P('M9 -4C18 -3 19 -15 11 -15C6 -15 4 -6 9 -4Z','#e2583e')+R(-11,4,22,9,'#b83f2c',4)
+def muay_thai(lo=False):
+    "the cat stands in the ring with its gloves on, and they are almost as large as its head"
+    o=ground(126,(80,144,34))+R(0,50,160,4,V('w'))+R(0,86,160,4,'#e2583e')
+    o+=S('M66 101L40 110L29 88M94 101L120 110L131 88',COAT2,13)+S('M49 100L53 113M111 100L107 113',YEL,4)
+    body=CAT[CAT.index('/>')+2:]
+    for arm in re.findall(r'<g transform="translate\(-?10 -30\)">.*?</g>',body):body=body.replace(arm,'')
+    o+=at(80,143,1.9,body,P('M-13 -18H13L12 -6H2L0 -11L-2 -6H-12Z','#2f9a78'),R(-13,-20,26,4,YEL,2))
+    return o+at(27,84,1.1,worn_glove(),turn=-6)+T('translate(133 84) scale(-1.1 1.1) rotate(-6)',worn_glove()),'rose'
+def where_set(lo=False):
+    "the cat sits in a box that is just large enough"
+    o=ground(124,(80,142,52))
+    o+=P('M34 94L14 78L32 70L52 90Z','#e0b47c')+P('M126 94L146 78L128 70L108 90Z','#c99a60')+P('M34 92H126L122 100H38Z','#8c5a4e')+at(80,70,1.85,CAT_FACE)
+    o+=P('M36 96H124V136Q124 142 118 142H42Q36 142 36 136Z','#d3a368')+P('M108 96H124V136Q124 142 118 142H108Z','#b98548')+P('M36 96H124L130 115H30Z','#e8c08c')+P('M36 115H124V119H36Z','#a87840')
+    return o+E(56,97,12,8,COAT)+E(104,97,12,8,COAT),'leaf'
 DISHES=pathlib.Path(__file__).resolve().parents[2]/'apps/web/src/features/food/pictures'
 PLATE={'rim':'w','plate':'b3','bowl':'b','spoon':'b'}
 def dish(name):

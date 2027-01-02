@@ -39,6 +39,7 @@ Every picture is drawn in Python and written as SVG, so it stays sharp at every 
 - **Objects tell the scene, not people.** The owner rejected people drawn this way: necks, hands and smiles look wrong. A name badge and two speech bubbles stand for two people who meet. A picture with a person needs the owner's yes, and no panel score replaces it.
 - **No animal stands for a person above words that name people, and no feet point at a head.** Both can insult in Thailand.
 - **Nobody holds a framed portrait before the chest.** So a relative carries the picture of the dead at a funeral in Thailand.
+- **Boxing gloves are worn, or they stand. They never hang,** because in Thai that says that somebody stops boxing.
 - **Words that name people get things, not animals,** such as the hats of four people.
 - **Small files:** `apps/web/tests/precache-size.test.ts` sets the largest size of a picture, both drawings together, and `check.py` tells you before the build. The small drawing has at most 45 shapes.
 
