@@ -1,13 +1,13 @@
 // What may stand or hang on the small wall of the gecko, each on no ground, in the coordinates of that wall (342 x 262).
 // The app lays them over the wall, also two at a time, so none of them comes near the gecko.
-// The wall, in gecko.js: the lamp hangs at 174, the floor begins at 238, the door goes from 257 to the edge, its knob is at 273 158.
+// The wall, in gecko.js: the lamp hangs at 204, the floor begins at 238, the door goes from 257 to the edge, its knob is at 273 158.
 
 import { blob, dot, egg } from "./gecko.js";
 import { atTheDoor } from "./gifts.js";
 
 const COLOURS = {
   light: {
-    cast: "#d3dcb9",
+    cast: "#c3d0e4",
     paper: "#ffffff",
     side: "#eaf0f8",
     fold: "#d9e3f0",
@@ -16,7 +16,7 @@ const COLOURS = {
     mark: "#ffe3d6",
     knob: "#ffd76a",
     shade: "#123a52",
-    floorCast: "#4a8798",
+    floorCast: "#a5b7d1",
     case: "#b06d45",
     caseL: "#c98a5e",
     caseD: "#94553a",
@@ -45,7 +45,7 @@ const COLOURS = {
     boxD: "#ccd8e6",
   },
   dark: {
-    cast: "#34696c",
+    cast: "#0f2639",
     paper: "#f6f7fa",
     side: "#dfe6ef",
     fold: "#c9d4e2",

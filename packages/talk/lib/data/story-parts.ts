@@ -1,5 +1,6 @@
 import {
   choose,
+  chooseLine,
   inMind,
   lengths,
   meaning,
@@ -54,6 +55,12 @@ export const saidNothing = inMind("said-its-nothing", "yes");
 export const toldGolf = choose("told-golf", "What do you do?", {
   tell: "Tell him about the box",
   keep: "Keep it to yourself",
+});
+
+export const toldTheStreet = chooseLine("told-the-street", "What may the whole street know?", {
+  heat: "so-hot-today",
+  learn: "learning-thai",
+  food: ["core-food-here-is-delicious", "really-really-delicious"],
 });
 
 export const envelope = choose("envelope", "Who passes everything on?", {

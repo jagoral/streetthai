@@ -23,4 +23,4 @@ export function GeckoAtFirst() {
 }
 
 /** The gecko in the middle, also in the tall picture of a laptop. It fills its frame on every phone. */
-export const wallView: PlaceView = { zoom: 1.12, x: 0.42, y: 0.46, height: 844 };
+export const wallView: PlaceView = { zoom: 1.12, x: 0.34, y: 0.46, height: 844 };

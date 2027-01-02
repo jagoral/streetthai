@@ -4,8 +4,8 @@ import { StandingCat } from "./standing-cat.tsx";
 export function HereCat() {
   return (
     <>
-      <rect x="-20" y="-20" width="206" height="20" fill="#cbdcc4" />
-      <path d="M-20 -20H186" stroke="#9db492" strokeWidth="2" />
+      <rect x="-20" y="-20" width="206" height="20" fill="var(--ground)" />
+      <path d="M-20 -20H186" stroke="var(--ground-edge)" strokeWidth="2" />
       <ellipse cx="104" cy="-9" rx="22" ry="6.500" fill="#fffdf6" />
       <ellipse cx="104" cy="-9" rx="14" ry="4" fill="#d6453d" />
       <ellipse cx="104" cy="-9" rx="6.500" ry="2" fill="#fffdf6" />

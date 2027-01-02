@@ -90,7 +90,7 @@ interface Lab {
   readonly b: number;
 }
 
-function lab(hex: string): Lab {
+export function lab(hex: string): Lab {
   const linear = (start: number) => {
     const value = Number.parseInt(hex.slice(start, start + 2), 16) / 255;
     return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;

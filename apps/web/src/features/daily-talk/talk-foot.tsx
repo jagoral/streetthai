@@ -50,7 +50,15 @@ export interface StepFoot {
   form: "step";
   go: string;
   other?: string | undefined;
+  /** A quiet way above the wide button. It keeps its place from the start, so nothing moves when it comes. */
+  before?: QuietWay | undefined;
   onEvent: (event: StepFootEvent) => void;
+}
+
+export interface QuietWay {
+  readonly says: string;
+  readonly isThere: boolean;
+  readonly onPress: () => void;
 }
 
 export interface StepFootEvent {
@@ -161,10 +169,18 @@ function SideSlot({ isAway, children }: SideSlotProps) {
   return <div className={cn("w-full", isAway && "invisible")}>{children}</div>;
 }
 
-function Step({ go, other, onEvent }: StepFoot) {
+function Step({ go, other, before, onEvent }: StepFoot) {
   useStageKeys({ Enter: () => onEvent({ type: "go" }) });
   return (
     <div data-slot="talk-foot" data-form="step" className={barClassName}>
+      {before !== undefined && (
+        <QuietButton
+          onPress={before.onPress}
+          className={cn("justify-self-center", !before.isThere && "invisible")}
+        >
+          {before.says}
+        </QuietButton>
+      )}
       <button
         type="button"
         onClick={() => onEvent({ type: "go" })}

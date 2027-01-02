@@ -37,7 +37,7 @@ test.each(
   },
 );
 
-test.each([3, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16])(
+test.each([3, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26])(
   "Evening %i runs from “Start” to “Done for now” in its longest talk",
   async (evening) => {
     const seen = await walkWhole({ evening }, 6);

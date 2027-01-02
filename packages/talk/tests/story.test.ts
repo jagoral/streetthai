@@ -66,6 +66,8 @@ const dinner = dayQuestion("dinner", {
   after: [],
 });
 
+const afterTheLast = street.evenings.length + 1;
+
 const choosing =
   (...wanted: readonly string[]): Learner =>
   (moment) =>
@@ -397,8 +399,8 @@ describe("the Learner's own life", () => {
   test("the questions about the day take turns", () => {
     const asked: string[] = [];
     let record = recordBefore(4);
-    for (let days = 0; days < 10; days += 1) {
-      const world = worldOf({ evening: 18, day: dayAfter(days) });
+    for (let days = 0; days < 12; days += 1) {
+      const world = worldOf({ evening: afterTheLast, day: dayAfter(days) });
       const played = visit({ record, world }, choosing("nobody"));
       asked.push(...of(played, "your-day").map((one) => one.questionId));
       record = { ...played.record, owed: [] };
@@ -477,7 +479,7 @@ describe("what later Evenings need", () => {
         like: "yes-i-like-it",
         walk: "out-for-walk",
       },
-      "known",
+      { offers: "known" },
     );
     const scripts: Scripts = {
       ...street,
@@ -802,8 +804,8 @@ describe("Today", () => {
   });
 
   test("says when every Evening is told", () => {
-    expect(todayBefore(17).isAllTold).toBeUndefined();
-    expect(todayBefore(18).isAllTold).toBe(true);
+    expect(todayBefore(afterTheLast - 1).isAllTold).toBeUndefined();
+    expect(todayBefore(afterTheLast).isAllTold).toBe(true);
   });
 
   test("keeps one more talk that somebody left, until the day is over", () => {
@@ -901,36 +903,43 @@ function leftAt(isThere: (moment: Moment) => boolean) {
   return { world, record };
 }
 
-test("every clip of the next visit is known ahead, whatever its length is and whatever chance says", () => {
+describe("every clip of the next visit is known ahead, whatever chance says", () => {
   const memory = memoryOf(
     { hello: 1, "stop-here": 2, "order-khao-soi": 2, "eaten-already": 2, delicious: 4 },
     ["eaten-already", "order-khao-soi", "stop-here", "not-spicy", "hello"],
   );
   const learnNow = ["gecko-in-my-room"];
-  for (const evening of [...street.evenings.map((one) => one.evening), 18]) {
-    const world = worldOf({ evening, memory });
-    const record = recordBefore(evening);
-    const ahead = new Set(
-      clipsAhead({ record, world, learnNow }).map(({ line, voice }) => `${voice} ${line}`),
-    );
-    for (const minutes of [1, 3, 6] as const) {
+  const visitsBefore = [...street.evenings.map((one) => one.evening), afterTheLast].map(
+    (evening) => {
+      const before = {
+        record: recordBefore(evening),
+        world: worldOf({ evening, memory }),
+        learnNow,
+      };
+      const clips = clipsAhead(before).map(({ line, voice }) => `${voice} ${line}`);
+      return { before, ahead: new Set(clips) };
+    },
+  );
+
+  test.each([1, 3, 6] as const)("when it takes %s min", (minutes) => {
+    for (const { before, ahead } of visitsBefore) {
       for (const chance of [0, 0.15, 0.35, 0.55, 0.75, 0.95]) {
         const random = chanceOf(chance, 0.5, 0.99 - chance);
         for (const start of [startEvening, startOneMore]) {
-          const played = play(start({ record, world, minutes, random, learnNow }));
-          for (const moment of played.moments) {
-            const clips = [
-              ...moment.told.flatMap((one) => (one.is === "voice" ? [one.clip] : [])),
-              ...("clip" in moment && moment.clip !== undefined ? [moment.clip] : []),
-              ...(moment.kind === "speak" ? [{ line: moment.line, voice: "female" as const }] : []),
-              ...(moment.kind === "choice" ? moment.options.flatMap(({ hear }) => hear ?? []) : []),
-            ];
-            for (const { line, voice } of clips) expect(ahead).toContain(`${voice} ${line}`);
-          }
+          const played = play(start({ ...before, minutes, random }));
+          const clips = played.moments.flatMap((moment) => [
+            ...moment.told.flatMap((one) => (one.is === "voice" ? [one.clip] : [])),
+            ...("clip" in moment && moment.clip !== undefined ? [moment.clip] : []),
+            ...(moment.kind === "speak" ? [{ line: moment.line, voice: "female" as const }] : []),
+            ...(moment.kind === "choice" ? moment.options.flatMap(({ hear }) => hear ?? []) : []),
+          ]);
+          const unknown = clips.filter(({ line, voice }) => !ahead.has(`${voice} ${line}`));
+          expect(unknown).toEqual([]);
+          expect(clips.length).toBeGreaterThan(1);
         }
       }
     }
-  }
+  });
 });
 
 test("without a signal, and with nothing but these clips, the story still says what stays open", () => {

@@ -353,7 +353,7 @@ describe("a hundred visits", () => {
       record = settleFacts(parseTalkRecord(JSON.stringify(record)), record.owed);
       expect(record.owed).toEqual([]);
     }
-    expect(evening).toBe(18);
+    expect(evening).toBe(street.evenings.length + 1);
     expect(JSON.stringify(record).length).toBeLessThan(120_000);
   });
 });

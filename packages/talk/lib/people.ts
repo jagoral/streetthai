@@ -136,8 +136,11 @@ const walk = [
   "lunch-two",
   "lunch-four",
   "market",
+  "umbrellas",
+  "bus-station",
   "rain",
   "stall",
+  "salt",
   "closed",
   "dinner",
   "motorbike",
@@ -171,4 +174,5 @@ const thingsAt = {
   traffic: ["food-box"],
   dinner: ["pies", "empty-chair"],
   closed: ["three-fans"],
+  "bus-station": ["bus", "helmet", "box"],
 } as const satisfies Partial<Readonly<Record<Place, readonly string[]>>>;

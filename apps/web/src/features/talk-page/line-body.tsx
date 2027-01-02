@@ -14,7 +14,7 @@ export interface LineBodyProps {
 
 /** The line of the Learner on a page of its own: with its tones, or beside the one that somebody mixed up with it. */
 export function LineBody({ moment }: LineBodyProps) {
-  const { talk, voice, lettersTold, send, onHeard } = useTalkNow();
+  const { talk, voice, lettersTold, send, onHeard, actingOf } = useTalkNow();
   if (moment.pair !== undefined) return <PairBody moment={moment} pair={moment.pair} />;
   const said = lineOf(talk, moment.clip, moment.means);
   return (
@@ -22,6 +22,7 @@ export function LineBody({ moment }: LineBodyProps) {
       {...said}
       voice={voice}
       rows={rowsOfLines[moment.clip.line]}
+      acting={actingOf(moment.clip.line)}
       onEvent={(event) => {
         if (event.type === "heard") onHeard(event);
         else send(event.type === "go" ? moment.goOn : { ...moment.missed, word: event.word });

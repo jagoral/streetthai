@@ -138,8 +138,8 @@ export const wall: Scene = {
   }),
   ground: "stairs",
   pointsTo: 0.82,
-  close: view(1.33, 0.7, 0.44),
-  wide: view(1.12, 0.6, 0.5),
+  close: view(1.2, 0.45, 0.44),
+  wide: view(1, 0.5, 0.5),
 };
 
 const viewsOfThings: Readonly<Partial<Record<PlaceThing, Pick<Scene, "close" | "wide">>>> = {
@@ -244,6 +244,24 @@ const scenes: Readonly<Record<Place, Scene>> = {
     pointsTo: 0.84,
     close: view(1.5, 0.6, 0.45),
     wide: view(1.15, 0.5, 0.5),
+  }),
+  umbrellas: onStreet("ploy/umbrellas", {
+    ground: "desk",
+    pointsTo: 0.3,
+    close: view(1.5, 0.3, 0.5),
+    wide: view(1.1, 0.5, 0.5),
+  }),
+  "bus-station": onStreet("trips/bus-station", {
+    ground: "ride",
+    pointsTo: 0.36,
+    close: view(1.7, 0.36, 0.6),
+    wide: view(1.1, 0.5, 0.5),
+  }),
+  salt: onStreet("stall/salt", {
+    ground: "stall",
+    pointsTo: 0.6,
+    close: view(2.2, 0.6, 0.58),
+    wide: view(1.3, 0.5, 0.5),
   }),
   "ploys-home": onStreet("visits/ploys-home", {
     ground: "desk",
