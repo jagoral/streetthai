@@ -59,6 +59,8 @@ test.each([
   ["/phrases/hello", "/sounds", ["push"]],
   ["/sounds", "/phrases/hello", ["pop"]],
   ["/settings/help", "/sounds", ["push"]],
+  ["/new/phrases/hello/replies", "/new/phrases/places/first", ["pop"]],
+  ["/new/phrases/hello/replies", "/new/phrases/thanks", false],
 ] as const)("from %s to %s the types are %j", (from, to, types) => {
   expect(screenChangeTypes(from, to)).toEqual(types);
 });
@@ -107,6 +109,16 @@ test("after a swipe that the browser has animated, only the next change moves ag
 
   window.dispatchEvent(new PopStateEvent("popstate"));
   expect(typesOf(change)).toEqual(["push"]);
+});
+
+test("a way back slides the screen out, also to a Word Set, which lies deeper than a phrase of the three places", async () => {
+  await setMotion("no-preference");
+  const fromLocation = { pathname: "/new/phrases/how-much" };
+  const toLocation = { pathname: "/phrases/words/numbers" };
+  const change = createScreenChange(window);
+  expect(change?.types({ fromLocation, toLocation })).toEqual(["push"]);
+  const back = { ...toLocation, state: { isWayBack: true } };
+  expect(change?.types({ fromLocation, toLocation: back })).toEqual(["pop"]);
 });
 
 function typesOf(change: ScreenChange | undefined) {
