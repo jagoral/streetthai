@@ -63,7 +63,7 @@ function RunOnStage({ month, onShow }: RunOnStageProps) {
           </div>
         }
       >
-        <Words isOpen>
+        <Words hasThai>
           {shown !== undefined && <DayHeard shown={shown} run={run} largest={largest} />}
         </Words>
         <MonthLine month={month} at={run.at} className="my-3" />

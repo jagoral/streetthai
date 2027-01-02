@@ -116,11 +116,12 @@ function SayDay({ day, line, lineOf }: SayDayProps) {
   const neverSpeaks = useDeviceSwitch(switches.neverSpeak);
   const [hasHint] = useState(() => openedDays.open(diary.today()));
   const run = useDayRun({ line, voice, isHeardAtOnce });
+  const hasThai = run.isOpen || run.firstWord !== undefined;
   return (
     <>
-      <DayMiddle isOpen={run.isOpen}>
+      <DayMiddle hasThai={hasThai}>
         <DayWordsOver day={day} heading="h1" />
-        <div className={run.isOpen ? "pt-4.5" : "pt-3.5"}>
+        <div className={hasThai ? "pt-4.5" : "pt-3.5"}>
           <DayBody
             day={day}
             line={line}
@@ -145,18 +146,19 @@ function SayDay({ day, line, lineOf }: SayDayProps) {
 }
 
 interface DayMiddleProps {
-  isOpen?: boolean;
+  /** The line stands there, or its first word, so the picture gives room. */
+  hasThai?: boolean;
   children: ReactNode;
 }
 
-function DayMiddle({ isOpen = false, children }: DayMiddleProps) {
+function DayMiddle({ hasThai = false, children }: DayMiddleProps) {
   return (
     <div
       data-ride-scroller=""
-      data-open={isOpen ? "" : undefined}
+      data-open={hasThai ? "" : undefined}
       className="flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto overscroll-contain px-6 pt-4.5 pb-3 @max-[17.5rem]:flex-none @max-[17.5rem]:overflow-visible"
     >
-      <div className={cn("shrink-0", !isOpen && "my-auto @max-[17.5rem]:my-0")}>{children}</div>
+      <div className={cn("shrink-0", !hasThai && "my-auto @max-[17.5rem]:my-0")}>{children}</div>
     </div>
   );
 }

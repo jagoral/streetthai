@@ -42,6 +42,15 @@ const saidDay: Shown = {
   },
 };
 
+const helpedDay: Shown = {
+  address: `${where.day}#2026-11-28`,
+  ends: "The app can’t hear you.",
+  act: async () => {
+    await button("First word").click();
+    await expect.poll(() => document.querySelector('[data-slot="first-word"]')).not.toBeNull();
+  },
+};
+
 const pages: Readonly<Record<string, Shown>> = {
   "the list": { address: where.days, ends: "lines learned" },
   "the page before the first talk": {
@@ -51,6 +60,7 @@ const pages: Readonly<Record<string, Shown>> = {
   },
   "a day": { address: `${where.day}#2026-12-02`, ends: "The app can’t hear you." },
   "a day that was said": saidDay,
+  "a day with its first word": helpedDay,
   "an own word": { address: `${where.day}#2026-11-03`, ends: "is your own word" },
   "a month": { address: `${where.month}#2026-12`, ends: "Later day" },
   "a whole talk": {
@@ -106,6 +116,20 @@ test.each(Object.entries(pages))("%s holds on a laptop of 1024 by 768", async (_
   await show(shown);
   expectTextInside(document.body);
   expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(window.innerHeight);
+});
+
+test.each([
+  [360, 640],
+  [390, 844],
+])("at %i by %i the first word leaves what to do in sight", async (width, height) => {
+  await page.viewport(width, height);
+  await show(helpedDay);
+  const note = words("The app can’t hear you.").element().getBoundingClientRect();
+  expect(note.bottom).toBeLessThan(
+    button(/^Speak/)
+      .element()
+      .getBoundingClientRect().top,
+  );
 });
 
 test.each([

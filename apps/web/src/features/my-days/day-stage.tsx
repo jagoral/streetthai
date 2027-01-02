@@ -103,7 +103,7 @@ function SayDayOnStage({ day, line, lineOf }: SayDayOnStageProps) {
   const run = useDayRun({ line, voice, isHeardAtOnce });
   return (
     <>
-      <Words isOpen={run.isOpen}>
+      <Words hasThai={run.isOpen || run.firstWord !== undefined}>
         <DayWordsOver day={day} heading="h2" className={bigWordsClassName} />
         <div className="pt-3 snug:pt-5.5">
           <DayBody
@@ -151,16 +151,17 @@ export function TwoSides({ picture, children }: TwoSidesProps) {
 }
 
 export interface WordsProps {
-  isOpen?: boolean;
+  /** A line stands there, or its first word, so a picture above it gives room. */
+  hasThai?: boolean;
   children: ReactNode;
 }
 
 /** What stands over the keys. It scrolls where the window is too low for it. */
-export function Words({ isOpen = false, children }: WordsProps) {
+export function Words({ hasThai = false, children }: WordsProps) {
   return (
     <div
       data-ride-scroller=""
-      data-open={isOpen ? "" : undefined}
+      data-open={hasThai ? "" : undefined}
       className="-mx-1 min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-1 wrap-anywhere"
     >
       {children}
