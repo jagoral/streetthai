@@ -40,6 +40,8 @@ export interface SpeakerCardProps {
   pointsTo: number;
   /** Opens the card without a sound, as when somebody comes back to it. Play says the line. */
   isSilentAtFirst?: boolean;
+  /** While this is true the voice is still to come. */
+  isWaiting?: boolean;
   /** "Slower, please." in the Learner's voice. Without it the line is only said slower. */
   slowerPlease?: WordLine | undefined;
   /**
@@ -73,6 +75,7 @@ function OpenCard({
   isHushed,
   pointsTo,
   isSilentAtFirst = false,
+  isWaiting = false,
   slowerPlease,
   reveals = "english",
   onHeard = ignore,
@@ -85,6 +88,7 @@ function OpenCard({
     voice,
     first: isSilentAtFirst ? [] : [...fromOthers, ...sayAll("usual")],
     isHushed,
+    isWaiting,
     onOver: onHeard,
   });
   const [hasAsked, setHasAsked] = useState(false);

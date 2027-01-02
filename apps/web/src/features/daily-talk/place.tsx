@@ -67,14 +67,14 @@ export function Place({
   inside,
   children,
 }: PlaceProps) {
-  const [here, setHere] = useState<Shot>({ id: 0, picture, view });
+  const [here, setHere] = useState<Shot>({ id: 0, picture, view, isMovable });
   const [left, setLeft] = useState<Shot>();
   const isAnother = sceneOf(here.picture) !== sceneOf(picture);
   if (isAnother) {
-    setHere({ id: here.id + 1, picture, view });
+    setHere({ id: here.id + 1, picture, view, isMovable });
     setLeft(prefersReducedMotion() ? undefined : here);
-  } else if (here.view !== view || here.picture !== picture) {
-    setHere({ ...here, picture, view });
+  } else if (here.view !== view || here.picture !== picture || here.isMovable !== isMovable) {
+    setHere({ ...here, picture, view, isMovable });
   }
 
   return (
@@ -87,19 +87,12 @@ export function Place({
       style={{ flexBasis: `${(view.height / phoneHeight) * 100}%` }}
     >
       {left !== undefined && (
-        <ShotView
-          key={left.id}
-          shot={left}
-          walks="out"
-          isMovable={isMovable}
-          onGone={() => setLeft(undefined)}
-        />
+        <ShotView key={left.id} shot={left} walks="out" onGone={() => setLeft(undefined)} />
       )}
       <ShotView
         key={here.id}
         shot={here}
         walks={here.id === 0 ? undefined : "in"}
-        isMovable={isMovable}
         tells={tells}
         inside={inside}
       />
@@ -112,21 +105,21 @@ interface Shot {
   readonly id: number;
   readonly picture: PlacePicture;
   readonly view: PlaceView;
+  /** A picture that leaves keeps its parts where they have moved to. */
+  readonly isMovable: boolean;
 }
 
 interface ShotViewProps {
   shot: Shot;
   walks: "in" | "out" | undefined;
-  isMovable: boolean;
   tells?: string | undefined;
   inside?: ReactNode;
   onGone?: () => void;
 }
 
 function ShotView({
-  shot: { picture, view },
+  shot: { picture, view, isMovable },
   walks,
-  isMovable,
   tells,
   inside,
   onGone,

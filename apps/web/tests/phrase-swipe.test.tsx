@@ -374,7 +374,7 @@ async function mountDeck(first: number): Promise<string[]> {
           rows: [],
           walk: [],
           isInWalk: false,
-          save: { isSaved: false, moves: false, message: undefined, toggle },
+          save: { isSaved: false, moves: false, message: undefined, toggle, keep: () => {} },
         }}
       />
     );

@@ -14,92 +14,31 @@
 //   [data-part=eyes] scaleY(.08) is a blink, [data-part=head] rotate(3deg) a nod, [data-part=tail] rotate(-5deg) a swing.
 //   Other parts: lids, brow, trunk, arm-near, arm-far, leg-near, leg-far. On the wall his shadow has the same parts and moves along.
 
-const f1 = (v) => +v.toFixed(1);
-const pt = (p) => `${f1(p[0])} ${f1(p[1])}`;
-const turn = ([x, y], a) => {
-  const t = (a * Math.PI) / 180,
-    c = Math.cos(t),
-    s = Math.sin(t);
-  return [x * c - y * s, x * s + y * c];
-};
-const curve = (P, closed, k = 1 / 6) => {
-  const n = P.length,
-    at = (i) => (closed ? P[(i + n) % n] : P[Math.max(0, Math.min(n - 1, i))]);
-  let d = "";
-  for (let i = 0; i < (closed ? n : n - 1); i++) {
-    const a = at(i - 1),
-      b = at(i),
-      c = at(i + 1),
-      e = at(i + 2);
-    d += `C${f1(b[0] + (c[0] - a[0]) * k)} ${f1(b[1] + (c[1] - a[1]) * k)} ${f1(c[0] - (e[0] - b[0]) * k)} ${f1(c[1] - (e[1] - b[1]) * k)} ${pt(c)}`;
-  }
-  return d;
-};
-export const blob = (P) => `M${pt(P[0])}${curve(P, true)}Z`;
-const band = (A, B) => `M${pt(A[0])}${curve(A)}L${pt(B[0])}${curve(B)}Z`;
-const sample = (P, m) => {
-  const o = [];
-  for (let i = 0; i < P.length - 1; i++) {
-    const a = P[Math.max(0, i - 1)],
-      b = P[i],
-      c = P[i + 1],
-      e = P[Math.min(P.length - 1, i + 2)];
-    for (let k = 0; k < m; k++) {
-      const t = k / m,
-        g = (q) =>
-          0.5 *
-          (2 * b[q] +
-            (c[q] - a[q]) * t +
-            (2 * a[q] - 5 * b[q] + 4 * c[q] - e[q]) * t * t +
-            (3 * b[q] - a[q] - 3 * c[q] + e[q]) * t ** 3);
-      o.push([g(0), g(1), g(2)]);
-    }
-  }
-  o.push(P[P.length - 1]);
-  return o;
-};
-// a spine: points with a thickness. at(t, u, s): t along it (0..1), u across it (-1..1), s further along it
-const spine = (P, soft = 24) => {
-  let S = sample(P, 10);
-  for (let j = 0; j < soft; j++)
-    S = S.map((p, i) =>
-      i && i < S.length - 1 ? p.map((v, q) => (S[i - 1][q] + 2 * v + S[i + 1][q]) / 4) : p,
-    );
-  const N = S.map((_, i) => {
-      const a = S[Math.max(0, i - 1)],
-        b = S[Math.min(S.length - 1, i + 1)],
-        x = b[0] - a[0],
-        y = b[1] - a[1],
-        l = Math.hypot(x, y) || 1;
-      return [-y / l, x / l];
-    }),
-    n = S.length - 1;
-  const at = (t, u, s = 0) => {
-    const q = Math.max(0, Math.min(n, t * n)),
-      i = Math.min(n - 1, Math.floor(q)),
-      k = q - i,
-      mix = (a, b) => a + (b - a) * k,
-      r = mix(S[i][2], S[i + 1][2]),
-      nx = mix(N[i][0], N[i + 1][0]),
-      ny = mix(N[i][1], N[i + 1][1]),
-      l = Math.hypot(nx, ny) || 1;
-    return [
-      mix(S[i][0], S[i + 1][0]) + (nx / l) * r * u + (ny / l) * s,
-      mix(S[i][1], S[i + 1][1]) + (ny / l) * r * u - (nx / l) * s,
-      r,
-    ];
-  };
-  const side = (a, b, u, c) =>
-    Array.from({ length: c + 1 }, (_, i) =>
-      at(a + ((b - a) * i) / c, typeof u === "function" ? u(i / c) : u),
-    );
-  return {
-    at,
-    strip: (a, b, u, v, c = 7) => band(side(a, b, u, c), side(a, b, v, c).toReversed()),
-    end: S[n],
-    start: S[0],
-  };
-};
+import {
+  armpit,
+  back as BACK,
+  backMarks,
+  belly,
+  between as band,
+  chin as CHIN,
+  crown,
+  limbDrawn,
+  limbs,
+  outline as blob,
+  ring,
+  short as f1,
+  skull as shutSkull,
+  spine,
+  tailRings,
+  tailRoot as ROOT,
+  tailShade,
+  tailTip,
+  turned as turn,
+  written as pt,
+} from "../../../apps/web/src/features/acts/gecko-shapes.ts";
+
+export { blob };
+
 export const dot = ([x, y], r, fill) =>
   `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${fill}"/>`;
 export const egg = ([x, y], rx, ry, a, fill) =>
@@ -111,7 +50,6 @@ const line = (P, fill, w = 1) =>
   ).strip(0, 1, -1, 1, 6)}" fill="${fill}"/>`;
 const part = (name, [x, y], html, more = "") =>
   `<g transform="translate(${f1(x)} ${f1(y)})${more}"><g data-part="${name}">${html}</g></g>`;
-const wave = (t) => Math.sin(Math.PI * t) ** 0.6;
 
 const COLOURS = {
   light: {
@@ -180,14 +118,17 @@ const leg = (C, name, P, dir, { far, spots = [], k, soft = 16, deep } = {}) => {
   const tone = far ? C.d : C.b,
     shade = deep ? C.d : C.l;
   const [x, y] = P[0],
-    L = spine(
+    { skin, shade: under, foot: end } = limbDrawn(P, soft);
+  const L =
+    spots.length > 0 &&
+    spine(
       P.map((p) => [p[0] - x, p[1] - y, p[2]]),
       soft,
     );
   return part(
     name,
     P[0],
-    `${dot(L.start, L.start[2], tone)}<path d="${L.strip(0, 1, -1, 1)}" fill="${tone}"/>${far || C.flat ? "" : `<path d="${L.strip(0.2, 0.9, 1, (t) => 1 - 0.42 * wave(t), 6)}" fill="${shade}"/>`}${C.flat ? "" : spots.map(([t, u, r]) => dot(L.at(t, u), r, C.s)).join("")}${foot(C, L.end, dir, far, k, tone)}`,
+    `${dot([0, 0], P[0][2], tone)}<path d="${skin}" fill="${tone}"/>${far || C.flat ? "" : `<path d="${under}" fill="${shade}"/>`}${C.flat ? "" : spots.map(([t, u, r]) => dot(L.at(t, u), r, C.s)).join("")}${foot(C, end, dir, far, k, tone)}`,
   );
 };
 
@@ -336,32 +277,14 @@ const head = (C, mood, lite, more, big, lean, axis = 0) => {
     tilt = M.tilt + more,
     neck = (p) => turn(p, axis - tilt).map((v) => v / big),
     E = [37, lite ? -12.2 : -12];
-  const top = [
-      neck([-36, -15]),
-      neck([-23, -18.4]),
-      [-3, -21.5],
-      [8, -30],
-      [21, -41],
-      [37, -45.5],
-      [53, -41],
-      [66, -32.5],
-      [79, -26],
-      [90, -19],
-      [97, -9],
-      [96, 0.5],
-    ],
+  const top = [neck([-36, -15]), neck([-23, -18.4]), ...crown],
     back = [[20, 26.5], [4, 23.5], neck([-20, 18.4]), neck([-36, 15])],
-    low = [
-      [89, 8.5],
-      [74, 14.5],
-      [56, 19.5],
-      [38, 24.5],
-    ];
-  const skull = blob(
-    M.open
-      ? [...top, [90, 3.5], [78, 7], [58, 10.5], [38, 12], [27, 17], ...back]
-      : [...top, ...low, ...back],
-  );
+    low = CHIN;
+  const skull = M.open
+    ? blob([...top, [90, 3.5], [78, 7], [58, 10.5], [38, 12], [27, 17], ...back])
+    : axis === 0
+      ? shutSkull(tilt, big)
+      : blob([...top, ...low, ...back]);
   const drop = ([x, y]) => {
       const q = turn([x - 16, y - 8], M.open);
       return [q[0] + 16, q[1] + 8];
@@ -407,30 +330,8 @@ const head = (C, mood, lite, more, big, lean, axis = 0) => {
   );
 };
 
-const BACK = [
-  [0, 0, 18.5],
-  [-24, 0, 18.5],
-  [-52, 0, 24],
-  [-84, 1, 27],
-  [-114, 2, 24],
-  [-142, 5, 17],
-];
-const ROOT = [
-  [0, 0, 17],
-  [-14, 3, 15.8],
-  [-30, 10, 15.6],
-  [-50, 23, 15],
-  [-68, 43, 13.5],
-  [-73, 68, 11.5],
-  [-62, 92, 9.4],
-];
 const TIP = {
-  asks: [
-    [-38, 106, 7.6],
-    [-8, 109, 6.2],
-    [16, 104, 5],
-    [33, 95, 4.2],
-  ],
+  asks: tailTip,
   sure: [
     [-38, 108, 7.8],
     [-6, 114, 6.6],
@@ -463,14 +364,7 @@ const TIP = {
 };
 // the front arm that we see: shoulder, elbow, wrist; where the toes point. First on the wall, then in the round picture
 const ARM = {
-  wall: [
-    [
-      [-40, 7, 13],
-      [-24, 36, 10.5],
-      [6, 52, 7.6],
-    ],
-    26,
-  ],
+  wall: [limbs.armNear.bones, limbs.armNear.toes],
   up: [
     [
       [-42, 8, 14],
@@ -560,13 +454,6 @@ const bust = ({ mood, theme, lite }) => {
     dot([-36, 17], lite ? 5 : 4.4, C.s)
   );
 };
-const armpit = (P, t, fill) => {
-  const L = spine(P, 16),
-    p = L.at(t, -1),
-    q = L.at(t + 0.02, -1),
-    x = p[0] + ((18.4 - p[1]) * (q[0] - p[0])) / (q[1] - p[1]);
-  return `<path d="M${f1(x + 15)} 18.400Q${f1(x)} 18.400 ${pt(p)}L${pt(L.at(t, 0.3))}L${pt(L.at(0.1, 0))}L${f1(x + 15)} 8Z" fill="${fill}"/>`;
-};
 const figure = ({ mood, theme, lite = false, big = 1, lean = 0, flat = "" }) => {
   const C = flat ? new Proxy({ flat }, { get: () => flat }) : COLOURS[theme],
     M = MOOD[mood],
@@ -589,17 +476,11 @@ const figure = ({ mood, theme, lite = false, big = 1, lean = 0, flat = "" }) => 
     rest = M.arm === "rest",
     k = lite ? 1.12 : 1,
     hip = [-142, 5 + M.hip];
-  const trunk = `${dot([0, 0], 18.5, C.b)}<path d="${B.strip(0, 1, -1, 1)}" fill="${C.b}"/>${rest ? dot([-8, 19], 13, C.b) : armpit(down(A[0]), 0.56, C.b)}${flat ? "" : `<path d="${B.strip(0.3, 0.86, -1, (t) => -1 + 0.4 * wave(t))}" fill="${C.p}"/>`}`;
+  const trunk = `${dot([0, 0], 18.5, C.b)}<path d="${B.strip(0, 1, -1, 1)}" fill="${C.b}"/>${rest ? dot([-8, 19], 13, C.b) : `<path d="${armpit(down(A[0]), 0.56)}" fill="${C.b}"/>`}${flat ? "" : `<path d="${belly(B)}" fill="${C.p}"/>`}`;
   const marks = flat
     ? ""
     : (lite
-        ? [
-            [0.37, 0.5, 5],
-            [0.51, 0.55, 6.2],
-            [0.655, 0.56, 5.6],
-            [0.785, 0.7, 4.2],
-            [0.58, -0.08, 5],
-          ]
+        ? backMarks
         : [
             [0.385, 0.6, 3.6],
             [0.49, 0.56, 4.8],
@@ -613,29 +494,11 @@ const figure = ({ mood, theme, lite = false, big = 1, lean = 0, flat = "" }) => 
       )
         .map(([t, u, r]) => egg(B.at(t, u), r * 1.3, r, -6, C.s))
         .join("");
-  const e2 = (q, u) => T.at(q, u);
-  const edge = (u, a, b) => {
-    const A2 = e2(a, u),
-      Z = e2(b, u),
-      m = e2((a + b) / 2, u);
-    return `Q${pt([0, 1].map((q) => 2 * m[q] - (A2[q] + Z[q]) / 2))} ${pt(Z)}`;
-  };
-  // a band goes round the tail: curved across it, flush with its edge
-  const ringAt = (t, w) => {
-    const bow = T.at(t, 0)[2] * 0.6,
-      g = (q) => T.at(q, 0, bow);
-    return `<path d="M${pt(e2(t, -1))}Q${pt(g(t))} ${pt(e2(t, 1))}${edge(1, t, t + w)}Q${pt(g(t + w))} ${pt(e2(t + w, -1))}${edge(-1, t + w, t)}Z" fill="${C.s}"/>`;
-  };
+  const ringAt = (t, w) => `<path d="${ring(T, [t, w])}" fill="${C.s}"/>`;
   const rings = flat
     ? ""
     : (lite
-        ? [
-            [0.16, 0.05],
-            [0.32, 0.05],
-            [0.47, 0.048],
-            [0.61, 0.045],
-            [0.74, 0.04],
-          ]
+        ? tailRings
         : [
             [0.14, 0.034],
             [0.25, 0.034],
@@ -652,54 +515,24 @@ const figure = ({ mood, theme, lite = false, big = 1, lean = 0, flat = "" }) => 
   const tail = part(
     "tail",
     hip,
-    `${dot([0, 0], 17, C.b)}<path d="${T.strip(0, 1, -1, 1, 13)}" fill="${C.b}"/>${dot(T.end, T.end[2], C.b)}${flat ? "" : `<path d="${T.strip(0.03, 0.95, -1, (t) => -1 + 0.36 * Math.min(1, wave(t) * 1.3), 13)}" fill="${C.l}"/>`}${rings}`,
+    `${dot([0, 0], 17, C.b)}<path d="${T.strip(0, 1, -1, 1, 13)}" fill="${C.b}"/>${dot(T.end, T.end[2], C.b)}${flat ? "" : `<path d="${tailShade(T)}" fill="${C.l}"/>`}${rings}`,
     ` rotate(${M.tail})`,
   );
   return (
-    leg(
-      C,
-      "arm-far",
-      down([
-        [-40, -2, 15],
-        [-54, -31, 11],
-        [-38, -54, 8],
-      ]),
-      -62,
-      { far: 1, k },
-    ) +
-    leg(
-      C,
-      "leg-far",
-      down([
-        [-118, -3, 17],
-        [-142, -31, 12],
-        [-170, -40, 8],
-      ]),
-      -170,
-      { far: 1, k },
-    ) +
+    leg(C, "arm-far", down(limbs.armFar.bones), limbs.armFar.toes, { far: 1, k }) +
+    leg(C, "leg-far", down(limbs.legFar.bones), limbs.legFar.toes, { far: 1, k }) +
     part("trunk", [0, 0], trunk) +
     tail +
     marks +
-    leg(
-      C,
-      "leg-near",
-      down([
-        [-120, 6, 16],
-        [-97, 35, 12],
-        [-115, 61, 8],
-      ]),
-      108,
-      {
-        k,
-        spots: lite
-          ? []
-          : [
-              [0.22, 0.1, 3.6],
-              [0.45, -0.2, 2.8],
-            ],
-      },
-    ) +
+    leg(C, "leg-near", down(limbs.legNear.bones), limbs.legNear.toes, {
+      k,
+      spots: lite
+        ? []
+        : [
+            [0.22, 0.1, 3.6],
+            [0.45, -0.2, 2.8],
+          ],
+    }) +
     leg(C, "arm-near", down(A[0]), A[1], {
       k: k * 1.06,
       deep: rest,
@@ -801,7 +634,7 @@ const plainScene = ({ mood, theme }) => {
   const lamp = `<rect x="202" width="4" height="22" fill="${W.lamp}"/><path d="M190 47H218C218 57 190 57 190 47Z" fill="${PLACE[theme].glow}"/><path d="M174 47C174 27 188 19 204 19S234 27 234 47Z" fill="${W.lamp}"/>`;
   const door = `<path d="M257 238V90Q257 86 261 86H342V238Z" fill="${W.door}"/>${dot([273, 158], 4, PLACE[theme].knob)}`;
   const him = (x, y, flat) =>
-    `<g${flat ? ' opacity=".12"' : ""} transform="translate(${x} ${f1(y - Math.max(0, MOOD[mood].hip) * 0.25)}) rotate(-12) scale(.36)">${figure({ mood, theme, lite: true, big: 1.2, lean: -12, flat })}</g>`;
+    `<g data-part="${flat ? "gecko-shadow" : "gecko"}"${flat ? ' opacity=".12"' : ""} transform="translate(${x} ${f1(y - Math.max(0, MOOD[mood].hip) * 0.25)}) rotate(-12) scale(.36)">${figure({ mood, theme, lite: true, big: 1.2, lean: -12, flat })}</g>`;
   return `<rect width="342" height="262" fill="${W.wall}"/><rect y="238" width="342" height="24" fill="${W.floor}"/>${beams}${lamp}${door}${slipper(274, -5)}${slipper(290, 6)}${him(103.5, 108, PLACE[theme].shade)}${him(106, 104)}`;
 };
 const ROUND = {
