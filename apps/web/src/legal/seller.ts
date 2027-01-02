@@ -23,6 +23,10 @@ export const merchantOfRecord = "Paddle.com Market Ltd";
 export const sellerLine = `${seller.name}, ${seller.taxId}, ${seller.address}`;
 
 /**
- * The date shared by every page's "Last updated" and "Effective" meta line.
+ * The date of the Terms and of the Refund Policy. Whoever buys a Thailand Pass agrees to the Terms of this date, and it
+ * is stored with the Pass, so it changes only with their text.
  */
 export const legalTextDate = "28 Dec 2026";
+
+/** The date of the Privacy Policy. */
+export const privacyTextDate = "3 Jan 2027";
