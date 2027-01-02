@@ -156,7 +156,7 @@ const glassBox = (inside) =>
 export const lunch =
   glassBox(lunchFood + at(-9, -8, 0.8, egg)) +
   R(coral, -28.5, -38, 57, 9, 3.5) +
-  R(coral2, 10, -38, 18.5, 9, 3.5) +
+  P(coral2, "M15-38H25Q28.500-38 28.500-34.500V-32.500Q28.500-29 25-29H11Q15-33 15-38Z") +
   R(coral2, -30, -35, 6, 12, 2) +
   R(coral2, 24, -35, 6, 12, 2);
 const lidBehind = at(
@@ -169,15 +169,18 @@ const lidBehind = at(
   9,
 );
 const rim = R("#f1f8fb", -28.5, -33, 57, 4, 2);
+// its handle goes up from 0, and its bowl lies below
 const bigSpoon =
-  L(steel2, 3.4, "M0 0V-24") + E(steel, 0, -30, 6, 9) + E("#dfe6f0", -1.5, -31.5, 2, 5);
+  P(steel2, "M-1.700 0L-3-32Q-3-35 0-35T3-32L1.700 0Z") +
+  E(steel, 0, 6, 6, 9) +
+  E("#dfe6f0", -1.5, 5, 2, 5);
 /** Where it stands on Ploy's desk. A bag of mango has room on both sides of it. */
 export const lunchPlace = [73, 90, 0.84];
 /** The same box without its lid, full and with a spoon in it. `behind` is the colour of the wall, where the lid was. */
 export const openLunch = (behind) =>
   R(behind, -30.5, -39, 61, 20, 0) +
   lidBehind +
-  at(-4, -20, 1, bigSpoon, -14) +
+  at(-3, -24, 1, bigSpoon, -16) +
   glassBox("") +
   rim +
   `<g transform="scale(1 1.34)">${lunchFood}</g>` +
@@ -188,7 +191,7 @@ export const eatenLunch = (behind) =>
   R(behind, -30.5, -39, 61, 20, 0) +
   lidBehind +
   glassBox(
-    at(-13, -6, 1, bigSpoon, 38) +
+    at(-7, -17, 1, bigSpoon, 40) +
       P("#fffaf0", "M-20-4Q-19-7-16-6T-11-4ZM12-4Q14-7 16-5.500T20-4Z") +
       E("#fffaf0", 4, -5.5, 2, 1.1),
   ) +
