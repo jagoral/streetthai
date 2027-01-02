@@ -1,6 +1,7 @@
 import type { Page } from "@playwright/test";
 import { collectConsoleProblems } from "./console-problems.ts";
 import { expect, test } from "./network-guard.ts";
+import { waitForTalksOnPhone, say, tap } from "./talk-by-hand.ts";
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -31,9 +32,10 @@ test("a whole evening is held without a signal, from Start on Today to its pictu
   const start = page.getByRole("button", { name: "Start, 3 minutes" });
   await expect(start).toBeVisible();
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+  await waitForTalksOnPhone(page);
   await page.waitForLoadState("networkidle");
   await context.setOffline(true);
-  await start.click();
+  await tap(start);
 
   const taps = await talkToTheEnd(page);
 
@@ -65,17 +67,14 @@ async function talkToTheEnd(page: Page): Promise<readonly string[]> {
     if (await oneMore.isVisible()) return taps;
     if (await speak.isVisible()) {
       taps.push("Speak");
-      await speak.hover();
-      await page.mouse.down();
-      await page.clock.fastForward(timeOfALongLine);
-      const before = await clipsHeard();
-      await page.mouse.up();
+      let before = Infinity;
+      await say(page, async () => {
+        before = await clipsHeard();
+      });
       await expect.poll(clipsHeard, "the line of the turn sounds").toBeGreaterThan(before);
     } else {
       taps.push((await way.textContent()) ?? "");
-      await way.click();
+      await tap(way);
     }
   }
 }
-
-const timeOfALongLine = 4000;

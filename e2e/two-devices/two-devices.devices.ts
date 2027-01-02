@@ -123,7 +123,7 @@ test("whoever has an account signs in on the first page of a new device, and goe
   await phone.signInAndAdd(ann);
   const laptop = await Device.openNew(browser, "laptop");
   const home = laptop.page.getByRole("heading", { name: "StreetThai", level: 1 });
-  await laptop.page.goto("/");
+  await laptop.load("/");
   await laptop.signInOnFirstPage(ann);
   await expect(home).toBeVisible();
   expect(await laptop.politeWord()).toBe("krap");
@@ -142,9 +142,10 @@ test("somebody who signs in on the first page without a word in the account choo
   browser,
 }) => {
   const phone = await Device.openNew(browser, "phone");
-  await phone.page.goto("/");
+  await phone.load("/");
   await phone.signInOnFirstPage(emailOf("new"));
   await expect(phone.page).toHaveURL(/\/polite-word$/);
+  await expect(phone.page.locator("html")).toHaveAttribute("data-hydrated", "true");
   await phone.page.getByRole("radio", { name: /^Women usually say/ }).click();
   await phone.page.getByRole("button", { name: "Go on" }).click();
   await expect(phone.page.getByRole("heading", { name: "StreetThai", level: 1 })).toBeVisible();
@@ -188,7 +189,7 @@ test("Settings says that the progress is in the account only after the server ha
   const asked = phone.page.waitForRequest((request) => request.url().endsWith("/progress"));
   await phone.tapSave(true);
   await asked;
-  await phone.page.goto("/settings");
+  await phone.load("/settings");
   await expect(onItsWay).toBeVisible();
   await expect(inAccount).toBeHidden();
 
@@ -204,7 +205,7 @@ test("on a new device the polite word of the account counts, and nobody is asked
   await phone.save("hello");
   await phone.signInAndAdd(ann);
   const laptop = await Device.openNew(browser, "laptop");
-  await laptop.page.goto("/");
+  await laptop.load("/");
   await startAndSkip(laptop.page, "Women");
   await expect(laptop.page.getByRole("heading", { name: "StreetThai" })).toBeVisible();
   await laptop.signIn(ann);
@@ -259,7 +260,7 @@ test("a sign-out without a signal keeps what was not sent, and sends it after th
   const isApi = "**/api/v1/**";
   await phone.page.route(isApi, (route) => route.abort());
   await phone.tapSave(true);
-  await phone.page.goto("/settings/account");
+  await phone.load("/settings/account");
   await phone.page.getByRole("button", { name: "Sign out" }).click();
   await expect(phone.goodbye).toContainText("hidden, and shows them to nobody");
   await phone.goodbye.getByRole("button", { name: "Go on" }).click();
@@ -300,11 +301,11 @@ test("after a session has ended nobody sees the phrases, in no tab, until their 
   const second = await laptop.secondTab();
   await laptop.visit("/phrases/hello", second);
   await laptop.askApi((route) => route.fulfill({ status: 401, body: "Sign in to the hotel" }));
-  await laptop.page.goto("/phrases/sorry");
+  await laptop.load("/phrases/sorry");
   await laptop.tapSave(true);
   await laptop.endSessionsOf(ann);
   const refused = laptop.page.waitForResponse((response) => response.status() === 401);
-  await laptop.page.reload();
+  await laptop.loadAgain();
   await refused;
   await expect(laptop.page.getByRole("button", { name: "Save phrase" })).toHaveAttribute(
     "aria-pressed",
@@ -313,14 +314,14 @@ test("after a session has ended nobody sees the phrases, in no tab, until their 
   await expect(laptop.endedQuestion).toBeHidden();
 
   await laptop.askApi((route) => route.continue());
-  await laptop.page.reload();
+  await laptop.loadAgain();
   await expect(laptop.endedQuestion).toContainText(
     `${ann.slice(0, 2)}…${ann.split("@")[0]?.slice(-1)}@e….com`,
   );
   await expect(second.getByRole("dialog", { name: "Is this your account?" })).toBeVisible();
   expect(await laptop.opened()).toEqual([]);
   await laptop.askApi((route) => route.abort());
-  await laptop.page.reload();
+  await laptop.loadAgain();
   await expect(laptop.endedQuestion).toBeVisible();
   expect(await laptop.opened()).toEqual([]);
 
@@ -343,7 +344,7 @@ test("after a session has ended somebody else starts empty, and nothing of one j
   await phone.save("hello");
   await phone.signInAndAdd(ann);
   await phone.endSessionsOf(ann);
-  await phone.page.goto("/settings");
+  await phone.load("/settings");
   await phone.endedQuestion.getByRole("button", { name: "No, start with an empty app" }).click();
   await expect(phone.endedQuestion).toBeHidden();
   await phone.start();
@@ -374,7 +375,7 @@ test("what somebody learns in the empty app after an ended session joins the acc
   await laptop.signIn(ann);
   await phone.endSessionsOf(ann);
   for (const device of [phone, laptop]) {
-    await device.page.goto("/settings");
+    await device.load("/settings");
     await device.endedQuestion.getByRole("button", { name: "No, start with an empty app" }).click();
     await device.start();
     await device.save("sorry");
@@ -393,7 +394,7 @@ test("what somebody learns in the empty app after an ended session joins the acc
   await yes.click();
   const confirm = phone.page.getByRole("button", { name: "Put it into my account" });
   await expect(confirm).toBeVisible();
-  await phone.page.reload();
+  await phone.loadAgain();
   await expect(ofPhone, "a yes that was not confirmed leaves the question open").toBeVisible();
   expect(phone.sent.join()).not.toContain("sorry");
   await yes.click();
@@ -409,8 +410,7 @@ test("two tabs of one laptop save, and after a sign-out in one the other shows n
   await laptop.signIn(emailOf("ann"));
   const second = await laptop.secondTab();
   await laptop.visit("/phrases/hello");
-  await second.goto("/phrases/sorry");
-  await expect(second.locator("html")).toHaveAttribute("data-hydrated", "true");
+  await laptop.load("/phrases/sorry", second);
   await laptop.tapSave(true);
   await laptop.tapSave(true, second);
   await laptop.leave();
@@ -431,7 +431,8 @@ test("two tabs of one laptop save, and after a sign-out in one the other shows n
 test("somebody who comes back and signs in while buying loads the page once, before the payment, and pays once", async ({
   browser,
 }) => {
-  const { page } = await Device.open(browser, "phone");
+  const phone = await Device.open(browser, "phone");
+  const { page } = phone;
   const { opened: payments } = await fakeCheckout(page);
   await page.route("**/api/v1/learner/progress", (route) => route.abort());
   const enterCode = async () => {
@@ -439,18 +440,17 @@ test("somebody who comes back and signs in while buying loads the page once, bef
     await page.getByRole("button", { name: "Send 6-digit code" }).click();
     await page.getByLabel("6-digit code").fill(issuedCode);
   };
-  await page.goto("/settings");
+  await phone.load("/settings");
   await page.getByRole("button", { name: /^Sign in/ }).click();
   await enterCode();
   await expect(page.getByRole("link", { name: /buyer@example\.com/ })).toBeVisible();
-  await page.goto("/phrases/hello");
-  await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
-  await page.goto("/settings/account");
+  await phone.load("/phrases/hello");
+  await phone.load("/settings/account");
   await page.getByRole("button", { name: "Sign out" }).click();
   await page.getByRole("button", { name: "Go on" }).click();
   await expect(page.getByRole("heading", { name: landingTitle })).toBeVisible();
 
-  await page.goto("/plans");
+  await phone.load("/plans");
   const buy = page.getByRole("button", { name: "Try free for 7 days" });
   const goOn = page.getByRole("button", { name: "Go on to the card" });
   await buy.click();

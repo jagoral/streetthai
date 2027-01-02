@@ -60,7 +60,7 @@ import {
   flipped,
   green,
   green2,
-  helmet,
+  lyingHelmet,
   inTheme,
   inksOf,
   lunch,
@@ -686,7 +686,7 @@ const pictures = {
     C(navy, 55, 19, 12) +
     C("#ffffff", 55, 19, 9.6) +
     L(navy, 2, "M55 19V12.500M55 19L51.500 14.500") +
-    at(25, 52, 0.72, lunch) +
+    at(27, 51.5, 0.82, lunch) +
     R(wood, -2, 51.5, 76, 5) +
     R(wood2, -2, 54.5, 76, 2),
   "next-at-the-table": (k) =>
@@ -718,7 +718,7 @@ const pictures = {
     at(43, 34, 0.68, wok) +
     at(36, 33, 0.66, cart(k, 74)),
   "next-ride": (k) =>
-    on(k.blue, 35, 27) + at(35, 54, 0.54, motorbike(k)) + at(22, 27.5, 0.56, helmet),
+    on(k.blue, 35, 27) + at(35, 54, 0.54, motorbike(k)) + at(21, 27.5, 0.5, lyingHelmet()),
   "next-home": (k) =>
     on(k.leaf, 36, 30) +
     at(12, 54, 0.95, chair(purple, purple2)) +

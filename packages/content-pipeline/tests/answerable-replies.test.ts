@@ -69,6 +69,7 @@ const ways: Readonly<Record<string, Way>> = {
   "to-hospital: Which hospital?": { tip: "to-hospital", says: "which hospital" },
 };
 
+const items = libraryItems(committed);
 const scenes = topics.slice(0, 3).flatMap((topic) => topic.scenes);
 
 test("a Learner of the free Topics can answer every question that a reply asks", () => {
@@ -96,6 +97,6 @@ function sceneOf(id: string): number {
 }
 
 function tipOf(id: string): string {
-  const card = libraryItems(committed).find((item) => item.id === id)?.card;
+  const card = items.find((item) => item.id === id)?.card;
   return card !== undefined && "tip" in card ? card.tip : "";
 }

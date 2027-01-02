@@ -144,22 +144,60 @@ export const cart = (k, width = 78) =>
   R("#e4ebf5", -width / 2 - 4, 0, width + 8, 7, 3) +
   wheel(k, -width * 0.28, 31, 7) +
   wheel(k, width * 0.28, 31, 7);
-const tin = (y) =>
-  P(coral, `M-21 ${y - 15}H21V${y - 5}Q21 ${y} 16 ${y}H-16Q-21 ${y}-21 ${y - 5}Z`) +
-  P(coral2, `M8 ${y - 15}H21V${y - 5}Q21 ${y} 16 ${y}H4Q8 ${y - 6} 8 ${y - 15}Z`) +
-  R("#f4ab98", -16, y - 11, 4, 7, 2) +
-  R(cream, -23, y - 16.5, 46, 4, 2);
-/** Ploy's lunch: three tins in a carrier. It stands on 0,0, 55 wide and 67 high. */
+export const egg =
+  P("#ffffff", "M-12-14C-13-19-5-21 0-20C6-22 14-18 12-14C9-10-8-10-12-14Z") +
+  E(yellow, 0, -17, 4.5, 3);
+const broccoli = (x, y, size) =>
+  at(
+    x,
+    y,
+    size,
+    L("#a9c47d", 5, "M0 0V-6") +
+      C("#6b8a3e", 5, -10, 5.5) +
+      C("#86b063", -5, -9, 5.5) +
+      C("#86b063", 0, -13, 6),
+  );
+const carrots = [
+  [13, 21, 4],
+  [18, 25, -3],
+  [23, 22, 3],
+]
+  .map(([x, high, turn]) =>
+    at(
+      x,
+      -3,
+      1,
+      R("#f0973c", -2.3, -high, 4.6, high, 1.6) + R("#dc7f2a", 0.7, -high, 1.6, high, 0.8),
+      turn,
+    ),
+  )
+  .join("");
+const rice =
+  P("#fffaf0", "M-25-5V-12C-25-23-4-23-4-12V-5Q-4-3-6-3H-23Q-25-3-25-5Z") +
+  P("#e6dcc6", "M-9-18.500Q-4-17-4-12V-7H-6Q-5-13-9-18.500Z");
+const lunchFood = rice + broccoli(2, -3, 1) + broccoli(7, -6, 0.8) + carrots;
+const glassBox = (inside) =>
+  R("#d3ebf2", -27, -31, 54, 31, 6) +
+  inside +
+  R("#a9d3e0", -27, -4, 54, 4, 2) +
+  P("#ffffff", "M-24.500-25H-22V-9Q-22-7-23.200-7T-24.500-9Z");
+/** Ploy's lunch: a glass box with its lid on, so that the food is in sight. It stands on 0,0, 60 wide and 38 high. */
 export const lunch =
-  L(steel2, 3.4, "M-26-6V-52Q-26-64-14-64H14Q26-64 26-52V-6") +
-  R(wood, -11, -67, 22, 6, 3) +
-  [0, -15.5, -31].map(tin).join("") +
-  P(steel, "M-22-46.500C-20-56-10-58 0-58S20-56 22-46.500Z") +
-  P(steel2, "M7-57.800C15-57 20.500-54 22-46.500H10C10-51 9-55 7-57.800Z") +
-  C(wood, 0, -59, 3);
+  glassBox(lunchFood + at(-9, -8, 0.8, egg)) +
+  R(coral, -28.5, -38, 57, 9, 3.5) +
+  P(coral2, "M15-38H25Q28.500-38 28.500-34.500V-32.500Q28.500-29 25-29H11Q15-33 15-38Z") +
+  R(coral2, -30, -35, 6, 12, 2) +
+  R(coral2, 24, -35, 6, 12, 2);
 export const helmet =
   P(yellow, "M-17 1C-19-18-6-25 4-24S22-12 19-5C8-8-2-8-6 1Z") +
   P(yellow2, "M7-23.500C18-20 21-11 19-5L9-7.500C12-13 11-19 7-23.500Z");
+/** A helmet that lies on something and looks to the left. It lies on 0,0, 38 wide. */
+export const lyingHelmet = (front = yellow, back = yellow2) =>
+  P(front, "M-18-12C-20-29-9-37 2-37C15-37 20-27 20-13C20-4 17 0 12 0H-9C-15 0-17-4-18-12Z") +
+  P(back, "M4-37C15-36 20-27 20-13C20-4 17 0 12 0H2C12-5 14-27 4-37Z") +
+  P(navy, "M-18-26H-4C2-26 4-22 4-17C4-12 1-8-4-8H-16.500C-19.500-13-19.500-21-18-26Z") +
+  P("#8ec4da", "M-17-23H-5C-1-23 1-20.500 1-17S-1-11-5-11H-16C-18-15-18-19-17-23Z") +
+  P("#ffffff", "M-13-23H-9L-12-11H-15.500Z");
 /** The motorbike from the side, its nose to the right. Its wheels stand on 0, from -51 to 53. */
 export const motorbike = (k) =>
   wheel(k, -36, -15, 15) +
