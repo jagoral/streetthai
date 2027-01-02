@@ -35,6 +35,8 @@ export interface TalkToday {
   readonly open?: OpenToday;
   /** Only when the state is `done`: a line that they have said, for their real life tomorrow. */
   readonly errand?: ErrandCard;
+  /** Only when the state is `done`: "Tomorrow you tell a driver where you want to go." */
+  readonly nextAbility?: string;
   /** There when the state is `left`. */
   readonly left?: LeftTalk;
   /** One more talk that they left today, in any state but `left`. `startOneMore` goes on with it. */
@@ -95,6 +97,8 @@ export function talkToday(record: TalkRecord, world: TalkWorld): TalkToday {
   const words = state === "done" ? undefined : before;
   const comeback = form && "afterDays" in form ? undefined : comebackFor(world, evening, away);
   const errand = state === "done" ? errandOf(record, world) : undefined;
+  const next = world.scripts.evenings.find((one) => one.evening === evening);
+  const nextAbility = state === "done" ? next?.ability?.words : undefined;
   const { things, isEvening } = left ?? (before && lookBefore(before, street)) ?? {};
   const oneMore = left === null && isOneMoreLeft(record, world) ? visit : null;
   return {
@@ -111,6 +115,7 @@ export function talkToday(record: TalkRecord, world: TalkWorld): TalkToday {
       },
     }),
     ...(errand !== undefined && { errand }),
+    ...(nextAbility !== undefined && { nextAbility }),
     ...(left !== null && { left: leftTalk(left) }),
     ...(oneMore !== null && { oneMoreLeft: leftTalk(oneMore) }),
     ...(bigTalk !== undefined && { bigTalk }),

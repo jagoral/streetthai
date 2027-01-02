@@ -46,6 +46,8 @@ interface Found {
   readonly who?: { readonly id: string };
 }
 
+const forOthers = new Set<string>(street.lookBack.ordersFor.reasons);
+
 interface Practised {
   readonly where: string;
   readonly line: string;
@@ -56,33 +58,39 @@ interface Practised {
 interface Planned {
   readonly story: readonly string[];
   readonly practised: readonly Practised[];
+  readonly told: readonly string[];
 }
 
 type Turn = NonNullable<TalkRecord["visit"]>["rest"][number]["turns"][number];
 type Exchange = Extract<Turn, { readonly is: "exchange" }>;
 
-const earlier = new Set<string>(Object.values(street.lookBack.to));
-
+/** What a visit tells after its look backs. They are about another day. */
 function planOf({ visit }: TalkRecord): Planned {
-  const turns = visit?.rest.flatMap((part) => part.turns) ?? [];
-  const exchanges = turns.filter((turn): turn is Exchange => turn.is === "exchange");
+  const all = visit?.rest.flatMap((part) => part.turns) ?? [];
+  const back = all.findIndex((turn) => JSON.stringify(turn).includes(street.lookBack.back));
+  const turns = all.slice(back + 1);
   const others = turns.filter((turn) => turn.is !== "exchange" && !isAboutTomorrow(turn));
+  const practisedOn = (day: readonly Turn[], isEarlier: boolean) =>
+    day
+      .filter((turn): turn is Exchange => turn.is === "exchange")
+      .map((one) => ({ ...practisedIn(one, all), isEarlier }));
   return {
     story: others.flatMap(linesSaid),
-    practised: exchanges.reduce<readonly Practised[]>((before, one) => {
-      const next = practisedIn(one, turns);
-      const last = before.at(-1);
-      const isStillThere = last?.isEarlier === true && last.where === next.where;
-      return [...before, { ...next, isEarlier: next.isEarlier || isStillThere }];
-    }, []),
+    told: all.flatMap(sentencesOf),
+    practised: [...practisedOn(all.slice(0, back + 1), true), ...practisedOn(turns, false)],
   };
+}
+
+function sentencesOf(turn: Turn): readonly string[] {
+  if (turn.is === "exchange") return turn.turns.flatMap(sentencesOf);
+  return turn.is === "story" ? [turn.sentence.text] : [];
 }
 
 function isAboutTomorrow(turn: Turn): boolean {
   return turn.is === "choice" && turn.options.some(({ id }) => id === "at-the-table");
 }
 
-function practisedIn(exchange: Exchange, turns: readonly Turn[]): Practised {
+function practisedIn(exchange: Exchange, turns: readonly Turn[]): Omit<Practised, "isEarlier"> {
   const at = exchange.turns.findIndex(({ is }) => is === "line");
   const before = exchange.turns.slice(0, at);
   const reason = before.flatMap((turn) =>
@@ -94,7 +102,6 @@ function practisedIn(exchange: Exchange, turns: readonly Turn[]): Practised {
     where: where?.place ?? "",
     line: exchange.line,
     reason,
-    isEarlier: reason.some((text) => earlier.has(text)),
   };
 }
 
@@ -123,8 +130,16 @@ const walks: readonly Walk[] = ([1, 3, 6] as const).flatMap((minutes) =>
   Array.from({ length: 6 }, (_, seed) => ({ minutes, seed })),
 );
 
-const plans: (Planned & { readonly name: string })[] = [];
+interface PlannedEvening extends Planned {
+  readonly name: string;
+  readonly evening: number;
+}
+
+const questions = { "ive-eaten#1": 1, "eaten-yet": 1, "are-you-tired": 1, "hows-it-going": 1 };
+const plans: PlannedEvening[] = [];
 const wordless: string[] = [];
+const askedTwice: string[] = [];
+const saidOn = new Map<string, Set<string>>();
 const waits: number[] = [];
 
 for (const { minutes, seed } of walks) {
@@ -139,10 +154,17 @@ for (const { minutes, seed } of walks) {
       days: street.evenings.length,
       comesOn: () => true,
       plan: (record, _day, evening) => {
-        plans.push({ ...planOf(record), name: `${evening}, ${minutes} min, ${voice}, ${seed}` });
+        const name = `${evening}, ${minutes} min, ${voice}, ${seed}`;
+        plans.push({ ...planOf(record), name, evening });
       },
       watch: (moment, _day, evening) => {
-        if (isWordless(moment)) wordless.push(`${evening}, ${minutes} min, ${seed}`);
+        const name = `${evening}, ${minutes} min, ${seed}`;
+        if (isWordless(moment)) wordless.push(name);
+        const said = saidOn.get(name) ?? new Set();
+        if (moment.kind === "line" || moment.kind === "grow") said.add(moment.clip.line);
+        if (moment.kind === "say-after" && moment.clip) said.add(moment.clip.line);
+        saidOn.set(name, said);
+        if (isAskedTwice(moment)) askedTwice.push(name);
       },
     },
     seed + 1,
@@ -154,24 +176,90 @@ function isWordless(moment: Moment): boolean {
   return moment.kind === "story" && moment.told.every((one) => one.is === "voice");
 }
 
+function beginningsOf(way: "comes" | "goes"): ReadonlySet<string> {
+  return new Set(
+    street.exchanges
+      .filter(({ moves }) => moves === way)
+      .flatMap(({ turns }) => turns.slice(0, 1).filter((turn) => typeof turn === "string")),
+  );
+}
+
+function isAskedTwice(moment: Moment): boolean {
+  if (moment.kind !== "speak") return false;
+  const last = moment.told.at(-1);
+  const asks = /(?:Ask|Tell|Answer) \w+[.:]$/;
+  return last?.is === "sentence" && asks.test(last.text) && asks.test(moment.asks ?? "");
+}
+
 describe("a line that comes back for practice, in every Evening, length and voice", () => {
   test("never says something else than the story or another line of this visit", () => {
     const against = plans.flatMap(({ name, story, practised }) =>
       practised.flatMap(({ line, isEarlier }, index) =>
         [...(isEarlier ? [] : story), ...otherLines(practised, index)]
-          .filter((other) => areOpposite(line, other))
+          .filter((other) => !isForOther(practised[index]) && areOpposite(line, other))
           .map((other) => `${name}: ${line} against ${other}`),
       ),
     );
     expect(against).toEqual([]);
   });
 
-  test("never tells a dish on Evening 7, where the whole street talks about what they had", () => {
+  test("never tells a dish on an Evening whose story is about what the Learner eats", () => {
+    const about = street.evenings.filter((one) => "whole" in one && one.tellsOf?.includes("dish"));
+    expect(about.length).toBeGreaterThan(5);
     const told = plans
-      .filter(({ name }) => name.startsWith("7, "))
+      .filter(({ evening }) => about.some((one) => one.evening === evening))
       .flatMap(({ practised }) => practised.map(({ line }) => line));
     expect(told.length).toBeGreaterThan(20);
     expect(told.filter((line) => dishes.has(line))).toEqual([]);
+  });
+
+  test("looks back only before the story, and only to a place where the Learner has been", () => {
+    const { to, from, back } = street.lookBack;
+    const wrong = plans.flatMap(({ name, evening, told, practised }) => {
+      const looks = told.flatMap((text, at) => (Object.values(to).includes(text) ? [at] : []));
+      const isLate = told.filter((text) => text === back).length > 1;
+      const isInStory = looks.some((at) => at > told.indexOf(back));
+      const isUnknown = practised.some(
+        ({ where, isEarlier }) =>
+          isEarlier && Object.entries(from).some(([place, on]) => place === where && evening <= on),
+      );
+      return isLate || isInStory || isUnknown ? [name] : [];
+    });
+    expect(plans.filter(({ told }) => told.includes(back)).length).toBeGreaterThan(50);
+    expect(wrong).toEqual([]);
+  });
+
+  test("answers what somebody did yesterday only in a look back, because the story has told it", () => {
+    const yesterday = ["what-did-you-do-yesterday", "core-where-go-yesterday"];
+    const asked = plans.flatMap(({ name, practised }) =>
+      practised.flatMap(({ reason, isEarlier }) =>
+        reason.some((text) => yesterday.includes(text)) ? [{ name, isEarlier }] : [],
+      ),
+    );
+    expect(asked.length).toBeGreaterThan(5);
+    expect(asked.filter(({ isEarlier }) => !isEarlier)).toEqual([]);
+  });
+
+  test("has nobody come in after another exchange at the same place, or stay after they went", () => {
+    const [comes, goes] = [beginningsOf("comes"), beginningsOf("goes")];
+    const wrong = plans.flatMap(({ name, practised }) =>
+      practised.flatMap(({ where, reason, isEarlier }, index) => {
+        const before = practised[index - 1];
+        if (before?.where !== where || before.isEarlier !== isEarlier) return [];
+        const isLate = comes.has(reason[0] ?? "") || goes.has(before.reason[0] ?? "");
+        return isLate ? [`${name}: ${before.reason[0]} / ${reason[0]}`] : [];
+      }),
+    );
+    expect(comes.size + goes.size).toBeGreaterThan(5);
+    expect(wrong).toEqual([]);
+  });
+
+  test("never hears the same question twice in one visit", () => {
+    const twice = plans.flatMap(({ name, practised }) => {
+      const asked = practised.flatMap(({ reason }) => reason.filter((text) => text in questions));
+      return asked.filter((one, index) => asked.indexOf(one) !== index).map((q) => `${name}: ${q}`);
+    });
+    expect(twice).toEqual([]);
   });
 
   test("always has a reason before it", () => {
@@ -198,13 +286,33 @@ describe("a line that comes back for practice, in every Evening, length and voic
   });
 });
 
+/** What the Learner orders for somebody else says nothing about their own dinner. */
+function isForOther(one: Practised | undefined): boolean {
+  return one?.reason.some((text) => forOthers.has(text)) === true;
+}
+
 /** The other lines of the same time: of tonight, or of the look backs. */
 function otherLines(practised: readonly Practised[], index: number): readonly string[] {
   return practised
     .slice(0, index)
-    .filter(({ isEarlier }) => isEarlier === practised[index]?.isEarlier)
+    .filter((one) => one.isEarlier === practised[index]?.isEarlier && !isForOther(one))
     .map(({ line }) => line);
 }
+
+test("what tomorrow is for is what the Learner really says on that Evening", () => {
+  const able = street.evenings.filter(({ ability }) => ability !== undefined);
+  expect(able.length).toBeGreaterThan(5);
+  const empty = able.flatMap(({ evening, ability }) =>
+    [...saidOn]
+      .filter(([name, said]) => name.startsWith(`${evening}, `) && !said.has(ability?.line ?? ""))
+      .map(([name]) => `${name}: ${ability?.line}`),
+  );
+  expect(empty).toEqual([]);
+});
+
+test("no page tells the Learner twice whom to ask", () => {
+  expect(askedTwice).toEqual([]);
+});
 
 test("nobody answers on a page without a word of story", () => {
   expect(wordless).toEqual([]);

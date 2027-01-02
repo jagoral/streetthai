@@ -431,6 +431,13 @@ export interface Opening extends OpenQuestion {
   readonly turns: Turns;
 }
 
+/** In each length of the Evening the Learner says `line`, so that `words` are true. */
+export interface Ability {
+  readonly line: LineId;
+  /** "Tomorrow you tell a driver where you want to go." */
+  readonly words: string;
+}
+
 export type EveningScript = StoryScript & NumberOfEvening;
 
 /** Visits between two Evenings, only on days in a row. */
@@ -465,6 +472,8 @@ export interface Exchange {
   readonly turns: Turns;
   /** The Learner asks, and somebody answers. */
   readonly isQuestion?: true;
+  /** Somebody comes or goes in it. It never stands in a scene where they are already, and comes first or last. */
+  readonly moves?: "comes" | "goes";
 }
 
 /**
@@ -481,6 +490,8 @@ export interface Belief {
   readonly believes: string;
   /** One sentence before it, where the line alone doesn't show why they say it. */
   readonly situation?: string;
+  /** What is true, so that the Learner can know it: "You have just eaten." */
+  readonly truth?: string;
   /** The only kinds of moments in which somebody would say it. Left out: all. */
   readonly fits?: readonly MomentKind[];
   /** They speak for the Learner or serve them, and get one word wrong. */
@@ -501,19 +512,30 @@ export interface SameOrder {
   readonly believes: string;
 }
 
-/** Why the Learner says something to somebody. `words` fit before every line, wherever that person is. */
-/** The way to an exchange at another place, in the middle of a story: it was earlier. */
+/** The way to an exchange at another place. It opens a visit, before the story of the Evening begins. */
 export interface LookBack {
-  /** "This morning, on the stairs." A place without one is never looked back to. */
+  /** "One day, at work." A place without one is never looked back to. */
   readonly to: Partial<Readonly<Record<Place, string>>>;
+  /** The first Evening that can look back to this place. Before it nobody has been there. */
+  readonly from: Partial<Readonly<Record<Place, number>>>;
+  /** Who wanted to eat there, too, so that the Learner orders a dish which isn't theirs. Each comes once in a visit. */
+  readonly ordersFor: OrdersForOthers;
   /** After it. */
   readonly back: string;
 }
 
-export interface LeadIn {
+export interface OrdersForOthers {
   readonly place: Place;
   readonly to: PersonId;
-  readonly words: string;
+  readonly reasons: readonly string[];
+  /** What the one who cooks says to it. */
+  readonly reply: LineId;
+}
+
+/** Where somebody of the street has time for an exchange that fits anywhere. */
+export interface Meeting {
+  readonly place: Place;
+  readonly to: PersonId;
 }
 
 export type Speak = (lines: Lines | LineOf, instead?: string) => Says;
@@ -603,13 +625,17 @@ export interface Scripts {
   readonly comebacks: readonly Comeback[];
   /** The first beat of a visit that has nothing else to tell. */
   readonly quietStart: Turns;
-  /** Around a line that no exchange has. They take turns. */
-  readonly leadIns: readonly [LeadIn, ...LeadIn[]];
+  /** Whom the Learner meets for an exchange that fits anywhere. They take turns. */
+  readonly meetings: readonly [Meeting, ...Meeting[]];
+  /** Before a line that the Learner chose in the library and that nobody in the street has a question for. */
+  readonly chosenLine: string;
   readonly geckoLines: readonly string[];
   /** Around a line that comes back where the story is, when no exchange there has it. */
   readonly anywhere: Readonly<Record<LineId, Anywhere>>;
   /** The same for a line that answers with a picture. */
   readonly aboutPictures: Readonly<Record<AnswerList, (line: LineId) => Anywhere>>;
+  /** Pictures that are no answer to where somebody was, such as "It was very hot." */
+  readonly tellsNoPlace: readonly LineId[];
   /** What a line says about the Learner or the weather, such as "spice: none". */
   readonly claims: Readonly<Record<LineId, readonly Claim[]>>;
   readonly kindOfMoment: Readonly<Record<Place, MomentKind>>;
@@ -901,6 +927,8 @@ type ChoiceOfLines<Option extends string> = Partial<
 
 interface NumberOfEvening {
   readonly evening: number;
+  /** What the Learner can do with this Evening, for the page after the one before it. */
+  readonly ability?: Ability;
 }
 
 function speakerOf(who: PersonId): Speak {

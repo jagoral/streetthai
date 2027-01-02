@@ -71,6 +71,8 @@ export interface Workshop {
   readonly neededForTalks: readonly LineId[];
   readonly keepsQuiet: ReadonlySet<PersonId>;
   readonly leastTimes: Map<string, number>;
+  /** What the Learner can have answered to each question that this visit comes back to. */
+  readonly answersTo: Map<string, readonly LineId[]>;
   readonly hasRoomForNew: boolean;
   readonly newLines: number;
   readonly isBack: boolean;
@@ -140,25 +142,28 @@ export interface Here {
 export interface PlacedTurns {
   readonly place: Place;
   readonly turns: readonly Planned[];
+  readonly moves?: "comes" | "goes";
 }
 
 export function believed(shop: Workshop, line: LineId, here?: Here): PlacedTurns | undefined {
   const found = beliefOf(shop, line, here);
   if (found === undefined) return undefined;
-  const { belief, situation } = found;
+  const { belief, situation, truth } = found;
   const where = here !== undefined && situation === undefined ? here.place : placeOf(belief.who.id);
-  const use = { ...checkOf(shop, line, { grows: "nothing", isUnaided: true }), belief };
+  const isOrder = line.startsWith(shop.world.scripts.sameOrder.orderIdPrefix);
+  const check = checkOf(shop, line, { grows: "nothing", ...(!isOrder && { isUnaided: true }) });
+  const use = { ...check, belief };
   return {
     place: where,
     turns: [
       place(where),
-      ...(situation === undefined ? [] : [story(situation)]),
+      ...[situation, truth].flatMap((one) => (one === undefined ? [] : [story(one)])),
       voiceOfBelief(belief),
       {
         is: "line",
         use,
         to: belief.who,
-        ...toSetRight(belief.who),
+        ...(isOrder ? tellingWhatYouOrdered(belief.who) : toSetRight(belief.who)),
       },
     ],
   };
@@ -170,6 +175,12 @@ export function toSetRight({ pronoun }: Speaker): Headings {
     asksNew: null,
     asksHelped: `Tell ${pronoun}:`,
   };
+}
+
+/** The Learner can't know which dish it was, so its English stands there. */
+function tellingWhatYouOrdered({ pronoun }: Speaker): Headings {
+  const asks = `Tell ${pronoun} what you ordered:`;
+  return { asks, asksNew: null, asksHelped: asks };
 }
 
 export function voiceOfBelief({
@@ -189,12 +200,16 @@ export function voiceOfBelief({
   };
 }
 
-export function afterLeadIn(shop: Workshop, line: LineId, index = 0): PlacedTurns {
-  const [first, ...others] = shop.world.scripts.leadIns;
-  const met = [first, ...others.filter(({ to }) => isMet(to, shop.metUpTo))];
-  const { place: where, to, words } = met[(shop.street.visits + index) % met.length] ?? first;
-  const setting: Setting = { grows: "wanted", to };
-  return { place: where, turns: [place(where), story(words), spoken(shop, line, setting)] };
+/** The line of somebody who chose it in the library: nobody in the street has a question for it. */
+export function chosenByLearner(shop: Workshop, line: LineId): readonly Planned[] {
+  return [story(shop.world.scripts.chosenLine), saidAlone(shop, line, { grows: "wanted" })];
+}
+
+/** To nobody, so the page only asks for the line. */
+function saidAlone(shop: Workshop, line: LineId, setting: Setting): PlannedLine {
+  const asks = "Say it:";
+  const asksNew = "Listen first, then say it:";
+  return { ...spoken(shop, line, setting), asks, asksNew, asksHelped: asks };
 }
 
 export function compileDayQuestion(
@@ -216,6 +231,7 @@ export function compileDayQuestion(
       ? []
       : shop.world.library
           .answersIn(question.list)
+          .filter(({ line }) => !isNoPlace(shop, line))
           .map((answer) => pictureOf(shop, answer, ofAnswers));
   const sentences = Object.entries(question.answers).flatMap(([id, answer]) => {
     const option = attempt(shop, (tried) => sentenceOf(tried, id, answer, ofAnswers));
@@ -388,7 +404,12 @@ function secondTime(shop: Workshop, line: LineId): readonly Planned[] {
     return [];
   }
   const known = { ...shop, mayBeNew: new Set<LineId>() };
-  return (believed(known, line) ?? afterLeadIn(known, line)).turns;
+  return (
+    believed(known, line)?.turns ?? [
+      story("Now the new line once more."),
+      saidAlone(known, line, { grows: "nothing" }),
+    ]
+  );
 }
 
 function compileTurn(shop: Workshop, turn: Turn, setting: Setting): readonly Planned[] | undefined {
@@ -678,8 +699,10 @@ function wordsOfTheirs(
 ): readonly Planned[] | undefined {
   const { voice } = shop.world;
   if (!isPlayable(shop, { line: own.or, voice })) return undefined;
-  for (const line of answersTo(shop, own)) isPlayable(shop, { line, voice });
+  const answers = answersTo(shop, own);
+  for (const line of answers) isPlayable(shop, { line, voice });
   const asked = own.of.id;
+  shop.answersTo.set(asked, answers);
   const use: LineUse =
     setting.isUnaided === true
       ? { ...checkOf(shop, own.or, setting), asked }
@@ -729,12 +752,17 @@ function answersTo({ world }: Workshop, { of }: LineOf): readonly LineId[] {
   ];
 }
 
+function isNoPlace({ world }: Workshop, line: LineId | undefined): boolean {
+  return line !== undefined && world.scripts.tellsNoPlace.includes(line);
+}
+
 function partner({ metUpTo }: Workshop, { to }: Setting): Speaker | null {
   return to === undefined ? null : speakerOn(to, metUpTo);
 }
 
 function pictureOf(shop: Workshop, answer: AnswerToChoose, setting: Setting): PlannedOption {
-  const kinds = shop.minutes === 1 ? [] : (answer.kinds ?? []);
+  const all = shop.minutes === 1 ? [] : (answer.kinds ?? []);
+  const kinds = all.filter(({ line }) => !isNoPlace(shop, line));
   return {
     ...oneOf(shop, answer, setting),
     kinds: kinds.map((kind) => ({ ...oneOf(shop, kind, setting), name: kind.name })),
@@ -795,6 +823,7 @@ function checkOf(shop: Workshop, line: LineId, setting: Setting): Check {
 interface Found {
   readonly belief: PlannedBelief;
   readonly situation: string | undefined;
+  readonly truth: string | undefined;
 }
 
 interface Chosen {
@@ -844,7 +873,7 @@ function beliefOf(shop: Workshop, line: LineId, only?: Here): Found | undefined 
     word: isRight ? null : (one.word ?? null),
     softNo: isRight ? null : wrong.softNo,
   };
-  return { belief, situation: one.situation };
+  return { belief, situation: one.situation, truth: isRight ? undefined : one.truth };
 }
 
 function fitsMoment({ fits }: Belief, moment: MomentKind): boolean {

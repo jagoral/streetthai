@@ -70,7 +70,7 @@ const notSpicyReady = firstOf(
 
 const herQuestion = ["She is your landlady. You ask her who told her about you."] as const;
 
-const aDelivery = "It sounds like a delivery. But you haven't ordered anything.";
+const aDelivery = "Somebody brings food. But you haven't ordered anything.";
 
 const itIsGolf = "It is Golf, from next door.";
 
@@ -118,7 +118,7 @@ const heardNoodles = says.cook(
 const whoToldHer: Deed = {
   ...deed(closed(heardNoodles), {
     situation:
-      "Golf is with you, and your landlady is sitting behind you. One of them has passed your story on.",
+      "Golf is with you, and your landlady is sitting behind you. One of them has told her your story.",
     fits: "Golf",
     other: "Your landlady",
     otherwise: [
@@ -263,10 +263,13 @@ export const firstWeek: readonly EveningScript[] = [
           plate(firstDinner, {
             who: "cook",
             situation: [
-              "In the evening you order the same again at the stall. She puts a plate in front of you.",
+              "In the evening you order the same again at the stall. She puts a plate in front of you. Is it yours?",
             ],
             believes: "You ordered what is on this plate.",
-            spoke: { tells: "She laughs, and takes it back.", go: "Eat and go home" },
+            spoke: {
+              tells: "It was the wrong plate. She laughs, and takes it back.",
+              go: "Eat and go home",
+            },
             nodded: {
               tells: told`So tonight you eat ${servedWord}.`,
               go: told`${servedWord} is fine`,
@@ -286,6 +289,7 @@ export const firstWeek: readonly EveningScript[] = [
   {
     evening: 3,
     place: "door",
+    tellsOf: ["dish"],
     today: {
       last: "You told Ploy what you had:",
       said: firstDinner,
@@ -369,7 +373,7 @@ export const firstWeek: readonly EveningScript[] = [
       }),
     ],
     opens: {
-      question: "What will the street make of it?",
+      question: "What will the others hear?",
       recap: "Golf brought you a mango, and you told him that you like it a lot.",
       done: "Golf knows that you like mango a lot.",
       errand: { line: "eaten-yet", words: "If you eat with somebody tomorrow:" },
@@ -382,7 +386,7 @@ export const firstWeek: readonly EveningScript[] = [
     today: {
       last: "Golf brought you mango, and you told him:",
       said: "like-it-a-lot",
-      question: "What did the street make of it?",
+      question: "What did the others hear?",
     },
     whole: [
       mistaken(says.landlady("dont-you-like-mango"), {
@@ -393,7 +397,7 @@ export const firstWeek: readonly EveningScript[] = [
           says.landlady("what-a-pity", "“What a pity!” she says."),
           large("She goes upstairs again. There was a bag in her hand."),
           go("Shut the door"),
-          "Golf tells her better.",
+          "Golf tells her that you like mango.",
         ],
         instead: [
           says.landlady("yes-i-have#1", "“Did you like it?” asks your landlady."),
@@ -458,7 +462,7 @@ export const firstWeek: readonly EveningScript[] = [
     opens: {
       question: "What is Golf hiding in there?",
       recap: "Golf shut his door. Thump. Thump.",
-      done: "The mango is back where it came from.",
+      done: "Golf has his mango again.",
       keepsQuiet: ["golf"],
     },
     gecko: "I am not a hook.",
@@ -512,12 +516,12 @@ export const firstWeek: readonly EveningScript[] = [
   {
     evening: 6,
     place: "desk",
+    tellsOf: ["dish"],
     today: {
       place: "boxing",
       last: "A girl of nine beat Golf. He told it to you, and only to you.",
       question: "How long does it stay a secret?",
     },
-    tellsOf: ["dish"],
     notTonight: notYet,
     whole: [
       says.ploy("lets-go-eat", "“Let's go eat!” says Ploy."),
@@ -528,7 +532,10 @@ export const firstWeek: readonly EveningScript[] = [
       "You are at the corner with Ploy. Bpâa Noi, the cook, calls across the street to Golf.",
       large("So it was a secret until noon."),
       lengths({
-        short: ["You told nobody. So you set a trap.", go("Wait for the evening")],
+        short: [
+          "You told nobody. Now Golf and your landlady will each hear another dinner from you.",
+          go("Wait for the evening"),
+        ],
         long: ["In her story the girl was only seven.", go("Sit down")],
       }),
       lengths({
@@ -542,7 +549,7 @@ export const firstWeek: readonly EveningScript[] = [
         says.golf("leg-hurts", "“My leg hurts,” says Golf."),
         "He says it to Bpâa Noi, but he looks at you.",
         large("You told nobody. So it was Golf himself, or your landlady."),
-        "Tell each of them a different dinner. Then see which one comes back.",
+        "Tell each of them a different dinner. Then wait: which one will you hear again?",
         go("Set a trap"),
         beat("your-day"),
         at("boxing"),
@@ -586,10 +593,10 @@ export const firstWeek: readonly EveningScript[] = [
           "This story is only for her.",
           you("order-tom-yum-shrimp"),
           beat("stays-open"),
-          says.landlady("sounds-good", "Your landlady nods and goes upstairs."),
+          says.landlady("sounds-good", "Your landlady nods."),
         ],
       }),
-      large("Two stories are on their way now."),
+      large("Now there are two stories in the street."),
       "What you really had, you told nobody.",
       lengths({
         short: [go("Good night")],
@@ -607,7 +614,7 @@ export const firstWeek: readonly EveningScript[] = [
       }),
     ],
     opens: {
-      question: "Which story comes back?",
+      question: "Which story will you hear again?",
       recap: "You told Golf that you had noodles, and your landlady that you had soup.",
       done: "Golf heard about noodles, and your landlady about soup.",
       keepsQuiet: ["golf", "landlady"],
@@ -620,7 +627,7 @@ export const firstWeek: readonly EveningScript[] = [
     today: {
       place: "stall",
       last: "You told Golf that you had noodles, and your landlady that you had soup.",
-      question: "Which story comes back?",
+      question: "Which story will you hear again?",
     },
     tellsOf: ["dish", "meal"],
     whole: [
@@ -710,8 +717,8 @@ export const firstWeek: readonly EveningScript[] = [
         afterDays: 7,
         place: "stall",
         today: {
-          last: "Somebody passes everything on. So you told Golf that you had noodles, and your landlady that you had soup.",
-          question: "Which story came back?",
+          last: "Somebody tells everything to the others. So you told Golf that you had noodles, and your landlady that you had soup.",
+          question: "Which story did you hear again?",
         },
         whole: [
           large("The street has decided where you were."),
@@ -793,7 +800,7 @@ export const firstWeek: readonly EveningScript[] = [
       go("Good night"),
     ],
     opens: {
-      question: "Who doesn't want to be the not-spicy one?",
+      question: "Whose bowl was the second one?",
       recap: "Bpâa Noi called “the not-spicy one” twice, and somebody coughed.",
       done: "Lunch with Ploy waits for you.",
     },
@@ -820,12 +827,12 @@ function hungryPloy(situation: string): Deed {
 }
 
 function fromTableToTable(after: string, button: string): Mistaken {
-  const why = "One word is missing. You tell Bpâa Noi yourself.";
-  const gotLost = "She laughs. One small word got lost on the way: “not”.";
+  const why = "You tell Bpâa Noi yourself how you want it.";
+  const gotLost = "She laughs. One small word was missing: “not”.";
   return mistaken(seen(says.somebody("word-spicy"), "A man", "at the first table"), {
     believes: "You ordered it spicy.",
     situation: [
-      "You sit at the last table, and the pan is loud. So the other tables pass your order on.",
+      "You sit at the last table, and the pan is loud. She asks again, and the other tables tell her your order.",
       "That is all Bpâa Noi hears.",
     ],
     answer: answer("not-spicy", { why }),
@@ -842,7 +849,7 @@ function fromTableToTable(after: string, button: string): Mistaken {
       whenRight: [large("It came out right, for once."), after, go(button)],
     },
     instead: [
-      "You sit at the last table, and the pan is loud. So the other tables pass your order on.",
+      "You sit at the last table, and the pan is loud. She asks again, and the other tables tell her your order.",
       "“Spicy!” calls a man at the first table. That is all Bpâa Noi hears.",
       answer("not-spicy", { why, asks: "What do you tell Bpâa Noi?" }),
       large(gotLost),

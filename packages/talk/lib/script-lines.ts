@@ -26,7 +26,7 @@ export interface NamedLine {
 }
 
 /** Every line that these scripts name. `linesToLoad` adds those that come from the phone. */
-export function linesIn(scripts: Scripts): readonly NamedLine[] {
+export const linesIn = readOnce((scripts: Scripts): readonly NamedLine[] => {
   const stories = [...scripts.evenings, ...scripts.between.flatMap(({ days }) => days)];
   const turns = [
     ...stories.flatMap(turnsOfStory),
@@ -60,7 +60,7 @@ export function linesIn(scripts: Scripts): readonly NamedLine[] {
     ),
     ...scripts.course.flatMap((lines) => own(linesOf(lines))),
   ];
-}
+});
 
 export const ownLinesOfStory = readOnce((story: StoryScript): readonly LineId[] =>
   ownLinesIn(turnsOfStory(story)).flatMap(linesOf),

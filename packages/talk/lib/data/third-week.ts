@@ -350,6 +350,7 @@ export const thirdWeek: readonly EveningScript[] = [
   {
     evening: 18,
     place: "dinner",
+    tellsOf: ["dish"],
     today: {
       place: "motorbike",
       last: "At night Lung Chai tells his motorbike everything, and at four tables they all listen.",
@@ -363,12 +364,12 @@ export const thirdWeek: readonly EveningScript[] = [
         long: [],
         withoutNew: [
           says.cook("eat-here#2"),
-          "One chair is still free, at one of the four tables.",
+          "The next evening one chair is still free, at one of the four tables.",
           listenFirst("thank-you"),
         ],
       }),
       says.driver("help-me#1"),
-      "The next evening you sit at one of the four tables. Lung Chai is telling his motorbike what you had for lunch. Then your spoon falls, and at four tables nobody breathes.",
+      "You sit at one of the four tables this evening. Lung Chai is telling his motorbike what you had for lunch. Then your spoon falls, and at four tables nobody breathes.",
       lengths({
         short: [large("He turns round and looks at you.")],
         long: [large("He turns round.")],
@@ -383,7 +384,11 @@ export const thirdWeek: readonly EveningScript[] = [
       ),
       inTheEvening(at("motorbike")),
       "Nobody eats, and nobody moves.",
-      meaning(meNeither, you("dont-know")),
+      lengths({
+        short: [you("dont-know")],
+        long: [meaning(meNeither, you("dont-know"))],
+        withoutNew: [you("dont-know")],
+      }),
       says.driver("dont-know#1"),
       large("He turns back to his motorbike and goes on."),
       "He really thinks that this is a whisper.",
@@ -399,6 +404,11 @@ export const thirdWeek: readonly EveningScript[] = [
             "Bpâa Noi bends down to you and says something. Her whisper is a real one, and you hear nothing at all.",
             you("sorry-what"),
           ),
+          says.cook("dont-let-him-know", "“Don't let him find out!” says Bpâa Noi, very quietly."),
+          "Twice she has wanted to tell him.",
+          large("Both times she only asked him if he would like more rice."),
+        ],
+        withoutNew: [
           says.cook("dont-let-him-know", "“Don't let him find out!” says Bpâa Noi, very quietly."),
           "Twice she has wanted to tell him.",
           large("Both times she only asked him if he would like more rice."),
@@ -548,6 +558,7 @@ export const thirdWeek: readonly EveningScript[] = [
   {
     evening: 20,
     place: "door",
+    ability: { line: "no-thank-you", words: "Tomorrow you say no, and you stay polite." },
     today: {
       last: "You told Lung Chai one line at the red light, and at night four tables heard it:",
       said: toldTheStreet,
@@ -702,6 +713,7 @@ export const thirdWeek: readonly EveningScript[] = [
   {
     evening: 21,
     place: "door",
+    ability: { line: "im-good", words: "Tomorrow you say that you need nothing." },
     today: {
       things: thingsAfter(toldTheStreet, {
         heat: ["four-fans"],
@@ -822,6 +834,7 @@ export const thirdWeek: readonly EveningScript[] = [
   {
     evening: 22,
     place: "motorbike",
+    ability: { line: "where-off-to", words: "Tomorrow you ask a driver where he is going." },
     today: {
       last: "“I'll go tomorrow,” said Lung Chai on the phone. Tomorrow is today.",
       question: "Where does he want to go?",
@@ -875,6 +888,7 @@ export const thirdWeek: readonly EveningScript[] = [
   {
     evening: 23,
     place: "bus-station",
+    ability: { line: "bottle-of-water", words: "Tomorrow you buy a bottle of water." },
     today: {
       place: "traffic",
       last: "“I'm going to the market,” said Lung Chai. Then he turned right, with a brown box.",
@@ -1001,6 +1015,7 @@ export const thirdWeek: readonly EveningScript[] = [
   {
     evening: 24,
     place: "motorbike",
+    ability: { line: "im-off-see-you", words: "Tomorrow you say goodbye." },
     today: {
       things: ["box"],
       last: "At the corner you said it for him: To the market. Lung Chai didn't take any money for the ride.",
@@ -1032,8 +1047,10 @@ export const thirdWeek: readonly EveningScript[] = [
         "“See you!” he says, and he waits until you have gone ten steps. But you know how loud he is.",
       ),
       illGoTomorrow,
-      large("You know this line. He said it three days ago, too."),
-      "And you still don't know who the helmet is for.",
+      fromThreeMinutes(
+        large("You know this line. He said it three days ago, too."),
+        "And you still don't know who the helmet is for.",
+      ),
       go("Go on"),
       beat("comes-back"),
       at("stall"),
@@ -1061,7 +1078,10 @@ export const thirdWeek: readonly EveningScript[] = [
         withoutNew: [withWhatYouTakeMost],
       }),
       large("“Not spicy” is you."),
-      "On her lists nobody has a name. And now your lunch is ready.",
+      orBriefly(
+        "On her lists nobody has a name. And now your lunch is ready.",
+        "And now your lunch is ready.",
+      ),
       go("Eat, and then buy some pies"),
       inSixMinutes(
         at("market"),
@@ -1097,6 +1117,7 @@ export const thirdWeek: readonly EveningScript[] = [
   {
     evening: 25,
     place: "dinner",
+    tellsOf: ["dish", "meal"],
     today: {
       last: "What you cooked is ready. At the corner they have pushed all four tables together.",
       question: "Will they like it?",
@@ -1105,7 +1126,7 @@ export const thirdWeek: readonly EveningScript[] = [
     whole: [bigTalkHere(shortDinner)],
     opens: {
       question: "So how was it?",
-      recap: "They ate all that you had cooked, and they talked about the weather all evening.",
+      recap: "They ate everything on the table, and they talked about the weather all evening.",
       keepsQuiet: ["cook"],
     },
     gecko: "I have read your shampoo twice. The end is weak.",
@@ -1113,9 +1134,10 @@ export const thirdWeek: readonly EveningScript[] = [
   {
     evening: 26,
     place: "desk",
+    ability: { line: "core-hungry-already", words: "Tomorrow you say that you are hungry." },
     today: {
       place: "dinner",
-      last: "They ate all that you had cooked, and they talked about the weather all evening.",
+      last: "They ate everything on the table, and they talked about the weather all evening.",
       question: "How was it?",
     },
     notTonight: aboutAMeal,
@@ -1123,7 +1145,7 @@ export const thirdWeek: readonly EveningScript[] = [
       at("desk", "lunch-open"),
       orBriefly(
         "You cooked far too much, and some of it was still at home. Now Ploy has it in her lunch box, and she takes a big spoon. Between friends no polite word is needed.",
-        "You cooked far too much. Now Ploy has some in her lunch box, and she takes a big spoon.",
+        "Some of it was still at home. Now Ploy has it in her lunch box, and she takes a big spoon.",
       ),
       firstOf([needed(isItGood(you(asksForARating)))], [go("Ask her how it is")]),
       says.ploy("so-hot-today"),
@@ -1190,7 +1212,7 @@ export const thirdWeek: readonly EveningScript[] = [
         large("For a soup and a spoon of salt you are even now."),
         go("Stay a little"),
       ),
-      fromThreeMinutes(
+      inSixMinutes(
         inTheEvening(at("closed", "three-fans")),
         says.driver("help-me#1"),
         orBriefly(

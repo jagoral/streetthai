@@ -219,14 +219,16 @@ export function walkCourse(course: Course, seed: number): readonly DayOfCourse[]
         hidden.sees(moment.clip.line, day, false);
         return { ...moment.said, ms: 2000 };
       case "speak": {
-        if (chance() < (course.silence ?? 0)) return choiceOf(moment, day);
+        const isQuiet = chance() < (course.silence ?? 0);
         if (moment.belief !== undefined && moment.letPass !== undefined) {
           const sees = hidden.now(moment.line, day).has || chance() < noticesWhetherItIsRight;
           if (sees === moment.belief.isRight) return moment.letPass;
         }
         const isAlone = hidden.now(moment.line, day).claims || moment.helped !== "none";
         if (!isAlone && moment.help !== undefined) return moment.help;
-        return course.isSilent === true ? choiceOf(moment, day) : { ...moment.said, ms: 2000 };
+        return isQuiet || course.isSilent === true
+          ? choiceOf(moment, day)
+          : { ...moment.said, ms: 2000 };
       }
       case "line": {
         const { has, claims } = hidden.now(moment.clip.line, day);

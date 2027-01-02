@@ -187,8 +187,8 @@ describe("a length is kept", () => {
     );
   });
 
-  test("one line comes back in one minute, three in three and six in six, or eight when nothing is new", () => {
-    expect(returnsWhenDue(8)).toEqual([1, 3, 6]);
+  test("one line comes back in one minute, four in three and seven in six, or eight when nothing is new", () => {
+    expect(returnsWhenDue(8)).toEqual([1, 4, 7]);
     expect(returnsWhenDue(9)).toEqual([1, 8, 8]);
   });
 });
@@ -321,7 +321,7 @@ describe("phrases that the Learner had before the talks", () => {
   };
   test("take the free places, the saved ones first, and never the place of a planned return", () => {
     const world = shortWorld({ memory, saved: ["live-here", "from-uk"] });
-    expect(back(world).toSorted()).toEqual(["from-uk", "hello", "live-here"]);
+    expect(back(world).toSorted()).toEqual(["check-bill", "from-uk", "hello", "live-here"]);
   });
 
   test("don't keep a new line away, however many they are", () => {
@@ -386,10 +386,14 @@ describe("the form of the check", () => {
   });
 
   test("Golf believes it at his door, or where the story is, so nothing shows too early where he trains", () => {
-    const memory = memoryOf({ "what-are-you-doing#1": 1 }, ["what-are-you-doing#1"]);
-    expect(placesOfBeliefs(shortWorld({ evening: 4, memory }))).toEqual(["golf door"]);
+    const beliefs = {
+      "no-bag": [{ who: ["golf"], line: "no-bag#1", believes: "You want a bag." }],
+    } as const;
+    const memory = memoryOf({ "no-bag": 1 }, ["no-bag"]);
+    const atHisDoor = shortWorld({ evening: 4, memory, scripts: { ...shortStreet, beliefs } });
+    expect(placesOfBeliefs(atHisDoor)).toEqual(["golf door"]);
     const evenings = [wholeEvening(5, [at("boxing"), says.golf("shes-nine"), returnsHere])];
-    const scripts = { ...shortStreet, evenings };
+    const scripts = { ...shortStreet, beliefs, evenings };
     expect(placesOfBeliefs(shortWorld({ scripts, memory }))).toEqual(["golf boxing"]);
   });
 
@@ -634,15 +638,17 @@ describe("an Evening that teaches a line", () => {
   });
 });
 
-test("nobody listens to the Learner before they have met", () => {
+test("a line that only the library has comes as what it is, and nobody asks for it", () => {
   const lines = ["saved-1", "saved-2", "saved-3", "saved-4", "saved-5", "saved-6"];
-  const listeners = [1, 2, 3].map((evening) => {
-    const world = shortWorld({ evening, memory: memoryOf({}, lines) });
-    const played = visit({ minutes: 6, world });
-    return of(played, "speak").flatMap(({ line, to }) => (lines.includes(line) ? [to?.id] : []));
-  });
-  expect(listeners.map((all) => all.length)).toEqual([6, 6, 6]);
-  expect(listeners.map((all) => all.includes("golf"))).toEqual([false, false, true]);
+  const world = shortWorld({ evening: 3, memory: memoryOf({}, lines) });
+  const returns = of(visit({ minutes: 6, world }), "speak").filter(({ line }) =>
+    lines.includes(line),
+  );
+  expect(returns).toHaveLength(6);
+  for (const { asks, to, told } of returns) {
+    expect([asks, to]).toEqual(["Say it:", undefined]);
+    expect(told.map(textOfTold)).toContain("Now a line that you chose yourself.");
+  }
 });
 
 test("a line that the Learner never said is never asked for from a situation alone", () => {
@@ -855,12 +861,11 @@ describe("a Big Talk", () => {
     expect(after.map(({ asksForMissed }) => asksForMissed)).not.toContain(true);
   });
 
-  test("comes twice in six minutes, the second time without a word of the story", () => {
+  test("comes twice in six minutes, the second time only as a talk, and the page says so", () => {
     const played = visit({ minutes: 6, world: tonight() });
     const talk = played.moments.filter(({ beat }) => beat === "big-talk");
     expect(of({ moments: talk }, "speak").map(({ line }) => line)).toEqual([...lines, ...lines]);
-    const second = of({ moments: talk }, "speak").slice(lines.length);
-    expect(second.flatMap(({ told: all }) => all).map(({ is }) => is)).not.toContain("sentence");
+    expect(textOf({ ...played, moments: talk }).join(" ")).toContain("once more from the start");
     expect(heldIn(played)).toEqual(["lunch-with-ploy"]);
   });
 
@@ -997,7 +1002,8 @@ describe("a line that can't be played", () => {
     const library = libraryOf((line) => line !== "check-bill#1");
     const played = visit({ world: shortWorld({ memory, library }) });
     expect(textOf(played)).not.toContain("You have finished.");
-    expect(checked(played)).toEqual(expect.arrayContaining(["hello", "check-bill"]));
+    expect(checked(played)).toContain("hello");
+    expect(checked(played)).not.toContain("check-bill");
   });
 
   test("never leaves one answer alone, because then nothing true may be left to say", () => {
