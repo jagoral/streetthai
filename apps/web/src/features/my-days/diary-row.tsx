@@ -84,6 +84,7 @@ export function DayTile({ day, entries }: DayTileProps) {
         resetScroll={false}
         viewTransition={dayTravel(day.id)}
         {...opener}
+        aria-label={`${day.word}, ${dateAndMonth(day.day)}`}
         className={cn(rowClassName, "block rounded-2xl")}
       >
         <DayPicture
@@ -93,7 +94,6 @@ export function DayTile({ day, entries }: DayTileProps) {
         />
         <span className="block pt-1.25 text-center text-[min(0.8125rem,20px)]/[1.25] text-muted-foreground">
           {day.word}
-          <span className="sr-only">{`, ${dateAndMonth(day.day)}`}</span>
         </span>
       </Link>
     </li>
