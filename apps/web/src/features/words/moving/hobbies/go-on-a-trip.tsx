@@ -6,7 +6,7 @@ import { Part } from "./part.tsx";
 export function GoOnATrip() {
   return (
     <>
-      <path d="M-20 -90H186V0H-20Z" fill="#cdeaf7" />
+      <path d="M-70 -90H236V0H-70Z" fill="#cdeaf7" />
       <circle cx="14" cy="-71" r="9" fill="#fbd04e" />
       <Part is="hills">
         <path
@@ -15,7 +15,7 @@ export function GoOnATrip() {
         />
       </Part>
       <Part is="sea">
-        <path d="M-20 -28H260V-18H-20Z" fill="#8ccfe6" />
+        <path d="M-70 -28H260V-18H-70Z" fill="#8ccfe6" />
       </Part>
       <Part is="palms">
         {palms.map((x) => (
@@ -34,10 +34,10 @@ export function GoOnATrip() {
           </g>
         ))}
       </Part>
-      <path d="M-20 -18H186V0H-20Z" fill="#7f8aa3" />
-      <path d="M-20 -19.500H186V-16.500H-20Z" fill="#8ccb7a" />
+      <path d="M-70 -18H236V0H-70Z" fill="#7f8aa3" />
+      <path d="M-70 -19.500H236V-16.500H-70Z" fill="#8ccb7a" />
       <Part is="lines">
-        <path d="M-20 -6H640" stroke="#ffffff" strokeWidth="2.200" strokeDasharray="18 16" />
+        <path d="M-70 -6H640" stroke="#ffffff" strokeWidth="2.200" strokeDasharray="18 16" />
       </Part>
       <Part is="bump" at={[190, -9]}>
         <path d="M-8 1Q0 -7 8 1Z" fill="#5f6a83" />

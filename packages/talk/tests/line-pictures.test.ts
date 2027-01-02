@@ -7,10 +7,9 @@ import { linesToAsk } from "./lines-to-ask.ts";
 import { published } from "./real-library.ts";
 
 const lines = await linesToAsk();
-const pictured = lines.flatMap(({ id, meaning }) => {
-  const line = published.find(id, "female") ?? published.find(id, "male");
-  const word = line && pictureOf(line.spoken);
-  return line && word ? [{ id, meaning, picture: word.picture, spoken: line.spoken }] : [];
+const pictured = lines.flatMap(({ id, meaning, spoken }) => {
+  const word = spoken && pictureOf(spoken);
+  return spoken && word ? [{ id, meaning, picture: word.picture, spoken }] : [];
 });
 const shown = pictured.filter(({ id, spoken }) => pictureBeside(id, spoken) !== undefined);
 const decided: readonly string[] = [

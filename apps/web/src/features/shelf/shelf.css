@@ -1,0 +1,56 @@
+.shelf-drawing {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+
+  & g,
+  & path {
+    transform-box: view-box;
+  }
+
+  & .moving-shadow {
+    fill: var(--picture-sh);
+    opacity: 0.55;
+  }
+}
+
+.shelf-wall {
+  fill: var(--street-day, #e3eddf) var(--street-night, #23402f);
+
+  [data-ink="blue"] > & {
+    fill: var(--street-day, #e0e9f5) var(--street-night, #173e55);
+  }
+
+  [data-ink="lilac"] > & {
+    fill: var(--street-day, #e9e5f5) var(--street-night, #352c57);
+  }
+
+  [data-ink="rose"] > & {
+    fill: var(--street-day, #f8e1df) var(--street-night, #4a2539);
+  }
+}
+
+.shelf-floor {
+  fill: var(--street-day, #c9d7ea) var(--street-night, #28566b);
+
+  [data-ink="lilac"] > & {
+    fill: var(--street-day, #d5cdea) var(--street-night, #4e4478);
+  }
+
+  [data-ink="rose"] > & {
+    fill: var(--street-day, #edcbc8) var(--street-night, #6c3d4f);
+  }
+}
+
+.shelf-top {
+  fill: var(--street-day, #c9814a) var(--street-night, #8f5f45);
+}
+
+.shelf-legs {
+  fill: var(--street-day, #a5652f) var(--street-night, #70463a);
+}
+
+[data-slot="sleeping-cat"] .cat-awake {
+  display: none;
+}

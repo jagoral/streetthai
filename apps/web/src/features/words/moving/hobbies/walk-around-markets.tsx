@@ -7,9 +7,9 @@ import { Part } from "./part.tsx";
 export function WalkAroundMarkets() {
   return (
     <>
-      <path d="M-20 -90H186V0H-20Z" fill="#fce7cf" />
-      <path d="M-20 -14H186V0H-20Z" fill="#d9c3cf" />
-      <path d="M-20 -14H186V-12H-20Z" fill="#e8d6df" />
+      <path d="M-70 -90H236V0H-70Z" fill="#fce7cf" />
+      <path d="M-70 -14H236V0H-70Z" fill="#d9c3cf" />
+      <path d="M-70 -14H236V-12H-70Z" fill="#e8d6df" />
       <path
         d="M-20 -80Q12 -72 44 -80T108 -80T172 -80T236 -80"
         fill="none"

@@ -5,8 +5,8 @@ import { Part } from "./part.tsx";
 export function PlayGames() {
   return (
     <>
-      <path d="M-20 -90H186V0H-20Z" fill="#e5e1f6" />
-      <path d="M-20 -13H186V0H-20Z" fill="#b3a9de" />
+      <path d="M-70 -90H236V0H-70Z" fill="#e5e1f6" />
+      <path d="M-70 -13H236V0H-70Z" fill="#b3a9de" />
       <path d="M88 -13H162V-7H88Z" fill="#8a5a3a" />
       <path d="M96 -7V-2M154 -7V-2" stroke="#6f4529" strokeWidth="4" strokeLinecap="round" />
       <rect x="82" y="-81" width="82" height="66" rx="5" fill="#33425c" />

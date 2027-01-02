@@ -1,4 +1,4 @@
-import { sameWordKey, type LineWord } from "@streetthai/content";
+import { sameWordKey, type LineWord, type WordedLine } from "@streetthai/content";
 import { smallWords, type SmallWord } from "../lib/data/who-acts.ts";
 import type { LineId } from "../index.ts";
 
@@ -7,6 +7,7 @@ export interface LineToAsk {
   readonly meaning: string;
   /** Missing while the line is not recorded. */
   readonly words?: readonly LineWord[];
+  readonly spoken?: WordedLine;
 }
 
 export type Proposal =

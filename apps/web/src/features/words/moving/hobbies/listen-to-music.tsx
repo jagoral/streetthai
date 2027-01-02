@@ -7,9 +7,9 @@ import { Part } from "./part.tsx";
 export function ListenToMusic() {
   return (
     <>
-      <path d="M-20 -90H186V0H-20Z" fill="#e3ddf6" />
+      <path d="M-70 -90H236V0H-70Z" fill="#e3ddf6" />
       <circle cx="83" cy="-40" r="44" fill="#efeafb" />
-      <path d="M-20 -12H186V0H-20Z" fill="#b9acdf" />
+      <path d="M-70 -12H236V0H-70Z" fill="#b9acdf" />
       <ellipse cx="83" cy="-5" rx="34" ry="3.400" className="moving-shadow" />
       <Part is="elephant" at={[83, -5]}>
         <g transform="scale(1.02)">

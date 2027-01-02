@@ -7,7 +7,7 @@ import { Part } from "./part.tsx";
 export function Hike() {
   return (
     <>
-      <path d="M-20 -90H186V0H-20Z" fill="#cfe9f6" />
+      <path d="M-70 -90H236V0H-70Z" fill="#cfe9f6" />
       <circle cx="34" cy="-66" r="9" fill="#fbd04e" />
       <Part is="far">
         <path d="M-30 0V-34L10 -62L34 -44L70 -78L112 -40L140 -58L200 -22V0Z" fill="#a9c3e0" />
@@ -17,7 +17,7 @@ export function Hike() {
         />
       </Part>
       <Part is="near">
-        <path d="M-40 0V-26Q0 -44 40 -30T120 -34T210 -30V0Z" fill="#8fc48a" />
+        <path d="M-70 0V-26H-40Q0 -44 40 -30T120 -34T210 -30H250V0Z" fill="#8fc48a" />
         <g fill="#5b9d6a">
           <path d="M20 -34L28 -54L36 -34ZM34 -33L40 -47L46 -33ZM132 -32L140 -52L148 -32Z" />
         </g>
