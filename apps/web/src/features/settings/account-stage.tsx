@@ -145,7 +145,9 @@ function SignedIn({ title, session, detail, leaving, cannotReadSaved, children }
       </p>
       <div id={signOutNoteId}>
         <p className={cn(settingsTextClassName, "pt-3")}>{accountCopy.device.signOut}</p>
-        <p className={cn(settingsTextClassName, "pt-3")}>{accountCopy.device.staysHere}</p>
+        <p className={cn(settingsTextClassName, "pt-3 [@media(height<49rem)]:pt-0")}>
+          {accountCopy.device.staysHere}
+        </p>
       </div>
       <button
         type="button"
