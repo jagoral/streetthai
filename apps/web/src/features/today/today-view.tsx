@@ -19,6 +19,8 @@ export interface TodayViewProps {
   kept?: ReactNode;
   /** The recordings of the last talk did not come. */
   isSoundMissing?: boolean;
+  /** How many recordings the phone fetches for the next talks. A test reads it, to know when they are all stored. */
+  recordingsAhead?: number | undefined;
   onStart?: (button: TodayButton) => void;
 }
 
@@ -33,6 +35,7 @@ export function TodayView({
   held,
   kept,
   isSoundMissing = false,
+  recordingsAhead,
   onStart,
 }: TodayViewProps) {
   const start = (button: TodayButton | undefined) => button !== undefined && onStart?.(button);
@@ -59,6 +62,7 @@ export function TodayView({
       data-slot="today"
       data-state={shown?.is ?? "loading"}
       data-ground={ground}
+      data-recordings-ahead={recordingsAhead}
       aria-busy={shown === undefined}
       className={cn(
         "flex min-h-dvh flex-col bg-background pb-(--tab-clear) text-foreground wrap-anywhere lg:grid lg:grid-cols-[minmax(0,740fr)_minmax(0,604fr)] lg:pb-0",
