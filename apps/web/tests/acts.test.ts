@@ -4,6 +4,7 @@ import {
   answerWithMango,
   afterTableEvent,
   emptyTable,
+  thingAfter,
   type TableEvent,
 } from "../src/features/acts/acts.ts";
 import { catalog } from "./talk-phone.ts";
@@ -81,4 +82,21 @@ test("“not” sends the mango back, where it lies until the cat is told to lik
 test("only a line of somebody else about the mango is answered, with its one word", () => {
   const ids = ["dont-you-like-mango", "yes-i-have#1", "not-spicy", "its-raining", "what-a-pity"];
   expect(ids.map(answerWithMango)).toEqual(["not", undefined, undefined, undefined, undefined]);
+});
+
+test("at somebody's own place only a thing acts, and a word that needs an animal stays quiet", () => {
+  expect(
+    ["bottle-of-water#2", "its-raining#2", "too-spicy#2", "not-spicy"].map(thingAfter),
+  ).toEqual(["glass-gets-ice", "umbrella-opens", "chilli-comes", "chilli-goes-back"]);
+  expect(["there-yet#1", "eaten-already", "paid-already", "hello"].map(thingAfter)).toEqual([
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+  ]);
+});
+
+test("no rain falls after “The rain has stopped”", () => {
+  expect(thingAfter("so-hot-today#2")).toBe("rain-falls");
+  expect(thingAfter("rain-has-stopped")).toBeUndefined();
 });

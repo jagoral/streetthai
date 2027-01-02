@@ -1,12 +1,12 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useState } from "react";
 import type { TalkVoice } from "../daily-talk/talk-voice.ts";
 import { useAfter } from "../daily-talk/use-after.ts";
-import type { Act, TableEvent } from "./acts.ts";
 
-/** The one word of somebody else's line that is acted, and the picture that does it. */
+/** The picture that acts the one word of somebody else's line. */
 export interface Answering {
-  readonly act: Act;
-  readonly tell: (event: TableEvent) => void;
+  readonly act: () => void;
+  /** Ends what still moves, as if it had come to its end. */
+  readonly rest: () => void;
 }
 
 export interface ActAfterVoiceOptions {
@@ -42,11 +42,7 @@ export function useActAfterVoice({
   function act() {
     if (step === "acted") return;
     setStep("acted");
-    answering?.tell({ type: "answer", act: answering.act });
-  }
-
-  function rest() {
-    answering?.tell({ type: "rest" });
+    answering?.act();
   }
 
   const onOpen = useEffectEvent(() => {
@@ -56,7 +52,7 @@ export function useActAfterVoice({
 
   const onHush = useEffectEvent(() => {
     act();
-    rest();
+    answering?.rest();
   });
   useEffect(() => {
     if (isHushed) onHush();
@@ -75,7 +71,7 @@ export function useActAfterVoice({
   const onSounding = useEffectEvent((isSounding: boolean) => {
     onSound?.(isSounding);
     if (!isSounding) return;
-    rest();
+    answering?.rest();
     setStep((now) => (now === "heard" ? "waits" : now));
   });
   return {

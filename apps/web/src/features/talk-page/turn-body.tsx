@@ -41,7 +41,8 @@ export function TurnBody({ turn, after }: TurnBodyProps) {
 }
 
 function LineTurn({ turn, after }: TurnBodyProps) {
-  const { talk, voice, story, speaking, onCanTalk, send, onHeard, actingOf } = useTalkNow();
+  const { talk, voice, story, speaking, onCanTalk, send, onHeard, actingOf, picturedIn } =
+    useTalkNow();
   const clip = clipOf(turn, talk.voice);
   const { line, meaning } = lineOf(talk, clip, turn.means);
   const [phase, setPhase] = useState<"ready" | "speaking">("ready");
@@ -178,6 +179,7 @@ function LineTurn({ turn, after }: TurnBodyProps) {
             over={words.over}
             voice={helped === "read" ? { ...voice, isOff: true } : voice}
             comes={turn.kind === "grow" ? "grows" : "stands"}
+            first={turn.kind === "grow" ? picturedIn(clip.line, line) : undefined}
             isHushed={isSpeaking || isOver}
             slowerTaps={slowerTaps}
             rows={rowsOfLines[clip.line]}

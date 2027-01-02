@@ -11,7 +11,8 @@ import {
 } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
-import { actsWithMango, answerWithMango } from "../acts/acts.ts";
+import { pictureBeside } from "@streetthai/talk/acts";
+import { actsWithMango, answerWithMango, thingAfter, type ThingAct } from "../acts/acts.ts";
 import { useTable } from "../acts/use-acting.ts";
 import { Place } from "../daily-talk/place.tsx";
 import { SoundSheet } from "../daily-talk/sound-sheet.tsx";
@@ -96,6 +97,19 @@ interface OpenPageProps extends Pick<TalkPageProps, "talkAgain" | "onLeave"> {
 const MangoTable = lazy(async () => ({
   default: (await import("../acts/mango-table.tsx")).MangoTable,
 }));
+
+const loadPlaceThing = async () => ({
+  default: (await import("../acts/place-thing.tsx")).PlaceThing,
+});
+
+const PlaceThing = lazy(loadPlaceThing);
+
+/** What somebody's line has brought into the picture of this moment. */
+interface ThingInPlace {
+  readonly at: number;
+  readonly act: ThingAct;
+  readonly moves: boolean;
+}
 
 interface VisitOnPage {
   readonly isOpen: boolean;
@@ -233,6 +247,10 @@ function RunningTalk({
   const [wholeTalk, setWholeTalk] = useState<string>();
   const [plays, setPlays] = useState({ at, taps: 0 });
   const table = useTable();
+  const [thing, setThing] = useState<ThingInPlace>();
+  useEffect(() => {
+    loadPlaceThing().catch(() => undefined);
+  }, []);
   const middle = useRef<HTMLDivElement>(null);
   const { onPointerDownCapture, isStray } = useOwnPress();
 
@@ -262,9 +280,26 @@ function RunningTalk({
       const acts = shot.hasTable ? actsWithMango(id, line) : undefined;
       return acts && { acts, tell: table.tell };
     },
+    picturedIn(id, line) {
+      const isActed = shot.hasTable && actsWithMango(id, line) !== undefined;
+      return isActed ? undefined : pictureBeside(id, line);
+    },
     answeringTo(id) {
-      const act = shot.hasTable ? answerWithMango(id) : undefined;
-      return act && { act, tell: table.tell };
+      if (shot.hasTable) {
+        const act = answerWithMango(id);
+        return (
+          act && {
+            act: () => table.tell({ type: "answer", act }),
+            rest: () => table.tell({ type: "rest" }),
+          }
+        );
+      }
+      const act = thingAfter(id);
+      if (act === undefined || (act === "bag-comes" && hasBag(shot))) return undefined;
+      return {
+        act: () => setThing({ at, act, moves: true }),
+        rest: () => setThing((now) => now && { ...now, moves: false }),
+      };
     },
     speaking: neverSpeaks ? "never" : visit.canTalk ? "aloud" : "quietly",
     onCanTalk: (canTalk) => onChange({ canTalk }),
@@ -318,6 +353,11 @@ function RunningTalk({
             )
           }
         >
+          {thing?.at === at && (
+            <Suspense>
+              <PlaceThing act={thing.act} moves={thing.moves} isOnRight={shot.pointsTo < 0.5} />
+            </Suspense>
+          )}
           {shows === "envelope" && <EnvelopeCard told={moment.told} />}
           {bar(step)}
         </Place>
@@ -398,6 +438,11 @@ function useScreenFocus(
 interface ScreenFocus {
   readonly focus: () => void;
   readonly focusWords: () => void;
+}
+
+/** The bag that the line is about stands there already. */
+function hasBag({ picture }: Shot): boolean {
+  return picture.things?.some((thing) => thing === "bag") === true;
 }
 
 function isTurn(moment: Moment): moment is Turn {
