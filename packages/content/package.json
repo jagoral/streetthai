@@ -15,7 +15,8 @@
     "./replies": "./replies.ts",
     "./talk-lines": "./talk-lines.ts",
     "./topic-lines": "./topic-lines.ts",
-    "./verb-lines": "./verb-lines.ts"
+    "./verb-lines": "./verb-lines.ts",
+    "./word-pictures": "./word-pictures.ts"
   },
   "scripts": {
     "typecheck": "bun check",
