@@ -37,8 +37,8 @@ test("bun run check starts without an older web build, whose files Turbo leaves 
 test("CI runs every part of bun run check, and its required check fails unless all of them pass", () => {
   const ci = readFileSync(join(repoRoot, ".github/workflows/ci.yml"), "utf8");
   expect(ci).toContain("      - run: bun run check:no-browser\n");
-  expect(ci).toContain("        part: [1, 2, 3, 4, 5]\n");
-  expect(ci).toContain("      - run: bun run test:browser --shard=${{ matrix.part }}/5\n");
+  expect(ci).toContain("        part: [1, 2, 3, 4, 5, 6]\n");
+  expect(ci).toContain("      - run: bun run test:browser --shard=${{ matrix.part }}/6\n");
   expect(ci).toContain(
     [
       "    name: bun run check",
@@ -111,8 +111,6 @@ test("the browser project runs *.test.tsx and *.browser.test.ts offline in headl
     test: {
       name: "browser",
       include: ["**/*.test.tsx", "**/*.browser.test.ts"],
-      maxWorkers: "100%",
-      sequence: { groupOrder: 1 },
       browser: {
         enabled: true,
         headless: true,
@@ -131,6 +129,11 @@ test("the browser project runs *.test.tsx and *.browser.test.ts offline in headl
       },
     },
   });
+});
+
+test("the browser project leaves a processor to Chromium and Vite, as Vitest does unless a number is set", () => {
+  expect(config.test).not.toHaveProperty("maxWorkers");
+  expect(config.test?.projects?.[1]).not.toHaveProperty("test.maxWorkers");
 });
 
 test("Playwright e2e runs in Chromium with the browser project's context, no retries, no focus, under 60s", () => {
