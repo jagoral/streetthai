@@ -53,30 +53,30 @@ export interface MoreChecks {
 export function checkMovingSet(id: string, more: MoreChecks = {}): void {
   useMovingPictures(`moving-set-${id}-test`);
 
-  test("every picture stands until the voice, moves in both steps, and rests in the end", async () => {
-    await setMotion("no-preference");
-    const app = await open({}, id);
-    await holdAnimations();
-    const cut: string[] = [];
-    for (const { meaning } of wordsIn(id)) {
-      for (const wanted of ["1", "2"]) {
-        const clips = app.audio.started.length;
+  test.each(wordsIn(id))(
+    "the picture of “$meaning” stands until the voice, moves in both steps, and rests in the end",
+    async ({ meaning }) => {
+      await setMotion("no-preference");
+      const app = await open({}, id);
+      await holdAnimations();
+      const cut: string[] = [];
+      for (const [clips, wanted] of ["1", "2"].entries()) {
         if (wanted === "1") await word(meaning).click();
         else await pressButton(word(meaning));
-        await expect.poll(() => app.audio.started.length).toBe(clips + 1);
+        await expect.poll(() => app.audio.started.length, { interval: 4 }).toBe(clips + 1);
         app.audio.setClipTime({ position: 0.02, length: 0.8 });
-        await expect.poll(step).toBe(wanted);
-        expect(movements(), `${meaning}, step ${wanted}`).not.toEqual([]);
+        await expect.poll(step, { interval: 4 }).toBe(wanted);
+        expect(movements(), `step ${wanted}`).not.toEqual([]);
         finishMovements();
         for (const slide of slides()) slide.finish();
         await framesPassed();
-        expect(movements(), `${meaning}, step ${wanted}`).toEqual([]);
+        expect(movements(), `step ${wanted}`).toEqual([]);
         if (more.staysInFrame) cut.push(...cutShapes(meaning));
         await say(app, meaning);
       }
-    }
-    expect(cut).toEqual([]);
-  });
+      expect(cut).toEqual([]);
+    },
+  );
 
   test.each([...stageSizes, ...(more.stages ?? [])])(
     "at %i x %i every word of the stage is whole at one size, with nothing to scroll",
