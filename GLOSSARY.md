@@ -130,7 +130,7 @@ The longer or more polite **Phrase Card** for the same need as a simple one, whi
 _Avoid_: longer version, polite version, alternative
 
 **Check**:
-One time that a talk asks the **Learner** for a line, which is a **Phrase Card**, a **Reply Variant** or another recorded sentence or word: whether they needed help, which word they wanted to say once more, and whether they set right what somebody had wrong. They say it to the room and tell with a tap that they did, because the app hears nobody. Where they cannot speak aloud, it is no mistake, and the right line chosen out of two counts as said.
+One time that a talk asks the **Learner** for a line, which is a **Phrase Card**, a **Reply Variant** or another recorded sentence or word: whether they needed help, which word they wanted to say once more, and whether they set right what somebody had wrong. They say it to the room and tell with a tap that they did, because the app hears nobody. Where they cannot speak aloud, it is no mistake. They choose one of two lines, and the right one counts as said, the other one as not known.
 _Avoid_: review, test, repetition
 
 **Steps of a Line**:

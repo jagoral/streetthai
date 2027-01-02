@@ -145,8 +145,8 @@ function afterSpeaking(
     if (!("ms" in move)) return undefined;
     if (!now.isSecondTry) return show(stage, { ...now, isSecondTry: true });
   }
-  const isChosen = chosen === "take-line";
-  const turned: Turned = isLongEnough || isSilent || isChosen ? "said" : "unsaid";
+  const hasChosen = chosen !== undefined;
+  const turned: Turned = isLongEnough || isSilent || hasChosen ? "said" : "unsaid";
   if (now.kind === "say-after") {
     const { line, counts, means } = now;
     if (line === null) return goOn(stage);
@@ -177,7 +177,8 @@ function takeLine(
   const answer = { id, line };
   const asked = visit.told.findLast((one) => one.is === "voice");
   const said = [...visit.said.filter((one) => one !== check.line), line];
-  const state = { ...now.state, check: { ...check, line, either: null } };
+  const { other: _, ...alone } = check;
+  const state = { ...now.state, check: { ...alone, line, either: null } };
   return show(
     myDay(keep({ ...stage, visit: { ...visit, said } }, question, answer), {
       questionId: question,

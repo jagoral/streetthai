@@ -124,7 +124,7 @@ describe("who speaks, and what it means here", () => {
       "Two cards are left.",
       large("One chili less."),
       go("Go on"),
-      large(told`Who passes everything on? ${word(envelope, "Nobody")}.`),
+      large(told`Who tells everything to the others? ${word(envelope, "Nobody")}.`),
     ];
     const marked = tell(script, { answers }).moments.flatMap((moment) =>
       moment.told.map((one) => one.is === "sentence" && one.isLarge === true),

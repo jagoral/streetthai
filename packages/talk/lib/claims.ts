@@ -1,3 +1,4 @@
+import { answerWith } from "./answers.ts";
 import { answerLists, type AnswerList, type LineId } from "./lines.ts";
 import type { Claim, Scripts } from "./script.ts";
 import type { NamedLine } from "./script-lines.ts";
@@ -14,11 +15,7 @@ export function claimsOf({ scripts, library }: ClaimsWorld, line: LineId): reado
   const written = scripts.claims[line];
   if (written !== undefined) return written;
   return answerLists
-    .filter((list) =>
-      library
-        .answersIn(list)
-        .some((one) => one.line === line || one.kinds?.some((kind) => kind.line === line)),
-    )
+    .filter((list) => answerWith(library, list, line) !== undefined)
     .map((list): Claim => `${aboutOf[list]}: ${line}`);
 }
 
@@ -61,12 +58,18 @@ export function toldLines(
     .map(({ line }) => line);
 }
 
-/** What an exchange says, without what somebody in it has wrong. */
-export function linesOfExchange(turns: readonly Planned[]): readonly LineId[] {
+/** What an exchange says about the Learner and the weather, without what somebody in it has wrong. */
+export function linesOfExchange(
+  { scripts, library }: ClaimsWorld,
+  turns: readonly Planned[],
+): readonly LineId[] {
   const isWrong = turns.some((turn) => turn.is === "line" && believes(turn));
   return turns.flatMap((turn) => {
     if (turn.is === "line") return [turn.use.line];
-    return turn.is === "voice" && !isWrong ? [turn.line] : [];
+    if (turn.is !== "voice" || isWrong) return [];
+    const isAboutThem =
+      !library.isQuestion(turn.line) && !(scripts.claims[turn.line] ?? []).some(isOfEverybody);
+    return isAboutThem ? [] : [turn.line];
   });
 }
 

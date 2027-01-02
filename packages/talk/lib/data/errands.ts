@@ -10,7 +10,7 @@ import {
   type Errand,
   type Turns,
 } from "../script.ts";
-import { sayLetsGo } from "./story-parts.ts";
+import { getOn, sayLetsGo } from "./story-parts.ts";
 import { ownLunch } from "./day-questions.ts";
 
 const age = choose("colleague-age", "How old is your colleague?", {
@@ -161,7 +161,7 @@ export const errands: readonly Errand[] = [
         "You hold up the map on your phone.",
         says.driver("where-off-to"),
         you("to-this-place"),
-        says.driver("to-this-place#2"),
+        getOn,
       ],
       question: "Where will you get off?",
       recap: "You wanted to tell a driver: To this place, please.",

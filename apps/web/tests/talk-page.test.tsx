@@ -178,7 +178,7 @@ test("rule 17: who only nodded can tell them after all, and that is one result",
   await talk.press("Just nod");
   expect(wordsOfScreen(talk)).toMatch(/So tonight you eat .+\./);
   await talk.press("Tell her after all");
-  expect(wordsOfScreen(talk)).toContain("She puts a plate in front of you.");
+  expect(wordsOfScreen(talk)).toContain("She puts a plate in front of you. Is it yours?");
   await talk.speak();
   await walkToTheEnd(talk);
   const ofDish = talk.results.slice(before).filter((result) => result.startsWith("order-"));

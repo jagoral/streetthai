@@ -7,7 +7,7 @@ import {
   type Voice,
 } from "@streetthai/content";
 import { startingSmall } from "./letters.ts";
-import type { AnswerToChoose, Clip, KindOfAnswer, LineId, NearLine } from "./lines.ts";
+import type { AnswerList, AnswerToChoose, Clip, KindOfAnswer, LineId, NearLine } from "./lines.ts";
 import { clipKey } from "./visit.ts";
 import type { ClipLength, TalkLibrary } from "./world.ts";
 
@@ -19,7 +19,10 @@ export interface LibraryOptions {
   /** The dishes of Food, by their slugs. */
   readonly dishes: readonly Dish[];
   readonly days: readonly Picture<DayPicture>[];
-  /** What can play now: everything that is recorded, and without a signal only what the phone has. */
+  /**
+   * What can play now: everything that is recorded, and without a signal only what the phone has. The library asks once
+   * for each line, so what the phone fetches later needs a new one.
+   */
   readonly plays: (line: TalkLine) => boolean;
 }
 
@@ -44,28 +47,44 @@ export interface KindOfDish {
 export function talkLibrary(options: LibraryOptions): TalkLibrary {
   const { lines, voice, dishes, days, plays } = options;
   const near = new Map<string, readonly NearLine[]>();
+  const lengths = new Map<string, ClipLength | null>();
+  const questions = new Map<LineId, boolean>();
+  const answers = new Map<AnswerList, readonly AnswerToChoose[]>();
   return {
     lengthOf(clip) {
+      const key = clipKey(clip);
+      const known = lengths.get(key);
+      if (known !== undefined) return known ?? undefined;
       const line = lines.find(clip.line, clip.voice);
-      return line === undefined || !plays(line) ? undefined : lengthOf(line);
+      const length = line === undefined || !plays(line) ? undefined : lengthOf(line);
+      lengths.set(key, length ?? null);
+      return length;
     },
-    isQuestion: (line) => lines.find(line, voice)?.meaning.endsWith("?") === true,
+    isQuestion(line) {
+      const known = questions.get(line) ?? lines.find(line, voice)?.meaning.endsWith("?") === true;
+      questions.set(line, known);
+      return known;
+    },
     near(clip) {
       const key = clipKey(clip);
       const known = near.get(key) ?? linesLike(clip);
       near.set(key, known);
       return known;
     },
-    answersIn: (list) =>
-      list === "dishes"
-        ? dishes.map(dishToChoose)
-        : days.map(({ id, words }) => {
-            const line = lines.dayAnswers(id, voice).find(plays);
-            if (line === undefined) return { id, words };
-            const isUsual = line.meaning === lines.find(line.id, voice)?.meaning;
-            return { id, words, line: line.id, ...(!isUsual && { means: line.meaning }) };
-          }),
+    answersIn(list) {
+      const known =
+        answers.get(list) ?? (list === "dishes" ? dishes.map(dishToChoose) : days.map(dayToChoose));
+      answers.set(list, known);
+      return known;
+    },
   };
+
+  function dayToChoose({ id, words }: Picture<DayPicture>): AnswerToChoose {
+    const line = lines.dayAnswers(id, voice).find(plays);
+    if (line === undefined) return { id, words };
+    const isUsual = line.meaning === lines.find(line.id, voice)?.meaning;
+    return { id, words, line: line.id, ...(!isUsual && { means: line.meaning }) };
+  }
 
   function linesLike(clip: Clip): readonly NearLine[] {
     const own = lines.find(clip.line, clip.voice);

@@ -279,6 +279,6 @@ test("each answer at the last red light has an end of its own, and the ticket is
   expect(replies).toEqual(["not-yet-hungry#1", "im-sleepy#1", "im-good#1"]);
   for (const played of ends) {
     expect(textOf(played)).toContain("Under the string there is a bus ticket.");
-    expect(thingsIn(played)).toEqual(["lunch-open", "three-fans", "box-with-ticket"]);
+    expect(thingsIn(played)).toEqual(["lunch-open", "box-with-ticket"]);
   }
 });

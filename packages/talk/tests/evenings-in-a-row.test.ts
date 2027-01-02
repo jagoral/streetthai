@@ -185,6 +185,14 @@ describe("every written Evening in a row", () => {
     }
   });
 
+  test("say what tomorrow is for once a talk is done, and only then", () => {
+    const words = street.evenings.map(({ ability }) => ability?.words);
+    for (const walk of walks) {
+      expect(walk.map(({ before }) => before.nextAbility)).toEqual(walk.map(() => undefined));
+      expect(walk.map(({ after }) => after.nextAbility)).toEqual(words.slice(1).concat(undefined));
+    }
+  });
+
   test("keep their length", () => {
     const afterTheFirst = walks.map((walk) => walk.slice(1));
     const most = afterTheFirst.map((walk) =>
@@ -194,6 +202,20 @@ describe("every written Evening in a row", () => {
     expect(most[1]).toBeLessThan(215);
     expect(most[2]).toBeLessThan(275);
   });
+});
+
+const cannotTalkHere: Learner = (moment) =>
+  "cannotTalk" in moment ? moment.cannotTalk : goodLearner(moment);
+
+const toTheSeventh = (how: Omit<Comes, "minutes">) =>
+  lengths.map((minutes) => everyEvening({ minutes, upTo: 7, ...how }));
+
+test("Evening 7 that teaches a line ends with it, also for whoever doesn't speak", () => {
+  const silent = [{ isSilent: true }, { learner: cannotTalkHere }].map(toTheSeventh);
+  for (const how of [walks, ...silent]) {
+    const errands = how.map((walk) => walk[6]?.after.errand?.line);
+    expect(errands).toEqual([undefined, "not-spicy", "not-spicy"]);
+  }
 });
 
 const talks = (walk: readonly EveningPlayed[]) =>
@@ -237,7 +259,7 @@ describe("one minute a day", () => {
     const texts = short[6]?.moments.flatMap(textsOn);
     expect(texts).toEqual(
       expect.arrayContaining([
-        "She laughs. One small word got lost on the way: “not”.",
+        "She laughs. One small word was missing: “not”.",
         "Now she knows how you eat. But she forgets every name.",
       ]),
     );
@@ -331,7 +353,7 @@ describe("what one Evening leaves to another", () => {
     const names = [0, 1, 2, 3, 4, 5].map((index) => {
       const walk = everyEvening({ minutes: 1, learner: takes(index), upTo: 17 });
       const texts = walk[16]?.moments.flatMap(textsOn) ?? [];
-      return texts.find((text) => text.startsWith("Who passes everything on?")) ?? "none";
+      return texts.find((text) => text.startsWith("You wrote this name:")) ?? "none";
     });
     expect(new Set(names).size).toBe(names.length);
     expect(names.at(-1)).toBe("none");
