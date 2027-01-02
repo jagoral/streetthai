@@ -3,6 +3,7 @@ import { useAccess } from "../billing/access-store.ts";
 import { useTopicAccess } from "../billing/last-access.ts";
 import { ScreenFrame } from "../components/screen-frame.tsx";
 import { ownMark, useOwnMark } from "../features/conversation/own-words.ts";
+import { EarlyTaps } from "../features/learner/early-taps.tsx";
 import { useLearnerVoiceChoice } from "../features/learner/use-learner-voice.ts";
 import { pageGate } from "../features/lines/line-gate.ts";
 import { useLearnerLines } from "../features/lines/use-learner-lines.tsx";
@@ -49,6 +50,7 @@ function PhrasePage() {
         list={undefined}
         phraseId={card.id}
       >
+        <EarlyTaps />
         {mark !== undefined && <ScriptOnce>{mark}</ScriptOnce>}
         <ByWidth
           phone={<PhraseOnPhone loaded={loaded} search={search} />}

@@ -1,9 +1,9 @@
 import { iconButtonClassName } from "../../components/action-class.ts";
 import { Toggle } from "../../components/ui/toggle.tsx";
+import { useTapBeforeApp } from "../../lib/early-tap.ts";
 import { cn } from "../../lib/utils.ts";
 import { keepFocus } from "../../stage/stage-keys.ts";
 import { Bookmark } from "./bookmark.tsx";
-import { useEarlySave } from "./use-early-save.ts";
 import type { PhraseSave } from "./use-saved.tsx";
 
 export interface SaveButtonProps {
@@ -22,7 +22,7 @@ export const saveSlot = "save";
 
 /** Save on a phone, a bookmark beside More. A clip that plays goes on. */
 export function SaveButton({ save, waiting = false, isAway = false }: SaveButtonProps) {
-  const button = useEarlySave(save);
+  const button = useTapBeforeApp(save.keep);
   return (
     <button
       ref={button}
@@ -44,7 +44,7 @@ export function SaveButton({ save, waiting = false, isAway = false }: SaveButton
  * it is the bookmark alone. A mouse click leaves the focus where it was.
  */
 export function StageSave({ save, waiting = false, isAway = false }: SaveButtonProps) {
-  const button = useEarlySave(save);
+  const button = useTapBeforeApp(save.keep);
   return (
     <Toggle
       ref={button}
@@ -70,7 +70,7 @@ export function StageSave({ save, waiting = false, isAway = false }: SaveButtonP
 
 /** Save beside the phrase on Home of a desktop: the bookmark alone, with its message right under it. */
 export function HomeSave({ save }: Pick<SaveButtonProps, "save">) {
-  const button = useEarlySave(save);
+  const button = useTapBeforeApp(save.keep);
   return (
     <div className="relative -mx-2.5 -my-1 flex shrink-0">
       <Toggle
