@@ -1,4 +1,4 @@
-import type { PhraseLine, TopicPhrase } from "@streetthai/content";
+import type { TopicPhrase } from "@streetthai/content";
 import { useRouteContext } from "@tanstack/react-router";
 import { useRef, useState, type ReactNode } from "react";
 import { iconButtonClassName } from "../../components/action-class.ts";
@@ -14,6 +14,7 @@ import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
 import { cn } from "../../lib/utils.ts";
 import { KeyHint } from "../../stage/stage-controls.tsx";
 import { ChangePoliteWord, PoliteWordInMenu } from "../learner/change-polite-word.tsx";
+import type { ExplainedLine } from "../phrases/phrase-more-sheet.tsx";
 import type { PhraseVoices } from "../phrases/phrase-voices.tsx";
 import { TheirVoiceInMenu, otherVoice } from "../phrases/their-voice.tsx";
 import { meantWords } from "../phrases/word-meanings.ts";
@@ -23,17 +24,18 @@ import { OpensSounds, soundsTitle, useSoundsOpener } from "../sounds/sounds-link
 export interface PhraseDotsProps {
   card: TopicPhrase;
   voices: PhraseVoices;
+  /** The large line, whose words the first row explains. */
+  explained: ExplainedLine;
 }
 
 /** The three dots of a phrase on a phone: each word to hear, the two voices, the meanings, and how to read the sounds. */
-export function PhraseDots({ card, voices }: PhraseDotsProps) {
+export function PhraseDots({ card, voices, explained }: PhraseDotsProps) {
   const { audio } = useRouteContext({ from: "__root__" });
   const [open, setOpen] = useState<"more" | "polite" | undefined>(undefined);
   const button = useRef<HTMLButtonElement | null>(null);
   const sounds = useSoundsOpener(openerIn("more", card.id));
   const soundsRef = sounds?.ref;
   const { voice, onVoiceChange } = voices;
-  const line = card.lines[voice];
   return (
     <>
       <BottomSheet
@@ -58,14 +60,14 @@ export function PhraseDots({ card, voices }: PhraseDotsProps) {
           finalFocus={() => (open === "more" || open === undefined ? button.current : false)}
         >
           <BottomSheetHeader title="More" />
-          <HearEachWord line={line} className={rowClassName} />
+          <HearEachWord explained={explained} className={rowClassName} />
           {card.replyVariants.length > 0 && <TheirVoice voices={voices} className={rowClassName} />}
           <button type="button" onClick={() => setOpen("polite")} className={rowClassName}>
             <PersonIcon />
             <PoliteWordInMenu voice={voice} />
             <Chevron direction="forward" className="size-4.5 shrink-0 text-muted-foreground" />
           </button>
-          {meantWords(line).length > 0 && <MeaningsRow className={rowClassName} />}
+          {meantWords(explained.line).length > 0 && <MeaningsRow className={rowClassName} />}
           {sounds !== undefined && (
             <OpensSounds onClick={sounds.onClick} className={rowClassName}>
               <RowIcon>
@@ -97,14 +99,15 @@ export interface MoreRowProps {
 }
 
 export interface HearEachWordProps extends MoreRowProps {
-  line: PhraseLine;
+  explained: ExplainedLine;
 }
 
-export function HearEachWord({ line, className }: HearEachWordProps) {
+export function HearEachWord({ explained, className }: HearEachWordProps) {
   const { audio, stage } = useRouteContext({ from: "__root__" });
   return (
     <WordByWordRow
-      line={line}
+      line={explained.line}
+      label={explained}
       audio={audio}
       memory={stage}
       className={className}

@@ -40,7 +40,7 @@ test("nothing on the page says that the lines have an order to learn them in", a
   expect(document.body.innerText).not.toMatch(/\d+ of \d+|Next phrase|Finish|begins here/);
 });
 
-test("an answer and the line in the tip play in their place, and the sound of the phrase stops", async () => {
+test("the line in the tip plays in its place, and the sound of the phrase stops", async () => {
   const app = await mountPlaces(phrase("not-spicy"));
   const play = key("Play: Not spicy, please.");
   await play.click();
@@ -50,11 +50,78 @@ test("an answer and the line in the tip play in their place, and the sound of th
   await inTip.click();
   await expect.element(inTip).toHaveAttribute("aria-pressed", "true");
   await expect.element(play).toHaveAttribute("aria-pressed", "false");
+  expect(app.audio.started).toHaveLength(2);
+});
+
+test("a press anywhere on an answer makes it large with its strokes and single words, and plays it", async () => {
+  const app = await mountPlaces(phrase("not-spicy"));
   const answer = key("Play: This dish isn't spicy.");
-  await answer.click();
+  await expect.element(answer).toBeVisible();
+  const before = answer.element().getBoundingClientRect().top;
+  await page.elementLocator(rowOf("This dish isn't spicy.")).click({ position: { x: 200, y: 20 } });
+  await expect.element(title("This dish isn't spicy.")).toBeVisible();
   await expect.element(answer).toHaveAttribute("aria-pressed", "true");
-  await expect.element(inTip).toHaveAttribute("aria-pressed", "false");
-  expect(app.audio.started).toHaveLength(3);
+  await expect.element(answer).toHaveAttribute("aria-current", "true");
+  expect(answer.element().getBoundingClientRect().top).toBe(before);
+  expect(app.audio.started).toHaveLength(1);
+  const large = document.querySelector('[data-slot="large-words"]');
+  expect(large?.querySelectorAll("svg").length).toBeGreaterThan(0);
+  expect(large?.querySelectorAll('[data-slot="word-meaning"]').length).toBeGreaterThan(1);
+  expect(openPhrase().querySelector("[data-slot=tip]")).toBeNull();
+  expectTextInside(openPhrase());
+
+  await key("Play their line").click();
+  await expect.element(answer).toHaveAttribute("aria-pressed", "false");
+  await key("Play: No chili at all, right?").click();
+  await expect.element(title("No chili at all, right?")).toBeVisible();
+  await expect.element(answer).not.toHaveAttribute("aria-current");
+
+  await key("Back to Not spicy, please").click();
+  await expect.element(title("Not spicy, please.")).toHaveFocus();
+  await expect.element(key("Play: Not spicy, please.")).toHaveAttribute("aria-pressed", "true");
+  expect(openPhrase().querySelector("[data-slot=tip]")).not.toBeNull();
+});
+
+test("a word of a large answer plays alone, the dots explain the answer, and Show still holds the phrase out", async () => {
+  const app = await mountPlaces(phrase("not-spicy"));
+  await key("Play: This dish isn't spicy.").click();
+  await expect.element(title("This dish isn't spicy.")).toBeVisible();
+  const word = document.querySelector('[data-slot="large-words"] button');
+  if (!(word instanceof HTMLElement)) throw new Error("no word to press");
+  word.click();
+  await expect.poll(() => app.audio.parts.length).toBe(1);
+  await key("More").click();
+  await page.getByRole("button", { name: /^Hear each word/ }).click();
+  await expect
+    .element(page.getByRole("list", { name: /^They may say: This dish isn't spicy/ }))
+    .toBeVisible();
+  await userEvent.keyboard("{Escape}");
+  await key("Show").click();
+  await expect.poll(thaiHeldOut).toContain("ไม่เผ็ดครับ");
+});
+
+test("a large answer fits a small phone and text at 200 percent, and comes into sight when it was scrolled away", async () => {
+  await page.viewport(360, 640);
+  await mountPlaces(phrase("bottle-of-water"));
+  forceText(2);
+  onTestFinished(resetText);
+  window.dispatchEvent(new Event("resize"));
+  const answer = key("Play: Would you like ice with that?");
+  await answer.click();
+  const large = title("Would you like ice with that?");
+  await expect.element(large).toBeVisible();
+  await expect.poll(() => large.element().getBoundingClientRect().top).toBeGreaterThanOrEqual(0);
+  expect(large.element().getBoundingClientRect().top).toBeLessThan(window.innerHeight);
+  expectTextInside(openPhrase());
+});
+
+test("another phrase opens with its own line, also after an answer was large", async () => {
+  const app = await mountPlaces(phrase("not-spicy"));
+  await key("Play: This dish isn't spicy.").click();
+  await expect.element(title("This dish isn't spicy.")).toBeVisible();
+  await app.router.navigate({ to: where.phrase, params: { id: "no-chili" } });
+  await expect.element(title("No chili, please.")).toBeVisible();
+  await expect.element(key("Play: No chili, please.")).toHaveAttribute("aria-pressed", "false");
 });
 
 test("an answer that is a question has what the Learner can say back, also both answers to an offer", async () => {
@@ -77,9 +144,9 @@ test("Slower is also for the answers, for what the Learner can say back, and for
   const app = await mountPlaces(phrase("not-spicy"));
   await key("Slower").click();
   for (const name of [
-    "Play: No chili at all, right?",
-    "You can say: That's right! Play",
     "Play: No chili, please.",
+    "You can say: That's right! Play",
+    "Play: No chili at all, right?",
   ]) {
     const before = app.audio.started.length;
     await key(name).click();
@@ -274,6 +341,12 @@ function wordsOnPage(): readonly string[] {
   return parts.flatMap((part) =>
     part instanceof HTMLElement ? part.innerText.split(/\s+/).filter(Boolean) : [],
   );
+}
+
+function rowOf(meaning: string): Element {
+  const row = key(`Play: ${meaning}`).element().closest("li");
+  if (row === null) throw new Error("no answer");
+  return row;
 }
 
 function tip(): Element | null {

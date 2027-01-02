@@ -1,5 +1,5 @@
 import { Link, useRouteContext } from "@tanstack/react-router";
-import { useId, type ReactNode } from "react";
+import { useId } from "react";
 import { useClipPlayback, type ClipPlayback } from "../../audio/use-clip-playback.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { LockIcon } from "../../components/lock-icon.tsx";
@@ -8,7 +8,6 @@ import { useHere } from "../../lib/came-from.tsx";
 import { openerIn, useOpener } from "../../lib/focus-return.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
-import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { PhraseSearch } from "../one-phrase/phrase-search.ts";
 import { PhraseWarning } from "../phrases/phrase-warning.tsx";
 import { nameInList } from "../phrases/phrase-warnings.ts";
@@ -181,31 +180,12 @@ export function LockedLineRow({
 
 export interface ReplyRowProps {
   line: RowLine;
-  /** Whether its clip loads before somebody plays it. */
-  preload?: boolean;
-  /** The key that plays it on a laptop. */
-  playKey?: string | undefined;
-  /** Whether it stands on a card of its own, as on a laptop. */
-  isCard?: boolean;
-  playbackRate?: number;
-  /** What belongs to it, such as what the Learner can say back. */
-  children?: ReactNode;
 }
 
 /** What somebody else may say. It plays here, and nobody needs to show it to them. */
-export function ReplyRow({
-  line: { id, meaning, heard },
-  preload = true,
-  playKey,
-  isCard = false,
-  playbackRate = 1,
-  children,
-}: ReplyRowProps) {
+export function ReplyRow({ line: { id, meaning, heard } }: ReplyRowProps) {
   const { audio } = useRouteContext({ from: "__root__" });
-  const playback = useClipPlayback({ audio, url: heard?.clip?.url, preload, playbackRate });
-  useStageKeys(
-    playKey === undefined || heard?.clip === undefined ? noKeys : { [playKey]: playback.toggle },
-  );
+  const playback = useClipPlayback({ audio, url: heard?.clip?.url });
   const saidAt = useSaidSyllable({
     playback,
     line: heard ?? silence,
@@ -213,11 +193,7 @@ export function ReplyRow({
   });
   const ids = { english: useId(), sounds: useId() };
   return (
-    <li
-      data-slot="reply-row"
-      data-line={id}
-      className={cn(isCard && "rounded-[1.375rem] bg-card px-4 py-2 text-card-foreground")}
-    >
+    <li data-slot="reply-row" data-line={id}>
       <div
         role="group"
         aria-labelledby={ids.english}
@@ -228,8 +204,6 @@ export function ReplyRow({
           meaning={meaning}
           hasNoClip={heard?.clip === undefined}
           describedBy={ids.sounds}
-          playKey={playKey}
-          isOnCard={isCard}
           onPlay={playback.toggle}
         />
         <div className="flex min-w-0 flex-1 flex-col gap-px">
@@ -242,7 +216,6 @@ export function ReplyRow({
           <ClipError playback={playback} className="pb-1 text-left" />
         </div>
       </div>
-      {children}
     </li>
   );
 }
@@ -290,23 +263,33 @@ function WithArrow({ children }: WithArrowProps) {
   );
 }
 
-interface PlayKeyProps {
+export interface PlayKeyProps {
   playback: Pick<ClipPlayback, "status">;
   meaning: string;
   hasNoClip: boolean;
   describedBy: string;
   playKey?: string | undefined;
   isOnCard?: boolean;
-  onPlay: () => void;
+  /**
+   * Whether the whole row around it hears the press. The row is then `relative`, and the key keeps its size, because one
+   * that shrinks would hold the press in its own circle.
+   */
+  isWholeRow?: boolean;
+  /** Whether its line is the large one of the page. */
+  isLarge?: boolean;
+  /** Hears a press, and when it was. */
+  onPlay: (at: number) => void;
 }
 
-function PlayKey({
+export function PlayKey({
   playback: { status },
   meaning,
   hasNoClip,
   describedBy,
   playKey,
   isOnCard = false,
+  isWholeRow = false,
+  isLarge = false,
   onPlay,
 }: PlayKeyProps) {
   const isPlaying = status === "playing";
@@ -316,13 +299,17 @@ function PlayKey({
       data-practice=""
       aria-label={`Play: ${meaning}`}
       aria-pressed={isPlaying}
+      aria-current={isLarge ? "true" : undefined}
       aria-describedby={describedBy}
       aria-keyshortcuts={playKey}
       disabled={hasNoClip}
-      onClick={onPlay}
+      onClick={({ timeStamp }) => onPlay(timeStamp)}
       className={cn(
         isOnCard ? "bg-muted hover:bg-secondary" : "bg-card hover:bg-muted",
-        "flex size-11 shrink-0 items-center justify-center rounded-full text-card-foreground touch-control transition-[scale,background-color] duration-120 ease-settle active:scale-96 active:bg-tab-pill disabled:opacity-40 motion-reduce:active:scale-100 forced-colors:border",
+        isWholeRow
+          ? "after:absolute after:inset-0"
+          : "active:scale-96 motion-reduce:active:scale-100",
+        "flex size-11 shrink-0 items-center justify-center rounded-full text-card-foreground touch-control transition-[scale,background-color] duration-120 ease-settle active:bg-tab-pill disabled:opacity-40 forced-colors:border",
       )}
     >
       <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill="currentColor">
@@ -342,5 +329,4 @@ function PlayKey({
 }
 
 const silence = { syllables: [] };
-const noKeys = {};
 const inOwnPlace: PhraseSearch = {};

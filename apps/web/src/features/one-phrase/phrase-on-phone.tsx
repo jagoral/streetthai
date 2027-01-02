@@ -13,6 +13,8 @@ import { where } from "../three-places/where.ts";
 import type { LoadedPhrase } from "./load-phrase.ts";
 import { PhraseBody } from "./phrase-body.tsx";
 import { PhraseDots } from "./phrase-dots.tsx";
+import { explainedLine } from "./explained-line.ts";
+import { SaidAnswer } from "./said-answer.tsx";
 import type { PhraseSearch } from "./phrase-search.ts";
 import { SavePill } from "./save-pill.tsx";
 import { useLineList } from "./use-line-list.ts";
@@ -35,7 +37,8 @@ export function PhraseOnPhone({ loaded: { card, tipLine }, search }: PhraseOnPho
   const voices = usePhraseVoices();
   const { save } = useSavedHere();
   const { way, previous, next } = useLineList(card, search, place);
-  const { holdOut, label, playback, ride } = useOnePhrase(card, voices);
+  const open = useOnePhrase(card, voices);
+  const { holdOut, label, playback, reply, ride } = open;
   const isInPage = useKeysInPage();
   const beside = usePhraseCards(
     content,
@@ -64,15 +67,17 @@ export function PhraseOnPhone({ loaded: { card, tipLine }, search }: PhraseOnPho
       <div className="relative pr-[max(24px,env(safe-area-inset-right,0px))] pl-[max(24px,env(safe-area-inset-left,0px))]">
         <WayBack to={way}>
           <div key={card.id} className="ml-auto flex items-center gap-1.5">
-            <SavePill
-              save={{
-                ...save,
-                toggle: () => {
-                  if (leavingId.current !== card.id) save.toggle();
-                },
-              }}
-            />
-            <PhraseDots card={card} voices={voices} />
+            {reply === undefined && (
+              <SavePill
+                save={{
+                  ...save,
+                  toggle: () => {
+                    if (leavingId.current !== card.id) save.toggle();
+                  },
+                }}
+              />
+            )}
+            <PhraseDots card={card} voices={voices} explained={explainedLine(card, open)} />
           </div>
         </WayBack>
         <SaveMessage
@@ -108,11 +113,12 @@ export function PhraseOnPhone({ loaded: { card, tipLine }, search }: PhraseOnPho
           voices={voices}
           place={place}
           tipLine={tipLine}
-          sound={{ playback, ride }}
+          open={open}
           keys={isInPage ? keys : undefined}
         />
       </PhraseSwipe>
       {!isInPage && keys}
+      <SaidAnswer card={card} open={open} />
       <p aria-live="polite" className="sr-only">
         {moved}
       </p>

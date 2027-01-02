@@ -16,16 +16,20 @@ import { usePhrasesPlace, type PhrasesPlace } from "../phrases-place/use-phrases
 import { SaveMessage } from "../saved/save-button.tsx";
 import { useSavedHere } from "../saved/use-saved.tsx";
 import { where } from "../three-places/where.ts";
-import { Answers } from "./answers.tsx";
+import { Answers, whoAnswers } from "./answers.tsx";
+import { BackToPhrase } from "./back-to-phrase.tsx";
+import { explainedLine } from "./explained-line.ts";
 import { LargeWords } from "./large-words.tsx";
 import type { LoadedPhrase } from "./load-phrase.ts";
 import { OtherRows } from "./other-rows.tsx";
 import { PhraseDotsOnStage } from "./phrase-dots-on-stage.tsx";
 import type { PhraseSearch } from "./phrase-search.ts";
+import { SaidAnswer } from "./said-answer.tsx";
 import { SavePill } from "./save-pill.tsx";
 import { Tip } from "./tip.tsx";
 import { useLineList } from "./use-line-list.ts";
 import { useOnePhrase } from "./use-one-phrase.ts";
+import { useOpenAnswer } from "./use-open-answer.ts";
 
 export interface PhraseOnDesktopProps {
   loaded: LoadedPhrase;
@@ -85,7 +89,10 @@ function PhraseOnStage({ loaded: { card, tipLine }, place, onSound }: PhraseOnSt
   const { save } = useSavedHere();
   const window = useStageWindow();
   const [playsAtOnce] = useState(() => stage.takePlay(card.id));
-  const { holdOut, label, line, playback, ride } = useOnePhrase(card, voices, playsAtOnce);
+  const open = useOnePhrase(card, voices, playsAtOnce);
+  const { holdOut, label, line, playback, reply, ride } = open;
+  const { body, style, choose } = useOpenAnswer(open);
+  const answer = reply === undefined ? undefined : card.replyVariants[reply];
   const { status, toggle } = playback;
   const hasClip = line.clip !== undefined;
   const switchMeanings = () => meaningsSetting.set(!meaningsSetting.isOn());
@@ -99,23 +106,52 @@ function PhraseOnStage({ loaded: { card, tipLine }, place, onSound }: PhraseOnSt
     [onSound, status, toggle],
   );
   return (
-    <StageFrame controls={<PhraseDotsOnStage card={card} voices={voices} />} className="pb-10">
-      <p className="pt-3 text-ui-sm text-muted-foreground">You say</p>
-      <h2 className="text-ui-title text-balance wrap-anywhere">{card.meaning}</h2>
-      <When card={card} />
-      <LargeWords
-        line={line}
-        ride={ride}
-        largest={largestWords(window).largest * window.scale}
-        className="pt-8"
-      />
+    <StageFrame
+      controls={
+        <PhraseDotsOnStage card={card} voices={voices} explained={explainedLine(card, open)} />
+      }
+      className="pb-10"
+    >
+      <div ref={body} style={style} className="@container relative flex flex-col">
+        {answer !== undefined && (
+          <BackToPhrase card={card} onBack={(at) => choose(undefined, at)} />
+        )}
+        <div data-slot="card-head">
+          <p className="pt-3 text-ui-sm text-muted-foreground">
+            {answer === undefined ? "You say" : whoAnswers(card.id)}
+          </p>
+          <h2 tabIndex={-1} className="text-ui-title text-balance outline-none wrap-anywhere">
+            {(answer ?? card).meaning}
+          </h2>
+        </div>
+        {answer === undefined && <When card={card} />}
+        <div data-slot="card-strokes">
+          <LargeWords
+            key={reply ?? "own"}
+            line={line}
+            ride={ride}
+            largest={largestWords(window).largest * window.scale}
+            className="pt-8"
+          />
+        </div>
+      </div>
       <KeysOnStage label={label} playback={playback} ride={ride} hasClip={hasClip} onShow={holdOut}>
-        <SavePill save={save} className={stagePillClassName} />
+        {answer === undefined && <SavePill save={save} className={stagePillClassName} />}
         <SaveMessage save={save} className="text-ui-sm" />
       </KeysOnStage>
+      <SaidAnswer card={card} open={open} />
       <Tip card={card} place={place} brought={tipLine} className="max-w-190 pt-7 text-ui-lead" />
-      <Answers card={card} voices={voices} access={place.access} areCards className="pt-7" />
-      {hasClip && <LearnItNext id={card.id} hasPromise className="pt-5" />}
+      <Answers
+        card={card}
+        voices={voices}
+        access={place.access}
+        large={{ ...open, choose }}
+        areCards
+        className="pt-7"
+      />
+      {card.lines[voices.voice].clip !== undefined && (
+        <LearnItNext id={card.id} hasPromise className="pt-5" />
+      )}
       <OtherRows card={card} place={place} className="max-w-160 pt-3" />
     </StageFrame>
   );

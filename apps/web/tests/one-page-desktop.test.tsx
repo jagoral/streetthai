@@ -25,7 +25,7 @@ test("a phrase stands beside the lines of its place, with its keys right under i
   expectTextInside(document.body);
 });
 
-test("Space plays, W turns the meanings, 1 and 2 play the answers", async () => {
+test("Space plays, W turns the meanings, 1 and 2 make an answer large and play it", async () => {
   const app = await mountPlaces(phrase("not-spicy"));
   const play = key("Play: Not spicy, please.");
   await expect.element(play).toBeVisible();
@@ -34,7 +34,12 @@ test("Space plays, W turns the meanings, 1 and 2 play the answers", async () => 
   await soundBegins(app.audio);
   await userEvent.keyboard("1");
   await expect.element(key("Play: This dish isn't spicy.")).toHaveAttribute("aria-pressed", "true");
-  await expect.element(play).toHaveAttribute("aria-pressed", "false");
+  await expect.element(onStage("This dish isn't spicy.")).toBeVisible();
+  await expect.element(key("Save phrase")).not.toBeInTheDocument();
+  await userEvent.keyboard(" ");
+  await expect
+    .element(key("Play: This dish isn't spicy."))
+    .toHaveAttribute("aria-pressed", "false");
   await userEvent.keyboard("2");
   await expect
     .element(key("Play: No chili at all, right?"))
@@ -44,6 +49,9 @@ test("Space plays, W turns the meanings, 1 and 2 play the answers", async () => 
   await expect.poll(meanings).toBe(0);
   await userEvent.keyboard("W");
   await expect.poll(meanings).toBeGreaterThan(0);
+  await key("Back to Not spicy, please").click();
+  await expect.element(onStage("Not spicy, please.")).toHaveFocus();
+  await expect.element(play).toHaveAttribute("aria-pressed", "true");
 });
 
 test("Space on Save saves, and does not play", async () => {

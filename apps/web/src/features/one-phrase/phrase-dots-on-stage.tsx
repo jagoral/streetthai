@@ -6,6 +6,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "../../components/ui/pop
 import { cn } from "../../lib/utils.ts";
 import { keepFocus } from "../../stage/stage-keys.ts";
 import { ChangePoliteWord, PoliteWordInMenu } from "../learner/change-polite-word.tsx";
+import type { ExplainedLine } from "../phrases/phrase-more-sheet.tsx";
 import type { PhraseVoices } from "../phrases/phrase-voices.tsx";
 import { edgePillClassName } from "../lines/edge-pill.ts";
 import { meantWords } from "../phrases/word-meanings.ts";
@@ -14,13 +15,15 @@ import { HearEachWord, MeaningsRow, PersonIcon, TheirVoice } from "./phrase-dots
 export interface PhraseDotsOnStageProps {
   card: TopicPhrase;
   voices: PhraseVoices;
+  /** The large line, whose words the menu explains. */
+  explained: ExplainedLine;
 }
 
 /**
  * The three dots of a phrase on a laptop. A click leaves the focus where it was, so that Space goes on to play the line,
  * and a key brings it back to the button.
  */
-export function PhraseDotsOnStage({ card, voices }: PhraseDotsOnStageProps) {
+export function PhraseDotsOnStage({ card, voices, explained }: PhraseDotsOnStageProps) {
   const { audio } = useRouteContext({ from: "__root__" });
   const [open, setOpen] = useState<"menu" | "polite" | undefined>(undefined);
   const menu = useRef<HTMLDivElement>(null);
@@ -29,7 +32,6 @@ export function PhraseDotsOnStage({ card, voices }: PhraseDotsOnStageProps) {
     before.current instanceof HTMLElement && before.current !== document.body
       ? before.current
       : false;
-  const line = card.lines[voices.voice];
   return (
     <>
       <Popover
@@ -61,8 +63,10 @@ export function PhraseDotsOnStage({ card, voices }: PhraseDotsOnStageProps) {
           finalFocus={() => (open === "polite" ? false : back())}
           className="@container flex max-h-(--available-height) w-88 flex-col overflow-y-auto p-2 outline-none"
         >
-          {meantWords(line).length > 0 && <MeaningsRow shortcut="W" className={rowClassName} />}
-          <HearEachWord line={line} className={rowClassName} />
+          {meantWords(explained.line).length > 0 && (
+            <MeaningsRow shortcut="W" className={rowClassName} />
+          )}
+          <HearEachWord explained={explained} className={rowClassName} />
           {card.replyVariants.length > 0 && <TheirVoice voices={voices} className={rowClassName} />}
           <button type="button" onClick={() => setOpen("polite")} className={rowClassName}>
             <PersonIcon />
