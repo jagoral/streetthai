@@ -161,10 +161,10 @@ function withOther(choosing: Choosing, check: Check, here: Heard): Check {
   if (check.either !== null) return check;
   const { shop } = choosing;
   const heard = check.belief?.clip.line ?? here.line;
-  const other =
-    lineMixedUp(shop, check) ??
+  const unfit =
     lineThatNeverFits(choosing, check, { ...here, line: heard }) ??
     (check.showsMeaning ? lineThatMeansElse(choosing, check) : undefined);
+  const other = lineMixedUp(shop, check) ?? unfit;
   return other === undefined ? check : { ...check, other: placed(shop, other) };
 }
 

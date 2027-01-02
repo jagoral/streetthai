@@ -24,6 +24,8 @@ export interface TurnFoot {
    * for somebody who never wants to be asked.
    */
   speaking: "aloud" | "quietly" | "never";
+  /** The Learner taps one of two lines on the page, so there is no round button. */
+  chooses?: boolean;
   /** Give `slower` from the moment the whole line stands there, and nothing where there is no help. */
   help?: "help" | "slower" | undefined;
   /** Whether this turn was too short once already, as in `HoldToSay`. */
@@ -91,6 +93,7 @@ export function TalkFoot(props: TalkFootProps) {
 function Turn({
   line,
   speaking,
+  chooses = false,
   help,
   wasTooShort,
   isOver = false,
@@ -108,7 +111,7 @@ function Turn({
   const answers = !isOver && !isSpeaking;
   useStageKeys({
     h: help !== undefined && answers ? () => onEvent({ type: help }) : undefined,
-    " ": speaking !== "aloud" && answers ? () => onEvent({ type: "done" }) : undefined,
+    " ": speaking !== "aloud" && !chooses && answers ? () => onEvent({ type: "done" }) : undefined,
   });
 
   return (
@@ -117,7 +120,10 @@ function Turn({
       data-form="turn"
       inert={isOver}
       onContextMenu={(event) => event.preventDefault()}
-      className="grid min-h-45 shrink-0 touch-control lg:mx-auto lg:w-full lg:max-w-125 grid-cols-[1fr_112px_1fr] items-start justify-items-center px-3 pt-1.5 pb-[max(26px,env(safe-area-inset-bottom,0px))]"
+      className={cn(
+        "grid min-h-45 shrink-0 touch-control lg:mx-auto lg:w-full lg:max-w-125 grid-cols-[1fr_112px_1fr] items-start justify-items-center px-3 pt-1.5 pb-[max(26px,env(safe-area-inset-bottom,0px))]",
+        chooses && "compact:min-h-0",
+      )}
     >
       <SideSlot isAway={isSpeaking}>
         {help === "help" && (
@@ -131,7 +137,9 @@ function Turn({
           </SideButton>
         )}
       </SideSlot>
-      {speaking === "aloud" ? (
+      {chooses ? (
+        <span />
+      ) : speaking === "aloud" ? (
         <HoldToSay
           line={line}
           wasTooShort={wasTooShort}

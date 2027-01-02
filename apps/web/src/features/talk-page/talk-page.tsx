@@ -38,8 +38,8 @@ import { TalkNowProvider, type TalkNow } from "./talk-now.ts";
 import { StoryBody } from "./story-body.tsx";
 import { TurnBody, type Turn } from "./turn-body.tsx";
 import { inSentence } from "../daily-talk/talk-text.ts";
-import { voicesOf } from "./turn-words.ts";
-import { useMoreContrast } from "./use-more-contrast.ts";
+import { inFewWords, voicesOf } from "./turn-words.ts";
+import { useLowPhone, useMoreContrast } from "./use-media.ts";
 import { useOwnPress } from "./use-own-press.ts";
 import { useTalk, type Talk, type TalkSource } from "./use-talk.ts";
 import { WholeTalkBody } from "./whole-talk-body.tsx";
@@ -226,6 +226,7 @@ function RunningTalk({
   const story: StoryNow = { evening, isRunning: moment.evening !== undefined };
   const neverSpeaks = useDeviceSwitch(switches.neverSpeak);
   const hasMoreContrast = useMoreContrast();
+  const isLow = useLowPhone();
   const [turn, setTurn] = useState<Turn>();
   const [shot, setShot] = useState<Shot>(() => shotOf(moment, story, undefined, false));
   const [firstCardAt, setFirstCardAt] = useState<number>();
@@ -277,7 +278,8 @@ function RunningTalk({
 
   function countPlays({ target }: MouseEvent) {
     const play = target instanceof Element ? target.closest('[aria-label="Play"]') : null;
-    if (play === null || play.getAttribute("aria-pressed") === "true") return;
+    if (play === null || play.closest('[data-slot="lines-to-choose"]') !== null) return;
+    if (play.getAttribute("aria-pressed") === "true") return;
     setPlays((now) => ({ at, taps: now.at === at ? now.taps + 1 : 1 }));
   }
 
@@ -343,20 +345,21 @@ function RunningTalk({
       return (
         <TurnBody
           key={shownTurn.at}
-          turn={shownTurn}
+          turn={isLow ? inFewWords(shownTurn) : shownTurn}
           after={moment.kind === "line" ? moment : undefined}
         />
       );
     }
-    switch (moment.kind) {
+    const screenNow = isLow ? inFewWords(moment) : moment;
+    switch (screenNow.kind) {
       case "story":
-        return <StoryBody key={at} moment={moment} onHearWhole={setWholeTalk} />;
+        return <StoryBody key={at} moment={screenNow} onHearWhole={setWholeTalk} />;
       case "line":
-        return <LineBody key={at} moment={moment} />;
+        return <LineBody key={at} moment={screenNow} />;
       case "choice":
-        return <ChoiceBody key={at} moment={moment} />;
+        return <ChoiceBody key={at} moment={screenNow} />;
       case "your-day":
-        return <DayBody key={at} moment={moment} />;
+        return <DayBody key={at} moment={screenNow} />;
       default:
         return null;
     }

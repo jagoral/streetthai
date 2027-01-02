@@ -930,7 +930,12 @@ describe("every clip of the next visit is known ahead, whatever chance says", ()
           const clips = played.moments.flatMap((moment) => [
             ...moment.told.flatMap((one) => (one.is === "voice" ? [one.clip] : [])),
             ...("clip" in moment && moment.clip !== undefined ? [moment.clip] : []),
-            ...(moment.kind === "speak" ? [{ line: moment.line, voice: "female" as const }] : []),
+            ...(moment.kind === "speak"
+              ? [
+                  { line: moment.line, voice: "female" as const },
+                  ...(moment.toChoose ?? []).map(({ clip }) => clip),
+                ]
+              : []),
             ...(moment.kind === "choice" ? moment.options.flatMap(({ hear }) => hear ?? []) : []),
           ]);
           const unknown = clips.filter(({ line, voice }) => !ahead.has(`${voice} ${line}`));

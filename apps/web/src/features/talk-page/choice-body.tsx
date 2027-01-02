@@ -72,11 +72,12 @@ export function AnswerList({ options, onChoose }: AnswerListProps) {
   );
 }
 
-interface HearAnswerProps {
+export interface HearAnswerProps {
   clip: NonNullable<ChoiceOption["hear"]>;
 }
 
-function HearAnswer({ clip }: HearAnswerProps) {
+/** Play beside an answer. It is not there while the sound is off. */
+export function HearAnswer({ clip }: HearAnswerProps) {
   const { talk, voice } = useTalkNow();
   const { line } = lineOf(talk, clip);
   const { isPlaying, toggle } = useClipOnTap(voice, line);
