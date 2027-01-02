@@ -9,7 +9,7 @@ import { dayPictures, dayPictureWords } from "../days/day-picture-words.ts";
 import { dateAndMonth } from "../days/day-words.ts";
 import type { DiaryDay } from "../days/diary-entry.ts";
 import type { OtherAnswer } from "../days/diary.ts";
-import { isMeal, otherDish, ownAnswer } from "../days/other-answer.ts";
+import { asSentence, isMeal, otherDish, ownAnswer } from "../days/other-answer.ts";
 import { DayPicture } from "./day-picture.tsx";
 import { toDays } from "./days-words.ts";
 import { useMyDays } from "./my-days.ts";
@@ -95,7 +95,7 @@ export function ChangeDay({ day, isOpen, onClose }: ChangeDayProps) {
                 onClick={() => change(answerOf(step.shown, line))}
                 className={cn(answerClassName, "justify-start text-left")}
               >
-                {line.meaning}
+                {asSentence(line.meaning)}
               </button>
             </li>
           ))}
@@ -122,7 +122,7 @@ const titles = {
 const ownWordText = "It stays on this phone, as all your days do. No voice says it.";
 
 function answerOf(shown: ShownAnswer, { id, meaning }: TalkLine): OtherAnswer {
-  return { ...shown, english: meaning, line: id };
+  return { ...shown, english: asSentence(meaning), line: id };
 }
 
 interface ChoiceProps {

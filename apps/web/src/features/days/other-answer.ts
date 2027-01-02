@@ -12,13 +12,18 @@ export function isMeal(picture: string): boolean {
 export function ownAnswer(text: string, before: DayTold["picture"]): OtherAnswer | undefined {
   const words = text.trim().slice(0, mostLettersOfOwnWord).trim();
   if (words === "") return undefined;
-  const sentence = `${words.slice(0, 1).toUpperCase()}${words.slice(1)}`;
   return {
     picture: isMeal(before) ? "food/own-dish" : "days/nothing-special",
     word: words,
-    english: /[.!?]$/.test(sentence) ? sentence : `${sentence}.`,
+    english: asSentence(words),
     ownWord: words,
   };
+}
+
+/** "Noodles." for "noodles", because an answer stands in the diary as somebody says it. */
+export function asSentence(words: string): string {
+  const sentence = `${words.slice(0, 1).toUpperCase()}${words.slice(1)}`;
+  return /[.!?]$/.test(sentence) ? sentence : `${sentence}.`;
 }
 
 /** The picture of a dish of Food, and its name as it stands within a sentence. */

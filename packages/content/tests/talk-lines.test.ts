@@ -428,6 +428,7 @@ describe("true answers", () => {
     const [answer] = dayAnswers("market", "male");
     expect(answer?.meaning).toBe("I went to the market.");
     expect(answer?.spoken).toEqual(find("where-off-to#2", "male")?.spoken);
+    expect(dayAnswers("gym", "male").map(({ meaning }) => meaning)).toEqual(["I went to the gym."]);
   });
 
   test("take in the core words as soon as they are published", async () => {
