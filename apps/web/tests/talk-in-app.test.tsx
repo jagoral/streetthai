@@ -6,6 +6,12 @@ import { useAppPage } from "./app-harness.tsx";
 import { mountDays } from "./days-device.ts";
 import { twoMonths } from "./told-days.ts";
 
+/** The app loads both pages late. A test doesn't wait for that. */
+await Promise.all([
+  import("../src/features/talk-page/talk-open.tsx"),
+  import("../src/features/today/today-open.tsx"),
+]);
+
 useAppPage("talk-in-app-test", [390, 844]);
 
 const button = (name: string | RegExp) => page.getByRole("button", { name });

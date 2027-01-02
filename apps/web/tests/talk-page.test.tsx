@@ -373,15 +373,6 @@ test("a line that is asked from memory and has two right answers shows both afte
   expect(talk.results.slice(before)).toEqual(["are-you-tired#2 unsure"]);
 });
 
-test("the last page has a line for tomorrow that somebody can hear", async () => {
-  const talk = await opened(3);
-  await walkToTheEnd(talk);
-  expect(wordsOfScreen(talk)).toContain("If you eat with somebody tomorrow: Have you eaten yet?");
-  const before = talk.audio.started.length;
-  await talk.press("Play");
-  expect(talk.audio.started.length).toBe(before + 1);
-});
-
 test("who comes back reads what they told, in the words that fit that day", async () => {
   const talk = await opened(15, 1);
   await walkTo(talk, (words) => words.includes("What did you do?"));

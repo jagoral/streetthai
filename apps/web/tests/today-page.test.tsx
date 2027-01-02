@@ -137,11 +137,11 @@ test("the button that one sees gets the tap, in the very moment in which it can 
   const app = await openToday(phoneBefore({ evening: 4 }));
   const tapped = new Promise<HTMLButtonElement>((resolve) => {
     const look = () => {
-      const button = start();
-      if (button === null || button.disabled) return;
+      const large = start();
+      if (large === null || large.disabled) return;
       watching.disconnect();
-      button.click();
-      resolve(button);
+      large.click();
+      resolve(large);
     };
     const watching = new MutationObserver(look);
     watching.observe(document.body, { subtree: true, childList: true, attributes: true });

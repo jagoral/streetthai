@@ -18,6 +18,12 @@ import { wholeLibrary } from "./places-device.ts";
 import { linesOfFirstWeeks } from "./talk-page-harness.tsx";
 import { daysBefore, movesIn, TalkPhone } from "./talk-phone.ts";
 
+/** The app loads both pages late. A test doesn't wait for that. */
+await Promise.all([
+  import("../src/features/talk-page/talk-open.tsx"),
+  import("../src/features/today/today-open.tsx"),
+]);
+
 export interface Before {
   /** The Evening that comes next. */
   readonly evening: number;
