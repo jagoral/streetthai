@@ -378,6 +378,26 @@
     }
   }
 
+  @keyframes talk-thump {
+    0%,
+    30%,
+    50%,
+    80%,
+    to {
+      transform: none;
+    }
+    15%,
+    65% {
+      transform: translateY(2px);
+    }
+  }
+
+  @keyframes talk-dusk {
+    from {
+      filter: brightness(1.9) saturate(0.8);
+    }
+  }
+
   @keyframes line-draw {
     from {
       clip-path: inset(-100% 150% -100% -50%);
@@ -605,6 +625,59 @@ html:active-view-transition-type(day) {
   &::view-transition-new(root) {
     animation-name: scroll-fade-in;
     animation-duration: 240ms;
+  }
+}
+
+/** From *Today* into a talk and back: the picture takes its new place, and what one pressed goes down with the bar. */
+html:active-view-transition-type(talk) {
+  & :is([data-slot="today"], [data-slot="talk-screen"]) [data-slot="place"] {
+    view-transition-name: talk-place;
+  }
+
+  & [data-slot="tab-bar"] {
+    view-transition-name: talk-bar;
+  }
+
+  & [data-slot="today-foot"] {
+    view-transition-name: talk-start;
+  }
+
+  &::view-transition-old(root) {
+    animation-name: screen-out;
+    animation-duration: 200ms;
+  }
+
+  &::view-transition-new(root) {
+    animation-name: scroll-fade-in;
+    animation-duration: 400ms;
+  }
+
+  &::view-transition-old(talk-bar),
+  &::view-transition-old(talk-start) {
+    animation: talk-goes-down 400ms var(--screen-ease) both;
+  }
+
+  &::view-transition-new(talk-bar),
+  &::view-transition-new(talk-start) {
+    animation: talk-goes-down 400ms var(--screen-ease) reverse both;
+  }
+}
+
+::view-transition-group(talk-place) {
+  overflow: clip;
+  animation-duration: 400ms;
+  animation-timing-function: var(--screen-ease);
+}
+
+::view-transition-old(talk-place),
+::view-transition-new(talk-place) {
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes talk-goes-down {
+  to {
+    translate: 0 100vh;
   }
 }
 
@@ -1297,6 +1370,10 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
       }
     }
 
+    html:has(:is([data-slot="one-phrase"], [data-slot="one-topic"]) > [data-slot="screen-footer"]) {
+      scroll-padding-bottom: 176px;
+    }
+
     html:has([data-slot="topic"]) {
       scroll-padding-top: calc(3.5rem + env(safe-area-inset-top, 0px));
       scroll-padding-bottom: 148px;
@@ -1398,6 +1475,34 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
 
     [data-moves="true"] > .bookmark-ink {
       transition-duration: 120ms !important;
+    }
+  }
+}
+
+/* What the whole page of a talk does as it opens. Somebody who asked for less motion sees only its end. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="talk-screen"] {
+    &[data-moves="thump"] [data-slot="place-shot"] {
+      animation: talk-thump 900ms 400ms ease-out;
+    }
+
+    &[data-moves="goes-dark"] {
+      transition: background-color 600ms linear;
+
+      [data-slot="place-shot"] {
+        animation: talk-dusk 600ms linear;
+      }
+    }
+
+    &[data-moves="comes-up"] {
+      [data-slot="place-shot"] {
+        animation: meaning-in 900ms linear;
+      }
+
+      [data-slot="talk-middle"],
+      [data-slot="talk-foot"] {
+        animation: meaning-in 160ms 900ms linear backwards;
+      }
     }
   }
 }

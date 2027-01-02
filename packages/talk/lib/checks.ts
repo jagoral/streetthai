@@ -62,15 +62,16 @@ export function resultOf(state: CheckState, isSilent: boolean): CheckResult {
   const { check, turned, help, missedWord, hasNodded, isNew } = state;
   if (isNew) return turned === "said" ? "unsure" : "unsaid";
   const hadMeaning = help === "meaning";
+  const hadRead = help === "read";
   const missed = missedWord !== null;
   if (help === "whole" || (hadMeaning && missed)) return "failed";
   if (turned === "nodded") {
     if (check.belief?.isRight !== true) return "failed";
     if (!isSilent) return "unsaid";
-    return hadMeaning ? "unsure" : "passed";
+    return hadMeaning || hadRead ? "unsure" : "passed";
   }
   if (turned === "unsaid") return "unsaid";
-  return hadMeaning || missed || hasNodded ? "unsure" : "passed";
+  return hadMeaning || hadRead || missed || hasNodded ? "unsure" : "passed";
 }
 
 export function wentWell(state: CheckState): boolean {

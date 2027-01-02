@@ -1,6 +1,7 @@
 import type { WordLine } from "@streetthai/content";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "../../lib/utils.ts";
+import { useStageKeys } from "../../stage/stage-keys.ts";
 import { StreetPicture, type StreetPictureName } from "../street-pictures/street-picture.tsx";
 import { LinePlay } from "./line-play.tsx";
 import { NoSound } from "./no-sound.tsx";
@@ -8,11 +9,12 @@ import { heardType } from "./talk-classes.ts";
 import { TalkIcon } from "./talk-icon.tsx";
 import type { TalkVoice } from "./talk-voice.ts";
 import { TalkWords } from "./talk-words.tsx";
-import { useLineVoice, type LineEnd } from "./use-line-voice.ts";
+import { useLineVoice, type LineEnd, type Saying } from "./use-line-voice.ts";
 import { VoiceWave } from "./voice-wave.tsx";
 
 export interface Speaker {
-  readonly picture: Extract<StreetPictureName, `profiles/${string}`>;
+  /** Missing for somebody whom the Learner only hears. */
+  readonly picture?: Extract<StreetPictureName, `profiles/${string}`>;
   readonly name: string;
   /** Who it is in a few words, such as "from work". */
   readonly role?: string;
@@ -23,6 +25,10 @@ export interface SpeakerCardProps {
   /** What they say, in the voice of the speaker. Another line opens the card anew. */
   line: WordLine;
   meaning: string;
+  /** What they say right before it, in the same breath. Play says all of it. */
+  before?: readonly SaidBefore[];
+  /** What others said right before, where the page tells it in a sentence. It sounds once, when the card opens. */
+  others?: readonly WordLine[];
   voice: TalkVoice;
   /** Shows the English at once, for a line that is new. Otherwise "In English" opens it. */
   isInEnglish: boolean;
@@ -40,6 +46,11 @@ export interface SpeakerCardProps {
   onHeard?: (end: LineEnd) => void;
 }
 
+export interface SaidBefore {
+  readonly line: WordLine;
+  readonly meaning: string;
+}
+
 /** What somebody in the street says: their picture and name, the sound, and ways to hear it slower and to read it. */
 export function SpeakerCard(props: SpeakerCardProps) {
   return <OpenCard key={props.line.clip?.url ?? props.line.thai} {...props} />;
@@ -49,6 +60,8 @@ function OpenCard({
   speaker,
   line,
   meaning,
+  before = nothing,
+  others = nobody,
   voice,
   isInEnglish,
   isFirstOfVisit,
@@ -58,10 +71,13 @@ function OpenCard({
   slowerPlease,
   onHeard = ignore,
 }: SpeakerCardProps) {
+  const all = [...before.map((one) => one.line), line];
+  const sayAll = (speed: Saying["speed"]) => all.map((one) => ({ line: one, speed }));
+  const fromOthers = others.map((one) => ({ line: one, speed: "usual" }) as const);
   const said = useLineVoice({
     line,
     voice,
-    first: isSilentAtFirst ? [] : [{ line, speed: "usual" }],
+    first: isSilentAtFirst ? [] : [...fromOthers, ...sayAll("usual")],
     isHushed,
     onOver: onHeard,
   });
@@ -79,26 +95,36 @@ function OpenCard({
     setHasSlowed(true);
     said.say([
       ...(slowerPlease === undefined ? [] : [{ line: slowerPlease, speed: "usual" } as const]),
-      { line, speed: "slow" },
+      ...sayAll("slow"),
     ]);
   }
 
+  function play() {
+    if (said.isPlaying || before.length === 0) said.toggle();
+    else said.say(sayAll("usual"));
+  }
+
+  useStageKeys({ p: voice.isOff ? undefined : play });
+
   return (
     <section
+      tabIndex={-1}
       aria-label={speaker.name}
       data-slot="speaker-card"
-      className="relative mx-3 rounded-[26px] bg-card p-3.5 text-card-foreground [--background:var(--card)]"
+      className="relative mx-3 rounded-[26px] bg-card p-3.5 text-card-foreground outline-none [--background:var(--card)]"
     >
       <svg
         aria-hidden="true"
         viewBox="0 0 30 15"
-        className="absolute -top-3.25 -ml-2.25 h-3.75 w-7.5 fill-card"
+        className="absolute -top-3.25 -ml-2.25 h-3.75 w-7.5 fill-card lg:hidden"
         style={{ left: `${Math.min(0.88, Math.max(0.12, pointsTo)) * 100}%` }}
       >
         <path d="M0 15C3 12 5 7 7 1Q9 -1 10 1C14 8 20 14 30 15Z" />
       </svg>
       <div className="flex items-center gap-3">
-        <StreetPicture name={speaker.picture} format="round-56" className="size-12" />
+        {speaker.picture !== undefined && (
+          <StreetPicture name={speaker.picture} format="round-56" className="size-12" />
+        )}
         <div className="min-w-0 flex-1">
           <p className="flex flex-wrap gap-x-2 text-ui-note">
             <span className="min-w-0 font-medium wrap-anywhere">{speaker.name}</span>
@@ -109,6 +135,9 @@ function OpenCard({
           {said.hasFailed && <NoSound />}
           {voice.isWritten ? (
             <div className="pt-1">
+              {before.map((one) => (
+                <TalkWords key={one.line.thai} line={one.line} largest={28} least={19} />
+              ))}
               <TalkWords line={line} ride={said.ride} largest={28} least={19} />
             </div>
           ) : (
@@ -122,9 +151,7 @@ function OpenCard({
             )
           )}
         </div>
-        {!voice.isOff && (
-          <LinePlay isPlaying={said.isPlaying} onPress={said.toggle} surface="card" />
-        )}
+        {!voice.isOff && <LinePlay isPlaying={said.isPlaying} onPress={play} surface="card" />}
       </div>
       {isOpen && (
         <p
@@ -137,7 +164,7 @@ function OpenCard({
             hasAsked && "animate-meaning-in",
           )}
         >
-          {meaning}
+          {[...before.map((one) => one.meaning), meaning].join(" ")}
         </p>
       )}
       {(!isOpen || canSlow) && (
@@ -161,5 +188,9 @@ function OpenCard({
 
 const chipClassName =
   "flex min-h-11 items-center justify-center gap-1.75 rounded-[22px] bg-muted px-4 py-1 text-center text-ui-note touch-control transition-[scale] duration-120 ease-settle active:scale-96 motion-reduce:active:scale-100 forced-colors:border";
+
+const nothing: readonly SaidBefore[] = [];
+
+const nobody: readonly WordLine[] = [];
 
 function ignore(): void {}

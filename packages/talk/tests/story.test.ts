@@ -8,8 +8,10 @@ import {
   settleFacts,
   startEvening,
   startOneMore,
+  canTellStory,
   talkToday,
   type Fact,
+  type Moment,
   type Move,
   type TalkLibrary,
   type TalkRecord,
@@ -307,6 +309,17 @@ describe("the Learner's own life", () => {
     expect(hasChanged).toBe(true);
     expect(written.map(({ kind }) => kind)).toContain("line");
     expect(written.map(({ kind }) => kind)).not.toContain("my-day");
+  });
+
+  test("what the Learner says next about the same thing comes with it, and what they say later doesn't", () => {
+    const after = [says.ploy("hello#1"), you("delicious")];
+    const whole = [{ ...dinner, after }, you("thank-you")];
+    const scripts = { ...asksAboutDinner, evenings: [wholeEvening(5, whole)] };
+    const { record } = visit({ world: shortWorld({ scripts }) });
+    expect(daysTold(record)).toEqual([
+      expect.objectContaining({ answer: riceWithChicken, day }),
+      expect.objectContaining({ answer: riceWithChicken, day, more: "delicious" }),
+    ]);
   });
 
   test("whoever leaves after the picture has told it, on the day on which they chose it", () => {
@@ -704,6 +717,14 @@ const openOn = (evening: number, known: Readonly<Record<string, number>>, days =
   return talkToday(recordBefore(evening), world).open?.question;
 };
 
+const todayBefore = (evening: number) => talkToday(recordBefore(evening), worldOf({ evening }));
+
+const canTell = (plays: (line: string) => boolean) =>
+  canTellStory({
+    record: recordBefore(4),
+    world: worldOf({ evening: 4, library: libraryOf(plays) }),
+  });
+
 describe("Today", () => {
   const talk = { id: "lunch-with-ploy", title: "Lunch with Ploy", of: 5 };
   const allLinesOfIt = {
@@ -770,6 +791,35 @@ describe("Today", () => {
     expect(bigTalkOn(11, { hello: 1 })).toMatchObject({ id: "lunch-for-four", comes: "later" });
   });
 
+  test("names a Big Talk that only waits for one or two lines, once its Evening is near", () => {
+    const { delicious: _, ...allButOne } = allLinesOfIt;
+    const soon = "you can have lunch with Ploy";
+    expect(bigTalkOn(8, allButOne)?.soon).toBe(soon);
+    expect(bigTalkOn(7, allButOne)?.soon).toBe(soon);
+    expect(bigTalkOn(6, allButOne)?.soon).toBeUndefined();
+    expect(bigTalkOn(8, { hello: 1 })?.soon).toBeUndefined();
+    expect(bigTalkOn(8, allLinesOfIt)?.soon).toBeUndefined();
+  });
+
+  test("says when every Evening is told", () => {
+    expect(todayBefore(17).isAllTold).toBeUndefined();
+    expect(todayBefore(18).isAllTold).toBe(true);
+  });
+
+  test("keeps one more talk that somebody left, until the day is over", () => {
+    const world = worldOf({ evening: 4 });
+    const options = { world, minutes: 3, random: chanceOf(0.5) } as const;
+    const left = startOneMore({ ...options, record: recordBefore(4) });
+    expect(talkToday(left, world)).toMatchObject({ state: "ready", oneMoreLeft: {} });
+    expect(talkToday(left, { ...world, day: dayAfter(1) }).oneMoreLeft).toBeUndefined();
+    expect(talkToday(play(left).record, world).oneMoreLeft).toBeUndefined();
+  });
+
+  test("knows whether a phone without a signal can tell the next Evening", () => {
+    expect(canTell(() => true)).toBe(true);
+    expect(canTell(() => false)).toBe(false);
+  });
+
   test("says tonight's words for a Big Talk, and after three weeks who is calling", () => {
     expect(openOn(8, allLinesOfIt)).toBe("Then lunch with Ploy. Your first whole talk.");
     expect(openOn(8, { hello: 1 })).toBe("What did she call when it was ready?");
@@ -831,7 +881,25 @@ describe("Today", () => {
     expect(left?.minutes).toBeLessThan(atStart.left?.minutes ?? 0);
     expect(left?.minutes).toBeGreaterThan(0);
   });
+
+  test("names whoever speaks there, and nothing that the Learner told somebody else before", () => {
+    const { world, record } = leftAt((moment) =>
+      moment.told.some((one) => one.is === "voice" && one.who.id === "ploy"),
+    );
+    const { left } = talkToday(record, world);
+    expect(left).toMatchObject({ to: { name: "Ploy" } });
+    expect(left).not.toHaveProperty("line");
+    expect(record.visit?.lastTurn?.to?.name).toBe("Your landlady");
+  });
 });
+
+function leftAt(isThere: (moment: Moment) => boolean) {
+  const world = worldOf({ evening: 4, memory: memoryOf({ "like-it-a-lot": 1 }) });
+  const random = chanceOf(0.5);
+  const start = startEvening({ record: recordBefore(4), world, minutes: 3, random });
+  const { record } = play(start, (moment) => (isThere(moment) ? undefined : goodLearner(moment)));
+  return { world, record };
+}
 
 test("every clip of the next visit is known ahead, whatever its length is and whatever chance says", () => {
   const memory = memoryOf(
@@ -917,6 +985,21 @@ test("every line that a visit can ask the library for is on the list to load", (
     visit: startEvening({ record, world, minutes: 3, random: chanceOf(0.5), learnNow }).visit,
   };
   expect(linesToLoad({ record: left, world })).toContain("from-norway");
+});
+
+test("what somebody told before an update still has its words, also when no script names them any more", () => {
+  const owed: readonly Fact[] = [
+    {
+      id: 1,
+      kind: "my-day",
+      day,
+      questionId: "gone",
+      answer: { id: "gone", line: "a-line-that-is-gone" },
+      questionLine: "a-question-that-is-gone",
+    },
+  ];
+  const named = linesToLoad({ record: { ...newRecord, owed }, world: worldOf() });
+  expect(named).toEqual(expect.arrayContaining(["a-line-that-is-gone", "a-question-that-is-gone"]));
 });
 
 test("without one playable line the visit still has its story in English, an open question and an end", () => {

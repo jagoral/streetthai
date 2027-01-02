@@ -73,14 +73,33 @@ export function startEvening(options: StartOptions): TalkRecord {
  */
 export function startOneMore(options: StartOptions): TalkRecord {
   const { record, world } = options;
-  const { visit } = record;
-  const goesOn =
-    visit !== null &&
-    isOpen(visit, world) &&
-    visit.evening === null &&
-    visit.plannedOn === world.day;
-  if (goesOn || isLeft(record, world)) return goingOn(options);
+  if (isOneMoreLeft(record, world) || isLeft(record, world)) return goingOn(options);
   return begin(record, planOneMore(withOwed(options)), world.day);
+}
+
+export interface TalkAgain extends Omit<StartOptions, "isAnew"> {
+  /** The id of a Big Talk that the Learner has held before. */
+  readonly talk: string;
+}
+
+/**
+ * "Have this talk again" in *My Days*. The story and what stays open don't move. An Evening that the Learner left begins
+ * from its start after it, and what they said in it still counts. `undefined` while the talk has a line that can't be
+ * played, or one that they have never said.
+ */
+export function startTalkAgain({ talk: id, ...options }: TalkAgain): TalkRecord | undefined {
+  const now = withOwed(options);
+  const talk = now.world.scripts.bigTalks.find((one) => one.id === id);
+  if (talk === undefined || !canBeHeld(openShop(now, now.world.evening - 1), talk))
+    return undefined;
+  return begin(options.record, planOneMore(now, talk), options.world.day);
+}
+
+/** "Never ask me to speak" was switched while a visit runs. It counts for every turn that isn't over. */
+export function withSilence(record: TalkRecord, isSilent: boolean): TalkRecord {
+  const { visit } = record;
+  if (visit === null || visit.isSilent === isSilent) return record;
+  return { ...record, visit: { ...visit, isSilent } };
 }
 
 export function isLeft(record: TalkRecord, world: TalkWorld): boolean {
@@ -90,6 +109,15 @@ export function isLeft(record: TalkRecord, world: TalkWorld): boolean {
     isOpen(visit, world) &&
     visit.evening === nextEvening(record, world) &&
     daysAway(street, world) < daysUntilComeback
+  );
+}
+
+export function isOneMoreLeft({ visit }: TalkRecord, world: TalkWorld): boolean {
+  return (
+    visit !== null &&
+    isOpen(visit, world) &&
+    visit.evening === null &&
+    visit.plannedOn === world.day
   );
 }
 
@@ -178,9 +206,7 @@ function linesPlanned(shop: Workshop, talk: BigTalk): readonly LineId[] | undefi
 }
 
 function goingOn({ record, isSilent = false }: StartOptions): TalkRecord {
-  const { visit } = record;
-  if (visit === null || visit.isSilent === isSilent) return record;
-  return { ...record, visit: { ...visit, isSilent } };
+  return withSilence(record, isSilent);
 }
 
 function keptQuietSince({ scripts }: TalkWorld, evening: number): ReadonlySet<PersonId> {
@@ -442,14 +468,16 @@ function eveningThatOpens({ world }: Workshop, { isEvening }: StoryOfVisit): num
   return isEvening ? world.evening : world.evening - 1;
 }
 
-function planOneMore(options: StartOptions): Visit {
+function planOneMore(options: StartOptions, again?: BigTalk): Visit {
   const { world, record } = options;
   const { street } = record;
   const shop = openShop(options, world.evening - 1);
   const open = openBefore(world, street, world.evening);
-  const bigTalk = bigTalksAhead(world).find(
+  const waiting = bigTalksAhead(world).find(
     (talk) => talk.evening < world.evening && canBeHeld(shop, talk),
   );
+  const bigTalk = again ?? waiting;
+  const done = again === undefined ? waiting?.done : undefined;
   const { newLines } = shop;
   const today = street.today.day === world.day ? street.today.lines : [];
   const returnsFirst = today
@@ -475,7 +503,7 @@ function planOneMore(options: StartOptions): Visit {
     between: null,
     newLines,
     gecko: null,
-    parts: [...middle, { beat: "stays-open", turns: [openWith(open, bigTalk?.done)] }],
+    parts: [...middle, { beat: "stays-open", turns: [openWith(open, done)] }],
     place: bigTalk?.place ?? "desk",
   });
 }

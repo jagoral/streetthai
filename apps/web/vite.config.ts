@@ -33,8 +33,8 @@ const appShell = "phrases/app-shell";
  * the root tabs, the Settings screens, one page per Topic, one Phrase Card per phrase, one page per
  * Build-up, the list of Word Sets and one page per set, the Sound
  * Spelling intro, the choice of the polite word, and the First Conversation when they are complete, Saved, and one dish page per dish this
- * build loads, the price drill, the phrases from earlier days, the three places with one page per Phrase Place, and the
- * legal pages.
+ * build loads, the price drill, the phrases from earlier days, the three places with the daily talk and one page per
+ * Phrase Place, and the legal pages.
  */
 export const prerenderedRoutes: readonly string[] = [
   "/",
@@ -61,6 +61,7 @@ export const prerenderedRoutes: readonly string[] = [
   "/answers",
   "/earlier",
   where.today,
+  where.talk,
   where.days,
   where.day,
   where.month,
@@ -104,6 +105,20 @@ const phrasePages = new RegExp(
 );
 
 /**
+ * The pages behind Phrases under `/new`, which have no HTML of their own until they take the place of those of today. So
+ * the phone stores none for them, and `appShell` stands in for each that this version knows.
+ */
+const pagesBehindPhrases = new RegExp(
+  `^(?:${where.dishes}|${[
+    [where.phrase, phrases.map(({ id }) => id)] as const,
+    [where.dish, dishes.map(({ slug }) => slug)] as const,
+    [where.topic, topics.map(({ id }) => id)] as const,
+  ]
+    .map(([route, ids]) => `${route.replace(/\$\w+$/, "")}(?:${ids.join("|")})`)
+    .join("|")})/?(?:\\?|$)`,
+);
+
+/**
  * Gives the app the mode whose content was checked above. Vite also reads env files, which this config
  * does not, so without this the bundle could run in another mode.
  */
@@ -123,6 +138,7 @@ export const tanstackStartOptions = {
       (path !== "/sounds" || catalog.hasSoundIntro) &&
       (path !== "/hello" || catalog.hasFirstConversation) &&
       (path !== "/stall" || catalog.hasStallTalk) &&
+      !pagesBehindPhrases.test(path) &&
       (!/^\/phrases\/words\/?$/.test(path) || wordSets.length > 0),
   },
   pages: prerenderedRoutes.map((path) => ({ path })),
@@ -157,7 +173,7 @@ export const pwaOptions = {
     globPatterns: ["**/*.{js,css,html,png,svg,woff2,mp3}"],
     globIgnores: [sharePicture.file],
     navigateFallback: appShell,
-    navigateFallbackAllowlist: [phrasePages],
+    navigateFallbackAllowlist: [phrasePages, pagesBehindPhrases],
     ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^list$/, /^set$/, /^from$/, /^show$/],
     clientsClaim: true,
     skipWaiting: true,
@@ -260,14 +276,15 @@ const pwaApi = findPwaApi(pwaPlugins);
 /**
  * A page names dozens of files, so a piece of code that screens share has no other name than
  * its hash. A screen, a file of content, the code of the database and the parts for the old phrases keep
- * their names, because a page asks for few of them.
+ * their names, because a page asks for few of them. Every page starts with the names of all files, and a hash does not
+ * compress, so it has 7 characters in place of 8.
  */
 function shortName({ facadeModuleId }: ChunkPlace): string {
   return /\/src\/(?:content|routes)\/|\/packages\/db\/|\/storage-dexie\/|\/old-lines\/(?:day-on-home|old-phrase-stage)\./.test(
     facadeModuleId ?? "",
   )
-    ? "assets/[name]-[hash].js"
-    : "assets/[hash].js";
+    ? "assets/[name]-[hash:7].js"
+    : "assets/[hash:7].js";
 }
 
 interface ChunkPlace {

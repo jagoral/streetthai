@@ -1,3 +1,4 @@
+import { ownLinesOf } from "../daily-talk/talk-text.ts";
 import { voices, type ContentCatalog, type Voice, type WordLine } from "@streetthai/content";
 import { linesIn, parseTalkRecord, talkLibrary, wholeTalk } from "@streetthai/talk";
 import { street } from "@streetthai/talk/street";
@@ -36,8 +37,10 @@ export async function loadHeldTalk(
 ): Promise<readonly LineInTalk[]> {
   const bigTalks = street.bigTalks.filter((talk) => talk.id === id);
   const scripts = { ...onlyWholeTalks, bigTalks };
-  const { voice, today, country = noCountry } = learner;
-  const ids = [...new Set([...linesIn(scripts).map(({ line }) => line), country])];
+  const { voice, today, country } = learner;
+  const ownLines = ownLinesOf(country);
+  const named = linesIn(scripts).map(({ line }) => line);
+  const ids = [...new Set([...named, ...Object.values(ownLines)])];
   const lines = await content.loadTalkLines(ids);
   const world = {
     scripts,
@@ -46,7 +49,7 @@ export async function loadHeldTalk(
     held: new Set<string>(),
     day: today,
     voice,
-    ownLines: { [exampleCountry]: country },
+    ownLines,
     library: talkLibrary({ lines, voice, dishes: [], days: [], plays: () => true }),
   };
   return wholeTalk(parseTalkRecord(null), world, id).flatMap(({ clip, by, since }) => {
@@ -96,5 +99,3 @@ const pictures: Readonly<Record<string, string>> = {
 };
 
 /** The scripts say it for everybody, and nobody is made to say where they are not from. */
-const exampleCountry = "from-uk";
-const noCountry = "country-not-chosen";

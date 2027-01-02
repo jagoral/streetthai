@@ -1,4 +1,5 @@
 export {
+  canTellStory,
   clipsAhead,
   linesToLoad,
   talkToday,
@@ -54,7 +55,14 @@ export {
 } from "./lib/moment.ts";
 export { parseTalkRecord } from "./lib/parse/record.ts";
 export type { PersonId, Place, PlaceThing, Speaker } from "./lib/people.ts";
-export { startEvening, startOneMore, type StartOptions } from "./lib/plan.ts";
+export {
+  startEvening,
+  startOneMore,
+  startTalkAgain,
+  withSilence,
+  type StartOptions,
+  type TalkAgain,
+} from "./lib/plan.ts";
 export {
   settleFacts,
   type BigTalkFact,

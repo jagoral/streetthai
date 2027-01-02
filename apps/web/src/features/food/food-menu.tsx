@@ -1,5 +1,5 @@
 import { dishTastes, type Dish, type DishTaste } from "@streetthai/content";
-import { Link, useHydrated } from "@tanstack/react-router";
+import { Link, useHydrated, type LinkProps } from "@tanstack/react-router";
 import {
   useEffect,
   useLayoutEffect,
@@ -21,6 +21,7 @@ import { dishListName } from "./dish-list-name.ts";
 import { dishGroups, inMenuOrder, type DishGroup } from "./dish-groups.ts";
 import { DishPlate, isWithoutPicture } from "./dish-plate.tsx";
 import { orderInWords, plateIn, useFoodMemory, type FoodMemoryStore } from "./food-memory.ts";
+import { foodToday, type FoodPlace } from "./food-place.ts";
 import type { OrderedPlate } from "./ordered-plate.ts";
 import { LivingPlate } from "./living-plate.tsx";
 import { livingPlateFiles } from "./pictures/files.ts";
@@ -43,6 +44,9 @@ export interface FoodMenuProps {
   memory: StageMemory;
   /** Keeps the taste buttons, and what the Learner asks for. */
   food: FoodMemoryStore;
+  place?: FoodPlace | undefined;
+  /** The way back over the title, for a menu that opens from another page. */
+  back?: ReactNode;
 }
 
 /**
@@ -50,7 +54,13 @@ export interface FoodMenuProps {
  * plates around it. Above them a Learner chooses by taste, and then only the dishes that suit stand there, all
  * alike and with their taste. On a desktop the menu is one stop for Tab, which the arrow keys move, and coming back the focus is on the dish that was open.
  */
-export function FoodMenu({ dishes, memory, food }: FoodMenuProps) {
+export function FoodMenu({
+  dishes,
+  memory,
+  food,
+  place: { menu: here, wayTo } = foodToday,
+  back = <ToThePlaces className="-ml-3" />,
+}: FoodMenuProps) {
   const settled = useHydrated();
   const isDesktop = useIsDesktop();
   const menu = useRef<HTMLDivElement>(null);
@@ -91,6 +101,7 @@ export function FoodMenu({ dishes, memory, food }: FoodMenuProps) {
     <MenuItem
       key={dish.slug}
       dish={dish}
+      way={wayTo(dish.slug)}
       isStar={isStar}
       isStop={!isDesktop || dish.slug === stop}
       withTaste={chosen.length > 0}
@@ -109,13 +120,13 @@ export function FoodMenu({ dishes, memory, food }: FoodMenuProps) {
         hiddenUnderHeadForFood,
       )}
     >
-      <ToThePlaces className="-ml-3" />
+      {back}
       <header>
         <h1
           tabIndex={-1}
           className="flex min-h-13 items-center text-ui-xl outline-none lg:min-h-0 lg:text-[3.5rem] lg:leading-15 lg:tracking-[-0.035em] grand:text-[4.75rem] grand:leading-20.5"
         >
-          Food
+          {here.name}
         </h1>
         {dishes.length > 0 && (
           <p className="pb-2 text-ui-lead text-pretty lg:pt-1 lg:pb-0 lg:text-ui-lead-lg grand:text-[1.4375rem] grand:leading-7.75">
@@ -152,6 +163,7 @@ export function FoodMenu({ dishes, memory, food }: FoodMenuProps) {
                 chosen={chosen}
                 count={found.length}
                 littleSpicy={aLittleSpicy(inMenuOrder(dishes), chosen)}
+                wayTo={wayTo}
                 onClear={() => choose([])}
               >
                 {found.map((dish) => itemOf(dish, false))}
@@ -229,12 +241,13 @@ interface ChosenDishesProps {
   readonly chosen: readonly TasteChoice[];
   readonly count: number;
   readonly littleSpicy: readonly Dish[];
+  readonly wayTo: FoodPlace["wayTo"];
   readonly onClear: () => void;
   readonly children: ReactNode;
 }
 
 /** The dishes that suit, under what the choice promises and the way back to all of them. */
-function ChosenDishes({ chosen, count, littleSpicy, onClear, children }: ChosenDishesProps) {
+function ChosenDishes({ chosen, count, littleSpicy, wayTo, onClear, children }: ChosenDishesProps) {
   return (
     <section aria-labelledby="chosen-dishes" className="pt-5 pb-9 lg:pt-7 lg:pb-14">
       <h2
@@ -261,7 +274,7 @@ function ChosenDishes({ chosen, count, littleSpicy, onClear, children }: ChosenD
       </p>
       <ul className="menu-plates menu-plates-wide">{children}</ul>
       {littleSpicy.length > 0 && (
-        <LittleSpicy dishes={littleSpicy} isOnly={chosen.includes("spicy")} />
+        <LittleSpicy dishes={littleSpicy} isOnly={chosen.includes("spicy")} wayTo={wayTo} />
       )}
     </section>
   );
@@ -271,10 +284,11 @@ interface LittleSpicyProps {
   readonly dishes: readonly Dish[];
   /** Whether the list is of spicy dishes, for which these are not spicy enough. */
   readonly isOnly: boolean;
+  readonly wayTo: FoodPlace["wayTo"];
 }
 
 /** Names the dishes that are missing from the list, so that nobody looks for them in vain. */
-function LittleSpicy({ dishes, isOnly }: LittleSpicyProps) {
+function LittleSpicy({ dishes, isOnly, wayTo }: LittleSpicyProps) {
   return (
     <div className="pt-7 text-ui-md lg:pt-9 lg:text-ui-lead">
       <p id="little-spicy" className="text-pretty text-muted-foreground">
@@ -284,8 +298,7 @@ function LittleSpicy({ dishes, isOnly }: LittleSpicyProps) {
         {dishes.map(({ slug, name }) => (
           <li key={slug}>
             <Link
-              to="/food/$slug"
-              params={{ slug }}
+              {...wayTo(slug)}
               className="inline-flex min-h-11 items-center font-medium underline decoration-1 underline-offset-3 touch-control"
             >
               {name}
@@ -425,6 +438,7 @@ function MenuGroup({ group, isMirrored = false, isSmall = false, children }: Men
 
 interface MenuItemProps {
   readonly dish: Dish;
+  readonly way: LinkProps;
   readonly isStar: boolean;
   readonly isStop: boolean;
   /** Whether all words of its taste stand under its name. Else only what can be hot stands there. */
@@ -492,7 +506,7 @@ const hotOnTheSide = {
 } as const;
 
 /** A dish that opens. Under the pointer its plate turns a little. One without a true picture is a card of words. */
-function MenuItem({ dish, isStar, isStop, withTaste, order, onFocus }: MenuItemProps) {
+function MenuItem({ dish, way, isStar, isStop, withTaste, order, onFocus }: MenuItemProps) {
   const { slug, kind, name, description } = dish;
   const hasPlate = !isWithoutPicture(dish);
   const taste = dishTastes[slug];
@@ -506,8 +520,7 @@ function MenuItem({ dish, isStar, isStop, withTaste, order, onFocus }: MenuItemP
   return (
     <li className={cn(isStar && "menu-star", !hasPlate && "menu-text")}>
       <Link
-        to="/food/$slug"
-        params={{ slug }}
+        {...way}
         aria-label={name}
         aria-describedby={`taste-${slug} dish-${slug} asks-${slug}`}
         data-dish={slug}

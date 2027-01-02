@@ -42,7 +42,7 @@ export function useLineChange(
 
 const ownPlace = -1;
 const headSlot = '[data-slot="card-head"]';
-const titleSlot = `${headSlot} h1`;
+const titleSlot = `${headSlot} :is(h1, h2)`;
 const ownStepsSlot = '[data-slot="card-own"]';
 const strokesSlot = '[data-slot="card-strokes"]';
 const ownSlot = '[data-slot="own-row"]';

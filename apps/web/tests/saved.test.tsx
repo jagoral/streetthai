@@ -267,7 +267,7 @@ test("Saved says nothing about being empty until the saves are read", async () =
     saved: ["how-much"],
     device: (own) => ({
       ...own,
-      current: () => undefined,
+
       open: () => opening.promise.then(() => own.open()),
     }),
   }).catch(() => undefined);
@@ -600,7 +600,7 @@ function refusing(own: DbConnection, disk: FullDisk): DbConnection {
       },
     };
   };
-  return { open, current: () => own.current(), learner: own.learner };
+  return { open, learner: own.learner };
 }
 
 function unlessFull<Result>(disk: FullDisk, write: () => Promise<Result>): Promise<Result> {

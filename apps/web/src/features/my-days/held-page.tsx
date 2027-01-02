@@ -1,3 +1,4 @@
+import { inSentence } from "../daily-talk/talk-text.ts";
 import { Link, useRouteContext } from "@tanstack/react-router";
 import { Fragment, useEffect, useState } from "react";
 import { actionClassName } from "../../components/action-class.ts";
@@ -107,7 +108,7 @@ export function HeldTalk({ held, heading: Heading }: HeldTalkProps) {
       </Heading>
       {entry !== undefined && (
         <p className="pt-1 text-ui-lead text-balance text-muted-foreground">
-          {`You and ${withinSentence(entry.to)}${entry.isFromMemory ? ", from memory" : ""}.`}
+          {`You and ${inSentence(entry.to)}${entry.isFromMemory ? ", from memory" : ""}.`}
         </p>
       )}
       {lines !== undefined && lines.length > 0 && (
@@ -213,6 +214,3 @@ function useLinesOfTalk(id: string | undefined): readonly LineInTalk[] | undefin
 }
 
 /** "the landlady", "your neighbour Golf" and "Ploy". */
-function withinSentence(name: string): string {
-  return /^(The|Your|A) /.test(name) ? `${name.slice(0, 1).toLowerCase()}${name.slice(1)}` : name;
-}

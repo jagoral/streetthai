@@ -15,9 +15,9 @@ export interface UnclaimedProgress {
   readonly phrases: readonly string[];
   /** Somebody also removed a saved phrase here. A yes removes it from the account too. */
   readonly isAnythingRemoved?: boolean;
-  /** Somebody also entered a name, a country or a work here, and a yes shows it to this person. */
+  /** Somebody also entered or told something about themselves here, or left a talk, and a yes shows it to this person. */
   readonly hasNameToo?: boolean;
-  /** Only a name, a country, a work or a talk at the drinks stall is here. It stays on this device, whatever the answer is. */
+  /** Only a name, a country, a work, a told day or a talk is here. It stays on this device, whatever the answer is. */
   readonly isOnlyAboutThem?: boolean;
   /** Only the person who is asked is ever asked about it, because it may hold progress of theirs. */
   readonly isAskedOfThemAlone?: boolean;
@@ -102,7 +102,7 @@ function wordsFor(
   if (isOnlyAboutThem)
     return {
       title: "Was this you?",
-      text: `Somebody has entered a name, a country or their work on this ${device}, or has talked at the drinks stall. If it was you, the app goes on using it here. It is not sent to your account.`,
+      text: `Somebody has entered a name, a country or their work on this ${device}, has told something about their day, or has begun a talk. If it was you, the app goes on using it here. It is not sent to your account.`,
       afterNo: `If you say no, the app hides it for good and shows it to nobody. You can enter your own.`,
       wayBack: "",
       wayBackHere: "",

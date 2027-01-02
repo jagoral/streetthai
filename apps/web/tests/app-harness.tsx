@@ -12,6 +12,7 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeAll, beforeEach, expect, onTestFinished } from "vitest";
 import { page } from "vitest/browser";
+import { networkClips } from "../src/audio/kept-clips.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { createAccessStore } from "../src/billing/access-store.ts";
 import { createPaymentNotes } from "../src/billing/payment-note.ts";
@@ -27,6 +28,11 @@ import { createHighPoliteNote } from "../src/features/learner/high-polite-note.t
 import { createSoundsMark } from "../src/features/sounds/sounds-mark.ts";
 import { createMissedStore } from "../src/features/answer-drill/missed-store.ts";
 import { createStallVisits } from "../src/features/stall/stall-visits.ts";
+import type { DailyTalk } from "../src/features/talk-page/daily-talk.ts";
+import {
+  createLateDailyTalk,
+  type LateDailyTalk,
+} from "../src/features/talk-page/late-daily-talk.ts";
 import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import { createMeaningsSetting } from "../src/features/phrases/meanings-setting.ts";
@@ -65,6 +71,10 @@ import { Route as soundsRoute } from "../src/routes/sounds.tsx";
 import { Route as topicRoute } from "../src/routes/topics.$id.tsx";
 import { Route as placesRoute } from "../src/routes/new.tsx";
 import { Route as todayRoute } from "../src/routes/new.index.tsx";
+import { Route as placesFoodRoute } from "../src/routes/new.food.index.tsx";
+import { Route as placesDishRoute } from "../src/routes/new.food.$slug.tsx";
+import { Route as placesPhraseRoute } from "../src/routes/new.phrases.$id.tsx";
+import { Route as placesTopicRoute } from "../src/routes/new.topics.$id.tsx";
 import { Route as daysRoute } from "../src/routes/new.days.index.tsx";
 import { Route as dayRoute } from "../src/routes/new.days.told.tsx";
 import { Route as monthRoute } from "../src/routes/new.days.hear.tsx";
@@ -151,9 +161,13 @@ export interface AppSetup {
   now?: Date;
   /** What *My days* asks of the phone. */
   daysPhone?: DaysPhone;
+  /** The signal and the recordings of the phone, for the daily talk. */
+  talkPhone?: TalkPhoneParts;
   /** The page comes from the server first, as after a reload. */
   isFromServer?: boolean;
 }
+
+type TalkPhoneParts = Pick<DailyTalk, "clips" | "signal">;
 
 export interface MountedApp {
   router: AnyRouter;
@@ -214,10 +228,11 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     billingApi: server.api,
     clock: { now: clock.now, sleep: neverEnds },
   });
-  const metDays = createMetDaysStore(() => localStorage, clock);
+  const openStorage = () => localStorage;
+  const metDays = createMetDaysStore(openStorage, clock);
   const context: RouterContext = {
     db: connection,
-    openStorage: () => localStorage,
+    openStorage,
     registerServiceWorker: () => {},
     content,
     audio,
@@ -260,6 +275,16 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     soundsMark: createSoundsMark(() => localStorage),
     highPoliteNote: createHighPoliteNote(() => localStorage),
     conversationStore: createConversationStore(() => localStorage),
+    dailyTalk: onPhone(
+      createLateDailyTalk({
+        openStorage,
+        openDeviceStorage: () => localStorage,
+        clock,
+        metDays,
+        clips: networkClips,
+      }),
+      setup.talkPhone,
+    ),
     stallVisits: createStallVisits(() => localStorage),
     movingPictures: setup.movingPictures ?? movingPictures,
     ...(setup.daysPhone !== undefined && { daysPhone: setup.daysPhone }),
@@ -358,6 +383,10 @@ function joinRoutes() {
     [linesRoute, where.lines],
     [placeRoute, where.place],
     [practiseRoute, where.practise],
+    [placesPhraseRoute, where.phrase],
+    [placesFoodRoute, where.dishes],
+    [placesDishRoute, where.dish],
+    [placesTopicRoute, where.topic],
   ] as const) {
     const inPlaces = path.slice(where.today.length);
     place(route, placesRoute, { id: inPlaces, path: inPlaces });
@@ -375,7 +404,12 @@ function joinRoutes() {
       linesRoute,
       placeRoute,
       practiseRoute,
+      placesPhraseRoute,
+      placesFoodRoute,
+      placesDishRoute,
+      placesTopicRoute,
     ]),
+    talkRoute,
     dishRoute,
     phraseRoute.addChildren([repliesRoute]),
     buildUpRoute.addChildren([buildUpRepliesRoute]),
@@ -392,7 +426,6 @@ function joinRoutes() {
     politeWordRoute,
     helloRoute,
     stallRoute,
-    talkRoute,
   ]);
 }
 
@@ -403,4 +436,14 @@ interface RoutePlace {
 
 function place(route: AnyRoute, parent: AnyRoute, at: RoutePlace): void {
   Object.assign(route.options, { ...at, getParentRoute: () => parent });
+}
+
+/** The daily talk of the app on another phone, the same one each time. */
+function onPhone(ofApp: LateDailyTalk, phone: TalkPhoneParts | undefined): LateDailyTalk {
+  if (phone === undefined) return ofApp;
+  let opening: Promise<DailyTalk> | undefined;
+  return () => {
+    opening ??= ofApp().then((talk) => ({ ...talk, ...phone }));
+    return opening;
+  };
 }

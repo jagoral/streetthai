@@ -1,21 +1,35 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { PlacePage, WayBack } from "../features/three-places/place-parts.tsx";
-import { where } from "../features/three-places/where.ts";
+import { createFileRoute, useHydrated } from "@tanstack/react-router";
+import { lazy, Suspense } from "react";
+import { TalkScreen } from "../features/daily-talk/talk-screen.tsx";
+import { AskPoliteWord } from "../features/learner/ask-polite-word.tsx";
 import { pageTitle } from "../lib/page-title.ts";
 
 export const Route = createFileRoute("/new_/talk")({
   head: () => pageTitle("Daily talk"),
-  component: SoonTalk,
+  component: TalkRoute,
 });
 
-function SoonTalk() {
-  return (
-    <PlacePage>
-      <WayBack to={{ name: "Today", link: { to: where.today } }} />
-      <h1 tabIndex={-1} className="pt-2 text-ui-xl outline-none">
-        Daily talk
-      </h1>
-      <p className="pt-2 text-ui-lead text-muted-foreground">It comes here soon.</p>
-    </PlacePage>
+function TalkRoute() {
+  return useHydrated() ? (
+    <Suspense fallback={<Waiting />}>
+      <AskPoliteWord />
+      <TalkOpen />
+    </Suspense>
+  ) : (
+    <Waiting />
   );
 }
+
+function Waiting() {
+  return (
+    <TalkScreen ground="stairs">
+      <h1 aria-busy="true" className="sr-only">
+        Daily talk
+      </h1>
+    </TalkScreen>
+  );
+}
+
+const TalkOpen = lazy(async () => ({
+  default: (await import("../features/talk-page/talk-open.tsx")).TalkOpen,
+}));

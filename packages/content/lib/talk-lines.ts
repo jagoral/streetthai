@@ -48,6 +48,8 @@ export interface TalkLines {
    * `loadTalkLines` did not get, because nobody looked for that line.
    */
   find(this: void, ids: string | readonly string[], voice: Voice): TalkLine | undefined;
+  /** Whether `find` takes this id. For any other one call `loadTalkLines` again. */
+  has(this: void, id: string): boolean;
   /**
    * Lines for the check by ear, the best ones first, in the same voice and about as long. Those of the lines that the
    * Learner says in a talk are chosen one by one, and none means the same. For any other line a rule picks them, which
@@ -145,6 +147,7 @@ function talkLinesFrom(
 
   return {
     find,
+    has: (id) => knownIds.has(id),
     nearLines(id, voice) {
       const line = find(id, voice);
       if (line === undefined) return [];

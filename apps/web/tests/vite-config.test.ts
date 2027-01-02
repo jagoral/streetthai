@@ -5,6 +5,7 @@ import { createContentCatalog } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { mergeConfig, resolveConfig, type InlineConfig } from "vite";
 import { expect, test } from "vitest";
+import { where } from "../src/features/three-places/where.ts";
 import { BUILD_MODE } from "../src/build-mode.ts";
 import { loadBuildContent } from "../src/build-content.ts";
 import viteConfig, {
@@ -115,6 +116,27 @@ test("the page that stands in answers for the phrases of this version, and leave
   expect([...others, ...addedLater].filter(standsIn)).toEqual([]);
 });
 
+test("the pages behind Phrases under /new open from the page that stands in, and the phone stores none of them", async () => {
+  const { phrases, topics, listDishes } = createContentCatalog(BUILD_MODE, committedLibrary);
+  const known = [
+    where.dishes,
+    ...phrases.map(({ id }) => where.phrase.replace("$id", id)),
+    ...topics.map(({ id }) => where.topic.replace("$id", id)),
+    ...(await listDishes()).map(({ slug }) => where.dish.replace("$slug", slug)),
+  ];
+  const { navigateFallbackAllowlist } = pwaOptions.workbox;
+  const standsIn = (path: string) => navigateFallbackAllowlist.some((one) => one.test(path));
+  for (const suffix of ["", "/", "?list=learned", "?place=eat"])
+    expect(known.filter((route) => !standsIn(`${route}${suffix}`))).toEqual([]);
+  const { filter } = tanstackStartOptions.prerender;
+  expect(known.filter((path) => filter({ path }))).toEqual([]);
+  expect(known.filter((path) => prerenderedRoutes.includes(path))).toEqual([]);
+  const others = [where.today, where.days, where.phrases, where.lines, where.practise];
+  const addedLater = known.map((route) => `${route}-too`);
+  expect([...others, ...addedLater].filter(standsIn)).toEqual([]);
+  expect(others.filter((path) => !filter({ path }))).toEqual([]);
+});
+
 test("the nested index.html workaround keys index.html by route (/ and a/b) under a PLATFORM comment", async () => {
   const [transform] = pwaOptions.workbox.manifestTransforms;
   assert.ok(transform, "a manifest transform is configured");
@@ -151,7 +173,7 @@ test("only a live build may be listed by search engines", () => {
 test("no build lets a search engine list the three places, which nothing links to yet", () => {
   expect(placesRule).toEqual({ "/new/**": { headers: { "x-robots-tag": "noindex, nofollow" } } });
   const open = prerenderedRoutes.filter((route) => /^\/new\b/.test(route));
-  expect(open).toHaveLength(17);
+  expect(open).toHaveLength(18);
   expect(nitroOptions.routeRules).toMatchObject(placesRule);
 });
 
@@ -231,6 +253,7 @@ test("the four root tabs, the page that stands in for others, the Settings scree
     "/answers",
     "/earlier",
     "/new",
+    "/new/talk",
     "/new/days",
     "/new/days/told",
     "/new/days/hear",
