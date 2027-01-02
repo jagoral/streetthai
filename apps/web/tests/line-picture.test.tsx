@@ -191,9 +191,10 @@ test("at Ploy's desk a cloud comes after she has said that it will rain, and no 
   await walkTo(talk, (words) => words.includes("I think it'll rain later."));
   await expect.poll(() => thingOn(talk), { interval: 4 }).toBe("rain-falls");
   expect(talk.container.querySelector("[data-slot=mango-table]")).toBeNull();
-  const card = boxOf(talk.container.querySelector("[data-slot=speaker-card]") ?? document.body);
+  const sky = boxOf(talk.container.querySelector("[data-slot=place]") ?? document.body);
   const cloud = boxOf(talk.container.querySelector("[data-slot=place-thing]") ?? document.body);
-  expect(cloud.bottom).toBeCloseTo(card.top, 0);
+  expect(cloud.bottom).toBeCloseTo((sky.top + sky.bottom) / 2, 0);
+  expect(cloud.top).toBeGreaterThan(sky.top);
 });
 
 test("where the words leave only a strip of the picture, its buttons have it for themselves", async () => {

@@ -161,6 +161,100 @@ test("a tap on More before the app runs opens its window as soon as the app runs
   await expect(sheet).toBeHidden();
 });
 
+for (const [button, address, viewport] of [
+  ["on a phone", "/phrases/hello", { width: 390, height: 844 }],
+  ["on a laptop", "/phrases/hello", { width: 1280, height: 800 }],
+  ["on a page of its own on a phone", "/new/phrases/hello", { width: 390, height: 844 }],
+  ["on a page of its own on a laptop", "/new/phrases/hello", { width: 1280, height: 800 }],
+  ["on Home of a laptop", "/", { width: 1280, height: 800 }],
+] as const) {
+  test(`a tap on Save ${button} before the app runs saves the phrase, and a second one later keeps it saved`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await startedBefore(page);
+    const save = page.getByRole("button", { name: "Save phrase" });
+    for (const visit of ["first", "second"]) {
+      const letGo = await holdApp(page);
+      await page.goto(address, { waitUntil: "commit" });
+      await save.click();
+      await expect(page.locator("html")).not.toHaveAttribute("data-hydrated", "true");
+      await expect(save).toHaveAttribute("aria-pressed", "false");
+      await letGo();
+      await expect(save, `the ${visit} tap`).toHaveAttribute("aria-pressed", "true");
+      await expect
+        .poll(() => page.evaluate(() => Object.keys(localStorage).join()))
+        .not.toContain("saved-note");
+      await expect(save, `the ${visit} tap`).toHaveAttribute("aria-pressed", "true");
+    }
+  });
+}
+
+for (const [size, viewport] of [
+  ["phone", { width: 390, height: 844 }],
+  ["laptop", { width: 1280, height: 800 }],
+] as const) {
+  test(`a tap on Start of Today on a ${size} before the app runs begins the talk`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await startedBefore(page);
+    const letGo = await holdApp(page);
+    await page.goto("/new", { waitUntil: "commit" });
+    await page.getByRole("button", { name: "Start", exact: true }).click({ force: true });
+    await expect(page.locator("html")).not.toHaveAttribute("data-hydrated", "true");
+    await letGo();
+    await expect(page).toHaveURL("/new/talk");
+    await expect(page.getByRole("button", { name: "Leave the talk" })).toBeVisible();
+  });
+
+  for (const address of ["/new/phrases", "/new/phrases/hello", "/new/phrases/places/first"]) {
+    test(`a tap on Play on ${address} on a ${size} before the app runs plays the line`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport);
+      await startedBefore(page);
+      const letGo = await holdApp(page);
+      await page.goto(address, { waitUntil: "commit" });
+      const play = page
+        .getByRole("main")
+        .getByRole("button", { name: /^Play: / })
+        .first();
+      const name = (await play.getAttribute("aria-label")) ?? "";
+      const played = page.evaluate(
+        () =>
+          new Promise<string>((resolve) => {
+            const { play: start } = HTMLMediaElement.prototype;
+            HTMLMediaElement.prototype.play = function playAndTell(this: HTMLMediaElement) {
+              if (!this.src.startsWith("data:")) resolve(this.src);
+              return start.call(this);
+            };
+          }),
+      );
+      await play.click();
+      await letGo();
+      expect(await played).toMatch(/^(blob|http)/);
+      await expect(page.getByRole("button", { name, pressed: true }).first()).toBeVisible();
+      await expect(page.getByText("This clip didn't play.")).toHaveCount(0);
+    });
+  }
+}
+
+for (const address of ["/new/phrases", "/new/phrases/hello"]) {
+  test(`a tap on Show on ${address} before the app runs holds the Thai out`, async ({ page }) => {
+    await startedBefore(page);
+    const letGo = await holdApp(page);
+    await page.goto(address, { waitUntil: "commit" });
+    await page.getByRole("button", { name: /^Show/ }).first().click();
+    await letGo();
+    const shown = page.getByRole("dialog");
+    await expect(shown).toBeVisible();
+    await shown.getByRole("button", { name: "Close" }).click();
+    await expect(shown).toBeHidden();
+    await expect(page).toHaveURL(address);
+  });
+}
+
 test.describe("with the app stored on the phone", () => {
   test.use({ serviceWorkers: "allow" });
 
@@ -291,6 +385,29 @@ async function openWithout(
   );
   await page.goto("/", { waitUntil: "commit" });
   return () => asked;
+}
+
+/** Opens the browser of somebody who has pressed Start and chosen a polite word. */
+async function startedBefore(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    localStorage.setItem("streetthai.started.v1", "1");
+    localStorage.setItem("streetthai.polite-word.v1", "krap");
+  });
+}
+
+/** Holds the scripts of the app back, as a slow line does, until the returned function is called. */
+async function holdApp(page: Page): Promise<() => Promise<void>> {
+  const app = Promise.withResolvers<void>();
+  const scripts = /\/assets\/[^/]+\.js$/;
+  await page.route(scripts, async (route) => {
+    await app.promise;
+    await route.fallback();
+  });
+  return async () => {
+    app.resolve();
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+    await page.unroute(scripts);
+  };
 }
 
 function alert(page: Page) {

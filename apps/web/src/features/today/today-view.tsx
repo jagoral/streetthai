@@ -1,9 +1,11 @@
-import { useEffect, useEffectEvent, type ReactNode } from "react";
+import { useEffect, useEffectEvent, type ReactNode, type RefObject } from "react";
 import { actionClassName } from "../../components/action-class.ts";
+import { useTapBeforeApp } from "../../lib/early-tap.ts";
 import { cn } from "../../lib/utils.ts";
 import { answerEdge, groundClassNames, type TalkPlaceName } from "../daily-talk/talk-classes.ts";
 import { SoundMissing } from "../talk-page/sound-missing.tsx";
 import { WayToSettings } from "../three-places/place-parts.tsx";
+import { anotherTalk } from "./another-talk.ts";
 import type { TodayButton, TodayShown } from "./today-state.ts";
 
 export interface TodayViewProps {
@@ -19,12 +21,16 @@ export interface TodayViewProps {
   kept?: ReactNode;
   /** The recordings of the last talk did not come. */
   isSoundMissing?: boolean;
+  /** How many recordings the phone fetches for the next talks. A test reads it, to know when they are all stored. */
+  recordingsAhead?: number | undefined;
   onStart?: (button: TodayButton) => void;
+  /** Whether Start was tapped while it could not begin yet. It lives as long as the page, and not as this view. */
+  early: RefObject<boolean>;
 }
 
 /**
  * *Today*: one picture, one question, and one button. The large button is the same element before and after the words
- * are there, so a tap on what one sees is never lost.
+ * are there. A tap on it before that waits, and begins the talk as soon as the phone has read what it has.
  */
 export function TodayView({
   shown,
@@ -33,9 +39,24 @@ export function TodayView({
   held,
   kept,
   isSoundMissing = false,
+  recordingsAhead,
   onStart,
+  early,
 }: TodayViewProps) {
   const start = (button: TodayButton | undefined) => button !== undefined && onStart?.(button);
+  const wait = () => {
+    early.current = true;
+  };
+  const startButton = useTapBeforeApp(wait);
+  const isReady = shown !== undefined;
+  const beginWaiting = useEffectEvent(() => {
+    const isWanted = early.current && !document.hidden;
+    early.current = false;
+    if (isWanted && shown?.large.words !== anotherTalk) start(shown?.large);
+  });
+  useEffect(() => {
+    if (isReady) beginWaiting();
+  }, [isReady]);
   const press = useEffectEvent(({ key, target }: KeyboardEvent) => {
     if (key === "Enter" && isOnPage(target)) start(shown?.large);
   });
@@ -45,7 +66,7 @@ export function TodayView({
     return () => listening.abort();
   }, []);
   const { gecko, lead, said, note, errand } = shown ?? {};
-  const isMore = shown?.large.words === "One more talk now";
+  const isMore = shown?.large.words === anotherTalk;
   const pictureHeight =
     errand !== undefined
       ? heights.errand
@@ -59,6 +80,7 @@ export function TodayView({
       data-slot="today"
       data-state={shown?.is ?? "loading"}
       data-ground={ground}
+      data-recordings-ahead={recordingsAhead}
       aria-busy={shown === undefined}
       className={cn(
         "flex min-h-dvh flex-col bg-background pb-(--tab-clear) text-foreground wrap-anywhere lg:grid lg:grid-cols-[minmax(0,740fr)_minmax(0,604fr)] lg:pb-0",
@@ -112,10 +134,11 @@ export function TodayView({
         <div data-slot="today-foot" className="grid shrink-0 gap-2.5 pb-4">
           {kept}
           <button
+            ref={startButton}
             type="button"
             data-slot="today-start"
-            disabled={shown === undefined}
-            onClick={() => start(shown?.large)}
+            aria-disabled={!isReady}
+            onClick={isReady ? () => start(shown.large) : wait}
             className={cn(
               actionClassName,
               "relative",

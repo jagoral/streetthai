@@ -14,6 +14,16 @@ export interface Shape {
  * variable remains.
  */
 export function mergeThemes(light: string, dark: string): string {
+  const before = merged.get(light)?.get(dark);
+  if (before !== undefined) return before;
+  const now = mergedNow(light, dark);
+  merged.set(light, new Map(merged.get(light)).set(dark, now));
+  return now;
+}
+
+const merged = new Map<string, ReadonlyMap<string, string>>();
+
+function mergedNow(light: string, dark: string): string {
   const [day, night] = [parseDrawing(light), parseDrawing(dark)];
   const viewBox = day.attributes.get("viewBox");
   if (viewBox === undefined || viewBox !== night.attributes.get("viewBox")) {
@@ -30,12 +40,24 @@ export function mergeThemes(light: string, dark: string): string {
     .shapes.map((shape) => written(shape, variable))
     .join("");
   const style = [...names].map(([both, name]) => `${name}:${both}`).join(";");
-  const symbol = `<symbol id="picture" viewBox="${viewBox}"><g style="${style}">${drawing}</g></symbol>`;
+  const overflow = day.attributes.get("overflow");
+  const goesOn = overflow === undefined ? "" : ` overflow="${overflow}"`;
+  const symbol = `<symbol id="picture" viewBox="${viewBox}"${goesOn}><g style="${style}">${drawing}</g></symbol>`;
   return `<svg xmlns="http://www.w3.org/2000/svg">${symbol}</svg>\n`;
 }
 
 /** Reads one whole `<svg>`, and refuses text and groups that are left open. */
 export function parseDrawing(svg: string): Shape {
+  const before = parsed.get(svg);
+  if (before !== undefined) return before;
+  const now = parsedNow(svg);
+  parsed.set(svg, now);
+  return now;
+}
+
+const parsed = new Map<string, Shape>();
+
+function parsedNow(svg: string): Shape {
   const root: OpenShape = { tag: "", attributes: new Map(), shapes: [] };
   const open = [root];
   let end = 0;

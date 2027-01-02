@@ -1,7 +1,7 @@
 import { afterMove, momentNow, startEvening, type Moment } from "@streetthai/talk";
 import { street } from "@streetthai/talk/street";
 import { expect, test } from "vitest";
-import { shotOf, type Shot } from "../src/features/talk-page/camera.ts";
+import { geckoTurn, shotOf, type Shot } from "../src/features/talk-page/camera.ts";
 import {
   pictureOf,
   sceneAt,
@@ -59,6 +59,16 @@ test("the picture is of the place where the talk is, and the camera moves with e
   }
 });
 
+test("a line that brings a thing is seen from where the thing has room", async () => {
+  const walked = await walk(16);
+  const brings = walked.find(({ moment }) =>
+    moment.told.some((one) => one.is === "voice" && one.clip.line === "too-spicy#2"),
+  );
+  expect(brings?.shot.view).toBe(
+    sceneAt("dinner", "cook", { evening: 16, isRunning: true }).withThing,
+  );
+});
+
 test("a line that sounds after a turn leaves the camera where it was", async () => {
   for (const [index, { moment, shot }] of (await walk(4)).entries()) {
     if (moment.kind !== "line") continue;
@@ -100,6 +110,23 @@ test("rule 28: the envelope hangs on the wall from the end of Evening 14 until E
   const first = walked.findIndex(({ shot }) => hasThing(shot.picture, "envelope"));
   expect(walked[first]?.moment.kind).toBe("choice");
   expect(hasThing(walked.at(-1)?.shot.picture, "envelope")).toBe(true);
+});
+
+test("the gecko moves beside nothing that the story has put there, and never beside illness or danger", async () => {
+  const serious =
+    /\b(hurts?|ill|sick|pain|doctor|hospital|medicine|allerg\w*|police|emergency|died|dead|pray\w*|king)\b/i;
+  const moving: string[] = [];
+  for (const { evening } of street.evenings) {
+    for (const { moment, shot } of await walk(evening)) {
+      if (shot.picture.gecko === undefined || geckoTurn(moment, shot) === "waits") continue;
+      const words = JSON.stringify(moment.told);
+      expect(words).not.toMatch(serious);
+      expect(shot.picture.things?.filter((thing) => thing !== "envelope")).toEqual([]);
+      moving.push(moment.kind);
+    }
+  }
+  expect(moving.length).toBeGreaterThan(10);
+  expect(moving).not.toContain("line");
 });
 
 test("the picture has what the story put there, and only where it is", async () => {

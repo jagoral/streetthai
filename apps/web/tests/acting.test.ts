@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test } from "vitest";
 import { actingStyles } from "../src/features/words/moving/hobbies/acting.ts";
 import { bodyActs } from "../src/features/words/moving/hobbies/body.tsx";
+import { eveningWords } from "../src/features/words/moving/evening-words.tsx";
 import { hobbies } from "../src/features/words/moving/hobbies.tsx";
 
 const styles = actingStyles("wave", {
@@ -65,4 +66,13 @@ describe("the pictures of the hobbies", () => {
       expect([...acting].filter((part) => !named.has(part))).toEqual([]);
     },
   );
+});
+
+test("only the tired dog has heavy eyes, because half-shut ones look bored", () => {
+  const drawings = Object.entries({ ...hobbies.drawings, ...eveningWords.drawings });
+  const withLids = drawings.filter(([, drawing]) =>
+    renderToStaticMarkup(createElement(drawing)).includes(`class="act-lids"`),
+  );
+
+  expect(withLids.map(([word]) => word)).toEqual(["word-tired"]);
 });

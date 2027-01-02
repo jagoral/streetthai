@@ -1,7 +1,9 @@
 import type { Moment, PersonId, Place } from "@streetthai/talk";
+import type { GeckoTurn } from "../acts/gecko-on-wall.ts";
 import type { PlacePicture } from "../daily-talk/place.tsx";
 import type { PlaceView } from "../daily-talk/place-view.ts";
 import type { TalkPlaceName } from "../daily-talk/talk-classes.ts";
+import { thingAfter } from "../acts/acts.ts";
 import { pictureOf, sceneAt, wall, type Scene, type StoryNow } from "./scenes.ts";
 import { directions, type Direction } from "./stage-directions.ts";
 
@@ -19,6 +21,8 @@ export interface Shot {
   readonly hasTable: boolean;
   /** Where a bag of mango stands on Ploy's desk as the page opens. */
   readonly bag: Direction["bag"];
+  /** The wall of the gecko takes the place of another picture. */
+  readonly isWallNew: boolean;
   /** The page is a deep blue night in both themes: the power is out in the street, until the story goes on by day. */
   readonly isNight: boolean;
 }
@@ -35,7 +39,7 @@ export function shotOf(
   staysOnTurn: boolean,
 ): Shot {
   const { at, place } = moment;
-  if (staysOnTurn && last !== undefined) return { ...last, at };
+  if (staysOnTurn && last !== undefined) return { ...last, at, isWallNew: false };
   const direction = directionOf(moment);
   const who = direction.who ?? whoIsThere(moment) ?? (last?.place === place ? last.who : undefined);
   const isDone = moment.kind === "done";
@@ -43,6 +47,8 @@ export function shotOf(
   const scene = isOnWall ? wall : sceneAt(direction.place ?? place, who, story, moment);
   const picture = pictureOf(scene, moment, story, isDone ? "sure" : undefined);
   const { ground, pointsTo } = scene;
+  const isWallNew =
+    picture.gecko !== undefined && last !== undefined && last.picture.gecko === undefined;
   const hasThings = (picture.things ?? []).length > 0;
   const hasTable = isOnTable(moment, who) && scene === wall;
   const bag = direction.bag ?? (moment.kind === "line" ? last?.bag : undefined);
@@ -53,7 +59,32 @@ export function shotOf(
       : doneView
     : (direction.view ?? stays ?? (hasTable ? tableView : usualView(moment, scene, last)));
   const isNight = isDone ? last?.isNight === true : moment.things?.includes("power-out") === true;
-  return { at, place, who, picture, ground, pointsTo, view, direction, hasTable, bag, isNight };
+  return {
+    at,
+    place,
+    who,
+    picture,
+    ground,
+    pointsTo,
+    view,
+    direction,
+    hasTable,
+    bag,
+    isWallNew,
+    isNight,
+  };
+}
+
+/**
+ * What the page leaves to the gecko on the wall. He comes in before somebody speaks, looks
+ * up where there are only words to read, and stands still beside something that the story has put there, because that is what they should see.
+ */
+export function geckoTurn({ kind, told }: Moment, { picture, view, hasTable }: Shot): GeckoTurn {
+  const isAlone = !hasTable && (picture.things ?? []).every((thing) => thing === "envelope");
+  const isInSight = view.x - 0.5 / view.zoom < 0.15 && view.y - 0.5 / view.zoom < 0.4;
+  if (kind === "line" || !isAlone || !isInSight) return "waits";
+  if (told.some(({ is }) => is === "voice")) return "heard";
+  return kind === "story" ? "told" : "waits";
 }
 
 /** The landlady asks about the mango of the evening before, and it lies on the Learner's table. */
@@ -81,9 +112,10 @@ function whoIsThere(moment: Moment): PersonId | undefined {
 
 function usualView(
   moment: Moment,
-  { close, wide }: Pick<Scene, "close" | "wide">,
+  { close, wide, withThing }: Pick<Scene, "close" | "wide" | "withThing">,
   last: Shot | undefined,
 ): PlaceView {
+  if (withThing !== undefined && bringsThing(moment)) return withThing;
   const isHeard = moment.told.some(({ is }) => is === "voice");
   const view = isHeard && moment.kind !== "line" ? close : wide;
   const other = view === close ? wide : close;
@@ -91,6 +123,12 @@ function usualView(
     last?.place === moment.place && last.view.zoom === view.zoom && last.view.x === view.x;
   const shown = isSame ? other : view;
   return moment.kind === "choice" || moment.kind === "your-day" ? withRoomForAnswers(shown) : shown;
+}
+
+/** Whoever speaks last in this moment brings a thing, which then stands beside their own. */
+function bringsThing({ told }: Moment): boolean {
+  const last = told.findLast((one) => one.is === "voice");
+  return last !== undefined && thingAfter(last.clip.line) !== undefined;
 }
 
 function withRoomForAnswers(view: PlaceView): PlaceView {

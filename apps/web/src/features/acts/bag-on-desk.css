@@ -1,33 +1,57 @@
 /* Where the bag stands is always the end of a movement. `data-moves` names the one act that may still be on its way. */
+@property --desk-bag-way {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
 [data-slot="bag-on-desk"] {
+  --yours: 38.3px;
+  --far: 69.7px;
+  --over-lunch: -36px;
+  --plate: 118.5px;
+  --table: 90px;
+
   & g {
     transform-box: view-box;
   }
 
-  & .desk-bag-shadow {
-    fill: #4a1f92;
-    opacity: 0.2;
+  & :is(.desk-bag, .desk-bag-way) {
+    --from-middle: calc(2 * var(--desk-bag-way) - 1);
+    --lift: calc(
+      1 - var(--from-middle) * var(--from-middle) * var(--from-middle) * var(--from-middle)
+    );
   }
 
   & .desk-bag {
-    transform: translate(49px, 104px);
+    transform: translate(
+      calc(var(--yours) + var(--desk-bag-way) * var(--far)),
+      calc(var(--table) + var(--lift) * var(--over-lunch))
+    );
   }
 
   &[data-at="hers"] .desk-bag {
-    transform: translate(114px, 101px);
+    --desk-bag-way: 1;
+  }
+
+  & .desk-bag-way {
+    transform: translate(
+      calc(-1 * var(--desk-bag-way) * var(--far)),
+      calc(var(--lift) * var(--over-lunch))
+    );
+  }
+
+  & .desk-plate-place {
+    transform: translate(var(--plate), var(--table));
   }
 
   @media (prefers-reduced-motion: no-preference) {
     &[data-at="hers"][data-moves] .desk-bag {
-      transition: transform 560ms cubic-bezier(0.65, 0, 0.35, 1);
-    }
-
-    &:is([data-moves="comes"], [data-moves="comes-again"]) .desk-bag-acts {
-      animation: desk-bag-hops 187ms ease-in-out 3;
+      transition: --desk-bag-way 620ms cubic-bezier(0.65, 0, 0.35, 1);
     }
 
     &[data-moves="comes-again"] .desk-bag-way {
-      animation: desk-bag-comes-again 560ms cubic-bezier(0.65, 0, 0.35, 1);
+      animation: desk-bag-comes-again 620ms cubic-bezier(0.65, 0, 0.35, 1);
     }
 
     &[data-moves="hops"] .desk-bag-acts {
@@ -60,7 +84,7 @@
 
 @keyframes desk-bag-comes-again {
   from {
-    transform: translate(-65px, 3px);
+    --desk-bag-way: 1;
   }
 }
 

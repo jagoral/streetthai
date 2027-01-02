@@ -192,6 +192,8 @@
   "apps/web/tests/unclaimed-rows.test.tsx": 3.1,
   "apps/web/tests/unclaimed.browser.test.ts": 6,
   "apps/web/tests/use-late.test.tsx": 0,
+  "apps/web/tests/walking-gecko.test.tsx": 1.0,
+  "apps/web/tests/things-at-door.test.tsx": 1.0,
   "apps/web/tests/wide-meanings.test.tsx": 1,
   "apps/web/tests/word-by-word.test.tsx": 6.3,
   "apps/web/tests/word-pair.test.tsx": 0.3,

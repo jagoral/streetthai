@@ -30,9 +30,16 @@ export function PlaceThing({ act, moves, isOnRight }: PlaceThingProps) {
         data-moves={moves}
         viewBox="-45 -80 90 80"
         className={cn(
-          "absolute bottom-7.5 h-28 w-31.5 overflow-visible compact:bottom-5.5 compact:h-20 compact:w-22.5 lg:bottom-6 lg:h-52 lg:w-58.5",
-          isOnRight ? "right-5 -scale-x-100 lg:right-10" : "left-5 lg:left-10",
-          act === "rain-falls" && "lg:bottom-1/2",
+          "absolute h-28 w-31.5 overflow-visible compact:h-20 compact:w-22.5 lg:h-52 lg:w-58.5",
+          act === "rain-falls" ? "bottom-1/2" : "bottom-7.5 compact:bottom-5.5 lg:bottom-6",
+          isOnRight && "-scale-x-100",
+          act === "rain-falls"
+            ? isOnRight
+              ? "right-1/4"
+              : "left-1/4"
+            : isOnRight
+              ? "right-5 lg:right-10"
+              : "left-5 lg:left-10",
         )}
       >
         <Thing />
@@ -86,9 +93,9 @@ function TooManyChillies() {
       <path d="M-9 0L0 -16L9 0Z" fill="#a5652f" />
       <g className="thing-tips">
         <rect x="-38" y="-21" width="76" height="6" rx="3" fill="#c9814a" />
-        {heap.map(([x, y, turn]) => (
+        {heap.map(([x, y, turn], index) => (
           <g key={`${x} ${y}`} transform={`translate(${x} ${y}) rotate(${turn}) scale(1.5)`}>
-            <Chilli />
+            <Chilli isBehind={index % 2 === 1} />
           </g>
         ))}
         <g className="thing-falls">
@@ -126,8 +133,6 @@ function IceInGlass() {
           rx="3"
           transform="rotate(-9 -6 -38)"
           fill="#ffffff"
-          stroke="#a9d4ef"
-          strokeWidth="1.600"
         />
       </g>
       <g className="thing-falls thing-falls-next">
@@ -138,9 +143,7 @@ function IceInGlass() {
           height="13"
           rx="3"
           transform="rotate(12 7 -36)"
-          fill="#ffffff"
-          stroke="#a9d4ef"
-          strokeWidth="1.600"
+          fill="#dfe8f4"
         />
       </g>
       <path
@@ -190,14 +193,20 @@ const drops = [
 function Umbrella() {
   return (
     <g className="thing-rises">
-      <path d="M0 -4V-70" stroke="#7d5238" strokeWidth="3" strokeLinecap="round" />
-      <path d="M0 -5Q0 0 5 -1" fill="none" stroke="#7d5238" strokeWidth="3" strokeLinecap="round" />
+      <path d="M0 -4V-70" stroke="#a5652f" strokeWidth="3.400" strokeLinecap="round" />
+      <path
+        d="M0 -5Q0 0 5 -1"
+        fill="none"
+        stroke="#a5652f"
+        strokeWidth="3.400"
+        strokeLinecap="round"
+      />
       <g className="thing-opens">
         <path
           d="M-42 -46C-40 -62 -21 -68 0 -68S40 -62 42 -46Q35 -51 28 -46Q21 -51 14 -46Q7 -51 0 -46Q-7 -51 -14 -46Q-21 -51 -28 -46Q-35 -51 -42 -46Z"
-          fill="#8c6bb1"
+          fill="#7f6aa6"
         />
-        <path d="M-14 -46Q-13 -62 0 -68Q13 -62 14 -46Q7 -51 0 -46Q-7 -51 -14 -46Z" fill="#b79bd6" />
+        <path d="M-14 -46Q-13 -62 0 -68Q13 -62 14 -46Q7 -51 0 -46Q-7 -51 -14 -46Z" fill="#a08bc4" />
       </g>
     </g>
   );
@@ -220,25 +229,26 @@ function Plate() {
   );
 }
 
-function Chilli() {
+function Chilli({ isBehind = false }: ChilliProps) {
   return (
     <>
       <path
-        d="M-3 -6C-5 2 -3 9 4 11C2 6 4 0 3 -6Q0 -9 -3 -6Z"
-        fill="#c94531"
-        stroke="#ffffff"
-        strokeWidth="1.600"
-        strokeLinejoin="round"
-        paintOrder="stroke"
-      />
-      <path
         d="M0 -7Q0 -11 3 -12"
         fill="none"
-        stroke="#4f9a45"
-        strokeWidth="2.200"
+        stroke="#6b8a3e"
+        strokeWidth="2.600"
         strokeLinecap="round"
       />
-      <path d="M-4 -6Q0 -10 4 -6Q0 -4.500 -4 -6Z" fill="#4f9a45" />
+      <path
+        d="M-4 -6C-6 2 -4 10 4 12C3 7 5 0 4 -6Q0 -9 -4 -6Z"
+        fill={isBehind ? "#b83f2c" : "#e2583e"}
+      />
+      <path d="M-4.500 -5.500Q0 -10.500 4.500 -5.500Q0 -4 -4.500 -5.500Z" fill="#6b8a3e" />
     </>
   );
+}
+
+interface ChilliProps {
+  /** In the darker red, so that one chilli stands out from the next. */
+  isBehind?: boolean;
 }

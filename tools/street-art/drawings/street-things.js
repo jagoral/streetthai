@@ -1,270 +1,188 @@
 // What the story puts into a street scene, each on no ground, in the coordinates of the tile of that scene (164 x 112).
 // The app lays them over the scene, so none of them may lie under something of the scene, unless it draws that once more.
+import {
+  lampOf,
+  C,
+  steel2,
+  E,
+  L,
+  P,
+  R,
+  at,
+  basket,
+  coral,
+  cream,
+  fan,
+  eatenLunch,
+  lunchPlace,
+  lyingHelmet,
+  openLunch,
+  navy,
+  parcel,
+  part,
+  purple,
+  purple2,
+  red,
+  red2,
+  wheel,
+  yellow,
+  yellow2,
+  brown,
+  brown2,
+} from "./one-hand.js";
+import { svg } from "./scene.js";
+import { pie } from "./trips.js";
 
-import { bus } from "./bus-station.js";
-import { fan } from "./gifts.js";
-import { BIKE, helmet, wires } from "./ride.js";
-import { pieInBag } from "./trips.js";
-
-const COLOURS = {
-  light: {
-    shade: "#123a52",
-    a: "#cf9c66",
-    b: "#ad7a48",
-    t: "#e3b883",
-    in: "#8a5c40",
-    cord: "#fff6df",
-    cord1: "#e2cfa9",
-    paper: "#ffffff",
-    print: "#8fa4b8",
-    stub: "#f0705a",
-    tableCast: "#3d8fbd",
-    chair: "#fffaf0",
-    chair1: "#e3d3cb",
-    chair2: "#c9b3b4",
-    foam: "#fffdf6",
-    foam1: "#dde3ea",
-    foam2: "#b9c3d2",
-    band: "#e05f86",
-    night: "#1f3070",
-    wax: "#fffaf0",
-    wax1: "#ecd3c0",
-    flame: "#fffdf2",
-    flame1: "#ffd27a",
-    glow: "#ffe6b8",
-    bulb: "#8fb0b4",
-    bulb1: "#c3d8d6",
-    socket: "#14204a",
-    wall: "#4d8682",
-  },
-  dark: {
-    shade: "#03121d",
-    a: "#b98456",
-    b: "#8c5e3b",
-    t: "#d3a271",
-    in: "#54362a",
-    cord: "#f2e6c8",
-    cord1: "#cbb48e",
-    paper: "#fff8ea",
-    print: "#8b93a8",
-    stub: "#e0634e",
-    tableCast: "#2c5f8e",
-    chair: "#f6e6d2",
-    chair1: "#c9a9a6",
-    chair2: "#94707f",
-    foam: "#f7f3ea",
-    foam1: "#c4cdd8",
-    foam2: "#8d9cb2",
-    band: "#d9567c",
-    night: "#1c2b66",
-    wax: "#fff6e4",
-    wax1: "#e3bfae",
-    flame: "#fffbe8",
-    flame1: "#ffcf73",
-    glow: "#ffe2ae",
-    bulb: "#8baaae",
-    bulb1: "#bcd2d0",
-    socket: "#121c42",
-    wall: "#4c8480",
-  },
-};
-
-const P = (d, fill, more = "") => `<path d="${d}" fill="${fill}"${more}/>`;
-const L = (d, stroke, w, more = "") =>
-  `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${w}"${more}/>`;
-const at = (x, y, html, more = "") => `<g transform="translate(${x} ${y})${more}">${html}</g>`;
-const part = (name, html) => `<g data-part="${name}">${html}</g>`;
-
-// ---- the brown box that he takes to the bus and brings back. 0 0 is the middle of its front edge at the foot, 30 wide
-const bow = (C) =>
-  L("M0 0C-3 2.500 -5 4.500 -5.500 7M0 0C2.500 2.500 4 4 6 6", C.cord1, 1.3) +
-  L(
-    "M0 0C-4 -5.500 -9 -5 -8.500 -2S-3 .8 0 0C4 -5.500 9 -5.500 8.800 -2.500S3 .8 0 0Z",
-    C.cord,
-    1.5,
-  ) +
-  P("M-1.500 -1.500H1.500V1.500H-1.500Z", C.cord);
-const sides = (C) =>
-  P("M-15 -18H15V0H-15Z", C.a) +
-  P("M15 -18L20 -23V-5L15 0Z", C.b) +
-  P("M-15 -18L-10 -23H20L15 -18Z", C.t);
-const tied = (C, more = "") =>
-  part(
-    "box",
-    sides(C) +
-      L("M-15 -9H15L20 -14", C.cord1, 1.4) +
-      more +
-      L("M-1 0V-18L4 -23", C.cord, 1.4) +
-      at(1.5, -20.5, bow(C)),
-  );
-const ticket = (C) =>
-  part(
-    "ticket",
-    at(
-      -7.8,
-      -9.5,
-      P("M-5.500 -4.500H5.500V4.500H-5.500Z", C.paper) +
-        P("M2.800 -4.500H5.500V4.500H2.800Z", C.stub) +
-        L("M-4 -2H1.300M-4 2.800H-.5", C.print, 0.9),
-      " rotate(-8)",
-    ) + L("M-15 -9H-1", C.cord, 1.4),
-  );
+const ticket = at(
+  8,
+  -9,
+  1,
+  `<g data-part="ticket">${R("#ffffff", -8, -5, 16, 10, 1) + R(coral, 4, -5, 4, 10, 1) + L("#8fa4b8", 1.4, "M-5-1.500H1M-5 2H-1")}</g>`,
+  -8,
+);
 // He has untied it. In it lies a helmet like his own, only a very small one
-const open = (C, theme) =>
-  P("M-15 -18L-10 -23H20L15 -18Z", C.in) +
-  P("M-10 -23L-8.500 -29H18L20 -23Z", C.b) +
-  at(2, -24, part("small-helmet", at(0, 0, helmet(BIKE[theme], 0), " scale(.52)"))) +
+const open =
+  P("#8c5a4e", "M-15-22H15V-10H-15Z") +
+  part("small-helmet", 0, -12, 0.64, lyingHelmet()) +
+  `<g data-part="box">${
+    R(brown, -15, -18, 30, 18, 1.5) +
+    P(brown2, "M7-18H15V-1.500Q15 0 13.500 0H7Z") +
+    P("#e3bd88", "M-15-18L-25-12L-22-8L-13-14ZM15-18L25-12L22-8L13-14Z") +
+    L(cream, 2, "M-9-3C-4-9 2 2 9-5")
+  }</g>`;
+const box = (drawing) => `<g data-part="box">${drawing}</g>`;
+/** The shadow that a thing throws on what it stands on. */
+const shadow = (colour, rx) => E(colour, 0, 0, rx, 2);
+const onStool = (k, drawing) => at(46, 81, 0.92, shadow(k.blue[2], 17) + drawing);
+const bus = (k) =>
+  `<g data-part="bus">${
+    P(red, "M2 62V45L5 24Q7 14 17 14H98Q104 14 104 20V62Z") +
+    R(cream, 2, 45, 102, 7) +
+    R(red2, 2, 56, 102, 7) +
+    P(k.pane, "M8 23Q9 20 12 20H18V39H5.5Z") +
+    R(navy, 21, 19, 17, 43, 2) +
+    R(k.pane, 23.5, 22, 12, 22, 1) +
+    [42, 63, 84].map((x) => R(k.pane, x, 20, 17, 18, 2)).join("") +
+    R(yellow, 2, 53, 5, 5, 1) +
+    wheel(k, 50, 62, 9) +
+    wheel(k, 88, 62, 9)
+  }</g>` +
   part(
-    "box",
-    P("M-15 -18H15V0H-15Z", C.a) +
-      P("M15 -18L20 -23V-5L15 0Z", C.b) +
-      P("M-15 -18L-10 -23L-18.500 -25.500L-24 -20.500Z", C.t) +
-      P("M15 -18L20 -23L28.500 -19.500L23.500 -14Z", C.t) +
-      P("M-15 -18H15L12.500 -10.500H-12.500Z", C.t) +
-      L(
-        "M-9 -17.500C-10.500 -12 -7 -6 -8.500 1C-9.300 5 -6 7 -7.500 11M6 -17.500C7.500 -13 5 -9 6.500 -4",
-        C.cord,
-        1.3,
-      ),
-  );
-const onStool = (html, C) =>
-  at(26.5, 88, P("M-15 0H15L19 3H-10Z", C.shade, ' opacity=".25"') + html);
-// in the basket it lies under his helmet. In the centimetres of the motorbike, see ride.js
-const inBasket = (C, theme) =>
-  at(
-    98,
-    136,
-    part(
-      "box",
-      P("M-28 -95L3 -90L1 -67.500L-20.500 -71.500Z", C.a) +
-        P("M3 -90L17.500 -94L13.700 -71.300L1 -67.500Z", C.b) +
-        L("M-25 -84L2.500 -79.500L15.500 -83", C.cord1, 1.8) +
-        L("M-13.500 -93L-10 -69.500", C.cord, 1.8) +
-        at(-12, -82, bow(C), " rotate(6) scale(1.1)"),
-    ) + wires(BIKE[theme]),
-    " scale(.84)",
+    "tea",
+    71.5,
+    20,
+    0.8,
+    L(coral, 2, "M1 6L5-1") +
+      P("#ffffff", "M0 0L-6 7L-5 17H6L7 7Z") +
+      P("#e8925a", "M-5.5 10H6.5L6 17H-5Z"),
   );
 
-// ---- what stands at the long table
-const pies = (C, theme) =>
-  P("M124 54L150 49.500L164 52.500V56L130 58.500Z", C.tableCast, ' opacity=".55"') +
-  [
-    [151, 52.5, 5],
-    [141, 54.5, -4],
-    [131, 56.5, 3],
-  ]
-    .map(([x, y, turn]) => at(x, y, part("pie", pieInBag(theme, turn))))
-    .join("");
-// Beside his stool: a chair with a back, and nothing lies on it
-const emptyChair = (C) =>
-  at(
-    -5,
-    1.5,
-    part(
-      "empty-chair",
-      P("M144.500 86L148 86.500L146.500 112H142ZM165 84L168 83V112H164Z", C.chair2) +
-        P("M143.500 82.500L165 79L170 82L149.500 86Z", C.chair1) +
-        P("M149.500 86L171 82V87L149.500 91ZM149.500 88L154 88L152.500 112H147Z", C.chair) +
-        P("M149.500 89.500L171 85.500V87L149.500 91Z", C.chair1) +
-        `<path fill-rule="evenodd" fill="${C.chair}" d="M148 63Q148 60 151 59.500L170 56V83L151.500 86Q149.500 86 149.300 84ZM152.800 65.500L153.700 81L157.300 80.400L156.800 64.800ZM159.800 64.300L160.300 79.900L164 79.300V63.600Z"/>` +
-        P(
-          "M148 63Q148 60 151 59.500L146 59Q143.500 59.500 143.700 62L145.500 83L149.300 84Z",
-          C.chair1,
-        ),
-    ),
-  );
-// ---- his dinner from the stall, late in the evening and still closed. It stands on the handlebar, held by two rubber bands
-const foodBox = (C) =>
-  at(
-    80,
-    91,
-    P("M-19 0H19L24 3H-14Z", C.shade, ' opacity=".25"') +
-      part(
-        "food-box",
-        P("M-19 -9H19L16 0H-16Z", C.foam1) +
-          P("M9 -9H19L16 0H8Z", C.foam2) +
-          P("M-17 -17Q-16.500 -19 -14 -19H14Q16.500 -19 17 -17L19.500 -10.500H-19.500Z", C.foam) +
-          P("M9 -19H14Q16.500 -19 17 -17L19.500 -10.500H11Z", C.foam1) +
-          P("M-20.500 -11H20.500V-8H-20.500Z", C.foam) +
-          P("M-4 -11.500H4V-6H-4Z", C.foam1) +
-          P("M-12 -19H-10.300L-10.800 0H-12.500ZM8 -19H9.700L10.500 0H8.800Z", C.band),
-      ),
-  );
-// ---- three fans at the closed stall, each from somebody else
-const threeFans = (_, theme) =>
-  [
-    ["teal", 92, 104, 0.53],
-    ["yellow", 40, 102, 0.51],
-    ["purple", 66, 108, 0.55],
-  ]
-    .map(([hue, x, y, k]) => at(x, y, fan(theme, hue, hue === "purple"), ` scale(${k})`))
-    .join("");
-
-// ---- late in the evening the power is out. The night lies over the whole scene, but not where something still shines
-const night = (C, opacity, hole) =>
-  P(`M0 0H164V112H0Z${hole}`, C.night, ` fill-rule="evenodd" opacity="${opacity}"`);
-const round = (x, y, r, high = r) =>
-  `M${x - r} ${y}a${r} ${high} 0 1 0 ${2 * r} 0a${r} ${high} 0 1 0 ${-2 * r} 0Z`;
-const candle = (C) =>
+// Late in the evening the power is out. The night lies over the whole scene and goes on outside, but not where something still shines
+const night = (k, opacity, hole) =>
+  `<path fill="${k.isLight ? "#1f3070" : "#1c2b66"}" fill-rule="evenodd" opacity="${opacity}" d="M-60-80H232V212H-60Z${hole}"/>`;
+const round = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
+const glow = (opacity, d) => `<path fill="#ffe6b8" opacity="${opacity}" d="${d}"/>`;
+const byCandle = (k) =>
+  night(k, 0.3, round(61, 46, 74)) +
+  night(k, 0.3, round(61, 46, 58)) +
+  night(k, 0.3, round(61, 46, 42)) +
+  glow(0.08, round(61, 46, 58)) +
+  glow(0.1, round(61, 46, 42)) +
+  glow(0.22, round(61, 40, 18)) +
+  at(61, 63, 1, E("#ffffff", 0, -1, 9, 2)) +
   part(
     "candle",
-    P("M-5.500 0Q0 -2.600 5.500 0Q0 3 -5.500 0Z", C.glow) +
-      P("M-2.200 -12Q0 -13 2.200 -12V-.3Q0 .8 -2.200 -.3Z", C.wax) +
-      P("M.700 -12.500Q1.600 -12.400 2.200 -12V-.3Q1.500 .100 .700 .2Z", C.wax1) +
-      P("M-2.200 -12Q-2.800 -8.500 -2.200 -6.500Q-1.300 -8 -1.300 -12.400Z", C.wax1) +
+    61,
+    62,
+    1.15,
+    R("#fffaf0", -3, -15, 6, 15, 1.5) +
+      R("#ecd3c0", 0.5, -15, 2.5, 15, 1) +
       part(
         "flame",
-        P("M0 -20.500C2.800 -16.500 2.400 -12.800 0 -12.800S-2.800 -16.500 0 -20.500Z", C.flame1) +
-          P("M0 -17.500C1.300 -15.500 1.200 -13.300 0 -13.300S-1.300 -15.500 0 -17.500Z", C.flame),
+        0,
+        -15,
+        1,
+        P("#ffd27a", "M0-13C5-7 4 0 0 0S-5-7 0-13Z") +
+          P("#fffdf2", "M0-7C2.5-4 2 0 0 0S-2.5-4 0-7Z"),
       ),
   );
-const byCandle = (C) =>
-  night(C, 0.4, round(64, 46, 84, 64)) +
-  night(C, 0.42, round(64, 46, 63, 46)) +
-  P(round(64, 42.5, 8), C.glow, ' opacity=".45"') +
-  at(64, 59, candle(C));
-// His lamp is dead, and the headlight finds the stripes of the vest
-const byHeadlight = (C) =>
-  P(round(60, 38, 12.2), C.wall) +
-  part(
-    "lamp",
-    P(round(60, 37, 4.8), C.bulb) +
-      P("M57 35.500Q58 33.500 60 33.400L59.600 35Q58.500 35.200 57 35.500Z", C.bulb1) +
-      P("M59.550 25H60.450V28H62.700L63.200 33H56.800L57.300 28H59.550Z", C.socket),
-  ) +
-  night(C, 0.36, "M0 -6L96 18A34 34 0 1 1 96 74L0 108Z") +
-  night(C, 0.3, "M0 8L102 27A22 22 0 1 1 102 63L0 92Z") +
-  part(
-    "headlight",
-    P(
-      "M105.800 41.500L114 38Q116.700 43.500 115.500 52L110 52.700Q106.800 48 105.800 41.500Z",
-      C.flame,
-    ),
-  );
+// His lamp is dead, and the headlight finds the vest
+const beam = "M114 31L-60-50V130L114 45Z";
+const byHeadlight = (k) =>
+  part("lamp", 73, 4, 0.7, lampOf({ isLight: false }).replaceAll(yellow, steel2)) +
+  night(k, 0.7, beam) +
+  glow(0.24, beam) +
+  at(95, 59, 0.95, lyingHelmet()) +
+  at(95, 55, 1, basket(k)) +
+  part("headlight", 115, 38, 1, C("#ffd27a", 0, 0, 7.5) + C("#fffdf2", 0, 0, 5));
 
-const THINGS = {
-  "ride/motorbike": {
-    box: (C) => onStool(tied(C), C),
-    "box-open": (C, theme) => onStool(open(C, theme), C),
-    "box-with-ticket": (C) => onStool(tied(C, ticket(C)), C),
-    "box-in-basket": inBasket,
-    "power-out": byHeadlight,
+const things = {
+  // both lie over the shut box of the scene and hide its lid
+  "ploy/desk": {
+    "lunch-eaten": (k) => part("lunch-eaten", ...lunchPlace, eatenLunch(k.lilac[0])),
+    "lunch-open": (k) => part("lunch-open", ...lunchPlace, openLunch(k.lilac[0])),
   },
-  "ride/traffic": { "food-box": foodBox },
-  "stall/dinner": { pies, "empty-chair": emptyChair, "power-out": byCandle },
-  "stall/closed": { "three-fans": threeFans },
+  "ride/motorbike": {
+    box: (k) => onStool(k, box(parcel())),
+    "box-open": (k) => onStool(k, open),
+    "box-with-ticket": (k) => onStool(k, box(parcel(ticket))),
+    "power-out": byHeadlight,
+    "box-in-basket": (k) => at(95, 55, 1, at(-7, 7, 0.8, box(parcel()), -6) + basket(k)),
+  },
+  "ride/traffic": {
+    "food-box": (k) =>
+      at(134, 58, 1, shadow(k.blue[2], 17)) +
+      part(
+        "food-box",
+        134,
+        58,
+        1,
+        P("#dde3ea", "M-17-9H17L14 0H-14Z") +
+          P("#ffffff", "M-13-18H13L18-9H-18Z") +
+          R("#b9c3d2", -18.5, -10.5, 37, 2.5, 1) +
+          L("#e05f86", 2, "M-8-18V0M8-18V0"),
+      ),
+  },
+  "stall/dinner": {
+    // the helmet lies in front of the table, so it comes once more
+    pies: () =>
+      [118, 136, 154].map((x) => part("pie", x, 63, 0.85, pie)).join("") +
+      at(132, 82, 0.9, lyingHelmet()),
+    "power-out": byCandle,
+    "empty-chair": (k) =>
+      at(98, 110, 1, shadow(k.rose[2], 18)) +
+      part(
+        "empty-chair",
+        98,
+        110,
+        1,
+        L("#c9a9a6", 4, "M-10 0V-22M10 0V-22") +
+          P("#fffaf0", "M-15-50Q-15-54-11-54H11Q15-54 15-50L13-24H-13Z") +
+          L("#c9a9a6", 3, "M-6-46V-31M0-46V-31M6-46V-31") +
+          R("#fffaf0", -16, -26, 32, 6, 3) +
+          R("#e3d3cb", -14, -21, 28, 2.5, 1),
+      ),
+  },
+  "stall/closed": {
+    "three-fans": (k) =>
+      [
+        [yellow, yellow2, 42, 103],
+        [purple, purple2, 82, 106],
+        ["#4fb3a5", "#2f8f83", 122, 103],
+      ]
+        .map(([front, back, x, y]) => at(x, y, 1, shadow(k.rose[2], 13) + fan(front, back)))
+        .join(""),
+  },
   "trips/bus-station": {
-    bus: (C, theme) => bus(theme),
-    helmet: (C, theme) =>
-      at(39, 74.5, part("helmet", at(0, 0, helmet(BIKE[theme], 0), " scale(.66)"))),
-    box: (C) => at(73, 86.5, P("M-15 0H15L19 2H-17Z", C.shade, ' opacity=".25"') + tied(C)),
+    bus,
+    helmet: () => part("helmet", 36, 77, 0.95, lyingHelmet()),
+    box: (k) => at(74, 77, 1, shadow(k.blue[2], 17) + box(parcel())),
   },
 };
 
 export default {
   names: Object.fromEntries(
-    Object.entries(THINGS).map(([scene, things]) => [scene, Object.keys(things)]),
+    Object.entries(things).map(([scene, its]) => [scene, Object.keys(its)]),
   ),
-  draw: ({ scene, name, theme }) =>
-    `<svg viewBox="0 0 164 112">${THINGS[scene][name](COLOURS[theme], theme)}</svg>`,
+  draw: ({ scene, name, theme }) => svg(theme, things[scene][name]),
 };

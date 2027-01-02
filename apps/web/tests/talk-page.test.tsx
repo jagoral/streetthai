@@ -414,10 +414,8 @@ test("the page tells when a voice begins and ends, and when another screen comes
     )?.dataset ?? { voice: "gone" };
     return { voice, screen };
   };
-  await talk.until(() => talk.audio.started.length > 0);
-  await talk.settle();
+  await talk.until(() => now().voice === "speaks");
   const first = now();
-  expect(first.voice).toBe("speaks");
   talk.audio.finish();
   await talk.settle();
   expect(now()).toEqual({ voice: "rests", screen: first.screen });
@@ -469,10 +467,10 @@ test("the second of two fast taps, and any tap in the first moment of a screen, 
   const second = at();
   expect(second).not.toBe(first);
   tap();
-  talk.pass(250);
+  talk.clock.advance(250);
   tap();
   expect(at()).toBe(second);
-  talk.pass(50);
+  talk.clock.advance(50);
   tap();
   expect(at()).not.toBe(second);
 });

@@ -1,6 +1,6 @@
 import styles from "./bag-on-desk.css?inline";
 import type { BagPose } from "./bag.ts";
-import { MangoBag } from "./mango-bag.tsx";
+import { inEvening, MangoBag } from "./mango-bag.tsx";
 
 export interface BagOnDeskProps {
   pose: BagPose;
@@ -26,7 +26,7 @@ export function BagOnDesk({ pose: { spot, moving, moves }, opensAt }: BagOnDeskP
         className="absolute inset-0 size-full"
       >
         {isEaten ? (
-          <g transform="translate(114 100)">
+          <g className="desk-plate-place">
             <g className="desk-plate">
               <HalfMangoOnPlate />
             </g>
@@ -34,9 +34,8 @@ export function BagOnDesk({ pose: { spot, moving, moves }, opensAt }: BagOnDeskP
         ) : (
           <g className="desk-bag">
             <g key={moves} className="desk-bag-way">
-              <ellipse cx="3" cy="-.5" rx="12" ry="2.600" className="desk-bag-shadow" />
               <g className="desk-bag-acts">
-                <g transform="scale(.46)">
+                <g transform="scale(.43)">
                   <MangoBag />
                 </g>
               </g>
@@ -51,22 +50,31 @@ export function BagOnDesk({ pose: { spot, moving, moves }, opensAt }: BagOnDeskP
 function HalfMangoOnPlate() {
   return (
     <>
-      <ellipse cx="2" cy="-.5" rx="18" ry="3.400" className="desk-bag-shadow" />
-      <ellipse cy="-2" rx="16" ry="4" fill="#ccd8e6" />
-      <ellipse cy="-3" rx="16" ry="4" fill="#ffffff" />
-      <ellipse cy="-3" rx="11.500" ry="2.500" fill="#eef1f8" />
-      <path
-        d="M-9 -3.500C-12 -9 -9 -17 -2 -19C-1 -16 2 -16 2.500 -13.500C5 -13.500 6 -11 5 -9C8 -8 9 -5.500 7.500 -3.500C3 -1.800 -5 -1.800 -9 -3.500Z"
-        fill="#ffb938"
-      />
-      <path
-        d="M-2 -19C-1 -16 2 -16 2.500 -13.500C5 -13.500 6 -11 5 -9C8 -8 9 -5.500 7.500 -3.500C5.500 -5 4 -5 3 -7.500C1 -8 .5 -10 .5 -11.500C-2 -12 -3.500 -15 -2 -19Z"
-        fill="#ffe9a3"
-      />
-      <path
-        d="M-9 -3.500C-5 -1.800 3 -1.800 7.500 -3.500C6 -4.600 0 -3.800 -4 -4.500C-7 -5 -9 -6.500 -10.200 -8C-10.300 -6 -9.800 -4.800 -9 -3.500Z"
-        fill="#ee8f2a"
-      />
+      <g transform="translate(0 -2.600) scale(.8)">
+        <path
+          d="M8 -33C17 -32 20 -22 15 -13C10 -5 -2 -3 -11 -6C-15 -7.500 -18 -10 -17 -13C-12 -14 -13 -22 -8 -27C-4 -32 2 -34 8 -33Z"
+          fill="#ee8f2a"
+          style={skinOfHalf}
+        />
+        <path
+          transform="translate(2.300 -5.200) scale(.8)"
+          d="M8 -33C17 -32 20 -22 15 -13C10 -5 -2 -3 -11 -6C-15 -7.500 -18 -10 -17 -13C-12 -14 -13 -22 -8 -27C-4 -32 2 -34 8 -33Z"
+          fill="#ffdf7e"
+          style={flesh}
+        />
+        <path
+          d="M6.500 -26C11 -25 11.500 -20 8.500 -16C5.500 -12.500 0 -11.500 -4.500 -13C-7 -14 -6 -16 -4 -18.500C-1.500 -22 2 -27 6.500 -26Z"
+          fill="#e9c690"
+        />
+        <path d="M8 -33L9 -38" stroke="#8c5a4e" strokeWidth="2.400" strokeLinecap="round" />
+        <path d="M8 -36.500C3 -42 -4 -41 -7 -38C-3 -33.500 4 -32.500 8 -36.500Z" fill="#6b8a3e" />
+      </g>
+      <rect x="-8" y="-2.500" width="16" height="2.500" rx="1" fill="#a9b8cd" />
+      <path d="M-19 -7.500H19Q18 -1.500 11 -1.500H-11Q-18 -1.500 -19 -7.500Z" fill="#ffffff" />
+      <path d="M9 -7.500H19Q18 -1.500 11 -1.500H4Q9 -4 9 -7.500Z" fill="#ccd6e6" />
     </>
   );
 }
+
+const skinOfHalf = inEvening("#ee8f2a", "#eda257");
+const flesh = inEvening("#ffdf7e", "#fff0bd");

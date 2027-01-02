@@ -1,4 +1,3 @@
-import { PGlite } from "@electric-sql/pglite";
 import {
   authSchema,
   createTestApi,
@@ -11,14 +10,13 @@ import {
 import { createWideEventLogger } from "@streetthai/logging";
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/pglite";
-import { migrate } from "drizzle-orm/pglite/migrator";
-import { fileURLToPath } from "node:url";
 import { createAskAccount } from "../src/sync/ask-account.ts";
-import { beforeAll, beforeEach, describe, expect, test } from "vitest";
+import { beforeEach, describe, expect, test } from "vitest";
+import { postgres } from "./one-postgres.ts";
 
 const morning = () => new Date("2026-12-27T09:00:00.000Z");
 const evening = () => new Date("2026-12-27T19:00:00.000Z");
-const db = drizzle({ client: new PGlite() });
+const db = drizzle({ client: postgres });
 
 const heard = (id: string) => ({
   kind: "phrase",
@@ -76,10 +74,6 @@ const heldRows = () => db.select().from(progressSchema.learnerProgress);
 
 const deleteAccount = (email: string) =>
   db.delete(authSchema.user).where(eq(authSchema.user.email, email));
-
-beforeAll(async () => {
-  await migrate(db, { migrationsFolder: fileURLToPath(new URL("../drizzle", import.meta.url)) });
-});
 
 beforeEach(async () => {
   await db.delete(authSchema.user);
