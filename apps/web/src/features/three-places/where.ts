@@ -5,6 +5,15 @@
 export const where = {
   today: "/new",
   days: "/new/days",
+  /** One day. Which one stands behind the `#`, as `addressOfDay` makes it, so that no server hears of it. */
+  day: "/new/days/told",
+  /** A month of them, hands free: `#2026-12`. */
+  month: "/new/days/hear",
+  /** A whole talk, as `addressOfTalk` names it, and the newest one without an address. */
+  held: "/new/days/held",
+  people: "/new/days/people",
+  /** Today's talk, and a whole one again with its name behind the `#`. */
+  talk: "/new/talk",
   phrases: "/new/phrases",
   place: "/new/phrases/places/$id",
   practise: "/new/phrases/practise",
@@ -30,9 +39,16 @@ export function isBehindPhrases(path: string): boolean {
   return /^\/new\/(food|topics)(\/|$)/.test(path);
 }
 
+/** Whether the bar stands under a page of the three places. What takes the whole phone has its own way back, and a phrase, a dish and a Topic have their own keys. */
+export function hasBar(path: string): boolean {
+  return !hasOwnKeys(path) && !wholePhone.some((page) => page === path.replace(/\/$/, ""));
+}
+
 /** How deep a page of the three places lies, for the way in which the screen changes. Today's tabs, at 0, lie over all of them. */
 export function depthInPlaces(path: string): number {
   if (path === where.today || path === where.days || path === where.phrases) return -1;
   if (path === where.dishes || path.startsWith("/new/topics/")) return -0.4;
   return hasOwnKeys(path) ? -0.2 : -0.5;
 }
+
+const wholePhone: readonly string[] = [where.day, where.month, where.held];

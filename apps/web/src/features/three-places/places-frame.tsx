@@ -8,7 +8,7 @@ import { useTabChange } from "../../lib/use-tab-change.ts";
 import { RailAccount } from "../account/rail-account.tsx";
 import { placeItems } from "./place-items.tsx";
 import { tellAgain } from "./tapped-again.ts";
-import { hasOwnKeys, isBehindPhrases, where } from "./where.ts";
+import { hasBar, isBehindPhrases, where } from "./where.ts";
 
 export interface PlacesFrameProps {
   children: ReactNode;
@@ -26,7 +26,6 @@ export function PlacesFrame({ children }: PlacesFrameProps) {
   const screen = useRef<HTMLDivElement>(null);
   const current = placeOf(path);
   const name = placeItems[current]?.label ?? "";
-  const hasBar = !hasOwnKeys(path);
   useTabChange(screen, current);
   return (
     <>
@@ -50,7 +49,7 @@ export function PlacesFrame({ children }: PlacesFrameProps) {
             {children}
           </div>
         </div>
-        {hasBar && (
+        {hasBar(path) && (
           <>
             <div
               aria-hidden="true"

@@ -595,6 +595,32 @@ html:active-view-transition-type(tune) {
   }
 }
 
+/** The picture of a day grows out of its row and goes back into it, and the rest of the screen fades under it. */
+html:active-view-transition-type(day) {
+  &::view-transition-old(root) {
+    animation-name: screen-out;
+    animation-duration: 160ms;
+  }
+
+  &::view-transition-new(root) {
+    animation-name: scroll-fade-in;
+    animation-duration: 240ms;
+  }
+}
+
+::view-transition-group(day-picture) {
+  overflow: clip;
+  border-radius: 1rem;
+  animation-duration: 350ms;
+  animation-timing-function: var(--screen-ease);
+}
+
+::view-transition-old(day-picture),
+::view-transition-new(day-picture) {
+  height: 100%;
+  object-fit: cover;
+}
+
 @keyframes screen-come-over {
   from {
     box-shadow: 0 0 0 transparent;

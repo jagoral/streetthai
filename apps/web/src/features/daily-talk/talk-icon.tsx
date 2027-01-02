@@ -58,5 +58,15 @@ const icons = {
     drawing: <path d={`${speaker}M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11`} />,
   },
   soundOff: { drawing: <path d={`${speaker}M16 9.5l5 5M21 9.5l-5 5`} /> },
+  firstWord: {
+    drawing: (
+      <>
+        <path strokeWidth="4" d="M3.5 12H10" />
+        <path strokeWidth="3.4" d="M15.5 12h.01M20.5 12h.01" />
+      </>
+    ),
+  },
+  earlier: { drawing: <path d="M15 18l-6-6 6-6" /> },
+  later: { drawing: <path d="M9 6l6 6-6 6" /> },
   arrow: { drawing: <path d="M5 12h13M13 7l5 5-5 5" /> },
 } as const satisfies Readonly<Record<string, IconDrawing>>;

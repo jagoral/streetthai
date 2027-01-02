@@ -21,6 +21,11 @@ export interface LineVoiceOptions {
   isHushed: boolean;
   /** Called each time that what was asked for is over, however it ended, so that a talk never waits for a sound. */
   onOver: (end: LineEnd) => void;
+  /**
+   * Called before `onOver` when something else ended the voice, such as a call, headphones that came out or another
+   * sound. Whoever plays several lines by itself goes on with none of them then.
+   */
+  onInterrupted?: () => void;
 }
 
 export interface LineEnd {
@@ -51,6 +56,7 @@ export function useLineVoice({
   first,
   isHushed,
   onOver,
+  onInterrupted,
 }: LineVoiceOptions): LineVoice {
   const [asked, setAsked] = useState<Asked>({
     turn: 0,
@@ -92,7 +98,11 @@ export function useLineVoice({
     turn: asked.turn,
     playbackRate: isSlower || now?.speed === "slow" ? slowerRate : 1,
     onEnd: goOn,
-    onBroken: (reason) => (reason === "failed" ? fail() : end()),
+    onBroken(reason) {
+      if (reason === "failed") return fail();
+      onInterrupted?.();
+      end();
+    },
   });
   const isPlaying = status === "playing";
   const isOwnLine = said === line;

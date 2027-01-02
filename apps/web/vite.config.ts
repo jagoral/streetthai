@@ -62,6 +62,10 @@ export const prerenderedRoutes: readonly string[] = [
   "/earlier",
   where.today,
   where.days,
+  where.day,
+  where.month,
+  where.held,
+  where.people,
   where.phrases,
   ...phrasePlaces
     .filter(({ id }) => id !== "words")

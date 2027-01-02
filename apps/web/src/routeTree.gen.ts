@@ -30,7 +30,7 @@ import { Route as TabsSettingsRouteImport } from './routes/_tabs/settings'
 import { Route as ApiSplatRouteImport } from './routes/api/$'
 import { Route as FoodSlugRouteImport } from './routes/food.$slug'
 import { Route as NewIndexRouteImport } from './routes/new.index'
-import { Route as NewDaysRouteImport } from './routes/new.days'
+import { Route as NewTalkRouteImport } from './routes/new_.talk'
 import { Route as PhrasesIdRouteImport } from './routes/phrases.$id'
 import { Route as PhrasesAppShellRouteImport } from './routes/phrases.app-shell'
 import { Route as SettingsAccountRouteImport } from './routes/settings.account'
@@ -38,6 +38,11 @@ import { Route as SettingsHelpRouteImport } from './routes/settings.help'
 import { Route as SettingsPassRouteImport } from './routes/settings.pass'
 import { Route as SettingsPoliteRouteImport } from './routes/settings.polite'
 import { Route as TopicsIdRouteImport } from './routes/topics.$id'
+import { Route as NewDaysIndexRouteImport } from './routes/new.days.index'
+import { Route as NewDaysHearRouteImport } from './routes/new.days.hear'
+import { Route as NewDaysHeldRouteImport } from './routes/new.days.held'
+import { Route as NewDaysPeopleRouteImport } from './routes/new.days.people'
+import { Route as NewDaysToldRouteImport } from './routes/new.days.told'
 import { Route as NewFoodIndexRouteImport } from './routes/new.food.index'
 import { Route as NewFoodSlugRouteImport } from './routes/new.food.$slug'
 import { Route as NewPhrasesIndexRouteImport } from './routes/new.phrases.index'
@@ -156,10 +161,10 @@ const NewIndexRoute = NewIndexRouteImport.update({
   path: '/',
   getParentRoute: () => NewRoute,
 } as any)
-const NewDaysRoute = NewDaysRouteImport.update({
-  id: '/days',
-  path: '/days',
-  getParentRoute: () => NewRoute,
+const NewTalkRoute = NewTalkRouteImport.update({
+  id: '/new_/talk',
+  path: '/new/talk',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const PhrasesIdRoute = PhrasesIdRouteImport.update({
   id: '/phrases/$id',
@@ -195,6 +200,31 @@ const TopicsIdRoute = TopicsIdRouteImport.update({
   id: '/topics/$id',
   path: '/topics/$id',
   getParentRoute: () => rootRouteImport,
+} as any)
+const NewDaysIndexRoute = NewDaysIndexRouteImport.update({
+  id: '/days/',
+  path: '/days/',
+  getParentRoute: () => NewRoute,
+} as any)
+const NewDaysHearRoute = NewDaysHearRouteImport.update({
+  id: '/days/hear',
+  path: '/days/hear',
+  getParentRoute: () => NewRoute,
+} as any)
+const NewDaysHeldRoute = NewDaysHeldRouteImport.update({
+  id: '/days/held',
+  path: '/days/held',
+  getParentRoute: () => NewRoute,
+} as any)
+const NewDaysPeopleRoute = NewDaysPeopleRouteImport.update({
+  id: '/days/people',
+  path: '/days/people',
+  getParentRoute: () => NewRoute,
+} as any)
+const NewDaysToldRoute = NewDaysToldRouteImport.update({
+  id: '/days/told',
+  path: '/days/told',
+  getParentRoute: () => NewRoute,
 } as any)
 const NewFoodIndexRoute = NewFoodIndexRouteImport.update({
   id: '/food/',
@@ -282,7 +312,7 @@ export interface FileRoutesByFullPath {
   '/settings': typeof TabsSettingsRoute
   '/api/$': typeof ApiSplatRoute
   '/food/$slug': typeof FoodSlugRoute
-  '/new/days': typeof NewDaysRoute
+  '/new/talk': typeof NewTalkRoute
   '/phrases/$id': typeof PhrasesIdRouteWithChildren
   '/phrases/app-shell': typeof PhrasesAppShellRoute
   '/settings/account': typeof SettingsAccountRoute
@@ -291,6 +321,10 @@ export interface FileRoutesByFullPath {
   '/settings/polite': typeof SettingsPoliteRoute
   '/topics/$id': typeof TopicsIdRoute
   '/new/': typeof NewIndexRoute
+  '/new/days/hear': typeof NewDaysHearRoute
+  '/new/days/held': typeof NewDaysHeldRoute
+  '/new/days/people': typeof NewDaysPeopleRoute
+  '/new/days/told': typeof NewDaysToldRoute
   '/new/food/$slug': typeof NewFoodSlugRoute
   '/new/phrases/$id': typeof NewPhrasesIdRoute
   '/new/phrases/lines': typeof NewPhrasesLinesRoute
@@ -299,6 +333,7 @@ export interface FileRoutesByFullPath {
   '/phrases/$id/replies': typeof PhrasesIdRepliesRoute
   '/phrases/build/$id': typeof PhrasesBuildIdRouteWithChildren
   '/phrases/words/$id': typeof PhrasesWordsIdRoute
+  '/new/days/': typeof NewDaysIndexRoute
   '/new/food/': typeof NewFoodIndexRoute
   '/new/phrases/': typeof NewPhrasesIndexRoute
   '/phrases/words/': typeof PhrasesWordsIndexRoute
@@ -323,7 +358,7 @@ export interface FileRoutesByTo {
   '/settings': typeof TabsSettingsRoute
   '/api/$': typeof ApiSplatRoute
   '/food/$slug': typeof FoodSlugRoute
-  '/new/days': typeof NewDaysRoute
+  '/new/talk': typeof NewTalkRoute
   '/phrases/$id': typeof PhrasesIdRouteWithChildren
   '/phrases/app-shell': typeof PhrasesAppShellRoute
   '/settings/account': typeof SettingsAccountRoute
@@ -333,6 +368,10 @@ export interface FileRoutesByTo {
   '/topics/$id': typeof TopicsIdRoute
   '/': typeof TabsIndexRoute
   '/new': typeof NewIndexRoute
+  '/new/days/hear': typeof NewDaysHearRoute
+  '/new/days/held': typeof NewDaysHeldRoute
+  '/new/days/people': typeof NewDaysPeopleRoute
+  '/new/days/told': typeof NewDaysToldRoute
   '/new/food/$slug': typeof NewFoodSlugRoute
   '/new/phrases/$id': typeof NewPhrasesIdRoute
   '/new/phrases/lines': typeof NewPhrasesLinesRoute
@@ -341,6 +380,7 @@ export interface FileRoutesByTo {
   '/phrases/$id/replies': typeof PhrasesIdRepliesRoute
   '/phrases/build/$id': typeof PhrasesBuildIdRouteWithChildren
   '/phrases/words/$id': typeof PhrasesWordsIdRoute
+  '/new/days': typeof NewDaysIndexRoute
   '/new/food': typeof NewFoodIndexRoute
   '/new/phrases': typeof NewPhrasesIndexRoute
   '/phrases/words': typeof PhrasesWordsIndexRoute
@@ -368,7 +408,7 @@ export interface FileRoutesById {
   '/_tabs/settings': typeof TabsSettingsRoute
   '/api/$': typeof ApiSplatRoute
   '/food/$slug': typeof FoodSlugRoute
-  '/new/days': typeof NewDaysRoute
+  '/new_/talk': typeof NewTalkRoute
   '/phrases/$id': typeof PhrasesIdRouteWithChildren
   '/phrases/app-shell': typeof PhrasesAppShellRoute
   '/settings/account': typeof SettingsAccountRoute
@@ -378,6 +418,10 @@ export interface FileRoutesById {
   '/topics/$id': typeof TopicsIdRoute
   '/_tabs/': typeof TabsIndexRoute
   '/new/': typeof NewIndexRoute
+  '/new/days/hear': typeof NewDaysHearRoute
+  '/new/days/held': typeof NewDaysHeldRoute
+  '/new/days/people': typeof NewDaysPeopleRoute
+  '/new/days/told': typeof NewDaysToldRoute
   '/new/food/$slug': typeof NewFoodSlugRoute
   '/new/phrases/$id': typeof NewPhrasesIdRoute
   '/new/phrases/lines': typeof NewPhrasesLinesRoute
@@ -386,6 +430,7 @@ export interface FileRoutesById {
   '/phrases/$id/replies': typeof PhrasesIdRepliesRoute
   '/phrases/build/$id': typeof PhrasesBuildIdRouteWithChildren
   '/phrases/words/$id': typeof PhrasesWordsIdRoute
+  '/new/days/': typeof NewDaysIndexRoute
   '/new/food/': typeof NewFoodIndexRoute
   '/new/phrases/': typeof NewPhrasesIndexRoute
   '/phrases/words/': typeof PhrasesWordsIndexRoute
@@ -414,7 +459,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/api/$'
     | '/food/$slug'
-    | '/new/days'
+    | '/new/talk'
     | '/phrases/$id'
     | '/phrases/app-shell'
     | '/settings/account'
@@ -423,6 +468,10 @@ export interface FileRouteTypes {
     | '/settings/polite'
     | '/topics/$id'
     | '/new/'
+    | '/new/days/hear'
+    | '/new/days/held'
+    | '/new/days/people'
+    | '/new/days/told'
     | '/new/food/$slug'
     | '/new/phrases/$id'
     | '/new/phrases/lines'
@@ -431,6 +480,7 @@ export interface FileRouteTypes {
     | '/phrases/$id/replies'
     | '/phrases/build/$id'
     | '/phrases/words/$id'
+    | '/new/days/'
     | '/new/food/'
     | '/new/phrases/'
     | '/phrases/words/'
@@ -455,7 +505,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/api/$'
     | '/food/$slug'
-    | '/new/days'
+    | '/new/talk'
     | '/phrases/$id'
     | '/phrases/app-shell'
     | '/settings/account'
@@ -465,6 +515,10 @@ export interface FileRouteTypes {
     | '/topics/$id'
     | '/'
     | '/new'
+    | '/new/days/hear'
+    | '/new/days/held'
+    | '/new/days/people'
+    | '/new/days/told'
     | '/new/food/$slug'
     | '/new/phrases/$id'
     | '/new/phrases/lines'
@@ -473,6 +527,7 @@ export interface FileRouteTypes {
     | '/phrases/$id/replies'
     | '/phrases/build/$id'
     | '/phrases/words/$id'
+    | '/new/days'
     | '/new/food'
     | '/new/phrases'
     | '/phrases/words'
@@ -499,7 +554,7 @@ export interface FileRouteTypes {
     | '/_tabs/settings'
     | '/api/$'
     | '/food/$slug'
-    | '/new/days'
+    | '/new_/talk'
     | '/phrases/$id'
     | '/phrases/app-shell'
     | '/settings/account'
@@ -509,6 +564,10 @@ export interface FileRouteTypes {
     | '/topics/$id'
     | '/_tabs/'
     | '/new/'
+    | '/new/days/hear'
+    | '/new/days/held'
+    | '/new/days/people'
+    | '/new/days/told'
     | '/new/food/$slug'
     | '/new/phrases/$id'
     | '/new/phrases/lines'
@@ -517,6 +576,7 @@ export interface FileRouteTypes {
     | '/phrases/$id/replies'
     | '/phrases/build/$id'
     | '/phrases/words/$id'
+    | '/new/days/'
     | '/new/food/'
     | '/new/phrases/'
     | '/phrases/words/'
@@ -541,6 +601,7 @@ export interface RootRouteChildren {
   MarketingTermsRoute: typeof MarketingTermsRoute
   ApiSplatRoute: typeof ApiSplatRoute
   FoodSlugRoute: typeof FoodSlugRoute
+  NewTalkRoute: typeof NewTalkRoute
   PhrasesIdRoute: typeof PhrasesIdRouteWithChildren
   PhrasesAppShellRoute: typeof PhrasesAppShellRoute
   SettingsAccountRoute: typeof SettingsAccountRoute
@@ -702,12 +763,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewIndexRouteImport
       parentRoute: typeof NewRoute
     }
-    '/new/days': {
-      id: '/new/days'
-      path: '/days'
-      fullPath: '/new/days'
-      preLoaderRoute: typeof NewDaysRouteImport
-      parentRoute: typeof NewRoute
+    '/new_/talk': {
+      id: '/new_/talk'
+      path: '/new/talk'
+      fullPath: '/new/talk'
+      preLoaderRoute: typeof NewTalkRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/phrases/$id': {
       id: '/phrases/$id'
@@ -757,6 +818,41 @@ declare module '@tanstack/react-router' {
       fullPath: '/topics/$id'
       preLoaderRoute: typeof TopicsIdRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/new/days/': {
+      id: '/new/days/'
+      path: '/days'
+      fullPath: '/new/days/'
+      preLoaderRoute: typeof NewDaysIndexRouteImport
+      parentRoute: typeof NewRoute
+    }
+    '/new/days/hear': {
+      id: '/new/days/hear'
+      path: '/days/hear'
+      fullPath: '/new/days/hear'
+      preLoaderRoute: typeof NewDaysHearRouteImport
+      parentRoute: typeof NewRoute
+    }
+    '/new/days/held': {
+      id: '/new/days/held'
+      path: '/days/held'
+      fullPath: '/new/days/held'
+      preLoaderRoute: typeof NewDaysHeldRouteImport
+      parentRoute: typeof NewRoute
+    }
+    '/new/days/people': {
+      id: '/new/days/people'
+      path: '/days/people'
+      fullPath: '/new/days/people'
+      preLoaderRoute: typeof NewDaysPeopleRouteImport
+      parentRoute: typeof NewRoute
+    }
+    '/new/days/told': {
+      id: '/new/days/told'
+      path: '/days/told'
+      fullPath: '/new/days/told'
+      preLoaderRoute: typeof NewDaysToldRouteImport
+      parentRoute: typeof NewRoute
     }
     '/new/food/': {
       id: '/new/food/'
@@ -869,26 +965,34 @@ const TabsRouteChildren: TabsRouteChildren = {
 const TabsRouteWithChildren = TabsRoute._addFileChildren(TabsRouteChildren)
 
 interface NewRouteChildren {
-  NewDaysRoute: typeof NewDaysRoute
   NewIndexRoute: typeof NewIndexRoute
+  NewDaysHearRoute: typeof NewDaysHearRoute
+  NewDaysHeldRoute: typeof NewDaysHeldRoute
+  NewDaysPeopleRoute: typeof NewDaysPeopleRoute
+  NewDaysToldRoute: typeof NewDaysToldRoute
   NewFoodSlugRoute: typeof NewFoodSlugRoute
   NewPhrasesIdRoute: typeof NewPhrasesIdRoute
   NewPhrasesLinesRoute: typeof NewPhrasesLinesRoute
   NewPhrasesPractiseRoute: typeof NewPhrasesPractiseRoute
   NewTopicsIdRoute: typeof NewTopicsIdRoute
+  NewDaysIndexRoute: typeof NewDaysIndexRoute
   NewFoodIndexRoute: typeof NewFoodIndexRoute
   NewPhrasesIndexRoute: typeof NewPhrasesIndexRoute
   NewPhrasesPlacesIdRoute: typeof NewPhrasesPlacesIdRoute
 }
 
 const NewRouteChildren: NewRouteChildren = {
-  NewDaysRoute: NewDaysRoute,
   NewIndexRoute: NewIndexRoute,
+  NewDaysHearRoute: NewDaysHearRoute,
+  NewDaysHeldRoute: NewDaysHeldRoute,
+  NewDaysPeopleRoute: NewDaysPeopleRoute,
+  NewDaysToldRoute: NewDaysToldRoute,
   NewFoodSlugRoute: NewFoodSlugRoute,
   NewPhrasesIdRoute: NewPhrasesIdRoute,
   NewPhrasesLinesRoute: NewPhrasesLinesRoute,
   NewPhrasesPractiseRoute: NewPhrasesPractiseRoute,
   NewTopicsIdRoute: NewTopicsIdRoute,
+  NewDaysIndexRoute: NewDaysIndexRoute,
   NewFoodIndexRoute: NewFoodIndexRoute,
   NewPhrasesIndexRoute: NewPhrasesIndexRoute,
   NewPhrasesPlacesIdRoute: NewPhrasesPlacesIdRoute,
@@ -937,6 +1041,7 @@ const rootRouteChildren: RootRouteChildren = {
   MarketingTermsRoute: MarketingTermsRoute,
   ApiSplatRoute: ApiSplatRoute,
   FoodSlugRoute: FoodSlugRoute,
+  NewTalkRoute: NewTalkRoute,
   PhrasesIdRoute: PhrasesIdRouteWithChildren,
   PhrasesAppShellRoute: PhrasesAppShellRoute,
   SettingsAccountRoute: SettingsAccountRoute,

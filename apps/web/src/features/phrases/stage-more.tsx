@@ -2,6 +2,7 @@ import type { PhraseCard } from "@streetthai/content";
 import { useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { Chevron } from "../../components/chevron.tsx";
+import { MoreSign } from "../../components/more-sign.tsx";
 import { Popover, PopoverContent, PopoverTrigger } from "../../components/ui/popover.tsx";
 import { keepFocus } from "../../stage/stage-keys.ts";
 import { ChangePoliteWord, PoliteWordInMenu } from "../learner/change-polite-word.tsx";
@@ -41,11 +42,7 @@ export function StageMore({ audio, card, voices }: StageMoreProps) {
           onMouseDown={keepFocus}
           className="stage-button flex w-11 items-center justify-center px-0! data-popup-open:bg-secondary"
         >
-          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5.5" fill="currentColor">
-            <circle cx="5.5" cy="12" r="2" />
-            <circle cx="12" cy="12" r="2" />
-            <circle cx="18.5" cy="12" r="2" />
-          </svg>
+          <MoreSign className="size-5.5" />
         </PopoverTrigger>
         <PopoverContent
           ref={menu}

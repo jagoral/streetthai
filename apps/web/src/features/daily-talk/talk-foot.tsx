@@ -4,9 +4,9 @@ import { actionClassName } from "../../components/action-class.ts";
 import { cn } from "../../lib/utils.ts";
 import { HoldToSay, roundClassName, type SayEvent } from "./hold-to-say.tsx";
 import { QuietButton } from "./quiet-button.tsx";
-import { answerEdge, softLift } from "./talk-classes.ts";
+import { SideButton } from "./side-button.tsx";
+import { answerEdge } from "./talk-classes.ts";
 import type { TalkClock } from "./talk-clock.ts";
-import { TalkIcon, type TalkIconName } from "./talk-icon.tsx";
 
 /** What the hand of the Learner does on a screen. Two turns have every button in the same place. */
 export type TalkFootProps = TurnFoot | StepFoot | ChoiceFoot;
@@ -149,32 +149,6 @@ interface SideSlotProps {
 
 function SideSlot({ isAway, children }: SideSlotProps) {
   return <div className={cn("w-full", isAway && "invisible")}>{children}</div>;
-}
-
-interface SideButtonProps {
-  icon: TalkIconName;
-  onPress: () => void;
-  children: string;
-}
-
-function SideButton({ icon, onPress, children }: SideButtonProps) {
-  return (
-    <button
-      type="button"
-      onClick={onPress}
-      className="group mx-auto flex min-w-14 touch-control flex-col items-center gap-1.5 pt-5 text-center text-[min(0.9375rem,24px)]/[1.27]"
-    >
-      <span
-        className={cn(
-          softLift,
-          "flex size-14 items-center justify-center rounded-full bg-card transition-[scale] duration-120 ease-settle group-active:scale-96 motion-reduce:group-active:scale-100 forced-colors:border",
-        )}
-      >
-        <TalkIcon name={icon} className={icon === "help" ? "size-7.5" : "size-6.5"} />
-      </span>
-      {children}
-    </button>
-  );
 }
 
 function Step({ go, other, onEvent }: StepFoot) {
