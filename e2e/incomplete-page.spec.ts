@@ -1,5 +1,6 @@
 import { setTimeout } from "node:timers/promises";
 import type { Page } from "@playwright/test";
+import { landingTitle } from "./first-phrase.ts";
 import { expect, test } from "./network-guard.ts";
 
 const anyScript = /\/assets\/index-[\w-]+\.js$/;
@@ -202,6 +203,19 @@ test("a tap on Start of Today before the app runs opens the first visit of someb
 
 test.describe("for somebody new", () => {
   test.use({ isNew: true });
+
+  test("the landing page without its own code stays, loads again once by itself, and then says so", async ({
+    page,
+  }) => {
+    const pages = await openWithout(page, /\/assets\/landing-here-[\w-]+\.js$/, { pages: 2 });
+    await expect(alert(page)).toContainText("StreetThai did not load completely.");
+    await expect(page.getByRole("heading", { level: 1, name: landingTitle })).toBeVisible();
+    expect(pages()).toBe(2);
+    await alert(page).getByRole("button", { name: "Reload" }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+    await expect(page.getByRole("heading", { level: 1, name: landingTitle })).toBeVisible();
+    expect(pages()).toBe(3);
+  });
 
   test("a tap on a soup before the app runs begins the first visit with that soup, aloud", async ({
     page,

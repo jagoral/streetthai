@@ -96,6 +96,9 @@ const mostCodeBeforeUse = {
   answers: 349_500,
 } as const;
 
+/** The most code that somebody new loads on top of that for the landing page, compressed, in bytes. */
+const mostLandingCode = 12_500;
+
 /** What a red run says. The list of all phrases is part of this code, so a content PR can be the one. */
 const codeCeilingHelp =
   "Raise the number in mostCodeBeforeUse in this PR and give the reason in its text, as for new phrases, or let the page load less code.";
@@ -252,6 +255,18 @@ test("no page asks for more code than its ceiling before it can be used", () => 
     return bytes <= most ? [] : [`${route}: ${bytes} bytes of ${most}. ${codeCeilingHelp}`];
   });
   expect(tooLarge).toEqual([]);
+});
+
+test("only the landing page asks for its own code, which stays under its ceiling", () => {
+  const html = builtFile("/").toString("utf8");
+  const named = [...html.matchAll(scriptInPage)].flatMap(([, url]) => url ?? []);
+  const [, list = ""] = html.match(/<script>if\("landing" in [^[]*\[([^\]]*)\]/) ?? [];
+  const asked = [...list.matchAll(/"([^"]+)"/g)].map(([, file]) => `assets/${file}`);
+  expect(asked[0]).toMatch(/^assets\/landing-here-/);
+  expect(named.filter((url) => asked.includes(url))).toEqual([]);
+  const bytes = total(asked.map((url) => gzipSync(builtFile(url)).length));
+  noteLargest("Code that only the landing page needs", [{ route: "/", bytes }], mostLandingCode);
+  expect(bytes).toBeLessThanOrEqual(mostLandingCode);
 });
 
 test("Home loads the small edition of Zod, because the other one is 17 kB larger", () => {
