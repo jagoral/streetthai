@@ -60,7 +60,9 @@ export function AnswerCards({
               answerEdge,
               "flex min-h-14 flex-1 items-center gap-3 rounded-3xl px-4 pt-3 pb-3 text-card-foreground touch-control transition-[scale] duration-120 ease-settle active:scale-96 motion-reduce:active:scale-100 forced-colors:border",
               isTapped || place !== undefined ? "bg-secondary" : "bg-card",
-              stands === "beside" ? "flex-col justify-between" : "text-left",
+              stands === "beside"
+                ? "flex-col justify-between compact:py-2"
+                : "text-left compact:py-2",
               isMany && "gap-2 rounded-2xl px-2",
             )}
           >

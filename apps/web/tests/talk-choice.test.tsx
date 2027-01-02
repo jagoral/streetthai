@@ -73,10 +73,11 @@ test("who never speaks chooses between two lines by their sounds, and nothing as
   expect(talk.results).toContain(`${line} passed`);
 });
 
-test("after the line that doesn't fit, the one that does stands there, and no word says wrong", async () => {
+test("a tap on the line that doesn't fit is named in a friendly way, and the one that fits stands there", async () => {
   const talk = await neverSpeaks();
   const { line } = turnOf(talk);
   await choose(talk, "other");
+  expect(wordsOfScreen(talk)).toMatch(/Not quite\. You chose “.+” Here you say:/);
   expect(momentNow(talk.talk.store.read())).toMatchObject({ kind: "line", clip: { line } });
   expect(wordsOfScreen(talk)).not.toMatch(/wrong|mistake|sorry|no,/i);
   await walkToTheEnd(talk);

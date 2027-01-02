@@ -4,7 +4,7 @@ import desk from "../src/features/street-pictures/pictures/ploy-desk-tile.svg?ra
 import { streetPictureSizes } from "../src/features/street-pictures/pictures/files.ts";
 import { useAppPage } from "./app-harness.tsx";
 import { OpenVisit } from "./first-visit-harness.tsx";
-import { soupButtons, walkToEnd, type Walker } from "./first-visit-walk.ts";
+import { soupButtons, walkToEnd, walkUntil, type Walker } from "./first-visit-walk.ts";
 import {
   expectNoHorizontalOverflow,
   expectReadable,
@@ -80,6 +80,39 @@ test.each(Object.entries(looks))(
     );
   },
 );
+
+test("on a low phone every answer is in full view, also after one that doesn't fit", async () => {
+  await page.viewport(360, 640);
+  const visit = new OpenVisit();
+  await visit.press(soupButtons.mild);
+  await walkUntil(visit, pale, "hello");
+  await visit.press("I can't talk here");
+  expect(answersInView(visit)).toBe(3);
+  await visit.press(/^kun/);
+  expect(answersInView(visit)).toBe(3);
+});
+
+test("an arrow stands over words that are out of sight, and brings them", async () => {
+  await page.viewport(390, 844);
+  const visit = new OpenVisit();
+  await visit.press(soupButtons.mild);
+  await walkUntil(visit, pale, "polite-word");
+  const arrow = page.getByRole("button", { name: "Show more" });
+  await expect.element(arrow).not.toBeInTheDocument();
+  document.documentElement.style.fontSize = "200%";
+  onTestFinished(() => {
+    document.documentElement.style.removeProperty("font-size");
+  });
+  await arrow.click();
+  await expect.element(arrow).not.toBeInTheDocument();
+});
+
+function answersInView({ container }: OpenVisit): number {
+  const edge = container.querySelector('[data-slot="talk-middle"]')?.getBoundingClientRect().bottom;
+  return [...container.querySelectorAll('[data-slot="answer-cards"] button')].filter(
+    (answer) => answer.getBoundingClientRect().bottom <= (edge ?? 0),
+  ).length;
+}
 
 /** Where the desk of Ploy has to show her bananas: while they are given, and on the answer "Your banana". */
 function framesWithBanana(container: Element, step: string | undefined): readonly Element[] {

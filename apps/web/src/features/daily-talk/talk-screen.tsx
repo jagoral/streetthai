@@ -1,5 +1,5 @@
 import type { LineWord } from "@streetthai/content";
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { SpelledLine } from "../../components/spelled-line.tsx";
 import { cn } from "../../lib/utils.ts";
 import {
@@ -58,30 +58,96 @@ export interface TalkGroundProps {
 /** The middle of a talk. What was heard stands on the card, and what the Learner says stands under it. */
 export function TalkGround({ card, screen, children }: TalkGroundProps) {
   const hasCard = Boolean(card);
+  const scroller = useRef<HTMLDivElement>(null);
+  const hasMore = useHasMore(scroller, screen);
   return (
     <div
-      data-slot="talk-middle"
-      data-ride-scroller=""
       className={cn(
-        "relative z-10 flex min-h-0 flex-1 basis-auto flex-col overflow-x-hidden overflow-y-auto overscroll-contain [mask-image:linear-gradient(to_top,transparent,black_12px)]",
+        "relative z-10 flex min-h-0 flex-1 basis-auto flex-col",
         "lg:mx-auto lg:w-full lg:max-w-125",
-        hasCard && "-mt-11.5 pt-4 compact:-mt-9.5 lg:mt-0 lg:pt-16",
+        hasCard && "-mt-11.5 compact:-mt-9.5 lg:mt-0",
       )}
     >
-      {hasCard && <div className="shrink-0 lg:mt-auto">{card}</div>}
       <div
-        key={screen}
-        data-slot="talk-ground"
+        ref={scroller}
+        data-slot="talk-middle"
+        data-ride-scroller=""
         className={cn(
-          "my-auto flex shrink-0 animate-meaning-in flex-col [animation-duration:160ms] gap-2.5 px-6 pt-5 pb-4 compact:gap-2 compact:pt-3 compact:pb-3",
-          hasCard && "lg:mt-0 lg:pt-8",
+          "relative flex min-h-0 flex-1 basis-auto flex-col overflow-x-hidden overflow-y-auto overscroll-contain",
+          hasMore
+            ? "[mask-image:linear-gradient(to_top,transparent_12px,black_60px)]"
+            : "[mask-image:linear-gradient(to_top,transparent,black_12px)]",
+          hasCard && "pt-4 lg:pt-16",
         )}
       >
-        {children}
+        {hasCard && <div className="shrink-0 lg:mt-auto">{card}</div>}
+        <div
+          key={screen}
+          data-slot="talk-ground"
+          className={cn(
+            "my-auto flex shrink-0 animate-meaning-in flex-col [animation-duration:160ms] gap-2.5 px-6 pt-5 pb-4 compact:gap-2 compact:pt-3 compact:pb-3",
+            hasCard && "lg:mt-0 lg:pt-8",
+          )}
+        >
+          {children}
+        </div>
       </div>
+      {hasMore && (
+        <button
+          type="button"
+          data-slot="more-below"
+          aria-label="Show more"
+          onClick={() => {
+            const { current } = scroller;
+            current?.scrollBy({ top: current.clientHeight * 0.8 });
+          }}
+          className="absolute right-4 bottom-0 flex size-11 items-center justify-center rounded-full bg-primary text-primary-foreground touch-control"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6" fill="none">
+            <path
+              d="M12 5v13M6.5 12.5 12 18l5.5-5.5"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+      )}
     </div>
   );
 }
+
+/** Whether words are out of sight below, as with very large text. A place that is kept free for later doesn't count. */
+function useHasMore(scroller: RefObject<HTMLElement | null>, screen: string | undefined): boolean {
+  const [hasMore, setHasMore] = useState(false);
+  useEffect(() => {
+    const { current: middle } = scroller;
+    if (middle === null) return;
+    const look = () => setHasMore(hidesWords(middle));
+    const sizes = new ResizeObserver(look);
+    for (const one of [middle, ...middle.children]) sizes.observe(one);
+    middle.addEventListener("scroll", look, { passive: true });
+    return () => {
+      sizes.disconnect();
+      middle.removeEventListener("scroll", look);
+    };
+  }, [screen, scroller]);
+  return hasMore;
+}
+
+function hidesWords(middle: HTMLElement): boolean {
+  if (middle.scrollHeight <= middle.clientHeight) return false;
+  const edge = middle.getBoundingClientRect().bottom + edgeOfLetters;
+  return [...middle.querySelectorAll("h1, p, li, button")].some(
+    (one) =>
+      one.getBoundingClientRect().bottom > edge &&
+      one.checkVisibility({ visibilityProperty: true }),
+  );
+}
+
+/** The empty part under the letters of a last row, which may be cut. */
+const edgeOfLetters = 6;
 
 export interface GroundTextProps {
   /** A sentence before the large one, such as "Tell her:" or what happens in the street. */

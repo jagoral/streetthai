@@ -7,7 +7,8 @@ import { TalkFoot } from "../daily-talk/talk-foot.tsx";
 import { GroundText, TalkGround, ThaiWord } from "../daily-talk/talk-screen.tsx";
 import type { LineVoice } from "../daily-talk/use-line-voice.ts";
 import { AnswerCards, lineName } from "./answer-cards.tsx";
-import { NewWords, politeWordOf, WhyButton } from "./new-words.tsx";
+import { useLowPhone } from "../talk-page/use-media.ts";
+import { NewWords, politeWordOf, HowToSpeak, WhoHeard } from "./new-words.tsx";
 import { LinesInTurn } from "./lines-in-turn.tsx";
 import { Chip } from "./soup-screens.tsx";
 import { wordAlone, type VisitLine } from "./visit-lines.ts";
@@ -81,6 +82,7 @@ function LineToGet({ line }: LineToGetProps) {
 /** *kâ* or *kráp*, asked once. */
 export function PoliteWordQuestion() {
   const { visit, lines, send } = useVisitNow();
+  const isLow = useLowPhone();
   const knowsHello = !visit.fresh.includes("hello");
   return (
     <>
@@ -95,7 +97,7 @@ export function PoliteWordQuestion() {
         ) : (
           <>
             <GroundText size="line">{lines.helloAlone.meaning}</GroundText>
-            <WordsThatSound said={lines.helloAlone} isSaidFirst largest={46} />
+            <WordsThatSound said={lines.helloAlone} isSaidFirst largest={isLow ? 34 : 46} />
             <p className="pt-2 text-ui-xl text-balance">
               One small word makes it polite. Which one is yours?
             </p>
@@ -104,6 +106,7 @@ export function PoliteWordQuestion() {
       </TalkGround>
       <CardsBelow>
         <AnswerCards
+          largest={isLow ? 24 : 32}
           onChoose={(id) => {
             const voice = voices.find((one) => one === id);
             if (voice !== undefined) send({ type: "polite-word", voice });
@@ -147,7 +150,7 @@ export function CardsBelow({ children }: CardsBelowProps) {
 
 /** "Hello!", "Not yet." and "And you?", one after the other. */
 export function LineForPloy() {
-  const { visit, lines, own, send } = useVisitNow();
+  const { visit, lines, own, speaking, send } = useVisitNow();
   const [isFirst] = useState(visit.linesReady.length === 0);
   const [hasFound] = useState(!visit.hasMissedWord);
   const line = linesOfTurn(visit)[0] ?? "hello";
@@ -165,7 +168,7 @@ export function LineForPloy() {
       waits
       note={
         line === "hello" ? (
-          isFirst && <WhyButton />
+          isFirst && <HowToSpeak />
         ) : line === "there-yet#1" ? (
           <>
             {hasFound ? "You found it: " : "Here it is: "}
@@ -180,6 +183,7 @@ export function LineForPloy() {
           "Your polite word is always the same."
         )
       }
+      after={isFirst && speaking === "aloud" ? <WhoHeard /> : undefined}
       {...(line === "hello" && {
         change: {
           words: `Not ${politeWords[own].syllable.soundSpelling}? Change it`,
