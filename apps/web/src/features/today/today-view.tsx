@@ -19,6 +19,8 @@ export interface TodayViewProps {
   held?: ReactNode;
   /** What stands over the button after a talk: the line for tomorrow, and the picture of today. */
   kept?: ReactNode;
+  /** Something hangs on the tail of the gecko. His picture is higher then, and he speaks only after he has looked at it. */
+  hasTrouble?: boolean;
   /** The recordings of the last talk did not come. */
   isSoundMissing?: boolean;
   /** How many recordings the phone fetches for the next talks. A test reads it, to know when they are all stored. */
@@ -38,6 +40,7 @@ export function TodayView({
   ground = "stairs",
   held,
   kept,
+  hasTrouble = false,
   isSoundMissing = false,
   recordingsAhead,
   onStart,
@@ -70,11 +73,13 @@ export function TodayView({
   const pictureHeight =
     errand !== undefined
       ? heights.errand
-      : gecko !== undefined
-        ? heights.gecko
-        : note !== undefined
-          ? heights.manyWords
-          : heights.usual;
+      : hasTrouble
+        ? heights.trouble
+        : gecko !== undefined
+          ? heights.gecko
+          : note !== undefined
+            ? heights.manyWords
+            : heights.usual;
   return (
     <main
       data-slot="today"
@@ -111,7 +116,13 @@ export function TodayView({
         />
       </div>
       {gecko !== undefined && (
-        <p className="relative z-10 mx-3 -mt-10 animate-meaning-in rounded-3xl bg-card px-4.5 py-4 text-ui-lead text-card-foreground lg:fixed lg:bottom-8 lg:left-24 lg:mx-8 lg:mt-0 lg:max-w-[calc((100vw-6rem)*0.55-4rem)]">
+        <p
+          className={cn(
+            "relative z-10 mx-3 -mt-10 animate-meaning-in rounded-3xl bg-card px-4.5 py-4 text-ui-lead text-card-foreground lg:fixed lg:bottom-8 lg:left-24 lg:mx-8 lg:mt-0 lg:max-w-[calc((100vw-6rem)*0.55-4rem)]",
+            hasTrouble &&
+              "motion-safe:[animation-delay:2400ms] motion-safe:[animation-fill-mode:backwards]",
+          )}
+        >
           <span className="sr-only">The gecko says: </span>
           {gecko}
         </p>
@@ -226,6 +237,7 @@ const heights = {
   usual: "h-[clamp(6rem,calc(74.5dvh-18.7rem),50dvh)]",
   manyWords: "h-[clamp(6rem,calc(88dvh-25.8rem),50dvh)]",
   gecko: "h-[clamp(6rem,calc(51dvh-11rem),50dvh)]",
+  trouble: "h-[clamp(6rem,calc(68dvh-14rem),50dvh)]",
   errand: "h-[clamp(5rem,calc(60.8dvh-18.3rem),50dvh)]",
 } as const;
 

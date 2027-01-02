@@ -187,12 +187,14 @@ import visitsFriendArrivesTile from "./visits-friend-arrives-tile.svg?url&no-inl
 import visitsPloysHomeTile from "./visits-ploys-home-tile.svg?url&no-inline";
 import wallBag from "./wall-bag.svg?url&no-inline";
 import wallBook from "./wall-book.svg?url&no-inline";
+import wallEmptyBag from "./wall-empty-bag.svg?url&no-inline";
 import wallEnvelope from "./wall-envelope.svg?url&no-inline";
 import wallFan from "./wall-fan.svg?url&no-inline";
 import wallFourBooks from "./wall-four-books.svg?url&no-inline";
 import wallFourFans from "./wall-four-fans.svg?url&no-inline";
 import wallFourPots from "./wall-four-pots.svg?url&no-inline";
 import wallIceBucket from "./wall-ice-bucket.svg?url&no-inline";
+import wallMothInBag from "./wall-moth-in-bag.svg?url&no-inline";
 import wallOranges from "./wall-oranges.svg?url&no-inline";
 import wallPot from "./wall-pot.svg?url&no-inline";
 import wallSuitcase from "./wall-suitcase.svg?url&no-inline";
@@ -656,4 +658,6 @@ export const wallThingFiles = {
   "four-pots": wallFourPots,
   "ice-bucket": wallIceBucket,
   "two-plates": wallTwoPlates,
+  "empty-bag": wallEmptyBag,
+  "moth-in-bag": wallMothInBag,
 } as const;

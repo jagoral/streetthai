@@ -76,6 +76,16 @@ test("the evening with the most words fits on a phone of 360 by 640, too", async
   expectTextInside(document.body);
 });
 
+test("the moth on the gecko's tail fits on a phone of 360 by 640, too", async () => {
+  await page.viewport(360, 640);
+  await openToday(phoneBefore({ evening: 5 }));
+  await expect.poll(() => document.querySelector('[data-part="moth"]')).not.toBeNull();
+  await settle(document.body);
+  expect(document.documentElement.scrollHeight).toBe(640);
+  expectTextInside(document.body);
+  expectTargets(document.body);
+});
+
 test.each(names)("%s can be read in the dark", async (name) => {
   document.documentElement.classList.add("dark");
   await show(name);

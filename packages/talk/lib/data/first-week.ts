@@ -461,7 +461,7 @@ export const firstWeek: readonly EveningScript[] = [
       done: "The mango is back where it came from.",
       keepsQuiet: ["golf"],
     },
-    gecko: "I have enemies. One is a slipper.",
+    gecko: "I am not a hook.",
   },
   {
     evening: 5,

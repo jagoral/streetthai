@@ -135,7 +135,7 @@ interface Plan {
 const longestFrame = 50;
 
 /** Where he stands in the drawing. */
-const home: Standing = { x: 106, y: 104, angle: -12, size: 0.36 };
+export const home: Standing = { x: 106, y: 104, angle: -12, size: 0.36 };
 
 /** Four strides before it, half outside of the picture. */
 const start: Standing = { ...home, x: 44.02, y: 117.17 };

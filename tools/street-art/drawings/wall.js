@@ -24,6 +24,7 @@ import {
   wood2,
   yellow,
 } from "./one-hand.js";
+import { emptyBag, mothInBag } from "./trouble.js";
 
 // the same bag that goes over Ploy's desk; `inTheme` gives it its colours of the evening
 const mangoBag = still(MangoBag);
@@ -126,6 +127,8 @@ const THINGS = {
   "two-bags": bags([[[17, 0]], [[-16, 3], dinner]]),
   "three-bags": bags([[[-29, 0]], [[29, 1]], [[0, 7]]]),
   ...atTheDoor,
+  "empty-bag": emptyBag,
+  "moth-in-bag": mothInBag,
 };
 
 export default {
