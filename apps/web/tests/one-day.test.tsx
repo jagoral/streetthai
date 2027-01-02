@@ -168,6 +168,26 @@ test("the tap that ends the turn does not stop the voice that it begins", async 
   await expect.element(button("Say it again")).toBeVisible();
 });
 
+test("a tap in the very moment in which the keys appear leaves Stop there while the voice speaks", async () => {
+  const tapped = Promise.withResolvers<void>();
+  const observer = new MutationObserver(() => {
+    const key = [...document.querySelectorAll("button")].find(({ textContent }) =>
+      textContent.includes("Hear it first"),
+    );
+    if (key === undefined) return;
+    observer.disconnect();
+    key.click();
+    tapped.resolve();
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+  const app = await mountDays(seaDay, wentToTheSea);
+  await tapped.promise;
+  await expect.poll(() => app.audio.started).toHaveLength(1);
+  await expect.element(button("Stop")).toBeVisible();
+  await soundEnds(app, 1);
+  await expect.element(button("Say it again")).toBeVisible();
+});
+
 test("the second sentence has a Play of its own, and only one of the two sounds", async () => {
   const app = await openSea();
   await button("Hear it first").click();
@@ -246,6 +266,7 @@ test("the last day gives way only a little, and springs back", async () => {
   await allowMotion();
   await mountDays(`${where.day}#2027-01-01`, { told: twoMonths });
   await expect.element(title("Noodles.")).toBeVisible();
+  await expect.element(speak).toBeVisible();
   await expect.element(link("Later day")).not.toBeInTheDocument();
   const moved = document.querySelector<HTMLElement>('[data-slot="day-moved"]');
   await touch("touchStart", [{ x: 300, y: 400 }]);

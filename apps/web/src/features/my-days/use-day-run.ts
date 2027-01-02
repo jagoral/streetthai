@@ -43,22 +43,23 @@ export function useDayRun({ line, voice, isHeardAtOnce }: DayRunOptions): DayRun
   const [turn, setTurn] = useState<DayRun["turn"]>("ready");
   const [firstWord, setFirstWord] = useState<LineWord>();
   const [asked, setAsked] = useState<Asked>({ times: isHeardAtOnce ? 1 : 0, speed: "usual" });
-  const [isSounding, setIsSounding] = useState(isHeardAtOnce);
-  const hasBegun = useRef(false);
+  const [over, setOver] = useState(0);
+  const begun = useRef(0);
   const parts = useSpokenParts(voice);
   const isSpeaking = turn === "speaking";
+  const isSounding = asked.times > over;
   const said = useLineVoice({
     line: spoken,
     voice,
     first: nothing,
     isHushed: isSpeaking,
-    onOver: () => setIsSounding(isHeardAtOnce && !hasBegun.current),
+    onOver: () => setOver(begun.current),
   });
   const { say, stop: stopVoice } = said;
 
   useEffect(() => {
-    if (asked.times === 0) return;
-    hasBegun.current = true;
+    if (asked.times === begun.current) return;
+    begun.current = asked.times;
     learnerLines.note(id);
     say([{ line: spoken, speed: asked.speed }]);
   }, [asked, id, learnerLines, say, spoken]);
@@ -68,7 +69,6 @@ export function useDayRun({ line, voice, isHeardAtOnce }: DayRunOptions): DayRun
       parts.stop();
       setIsOpen(true);
       setTurn("ready");
-      setIsSounding(true);
       setAsked(({ times }) => ({ times: times + 1, speed }));
     },
     [parts],
@@ -90,7 +90,6 @@ export function useDayRun({ line, voice, isHeardAtOnce }: DayRunOptions): DayRun
       switch (type) {
         case "began":
           parts.stop();
-          setAsked(({ speed }) => ({ times: 0, speed }));
           setTurn("speaking");
           return;
         case "said":
@@ -117,13 +116,15 @@ export function useDayRun({ line, voice, isHeardAtOnce }: DayRunOptions): DayRun
     hear: () => open(),
     hearSlower: () => open("slow"),
     stop() {
+      begun.current = asked.times;
       stopVoice();
-      setIsSounding(false);
+      setOver(asked.times);
     },
   };
 }
 
 interface Asked {
+  /** How often the voice was asked for the line. It sounds until the last time is over, whatever comes of an earlier one. */
   readonly times: number;
   readonly speed: "usual" | "slow";
 }
