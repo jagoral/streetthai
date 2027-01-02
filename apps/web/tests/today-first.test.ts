@@ -25,7 +25,14 @@ function shown(first: Partial<FirstNow>, now: Partial<TodayNow> = {}): TodayShow
     entries: [],
     voice: "female",
     meaningOf: () => undefined,
-    first: { visit: undefined, brought: nothing, neverSpeaks: false, isSignedIn: false, ...first },
+    first: {
+      visit: undefined,
+      brought: nothing,
+      neverSpeaks: false,
+      isSignedIn: false,
+      onThisDevice: "on this phone",
+      ...first,
+    },
     ...now,
   });
 }
@@ -70,7 +77,7 @@ describe("before the first visit", () => {
       (newForPloy) => shown({ brought: { ...much, newForPloy } }).note,
     );
     expect(notes).toEqual([
-      "You know every line for it.",
+      "No line in it is new.",
       "One of the four lines is new.",
       "Three of the four lines are new.",
       "You need three small lines.",
@@ -123,8 +130,10 @@ describe("rule 14: in the middle of it", () => {
 describe("after it, until the day changes", () => {
   test("rule 10: the title says what somebody did, and never more", () => {
     expect(title(over({ said: taughtLines }))).toBe("You said these today:");
-    expect(title(over({ said: ["hello"] }))).toBe("You know these now. Next time, say them aloud:");
-    expect(title(over({}, { neverSpeaks: true }))).toBe("You know these now:");
+    expect(title(over({ said: ["hello"] }))).toBe(
+      "You practised these today. Next time, say them aloud:",
+    );
+    expect(title(over({}, { neverSpeaks: true }))).toBe("You practised these today:");
   });
 
   test("six lines, one question, and the next evening behind the button", () => {
@@ -135,7 +144,7 @@ describe("after it, until the day changes", () => {
       question: "Done for now.",
       firstDone: { next: "Who told this woman about your banana?", hasUnderstood: true },
       large: { words: "One more talk now", how: "evening" },
-      between: "Saved in this browser.",
+      between: "Saved on this phone.",
     });
     expect(now.large.goesTo).toBeUndefined();
   });
@@ -146,7 +155,7 @@ describe("after it, until the day changes", () => {
     expect(now.firstDone).toMatchObject({ title: "New today:", hasMore: true });
     expect(now.firstDone?.lines).not.toContain("thank-you");
     expect(now.between).toBe(
-      "Saved in this browser. Your 38 phrases and your 6 saved ones are in Phrases.",
+      "Saved on this phone. Your 38 phrases and your 6 saved ones are in Phrases.",
     );
     expect(over({}, { isSignedIn: true }).between).toBe("Saved in your account.");
   });

@@ -25,8 +25,8 @@ export function DayPicture({ name, travels, isTall = false, className }: DayPict
       data-slot="day-picture"
       data-picture={name}
       data-travels={travels}
-      viewBox={drawn?.box ?? "0 0 72 64"}
-      preserveAspectRatio={`xMidYMid ${isTall && drawn?.goesOn === true ? "meet" : "slice"}`}
+      viewBox={(isTall ? drawn?.tallBox : undefined) ?? drawn?.box ?? "0 0 72 64"}
+      preserveAspectRatio={`xMidYMid ${isTall && drawn?.goesOn === true && drawn.tallBox === undefined ? "meet" : "slice"}`}
       className={cn("block shrink-0 bg-muted", className)}
     >
       {drawn !== undefined && <use href={drawn.href} {...drawn.at} />}
@@ -37,6 +37,8 @@ export function DayPicture({ name, travels, isTall = false, className }: DayPict
 interface DrawnPicture {
   readonly href: string;
   readonly box: string;
+  /** What of it a tall place shows, where the middle would be mostly wall. */
+  readonly tallBox?: string | undefined;
   /** Its wall and its ground go on outside of its box. */
   readonly goesOn?: boolean;
   readonly at?: Readonly<Record<"x" | "y" | "width" | "height", number>>;
@@ -59,8 +61,13 @@ function drawingOf(name: string): DrawnPicture | undefined {
     href: `${formats?.[format]}#picture`,
     box: `0 0 ${width} ${height}`,
     goesOn: format === "small-72",
+    tallBox: tallBoxes[name],
+    at: { x: 0, y: 0, width, height },
   };
 }
+
+/** The bananas on the desk of Ploy, which are what the first day is about. */
+const tallBoxes: Readonly<Record<string, string>> = { "ploy/desk": "-13 -3 66 132" };
 
 type Format = keyof typeof streetPictureSizes;
 

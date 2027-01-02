@@ -90,7 +90,7 @@ test("rule 10: a strong line said without help goes straight on, and after Help 
   await helped.press("Help");
   await helped.press("Help");
   await helped.speak();
-  expect(wordsOfScreen(helped)).toContain("Tap a word. It does what it says.");
+  expect(wordsOfScreen(helped)).toContain("Missed a word? Tap it and see it.");
   await expect.poll(() => tableIn(helped), { interval: 4 }).toBeInstanceOf(SVGElement);
   expect(helped.results).toEqual([]);
   await helped.press("Go on");
@@ -102,21 +102,21 @@ test("while the table is still on its way nothing says that a word acts, and ear
   const { promise, resolve } = Promise.withResolvers<typeof MangoTable>();
   const talk = await opened(4, 3, { parts: { MangoTable: () => promise } });
   await saidAfterHelp(talk);
-  expect(wordsOfScreen(talk)).toContain("Tap a word to hear it.");
+  expect(wordsOfScreen(talk)).toContain("Missed a word? Tap it to hear it.");
   await talk.press(/^mâak/);
   await talk.press(/^mâak/);
   expect(tableIn(talk)).toBeNull();
 
   resolve(MangoTable);
   await expect.poll(() => tableIn(talk), { interval: 4 }).toBeInstanceOf(SVGElement);
-  expect(wordsOfScreen(talk)).toContain("Tap a word. It does what it says.");
+  expect(wordsOfScreen(talk)).toContain("Missed a word? Tap it and see it.");
   expect(tableIn(talk)?.querySelectorAll('[data-slot="fallen-mango"]')).toHaveLength(16);
 });
 
 test("when nothing that moves can load, the words still sound and the talk goes on", async () => {
   const talk = await opened(4, 3, { parts: nothingLoads });
   await saidAfterHelp(talk);
-  expect(wordsOfScreen(talk)).toContain("Tap a word to hear it.");
+  expect(wordsOfScreen(talk)).toContain("Missed a word? Tap it to hear it.");
   await talk.press(/^mâak/);
   expect(talk.audio.parts).toHaveLength(1);
   await talk.press("Go on");
@@ -553,7 +553,7 @@ test("the click of the tap that ended a turn does not press the button that came
   const next = talk.button("Go on");
   next?.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, detail: 1 }));
   await talk.settle();
-  expect(wordsOfScreen(talk)).toContain("Tap a word. It does what it says.");
+  expect(wordsOfScreen(talk)).toContain("Missed a word? Tap it and see it.");
   await talk.press("Go on");
-  expect(wordsOfScreen(talk)).not.toContain("Tap a word. It does what it says.");
+  expect(wordsOfScreen(talk)).not.toContain("Missed a word? Tap it and see it.");
 });

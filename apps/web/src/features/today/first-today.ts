@@ -14,6 +14,8 @@ export interface FirstNow {
   readonly brought: BroughtAlong;
   readonly neverSpeaks: boolean;
   readonly isSignedIn: boolean;
+  /** "on this phone", or "in this browser" on a laptop: the same words as in *My days*. */
+  readonly onThisDevice: string;
 }
 
 export interface BroughtAlong {
@@ -93,7 +95,7 @@ function notBegun(brought: BroughtAlong): TodayShown {
     question: "Your new colleague has a question.",
     note:
       newForPloy === 0
-        ? "You know every line for it."
+        ? "No line in it is new."
         : newForPloy === linesOfPloy
           ? "You need three small lines."
           : `${upper(numbers[newForPloy])} of the four lines ${newForPloy === 1 ? "is" : "are"} new.`,
@@ -140,12 +142,14 @@ function titleOf({ neverSpeaks }: FirstNow, visit: FirstVisit): string | undefin
   if (lines.length === 0) return undefined;
   if (visit.from === "old-app") return "New today:";
   if (lines.every((line) => visit.said.includes(line))) return "You said these today:";
-  return neverSpeaks ? "You know these now:" : "You know these now. Next time, say them aloud:";
+  return neverSpeaks
+    ? "You practised these today:"
+    : "You practised these today. Next time, say them aloud:";
 }
 
-function whereItIs({ isSignedIn, brought }: FirstNow): string {
+function whereItIs({ isSignedIn, brought, onThisDevice }: FirstNow): string {
   const things = brought.hasLearned ? thingsOf(brought) : undefined;
-  const saved = isSignedIn ? "Saved in your account." : "Saved in this browser.";
+  const saved = isSignedIn ? "Saved in your account." : `Saved ${onThisDevice}.`;
   return things === undefined ? saved : `${saved} ${things} are in Phrases.`;
 }
 

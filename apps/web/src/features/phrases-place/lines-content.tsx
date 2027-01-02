@@ -106,13 +106,19 @@ function LearnedLines({ place }: ShownLinesProps) {
   const ids = parts.flatMap((part) => part.ids).filter(isOpen);
   const all = useHearAll(ids);
   if (lines.learned.length === 0) {
-    return <Note>{"Lines that you remember in your talks on two different days come here."}</Note>;
+    return (
+      <Note>
+        {
+          "Lines appear here after you say or pick them in your talks without opening Help, on two different days."
+        }
+      </Note>
+    );
   }
   return (
     <>
       <Note>
         {
-          "You knew these from memory in your talks on two different days, or you learned them in your Topics. The app can’t hear you, so you are the judge."
+          "You said or picked these in your talks without opening Help, on two different days, or you learned them in your Topics. The app can’t hear you, so you are the judge."
         }
       </Note>
       <button

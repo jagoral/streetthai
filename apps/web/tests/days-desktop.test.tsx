@@ -38,7 +38,10 @@ test("the old day stands on the stage beside the whole diary, and the address st
   expect(app.address()).toBe(where.days);
   await expect.element(link(/^42 ?lines learned$/)).toBeVisible();
   await expect
-    .element(page.getByText("Your days are only in this browser.", { exact: false }))
+    .element(link(/^42 ?lines learned$/))
+    .toHaveAccessibleDescription(/^You said or picked each one without opening Help/);
+  await expect
+    .element(page.getByText("It is only in this browser.", { exact: false }))
     .toBeVisible();
 });
 
@@ -149,9 +152,9 @@ test("taking out a day brings the list back, and Undo the day", async () => {
 
 test("the whole talks and the real people open beside the list", async () => {
   await mountDays(where.days, { told: twoMonths });
-  await link(/^6 ?whole talks from memory$/).click();
+  await link(/^6 ?whole talks$/).click();
   await expect.element(onStage("At the market")).toBeVisible();
-  expect(openRow()).toBe("At the market. A whole talk from memory, 2 January.");
+  expect(openRow()).toBe("At the market. A whole talk without help, 2 January.");
   await link(/^6 ?real people you heard$/).click();
   await expect.element(onStage("Six real people you heard")).toBeVisible();
   await expect.element(title("My days")).toBeVisible();

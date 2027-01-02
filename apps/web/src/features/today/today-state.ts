@@ -242,7 +242,9 @@ function afterWholeTalk(now: TodayNow, held: DiaryEntry & TalkHeld): TodayShown 
     is: "done-whole-talk",
     onWall: false,
     lead: "Done for now.",
-    question: held.isFromMemory ? "You held a whole talk from memory." : "You held a whole talk.",
+    question: held.isFromMemory
+      ? "A whole talk, and you never opened Help."
+      : "You held a whole talk.",
     held,
     ...(gain !== undefined && { gain }),
     ...(open !== undefined && { next: open }),

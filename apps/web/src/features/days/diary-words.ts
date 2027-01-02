@@ -27,7 +27,7 @@ export function rowWords(entry: Told): RowWords {
     case "talk":
       return {
         title: entry.name,
-        below: `A whole talk${entry.isFromMemory ? " from memory" : ""}, ${date}`,
+        below: `A whole talk${entry.isFromMemory ? " without help" : ""}, ${date}`,
       };
     default:
       return entry satisfies never;
