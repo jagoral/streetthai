@@ -33,6 +33,7 @@ export function useVisitBack<Screen>(
   const isLeaving = useRef(false);
 
   const leave = useCallback(() => {
+    if (isLeaving.current) return;
     isLeaving.current = true;
     if (at.current === 0) onLeave();
     else history.go(-at.current);

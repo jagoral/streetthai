@@ -121,9 +121,13 @@ export interface VisitChange {
   readonly facts: readonly VisitFact[];
 }
 
-/** The tap on a soup, which is the start of everything. */
-export function startVisit(soup: Soup, day: string): FirstVisit {
-  return { ...begun(day), from: "start", soup, step: "your-word", fresh: taughtLines };
+/**
+ * The tap on a soup, which is the start of everything. Whoever goes back and taps another one keeps what this visit has
+ * taught them, or it would look like something that they knew before.
+ */
+export function startVisit(soup: Soup, day: string, before?: FirstVisit): FirstVisit {
+  const { fresh = taughtLines, linesReady = [], said = [] } = before ?? {};
+  return { ...begun(day), from: "start", soup, step: "your-word", fresh, linesReady, said };
 }
 
 /** For somebody who learned here before. `knows` says what they have met in any way. */

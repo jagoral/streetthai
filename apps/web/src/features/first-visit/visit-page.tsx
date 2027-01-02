@@ -137,6 +137,10 @@ export function VisitPage(props: VisitPageProps) {
   }, []);
 
   const isOpen = !isAtSoups;
+  const isPutAway = isReady && isOpen && visit === undefined;
+  useEffect(() => {
+    if (isPutAway) back.leave();
+  }, [isPutAway]);
   useLayoutEffect(() => onOpenChange(isOpen), [isOpen, onOpenChange]);
   useLayoutEffect(() => onSoundOffChange(voice.isOff), [onSoundOffChange, voice.isOff]);
 
@@ -165,7 +169,7 @@ export function VisitPage(props: VisitPageProps) {
       }
       onStart();
       back.goDeeper("soups");
-      firstVisit.save(startVisit(chosen, now().day));
+      firstVisit.save(startVisit(chosen, now().day, firstVisit.read()));
       setIsAtSoups(false);
     },
     openSound: () => setIsSheetOpen(true),
@@ -176,6 +180,10 @@ export function VisitPage(props: VisitPageProps) {
 
   function send(event: VisitEvent): void {
     const left = firstVisit.read();
+    if (left?.step === "done") {
+      back.leave();
+      return;
+    }
     const next = change(event);
     if (left === undefined || next === undefined || next.step === left.step) return;
     if (next.step === "done") back.leave();

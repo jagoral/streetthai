@@ -2,6 +2,8 @@ import { describe, expect, test } from "vitest";
 import { talksDoneKey } from "../src/features/daily-talk/talks-done.ts";
 import { talkRecordKey } from "../src/features/talk-page/talk-record-key.ts";
 import type { AreaStorage } from "../src/lib/area.ts";
+import { newLinesOf, startVisit } from "../src/features/first-visit/visit-run.ts";
+import { where } from "../src/features/three-places/where.ts";
 import { useAppPage } from "./app-harness.tsx";
 import { OpenVisit, type FirstVisitSetup } from "./first-visit-harness.tsx";
 import {
@@ -161,6 +163,31 @@ describe("a phone whose storage is full at the last tap", () => {
   });
 });
 
+describe("two tabs on the last screen", () => {
+  test("when the visit ends in the other one, “Go inside” leads to Today here too", async () => {
+    const visit = await begun();
+    await walkUntil(visit, red, "go-inside");
+    const other = visit.phone.open().firstVisit;
+    const now = other.read();
+    if (now !== undefined) other.save({ ...now, step: "done" });
+    visit.phone.tellOtherTabs();
+    await visit.isAt("done");
+    visit.button("Go inside")?.click();
+    visit.button("Go inside")?.click();
+    await visit.until(() => visit.hasLeft);
+    expect(visit.router.state.location.pathname).toBe(where.start);
+  });
+
+  test("when the other one has put the visit away, this one goes to Today by itself", async () => {
+    const visit = await begun();
+    await walkUntil(visit, red, "go-inside");
+    visit.phone.open().firstVisit.save(undefined);
+    visit.phone.tellOtherTabs();
+    await visit.until(() => visit.hasLeft);
+    expect(visit.visit).toBeUndefined();
+  });
+});
+
 describe("the two soups", () => {
   test("rule 1: nothing sounds before a tap, and the tap itself starts the voice", async () => {
     const visit = new OpenVisit();
@@ -204,6 +231,22 @@ describe("the two soups", () => {
 });
 
 describe("the three lines", () => {
+  test("another soup forgets no line that this visit taught, also after the app was closed", async () => {
+    const phone = new TalkPhone();
+    const visit = await begun(red, { phone });
+    await walkUntil(visit, red, "find-not-yet");
+    while (visit.button(soupButtons.mild) === undefined) await visit.back();
+    await visit.press(soupButtons.mild);
+    await visit.isAt("your-word");
+    expect(visit.visit).toMatchObject({ soup: "mild", linesReady: ["hello"], said: ["hello"] });
+    visit.close();
+
+    const again = new OpenVisit({ phone, polite: "female", learned: ["hello"] });
+    await again.isAt("your-word");
+    expect(again.visit).toMatchObject({ from: "start", soup: "mild" });
+    expect(newLinesOf(again.visit ?? startVisit("mild", phone.day))).toHaveLength(6);
+  });
+
   test("rule 6: “Change it” changes every line after it", async () => {
     const visit = await begun();
     await walkUntil(visit, { ...red, voice: "male" }, "say-hello");

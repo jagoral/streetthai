@@ -19,6 +19,7 @@ useAppPage("first-visit-start-test", [390, 844]);
 
 /** Opens the two bowls in front of a visit that cannot load so many times. */
 async function openSoups(failures: number, hasStarted = false) {
+  const opened = { anew: 0 };
   const chosen: Soup[] = [];
   const asked: (() => void)[] = [];
   const load = () =>
@@ -34,12 +35,13 @@ async function openSoups(failures: number, hasStarted = false) {
     }));
     return null;
   }
+  const openAnew = () => void (opened.anew += 1);
   const learner = { voice: undefined, hasStarted, isKnown: true };
   const root = createRootRoute();
   const route = createRoute({
     getParentRoute: () => root,
     path: "/",
-    component: () => <FirstVisitStart load={load} />,
+    component: () => <FirstVisitStart load={load} openAnew={openAnew} />,
   });
   const context = {
     audio: new FakeAudioPlayer(),
@@ -58,7 +60,7 @@ async function openSoups(failures: number, hasStarted = false) {
   });
   app.render(<RouterProvider router={router} />);
   await expect.poll(() => asked.length).toBe(1);
-  return { chosen, asked };
+  return { chosen, asked, opened };
 }
 
 const bowl = page.getByRole("button", { name: "Spicy soup" });
@@ -86,4 +88,16 @@ test("somebody in the middle of their visit has something to tap when it could n
   await expect.element(bowl).toBeVisible();
   await bowl.click();
   await expect.poll(() => asked.length).toBe(2);
+});
+
+test("when a tap could not load the visit either, the page opens anew, and never without a tap", async () => {
+  const { asked, opened } = await openSoups(2);
+  asked[0]?.();
+  await bowl.click();
+  await expect.poll(() => asked.length).toBe(2);
+  expect(opened.anew).toBe(0);
+  asked[1]?.();
+  await expect.poll(() => opened.anew).toBe(1);
+  await expect.poll(isPressed).toBe("false");
+  expect(asked).toHaveLength(2);
 });
