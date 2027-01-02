@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   static:
-    name: Types, lint, bun test and flows
+    name: Types, lint, bun test and flows, part 1 of 2
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -42,13 +42,14 @@ jobs:
       - if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: bun x playwright install --only-shell chromium
       - run: bun run check:no-browser
-      - run: bun run test:e2e
+      - run: bun run test:e2e --shard=1/2
         env:
           E2E_PROJECT: chromium
 
-  # Its server compiles the whole app, which took a quarter of the time of the flows when they shared a machine.
+  # Its server compiles the whole app, which took a quarter of the time of the flows when both ran at once. So the second
+  # half of the flows comes after it, and not beside it.
   hydration:
-    name: Hydration in the development build
+    name: Hydration in the development build, and flows, part 2 of 2
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -77,9 +78,14 @@ jobs:
       - run: bun run test:e2e
         env:
           E2E_PROJECT: chromium-dev
+      # The build is a step of its own, so that the flows have their whole 60 seconds.
+      - run: bun x turbo run build --filter=@streetthai/web
+      - run: bun run test:e2e --shard=2/2
+        env:
+          E2E_PROJECT: chromium
 
   browser:
-    name: Browser tests, part ${{ matrix.part }} of 7
+    name: Browser tests, part ${{ matrix.part }} of 8
     # On main a running part finishes, and the part that waits gives way to the one of the newest merge.
     concurrency:
       group: ci-browser-${{ matrix.part }}-${{ github.ref }}
@@ -89,7 +95,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3, 4, 5, 6, 7]
+        part: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@v6
       - uses: oven-sh/setup-bun@v2
@@ -113,7 +119,7 @@ jobs:
           key: playwright-shell-${{ runner.os }}-${{ steps.playwright.outputs.version }}
       - if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: bun x playwright install --only-shell chromium
-      - run: bun run test:browser --shard=${{ matrix.part }}/7
+      - run: bun run test:browser --shard=${{ matrix.part }}/8
 
   # Not `always()`: in a cancelled run it would wait for a machine, and the next run waits for this one to end.
   # GitHub requires it for a merge, so only a PR needs it.

@@ -37,8 +37,8 @@ test("bun run check starts without an older web build, whose files Turbo leaves 
 test("CI runs every part of bun run check, and its required check fails unless all of them pass", () => {
   const ci = readFileSync(join(repoRoot, ".github/workflows/ci.yml"), "utf8");
   expect(ci).toContain("      - run: bun run check:no-browser\n");
-  expect(ci).toContain("        part: [1, 2, 3, 4, 5, 6, 7]\n");
-  expect(ci).toContain("      - run: bun run test:browser --shard=${{ matrix.part }}/7\n");
+  expect(ci).toContain("        part: [1, 2, 3, 4, 5, 6, 7, 8]\n");
+  expect(ci).toContain("      - run: bun run test:browser --shard=${{ matrix.part }}/8\n");
   expect(ci).toContain(
     [
       "    name: bun run check",
@@ -175,15 +175,24 @@ test("Playwright e2e builds and serves apps/web in production mode, plus a dev s
 });
 
 test.each(["ci.yml", "library-size.yml"])(
-  "%s runs every Playwright project, each on a machine of its own",
+  "%s runs every Playwright project, and both halves of the flows, each on a machine of its own",
   (file) => {
     const workflow = readFileSync(join(repoRoot, ".github/workflows", file), "utf8");
     const runs = [
-      ...workflow.matchAll(/run: bun run test:e2e\n(?:\s+env:\n\s+E2E_PROJECT: (\S+))?/g),
+      ...workflow.matchAll(
+        /run: bun run test:e2e(?: --shard=(\S+))?\n\s+env:\n\s+E2E_PROJECT: (\S+)/g,
+      ),
     ];
-    expect(runs.map(([, name]) => name).toSorted()).toEqual(
-      playwrightConfig.projects?.map(({ name }) => name).toSorted(),
-    );
+    expect(workflow.match(/bun run test:e2e/g)).toHaveLength(runs.length);
+    expect(runs.map(([, part, name]) => [name, part])).toEqual([
+      ["chromium", "1/2"],
+      ["chromium-dev", undefined],
+      ["chromium", "2/2"],
+    ]);
+    expect(playwrightConfig.projects?.map(({ name }) => name).toSorted()).toEqual([
+      "chromium",
+      "chromium-dev",
+    ]);
   },
 );
 

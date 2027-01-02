@@ -51,6 +51,8 @@ export default defineConfig({
   testMatch: "*.spec.ts",
   retries: 0,
   forbidOnly: true,
+  // Each flow has a browser context of its own. One file of 28 flows ran them one by one, alone at the end.
+  fullyParallel: true,
   globalTimeout: 60_000,
   workers: 3,
   use: {
