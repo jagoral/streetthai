@@ -13,6 +13,10 @@ test("before the app runs, the HTML already shows the right page, and remembers 
   );
   const heading = page.getByRole("heading", { level: 1 });
   const rail = page.getByRole("navigation", { name: "Main" });
+  const landingFiles: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().includes("/assets/landing-here-")) landingFiles.push(request.url());
+  });
   const release = await holdTheApp(page);
 
   await page.goto("/", { waitUntil: "commit" });
@@ -20,6 +24,7 @@ test("before the app runs, the HTML already shows the right page, and remembers 
   await expect(rail).toHaveCount(0);
   await startOnFirstScreen(page).click();
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "false");
+  expect(landingFiles).toHaveLength(1);
   await release();
   await expect(heading).toHaveText(`Choose your polite “${firstPhraseTitle()}”`);
   await page.getByRole("radio", { name: /^Women usually say/ }).click();
@@ -35,12 +40,14 @@ test("before the app runs, the HTML already shows the right page, and remembers 
   await page.getByRole("button", { name: "Skip" }).click();
   await expect(rail).toBeVisible();
 
+  landingFiles.length = 0;
   const releaseHome = await holdTheApp(page);
   await page.reload({ waitUntil: "commit" });
   await expect(heading).toHaveText("StreetThai");
   await expect(rail).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "false");
   await releaseHome();
+  expect(landingFiles).toEqual([]);
 
   await page.evaluate(() => {
     localStorage.removeItem("streetthai.started.v1");
