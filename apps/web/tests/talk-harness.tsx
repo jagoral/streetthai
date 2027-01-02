@@ -122,11 +122,17 @@ export function soundTo(world: TalkWorld, { clip }: SpokenLine, position: number
   }
 }
 
-/** The clip that plays comes to its end, and the page hears of it. */
+/**
+ * The clip that plays comes to its end, and the page hears of it. React goes on in a few renders, each of which asks for
+ * the next one, and all of them are drawn here, because on a busy computer they would come too late.
+ */
 export async function finishClip({ audio }: TalkWorld): Promise<void> {
   audio.finish();
   await new Promise((resolve) => setTimeout(resolve));
+  for (let render = 0; render < mostRenders; render += 1) catchUp();
 }
+
+const mostRenders = 6;
 
 /** The moment of a change of the page, before React does what it puts off until after it. */
 export function momentOf(isSo: () => boolean): Promise<void> {
