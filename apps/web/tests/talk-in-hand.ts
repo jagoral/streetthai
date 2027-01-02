@@ -1,0 +1,100 @@
+import { expect } from "vitest";
+import { ClipPlaybackError, type ClipEnd, type PlayOptions } from "../src/audio/audio-player.ts";
+import { FakeAudioPlayer } from "./fake-audio-player.ts";
+import { FakeRideMotion } from "./fake-ride-motion.ts";
+
+/** Says each clip in no time, or answers as a phone does on which no clip loads. */
+export class QuickVoices extends FakeAudioPlayer {
+  /** `never` loads no clip, and `by hand` waits for `finish()`. */
+  clips: "at once" | "never" | "by hand" = "at once";
+
+  override async play(url: string, options?: PlayOptions): Promise<ClipEnd> {
+    const playing = super.play(url, options);
+    if (this.clips === "never") this.fail(new ClipPlaybackError(url));
+    if (this.clips === "at once") this.finish();
+    return playing;
+  }
+}
+
+/** Screens of a talk in a test, whose voices take no time and whose clock moves by hand. */
+export abstract class TalkInHand {
+  readonly audio = new QuickVoices();
+  readonly clock = new FakeRideMotion(true);
+  readonly container = document.createElement("div");
+
+  /** What changes with each screen, even if its words stay. */
+  protected abstract step(): unknown;
+
+  /** The words of the screen, without those that only a screen reader has. */
+  words(): string {
+    return this.container.querySelector("main")?.innerText.replaceAll(/\s+/g, " ") ?? "";
+  }
+
+  buttons(): readonly HTMLButtonElement[] {
+    return [...this.container.querySelectorAll<HTMLButtonElement>("main button")].filter(
+      (one) => one.closest("[inert]") === null && one.checkVisibility({ visibilityProperty: true }),
+    );
+  }
+
+  button(name: string | RegExp): HTMLButtonElement | undefined {
+    return this.buttons().find((one) =>
+      typeof name === "string" ? nameOf(one) === name : name.test(nameOf(one)),
+    );
+  }
+
+  async press(name: string | RegExp): Promise<void> {
+    await this.until(() => this.button(name) !== undefined);
+    this.button(name)?.click();
+    await this.settle();
+  }
+
+  /** Speaks for a time in ms: taps, speaks and taps. */
+  async speak(ms = 4000): Promise<void> {
+    await this.until(() => this.button(/^Speak/) !== undefined);
+    this.button(/^Speak/)?.click();
+    await this.until(() => this.button("Done") !== undefined);
+    this.pass(ms);
+    await this.press("Done");
+  }
+
+  /** Lets time pass, with a frame each 50 ms. */
+  pass(ms: number): void {
+    for (let left = ms; left > 0; left -= 50) this.clock.advance(Math.min(50, left));
+  }
+
+  /** Lets every voice end and every wait of the page be over. */
+  async settle(): Promise<void> {
+    let before: string | undefined;
+    for (let same = 0; same < 2;) {
+      await turnOfTheBrowser();
+      this.pass(400);
+      const now = `${this.audio.started.length} ${this.container.innerHTML.length} ${this.step()}`;
+      same = now === before ? same + 1 : 0;
+      before = now;
+    }
+  }
+
+  async until(isSo: () => boolean): Promise<void> {
+    await expectSoon(() => {
+      this.pass(50);
+      return isSo();
+    });
+  }
+}
+
+async function expectSoon(isSo: () => boolean): Promise<void> {
+  await expect.poll(isSo, { interval: 1 }).toBe(true);
+}
+
+export function nameOf(button: HTMLElement): string {
+  return (button.ariaLabel ?? button.innerText).replaceAll(/\s+/g, " ").trim();
+}
+
+function turnOfTheBrowser(): Promise<void> {
+  return new Promise((resolve) => {
+    const { port1, port2 } = new MessageChannel();
+    port1.addEventListener("message", () => resolve(), { once: true });
+    port1.start();
+    port2.postMessage(undefined);
+  });
+}

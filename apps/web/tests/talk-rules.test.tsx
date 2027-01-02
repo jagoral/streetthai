@@ -1,7 +1,8 @@
 import type { Minutes } from "@streetthai/talk";
 import { beforeEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { linesOfFirstWeeks, nameOf, OpenTalk } from "./talk-page-harness.tsx";
+import { linesOfFirstWeeks, OpenTalk } from "./talk-page-harness.tsx";
+import { nameOf } from "./talk-in-hand.ts";
 import { catalog, daysBefore, TalkPhone } from "./talk-phone.ts";
 import { useTalkPage } from "./talk-harness.tsx";
 import {
