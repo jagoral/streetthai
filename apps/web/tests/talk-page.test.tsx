@@ -2,7 +2,7 @@ import { startEvening } from "@streetthai/talk";
 import { street } from "@streetthai/talk/street";
 import { you } from "@streetthai/talk/write";
 import { beforeEach, expect, test } from "vitest";
-import { page } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { pageGate } from "../src/features/lines/line-gate.ts";
 import { talkRecordKey } from "../src/features/talk-page/talk-record-key.ts";
 import { talkWorld } from "../src/features/talk-page/talk-world.ts";
@@ -44,6 +44,12 @@ async function hints(evening: number, daysAway: number): Promise<readonly boolea
   const seen = await walkToTheEnd(talk);
   talk.close();
   return seen.flatMap(({ tap }) => (tap.startsWith("Speak") ? [tap.includes("hold or tap")] : []));
+}
+
+function linesToTake(talk: OpenTalk): readonly string[] {
+  return [
+    ...talk.container.querySelectorAll<HTMLElement>('[data-slot="talk-ground"] h1 ~ ul button'),
+  ].map(nameOf);
 }
 
 function namesOf(talk: OpenTalk): readonly string[] {
@@ -349,6 +355,64 @@ test("somebody without the Thailand Pass hears its lines in the talk, and the pa
   const inTalk = { byTalk: new Set(sold.map(({ id }) => id)) };
   const noPass = { hasPaidAccess: false };
   expect(sold.map((phrase) => pageGate(phrase, noPass, inTalk))).toEqual(sold.map(() => "locked"));
+});
+
+test("a line that is asked from memory and has two right answers shows both after Help", async () => {
+  const knows = [...linesOfFirstWeeks, "are-you-tired#1", "are-you-tired#2"];
+  const talk = await opened(6, 3, { knows });
+  await walkTo(talk, (words) => words.includes("but he asks about you"));
+  await talk.press("Help");
+  const [, second] = linesToTake(talk);
+  expect(linesToTake(talk)).toEqual(["A little.", "Not at all!"]);
+  const before = talk.results.length;
+  await talk.press(second ?? "");
+  expect(linesToTake(talk)).toEqual([]);
+  expect(wordsOfScreen(talk)).toContain(second);
+  await talk.speak();
+  await talk.press("Go on");
+  expect(talk.results.slice(before)).toEqual(["are-you-tired#2 unsure"]);
+});
+
+test("the last page has a line for tomorrow that somebody can hear", async () => {
+  const talk = await opened(3);
+  await walkToTheEnd(talk);
+  expect(wordsOfScreen(talk)).toContain("If you eat with somebody tomorrow: Have you eaten yet?");
+  const before = talk.audio.started.length;
+  await talk.press("Play");
+  expect(talk.audio.started.length).toBe(before + 1);
+});
+
+test("who comes back reads what they told, in the words that fit that day", async () => {
+  const talk = await opened(15, 1);
+  await walkTo(talk, (words) => words.includes("What did you do?"));
+  await talk.press("Something else");
+  await userEvent.fill(page.getByRole("searchbox"), "market");
+  await talk.press(/^(?!Say).*market/i);
+  await talk.speak();
+  await talk.press("Leave the talk");
+  await talk.press(/^Go on/);
+  expect(wordsOfScreen(talk)).toMatch(/You told .+: I went to the market\./);
+});
+
+test("the page tells when a voice begins and ends, and when another screen comes", async () => {
+  const talk = new OpenTalk({ evening: 4 });
+  talk.audio.clips = "by hand";
+  await talk.start(3);
+  const now = () => {
+    const { voice, screen } = talk.container.querySelector<HTMLElement>(
+      '[data-slot="running-talk"]',
+    )?.dataset ?? { voice: "gone" };
+    return { voice, screen };
+  };
+  await talk.until(() => talk.audio.started.length > 0);
+  await talk.settle();
+  const first = now();
+  expect(first.voice).toBe("speaks");
+  talk.audio.finish();
+  await talk.settle();
+  expect(now()).toEqual({ voice: "rests", screen: first.screen });
+  await talk.press("Help");
+  expect(now().screen).not.toBe(first.screen);
 });
 
 test("a screen reader hears what the Learner has to say after Help", async () => {

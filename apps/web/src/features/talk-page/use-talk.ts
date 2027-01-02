@@ -6,6 +6,7 @@ import {
   momentNow,
   startEvening,
   startOneMore,
+  startTalkAgain,
   talkToday,
   wholeTalk,
   withSilence,
@@ -66,6 +67,8 @@ export interface Talk {
   readonly toldBefore: ToldBefore;
   /** `onBegun` is called once the visit is stored, in the same tap. */
   readonly begin: (minutes: Minutes, how: HowToBegin, onBegun: () => void) => void;
+  /** The same for a whole talk that they held before. Missing while it can't be heard. */
+  readonly beginAgain: (talk: string) => ((onBegun: () => void) => void) | undefined;
   readonly send: (move: Move) => void;
   readonly whole: (talk: string) => readonly LineOfTalk[];
   readonly missIn: (line: LineId) => void;
@@ -147,6 +150,10 @@ export function useTalk(source: TalkSource): Talk | undefined {
   if (texts === undefined || today === undefined || onPhone === undefined || day === undefined)
     return undefined;
   const { has } = onPhone;
+  const again = (now: TalkTexts, before: TalkRecord, bigTalk: string) => {
+    const world = talkWorld(now, learner, has);
+    return startTalkAgain({ record: before, world, minutes: 3, random, isSilent, talk: bigTalk });
+  };
   return {
     moment,
     today,
@@ -167,6 +174,12 @@ export function useTalk(source: TalkSource): Talk | undefined {
             ? startOneMore(options)
             : startEvening({ ...options, isAnew: how === "anew" });
         });
+        onBegun();
+      }),
+    beginAgain: (bigTalk) =>
+      again(texts, record, bigTalk) &&
+      ((onBegun) => {
+        change(texts, (before) => again(texts, before, bigTalk) ?? before);
         onBegun();
       }),
     send: (move) => change(texts, (before) => afterMove(before, move, diary.today())),

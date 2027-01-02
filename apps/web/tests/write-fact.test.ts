@@ -99,6 +99,19 @@ test.each([
   expect(days).toEqual([expect.objectContaining(kept)]);
 });
 
+test("My Days has the English that the answer has on this day, and what was said after it", async () => {
+  const market = { id: "market", picture: "market", line: "where-off-to#2" };
+  const fact = about({ ...market, means: "I went to the market." }, "yesterday");
+  const { days } = await phoneThatWrites(fact, { ...fact, id: 2, more: "delicious" });
+  expect(days).toEqual([
+    expect.objectContaining({
+      picture: "days/market",
+      english: "I went to the market.",
+      more: { line: "delicious", english: expect.stringMatching(/delicious/i) },
+    }),
+  ]);
+});
+
 test("an answer that shows no day stays out of My Days", async () => {
   const { days } = await phoneThatWrites(
     about({ id: "sad", line: "a-little-sad" }, "how-is-it-going"),

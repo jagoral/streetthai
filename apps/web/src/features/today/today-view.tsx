@@ -10,6 +10,7 @@ import { groundClassNames, type TalkPlaceName } from "../daily-talk/talk-screen.
 import type { DiaryEntry } from "../days/diary-entry.ts";
 import { DayPicture } from "../my-days/day-picture.tsx";
 import { wayToEntry } from "../my-days/diary-links.ts";
+import { SoundMissing } from "../talk-page/sound-missing.tsx";
 import { WayToSettings } from "../three-places/place-parts.tsx";
 import { ErrandCard } from "./errand-card.tsx";
 import type { TodayButton, TodayShown } from "./today-state.ts";
@@ -115,11 +116,7 @@ export function TodayView({
           {note !== undefined && (
             <p className="mt-3 text-ui-lead text-pretty text-muted-foreground">{note}</p>
           )}
-          {isSoundMissing && (
-            <p role="status" className="mt-3 text-ui-note text-balance">
-              The sounds of this talk are missing. They load when you are online.
-            </p>
-          )}
+          {isSoundMissing && <SoundMissing />}
         </div>
         <div data-slot="today-foot" className="grid shrink-0 gap-2.5 pb-4">
           {errand !== undefined && <ErrandCard {...errand} />}

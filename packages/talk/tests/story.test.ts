@@ -311,6 +311,17 @@ describe("the Learner's own life", () => {
     expect(written.map(({ kind }) => kind)).not.toContain("my-day");
   });
 
+  test("what the Learner says next about the same thing comes with it, and what they say later doesn't", () => {
+    const after = [says.ploy("hello#1"), you("delicious")];
+    const whole = [{ ...dinner, after }, you("thank-you")];
+    const scripts = { ...asksAboutDinner, evenings: [wholeEvening(5, whole)] };
+    const { record } = visit({ world: shortWorld({ scripts }) });
+    expect(daysTold(record)).toEqual([
+      expect.objectContaining({ answer: riceWithChicken, day }),
+      expect.objectContaining({ answer: riceWithChicken, day, more: "delicious" }),
+    ]);
+  });
+
   test("whoever leaves after the picture has told it, on the day on which they chose it", () => {
     const world = shortWorld({ scripts: asksAboutDinner });
     const { record: left } = visit({ world }, (moment) =>

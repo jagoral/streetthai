@@ -9,12 +9,19 @@ import type { TalkClock } from "../daily-talk/talk-clock.ts";
 import { TalkScreen } from "../daily-talk/talk-screen.tsx";
 import { useTalkVoice, type TalkVoice } from "../daily-talk/talk-voice.ts";
 import type { LineEnd } from "../daily-talk/use-line-voice.ts";
+import { AgainBody } from "./again-body.tsx";
 import { shotOf, type Shot } from "./camera.ts";
 import { ChoiceBody } from "./choice-body.tsx";
 import { DayBody } from "./day-body.tsx";
 import { LineBody } from "./line-body.tsx";
 import { EnvelopeCard } from "./night.tsx";
-import { bigTalkInDays, type StoryNow } from "./scenes.ts";
+import {
+  bigTalkInDays,
+  bigTalkNamed,
+  sceneAt,
+  type BigTalkNamed,
+  type StoryNow,
+} from "./scenes.ts";
 import { SilentPhoneBody } from "./silent-phone-body.tsx";
 import { StageProvider, type Stage } from "./stage.ts";
 import { StoryBody } from "./story-body.tsx";
@@ -28,19 +35,27 @@ import { WholeTalkBody } from "./whole-talk-body.tsx";
 export interface TalkPageProps extends TalkSource {
   readonly audio: AudioPlayer;
   readonly clock?: TalkClock;
-  /** Back to *Today*: by the cross, and by itself once the talk is over. What was said counts already. */
+  /** A whole talk that the Learner would like to have again. Without it, or with one that nobody knows, it is today's talk. */
+  readonly talkAgain?: string | undefined;
+  /** Back to where they came from: by the cross, and by itself once the talk is over. What was said counts already. */
   readonly onLeave: (how: LeftHow) => void;
 }
 
 export interface LeftHow {
   /** Three sounds in a row did not come. */
   readonly isSoundMissing: boolean;
+  /** They would like today's talk instead of the whole one. */
+  readonly toToday?: true;
 }
 
 /** The Daily Talk over the whole screen, from "Start" on *Today* until it is done. */
-export function TalkPage({ onLeave, clock, ...source }: TalkPageProps) {
+export function TalkPage({ onLeave, clock, talkAgain, ...source }: TalkPageProps) {
   const talk = useTalk(source);
-  const voice = useTalkVoice(source.audio, source.dailyTalk.switches, clock);
+  const [sounds, setSounds] = useState(0);
+  const count = useCallback((isSounding: boolean) => {
+    setSounds((now) => now + (isSounding ? 1 : -1));
+  }, []);
+  const voice = useTalkVoice(source.audio, source.dailyTalk.switches, clock, count);
   return talk === undefined ? (
     <TalkScreen ground="stairs">
       <h1 aria-busy="true" className="sr-only">
@@ -48,17 +63,26 @@ export function TalkPage({ onLeave, clock, ...source }: TalkPageProps) {
       </h1>
     </TalkScreen>
   ) : (
-    <OpenPage talk={talk} voice={voice} switches={source.dailyTalk.switches} onLeave={onLeave} />
+    <OpenPage
+      talk={talk}
+      voice={voice}
+      isVoiceHeard={sounds > 0}
+      switches={source.dailyTalk.switches}
+      talkAgain={talkAgain}
+      onLeave={onLeave}
+    />
   );
 }
 
-interface OpenPageProps extends Pick<TalkPageProps, "onLeave"> {
+interface OpenPageProps extends Pick<TalkPageProps, "talkAgain" | "onLeave"> {
   talk: Talk;
   voice: TalkVoice;
+  isVoiceHeard: boolean;
   switches: TalkSource["dailyTalk"]["switches"];
 }
 
 interface VisitOnPage {
+  readonly isOpen: boolean;
   readonly canTalk: boolean;
   readonly hasAskedForSound: boolean;
   /** "You told Ploy: Not yet.", on the screen to which somebody came back. */
@@ -66,8 +90,10 @@ interface VisitOnPage {
 }
 
 /** A talk begins and ends on *Today*. Whoever opens this page without one goes there. */
-function OpenPage({ talk, voice, switches, onLeave }: OpenPageProps) {
+function OpenPage({ talk, voice, isVoiceHeard, switches, talkAgain, onLeave }: OpenPageProps) {
+  const [again] = useState(() => bigTalkNamed(talkAgain));
   const [visit, setVisit] = useState<VisitOnPage>(() => ({
+    isOpen: again === undefined,
     canTalk: true,
     hasAskedForSound: false,
     before: whatWasBefore(talk),
@@ -80,32 +106,44 @@ function OpenPage({ talk, voice, switches, onLeave }: OpenPageProps) {
   }, []);
   const isSoundMissing = silentInRow >= 3;
   const { moment } = talk;
-  const isOver = moment === undefined || moment.kind === "done";
+  const isOver = visit.isOpen && (moment === undefined || moment.kind === "done");
   const leave = useEffectEvent(() => onLeave({ isSoundMissing }));
   useEffect(() => {
     if (isOver) leave();
   }, [isOver]);
+  const bar = (progress: Moment["step"] | undefined) => (
+    <TalkBar
+      progress={progress && { step: progress.at, of: progress.of }}
+      isSoundOff={voice.isOff}
+      onEvent={({ type }) =>
+        type === "leave" ? onLeave({ isSoundMissing }) : setIsSheetOpen(true)
+      }
+    />
+  );
   return (
     <>
-      {moment !== undefined && (
-        <RunningTalk
+      {again !== undefined && !visit.isOpen ? (
+        <TalkAgain
           talk={talk}
-          moment={moment}
-          voice={voice}
-          switches={switches}
-          visit={visit}
-          onChange={change}
-          onHeard={hear}
-          bar={({ at, of }) => (
-            <TalkBar
-              progress={{ step: at, of }}
-              isSoundOff={voice.isOff}
-              onEvent={({ type }) =>
-                type === "leave" ? onLeave({ isSoundMissing }) : setIsSheetOpen(true)
-              }
-            />
-          )}
+          again={again}
+          bar={bar(undefined)}
+          onOpen={() => change({ isOpen: true, before: undefined })}
+          onToday={() => onLeave({ isSoundMissing, toToday: true })}
         />
+      ) : (
+        moment !== undefined && (
+          <RunningTalk
+            talk={talk}
+            moment={moment}
+            voice={voice}
+            isVoiceHeard={isVoiceHeard}
+            switches={switches}
+            visit={visit}
+            onChange={change}
+            onHeard={hear}
+            bar={bar}
+          />
+        )
       )}
       <SoundSheet
         isOpen={isSheetOpen}
@@ -118,7 +156,38 @@ function OpenPage({ talk, voice, switches, onLeave }: OpenPageProps) {
   );
 }
 
-interface RunningTalkProps extends Omit<OpenPageProps, "onLeave"> {
+interface TalkAgainProps {
+  talk: Talk;
+  bar: React.ReactNode;
+  again: BigTalkNamed;
+  onOpen: () => void;
+  onToday: () => void;
+}
+
+/** Before a whole talk that the Learner held once. It begins with a tap here, because only then a phone lets it sound. */
+function TalkAgain({ talk, again, bar, onOpen, onToday }: TalkAgainProps) {
+  const scene = sceneAt(
+    again.place,
+    undefined,
+    { evening: talk.nextEvening, isRunning: false },
+    {},
+  );
+  return (
+    <TalkScreen ground={scene.ground}>
+      <Place picture={scene.pictureWith({})} view={scene.wide}>
+        {bar}
+      </Place>
+      <AgainBody
+        title={again.name}
+        begin={talk.beginAgain(again.id)}
+        onOpen={onOpen}
+        onToday={onToday}
+      />
+    </TalkScreen>
+  );
+}
+
+interface RunningTalkProps extends Omit<OpenPageProps, "talkAgain" | "onLeave"> {
   moment: Moment;
   visit: VisitOnPage;
   onChange: (next: Partial<VisitOnPage>) => void;
@@ -130,6 +199,7 @@ function RunningTalk({
   talk,
   moment: stored,
   voice,
+  isVoiceHeard,
   switches,
   visit,
   onChange,
@@ -196,6 +266,9 @@ function RunningTalk({
   return (
     <div
       ref={middle}
+      data-slot="running-talk"
+      data-screen={screen}
+      data-voice={isVoiceHeard ? "speaks" : "rests"}
       className="contents"
       onPointerDownCapture={onPointerDownCapture}
       onClickCapture={click}

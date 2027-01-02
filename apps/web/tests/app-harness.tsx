@@ -219,10 +219,11 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     billingApi: server.api,
     clock: { now: clock.now, sleep: neverEnds },
   });
-  const metDays = createMetDaysStore(() => localStorage, clock);
+  const openStorage = () => localStorage;
+  const metDays = createMetDaysStore(openStorage, clock);
   const context: RouterContext = {
     db: connection,
-    openStorage: () => localStorage,
+    openStorage,
     registerServiceWorker: () => {},
     content,
     audio,
@@ -266,7 +267,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     highPoliteNote: createHighPoliteNote(() => localStorage),
     conversationStore: createConversationStore(() => localStorage),
     dailyTalk: createLateDailyTalk({
-      openStorage: () => localStorage,
+      openStorage,
       openDeviceStorage: () => localStorage,
       clock,
       metDays,
