@@ -1,23 +1,41 @@
-import type { ActingThing, WhoActs } from "@streetthai/talk/acts";
+import type { ActingThing } from "@streetthai/talk/acts";
 import type { ComponentType, CSSProperties } from "react";
 import { CatBody } from "../acts/cat-body.tsx";
 import { Mango } from "../acts/mango.tsx";
 import { pilePlaces } from "../acts/pile-places.ts";
 import { CatFace } from "../words/moving/cat-face.tsx";
 import { Tortoise } from "../words/moving/tortoise.tsx";
-import { Table, Wall } from "./shelf-drawing.tsx";
+import styles from "./shelf-act.css?inline";
+import { ShelfDrawing, Table, Wall, type ShelfPose } from "./shelf-drawing.tsx";
+import type { ShelfWord } from "./shelf-word.ts";
 import { Thing } from "./things.tsx";
 
-export interface SignProps {
+export interface ShelfActProps {
+  word: ShelfWord;
   /** What the line is about. Missing: any thing does, so it is a mango. */
   thing: ActingThing | undefined;
+  pose: ShelfPose;
 }
 
-/** The picture of the small word that a line says, when the shelf has one. The first word that acts decides. */
-export function signOf(who: WhoActs | undefined): ComponentType<SignProps> | undefined {
-  const word = who?.does?.[0];
-  return signs.find(([name]) => name === word)?.[1];
+/**
+ * Acts one small word, as wide and as high as the box around it. This is all that the shelf knows of its cast: a new
+ * `turn` mounts it again, and a movement begins only with the pose "acts".
+ */
+export function ShelfAct({ word, thing, pose }: ShelfActProps) {
+  const Sign = signs[word];
+  return (
+    <>
+      <style href="shelf-act" precedence="acts">
+        {styles}
+      </style>
+      <ShelfDrawing pose={pose}>
+        <Sign thing={thing} />
+      </ShelfDrawing>
+    </>
+  );
 }
+
+type SignProps = Pick<ShelfActProps, "thing">;
 
 /** Something is offered. The cat shakes its head and sends it back. */
 function Not({ thing }: SignProps) {
@@ -196,10 +214,10 @@ function RightArm() {
   return <path d="M10 -30V-15" className="shelf-arm sign-arm" />;
 }
 
-const signs: readonly (readonly [string, ComponentType<SignProps>])[] = [
-  ["not", Not],
-  ["too-much", TooMuch],
-  ["not-yet", NotYet],
-  ["already", Already],
-  ["already-eaten", AlreadyEaten],
-];
+const signs: Readonly<Record<ShelfWord, ComponentType<SignProps>>> = {
+  not: Not,
+  "too-much": TooMuch,
+  "not-yet": NotYet,
+  already: Already,
+  "already-eaten": AlreadyEaten,
+};

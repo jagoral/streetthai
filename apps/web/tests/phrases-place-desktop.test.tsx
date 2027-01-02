@@ -31,7 +31,7 @@ test("the shelf stands under the search on a laptop, and never beside an emergen
   await expect.poll(() => shelf()?.querySelector("[data-slot=sleeping-cat]")).toBeTruthy();
   await page.getByRole("button", { name: "Play: Not spicy, please." }).click();
   await soundBegins(app.audio);
-  await expect.poll(() => shelf()?.querySelector("[data-sign=not]")).toBeTruthy();
+  await expect.poll(() => shelf()?.querySelector("[data-act=not]")).toBeTruthy();
   await page.getByRole("link", { name: /^Help/ }).click();
   await expect.element(onStage("Help")).toBeVisible();
   expect(shelf()).toBeNull();

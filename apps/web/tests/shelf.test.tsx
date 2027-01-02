@@ -34,15 +34,15 @@ test("a small word waits for the voice and acts after it, and another tap ends i
   const app = await mountPlaces(where.phrases, { taught });
   await expect.poll(sleeps).toBe(true);
   await play("It's a bit too spicy.").click();
-  await expect.poll(sign).toBe("too-much waits");
+  await expect.poll(act).toBe("too-much waits");
   expect(moving()).toEqual([]);
   await soundBegins(app.audio);
-  expect(sign()).toBe("too-much waits");
+  expect(act()).toBe("too-much waits");
   app.audio.finish();
-  await expect.poll(sign).toBe("too-much acts");
+  await expect.poll(act).toBe("too-much acts");
   expect(moving()).not.toEqual([]);
   await play("It's a bit too spicy.").click();
-  await expect.poll(sign).toBe("too-much waits");
+  await expect.poll(act).toBe("too-much waits");
   expect(moving()).toEqual([]);
 });
 
@@ -77,10 +77,10 @@ test("a line without a small word shows its Moving Picture, and one about what s
 test("with less motion one still picture stands there from the start", async () => {
   const app = await mountPlaces(where.phrases, { taught });
   await play("It's a bit too spicy.").click();
-  await expect.poll(sign).toBe("too-much still");
+  await expect.poll(act).toBe("too-much still");
   app.audio.finish();
   await expect.element(play("It's a bit too spicy.")).toHaveAttribute("aria-pressed", "false");
-  expect(sign()).toBe("too-much still");
+  expect(act()).toBe("too-much still");
   expect(moving()).toEqual([]);
 });
 
@@ -110,10 +110,11 @@ function sleeps(): boolean {
   return shelf().querySelector("[data-slot=sleeping-cat]") !== null;
 }
 
-function sign(): string | undefined {
-  const drawn = shelf().querySelector("[data-sign]");
-  const pose = drawn?.parentElement?.getAttribute("data-pose");
-  return drawn === null ? undefined : `${drawn.getAttribute("data-sign")} ${pose}`;
+function act(): string | undefined {
+  const acted = shelf().querySelector("[data-slot=shelf-act]");
+  return acted === null
+    ? undefined
+    : `${acted.getAttribute("data-act")} ${acted.getAttribute("data-pose")}`;
 }
 
 function picture(): Element | null {

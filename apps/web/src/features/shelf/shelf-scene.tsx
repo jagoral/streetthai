@@ -7,9 +7,10 @@ import { MovingPicture } from "../words/moving/moving-picture.tsx";
 import type { PictureState } from "../words/moving/use-picture-step.ts";
 import { loadWordPicture } from "../words/moving/word-pictures.ts";
 import styles from "./shelf-scene.css?inline";
-import { ShelfDrawing, type ShelfPose } from "./shelf-drawing.tsx";
+import { ShelfAct } from "./shelf-act.tsx";
+import type { ShelfPose } from "./shelf-drawing.tsx";
 import type { ShelfPlay } from "./shelf-play.tsx";
-import { signOf } from "./signs.tsx";
+import { shelfWordOf } from "./shelf-word.ts";
 import { SleepingCat } from "./sleeping-cat.tsx";
 
 export interface ShelfSceneProps {
@@ -28,15 +29,12 @@ export function ShelfScene({
   if (line === undefined) return <SleepingCat />;
   const pose = motion.reduced() ? "still" : isHeard ? "acts" : "waits";
   const who = whoActsIn(line);
-  const Sign = signOf(who);
-  if (Sign !== undefined) {
+  const word = shelfWordOf(who);
+  if (word !== undefined) {
     return (
-      <>
-        <SceneStyles />
-        <ShelfDrawing key={turn} pose={pose}>
-          <Sign thing={who?.with} />
-        </ShelfDrawing>
-      </>
+      <div key={turn} data-slot="shelf-act" data-act={word} data-pose={pose} className="size-full">
+        <ShelfAct word={word} thing={who?.with} pose={pose} />
+      </div>
     );
   }
   const picture = pictureBeside(line);
@@ -63,20 +61,14 @@ function PictureOnShelf({ picture, turn, pose }: PictureOnShelfProps) {
       data-pose={pose}
       className="size-full"
     >
-      <SceneStyles />
+      <style href="shelf-scene" precedence="acts">
+        {styles}
+      </style>
       <style href={`shelf-${picture}`} precedence="moving">
         {loaded.styles}
       </style>
       <MovingPicture drawing={drawing} timing={atOnce} state={states[pose]} />
     </div>
-  );
-}
-
-function SceneStyles() {
-  return (
-    <style href="shelf-scene" precedence="acts">
-      {styles}
-    </style>
   );
 }
 
