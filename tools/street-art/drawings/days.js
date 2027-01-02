@@ -47,8 +47,6 @@ import {
   box,
   brown,
   brown2,
-  cabinet,
-  cart,
   cat,
   coat2,
   coffee,
@@ -59,10 +57,8 @@ import {
   flipped,
   green,
   green2,
-  lyingHelmet,
   inTheme,
   inksOf,
-  lunch,
   motorbike,
   mouseHead,
   navy,
@@ -80,9 +76,7 @@ import {
   steel2,
   tortoise,
   tortoiseShell,
-  umbrella,
   wheel,
-  wok,
   wood,
   wood2,
   wall,
@@ -178,20 +172,10 @@ const suitcase = (h = 26) =>
   P(purple2, `M5 ${-h}H7.500Q11 ${-h} 11 ${3.5 - h}V-5.500Q11-2 7.500-2H5Z`) +
   R(navy, -9, -3, 5, 3, 1.5) +
   R(navy, 4, -3, 5, 3, 1.5);
-/** A trainer from the side, its toe to the right. It stands on 0. */
-const shoe = (colour, shade) =>
-  P(colour, "M-11-2V-11Q-11-13-9-12.500Q-5-11-2-13L4-8Q11-7 12-2Z") +
-  P(shade, "M-11-2V-11Q-11-13-9-12.500L-7-12V-2Z") +
-  R("#ffffff", -11.5, -3, 24, 3, 1.5) +
-  L("#ffffff", 1.4, "M0-10L2-7.500M3-8L4.500-6");
 const mug = (colour) =>
   L(colour, 2.6, "M6-10H9Q11-10 11-7.500T9-4H6") +
   R(colour, -7, -13, 14, 13, 2.5) +
   R("#8a5a3a", -5.5, -13, 11, 2, 1);
-const chair = (colour, shade) =>
-  L(shade, 3, "M-8 0V-12M8 0V-12") +
-  R(colour, -11, -15, 22, 5, 2) +
-  P(colour, "M-11-36Q-11-39-8-39H-7V-12H-11Z");
 const leaves = (x, y, s, colour = "#7f9d42") =>
   at(
     x,
@@ -442,16 +426,18 @@ const pictures = {
     R(wood2, 33, 47, 5, 7) +
     R(wood2, 25, 52, 21, 3, 1.5),
   "ill-home": (k) =>
-    on(k.lilac, 0, 0) +
-    steam(k.isLight ? "#ffffff" : "#a79cc9", 29, 25, 0.62) +
-    at(33, 48, 1.55, bowl("#8fb6dc")) +
-    R(wood, 8, 48, 56, 4, 2) +
-    R(wood2, 14, 52, 4, 20) +
-    R(wood2, 54, 52, 4, 20) +
+    wall(k.lilac[0]) +
+    R(k.isLight ? "#b9abdb" : "#5d5196", 2, 6, 68, 40, 7) +
+    R(k.isLight ? "#ffffff" : "#d5d0ea", 5, 25, 43, 16, 7) +
+    ground(k.isLight ? "#8fa9d8" : "#3f5a94", 36) +
+    ground(k.isLight ? "#dfe8f4" : "#8fa3cc", 36).replace(/height="[^"]*"/, 'height="5"') +
+    steam("#ffffff", 23, 22, 0.6) +
+    at(26, 52, 1.4, bowl(coral)) +
+    R(wood, 5, 51, 62, 4.5, 2.2) +
     at(
-      56,
-      48,
-      1,
+      57,
+      51,
+      0.95,
       at(
         1,
         -4,
@@ -651,24 +637,42 @@ const pictures = {
     P("#f3e6c8", "M65 28Q48 26 36 32V52Q48 47 65 49Z") +
     L("#b9b4cf", 1.8, "M12 34Q22 33 31 37M12 40Q22 39 31 43M60 34Q50 33 41 37M60 40Q50 39 41 43"),
   visit: (k) =>
-    on(k.leaf, 0, 0) +
-    R(wood2, 20, 2, 34, 44) +
-    R(k.isLight ? "#fff2cf" : "#ffdf9a", 23, 5, 28, 41) +
-    P(green2, "M51 5L62 1V50L51 46Z") +
-    C(yellow, 53.5, 27, 1.6) +
-    at(17, 57, 1.3, shoe(navy2, navy)) +
-    at(46, 56, 0.56, shoe(coral, coral2)),
+    on(k.leaf, 51, 20, 59, 48) +
+    R(wood2, 3, 3, 32, 46) +
+    R(k.isLight ? "#fff2cf" : "#ffdf9a", 6, 6, 26, 43) +
+    P("#f2b266", "M9 49C9 38 13 33 19 33S29 38 29 49Z") +
+    P(cream, "M14 49C14 42 16 39 19 39S24 42 24 49Z") +
+    at(19, 26, 0.5, cat.face) +
+    P(green2, "M32 6L41 2V53L32 49Z") +
+    C(yellow, 38.5, 29, 1.5) +
+    flipped(54.5, 59, 0.52, tortoise) +
+    R(pink, 49.5, 27, 14, 13, 1.5) +
+    R(red, 55, 27, 3, 13) +
+    L(
+      red,
+      2,
+      "M56.500 27C51.500 26 50.500 21 53.500 21S56.500 25 56.500 27C56.500 25 56.500 21 59.500 21S61.500 26 56.500 27",
+    ),
   meeting: (k) =>
     on(k.blue, 0, 0) +
-    R(steel2, 10, 3, 52, 33, 2) +
-    R("#ffffff", 12.5, 5.5, 47, 28, 1) +
-    P("#8fb6dc", "M36 19L36 8A11 11 0 1 1 26.500 24.500Z") +
-    P(yellow, "M36 19L26.500 24.500A11 11 0 0 1 25.700 15.200Z") +
-    R(wood, -2, 48, 76, 5, 2) +
-    at(13, 48, 0.9, mug(navy2)) +
-    R("#ffffff", 33, 46, 30, 2.6, 1.3) +
-    P(coral, "M38 46H58L57 39L38 43Z") +
-    P(cream, "M38 43L57 39L56 36L38 42Z"),
+    R(steel2, 17, 2, 38, 27, 2) +
+    R("#ffffff", 19.5, 4.5, 33, 22, 1) +
+    [
+      [24, 7, "#8fb6dc"],
+      [31, 11, "#8fb6dc"],
+      [38, 15, yellow],
+      [45, 18, coral],
+    ]
+      .map(([x, h, colour]) => R(colour, x, 25 - h, 5, h, 1))
+      .join("") +
+    P("#b9c2cf", "M3 50C3 42 8 39 15 39S27 42 27 50Z") +
+    at(15, 33, 0.52, mouseHead) +
+    P("#f2b266", "M45 50C45 42 50 39 57 39S69 42 69 50Z") +
+    at(57, 33, 0.58, cat.face) +
+    R(wood, -2, 47, 76, 5, 2) +
+    R("#ffffff", 29, 45, 15, 2, 1) +
+    at(25, 47, 0.6, mug(navy2)) +
+    at(50, 47, 0.6, mug(coral)),
   sea: (k) =>
     wall(k.blue[0]) +
     R(k.sea, 0, 30, width, 16) +
@@ -687,71 +691,6 @@ const pictures = {
     [2, 13, 24].map((x) => R(k.pane, x, 18, 8, 7, 1.5)).join("") +
     P(k.pane, "M35 18H40C43 19 45 22 45.500 25H35Z") +
     at(-22, 55, 0.58, giraffe),
-  "next-before-lunch": (k) =>
-    on(k.lilac, 0, 0) +
-    C(navy, 55, 19, 12) +
-    C("#ffffff", 55, 19, 9.6) +
-    L(navy, 2, "M55 19V12.500M55 19L51.500 14.500") +
-    at(27, 51.5, 0.82, lunch) +
-    R(wood, -2, 51.5, 76, 5) +
-    R(wood2, -2, 54.5, 76, 2),
-  "next-at-the-table": (k) =>
-    on(k.rose, 0, 0) +
-    at(8, 57, 0.95, chair("#8fb6dc", "#6d97c2")) +
-    flipped(64, 57, 0.95, chair(pink, pink2)) +
-    R(wood2, 33.5, 40, 5, 15) +
-    R(wood, 10, 36, 52, 5, 2.5) +
-    E("#ffffff", 36, 35.5, 13, 2.2) +
-    at(
-      36,
-      2,
-      1,
-      P("#e59a4a", "M-11 31C-7 25 2 25 7 31L13 27V36L7 33C2 37-7 37-11 31Z") +
-        L("#c4762c", 1.5, "M-3 28.500Q-1 31-3 34M2 28Q4 31 2 34") +
-        C("#33201c", -7, 30.3, 1),
-    ) +
-    [17, 56]
-      .map(
-        (x) =>
-          P("#ffffff", `M${x - 5} 33C${x - 4} 28 ${x + 4} 28 ${x + 5} 33Z`) +
-          R("#8fb6dc", x - 6.5, 33, 13, 3, 1.5),
-      )
-      .join(""),
-  "next-stall": (k) =>
-    on(k.rose, 36, 28) +
-    at(36, 33, 0.62, umbrella) +
-    at(20, 34, 0.68, cabinet) +
-    at(43, 34, 0.68, wok) +
-    at(36, 33, 0.66, cart(k, 74)),
-  "next-ride": (k) =>
-    on(k.blue, 35, 27) + at(35, 54, 0.54, motorbike(k)) + at(21, 27.5, 0.5, lyingHelmet()),
-  "next-home": (k) =>
-    on(k.leaf, 36, 30) +
-    at(12, 54, 0.95, chair(purple, purple2)) +
-    flipped(60, 54, 0.95, chair("#9dbb5e", "#7f9d42")) +
-    R(wood2, 34, 38, 4, 15) +
-    R(wood, 23, 35, 26, 4, 2) +
-    [30, 42]
-      .map((x) =>
-        at(
-          x,
-          35,
-          1,
-          L("#ffffff", 1.6, "M1-12L3-20") +
-            P("#f0a05a", "M-4.500-13H4.500L3.500 0H-3.500Z") +
-            P("#ffffff", "M-4.500-13H4.500L4.200-9Q0-7-4.200-9Z"),
-        ),
-      )
-      .join(""),
-  "next-nobody": (k) =>
-    on(k.leaf, 36, 20) +
-    R(wood, 3, 4, 6, 50, 2) +
-    R(wood, 63, 4, 6, 50, 2) +
-    L(cream2, 1.8, "M8 16L18 30M64 16L54 30") +
-    P(coral, "M12 24C20 50 52 50 60 24C50 36 22 36 12 24Z") +
-    P(cream, "M19 33C28 46 44 46 53 33C44 38 28 38 19 33Z") +
-    P(yellow, "M21 32C21 25 34 23 37 30C39 36 24 41 21 32Z") +
-    P(yellow2, "M33 26C36 27 38 31 36 34C33 37 27 38 24 36C32 35 34 31 33 26Z"),
 };
 
 export default {
