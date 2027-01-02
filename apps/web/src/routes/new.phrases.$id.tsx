@@ -8,6 +8,7 @@ import { pageGate } from "../features/lines/line-gate.ts";
 import { useLearnerLines } from "../features/lines/use-learner-lines.tsx";
 import { PhraseOnDesktop } from "../features/one-phrase/phrase-on-desktop.tsx";
 import { PhraseOnPhone } from "../features/one-phrase/phrase-on-phone.tsx";
+import type { PhraseSearch } from "../features/one-phrase/phrase-search.ts";
 import { readPhraseSearch } from "../features/one-phrase/phrase-search.parse.ts";
 import { PhraseVoicesProvider } from "../features/phrases/phrase-voices.tsx";
 import { SavedProvider } from "../features/saved/use-saved.tsx";
@@ -15,7 +16,7 @@ import { pageTitle } from "../lib/page-title.ts";
 import { ByWidth } from "../stage/by-width.tsx";
 
 export const Route = createFileRoute("/new/phrases/$id")({
-  validateSearch: readPhraseSearch,
+  validateSearch: (search: PhraseSearch) => search,
   loader: async ({ params, location, context }) =>
     (await import("../features/one-phrase/load-phrase.ts")).loadPhrase(
       context.content,

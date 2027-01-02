@@ -1271,7 +1271,7 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
       }
     }
 
-    html:has([data-places] main > [data-slot="screen-footer"]) {
+    html:has(:is([data-slot="one-phrase"], [data-slot="one-topic"]) > [data-slot="screen-footer"]) {
       scroll-padding-bottom: 176px;
     }
 

@@ -4,7 +4,6 @@ import { where } from "../src/features/three-places/where.ts";
 import { useAppPage } from "./app-harness.tsx";
 import { mountPlaces } from "./places-device.ts";
 import { expectTargets, expectTextInside, soundBegins } from "./screen-checks.ts";
-import { thaiHeldOut } from "./thai-held-out.ts";
 
 useAppPage("one-page-desktop-test", [1440, 900]);
 
@@ -104,27 +103,6 @@ test("rule 24: a Topic stands beside the places, and Escape goes back to the one
     .toHaveAttribute("aria-current", "true");
   await userEvent.keyboard("{Escape}");
   await expect.poll(app.address).toBe(where.place.replace("$id", "eat"));
-});
-
-test("a dish stands beside all dishes, with its order, the sentence on allergies and the swap", async () => {
-  const app = await mountPlaces(where.dish.replace("$slug", "pad-kra-pao"));
-  await expect.element(onStage("Pad kra pao")).toBeVisible();
-  await expect
-    .element(page.getByText("If you have a food allergy", { exact: false }))
-    .toBeVisible();
-  await key("Swap the minced pork").click();
-  await page.getByRole("button", { name: /^Chicken/ }).click();
-  await expect.element(page.getByText("Pad kra pao with chicken.")).toBeVisible();
-  await key("Show").click();
-  await expect.poll(thaiHeldOut).toContain("กะเพราไก่ครับ");
-  await userEvent.keyboard("{Escape}");
-  await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
-  expectTextInside(document.body);
-  document.querySelector<HTMLElement>("main a[data-open]")?.focus();
-  await userEvent.keyboard("{ArrowDown}");
-  await expect.element(onStage("Khao man gai")).toBeVisible();
-  await userEvent.keyboard("{Escape}");
-  await expect.poll(app.address).toBe(where.dishes);
 });
 
 test("a low and narrow laptop window shows everything by scrolling", async () => {

@@ -1,15 +1,14 @@
 import type { ContentCatalog, Dish, OrderChange, ShortOrders } from "@streetthai/content";
 import { notFound } from "@tanstack/react-router";
-import { dishGroups } from "../food/dish-groups.ts";
-import type { PaneGroup } from "../lines/lines-pane.tsx";
 
 /** What the page of a dish brings with it. */
 export interface LoadedDish {
   readonly dish: Dish;
+  /** What the Learner can ask for after the order. */
   readonly changes: readonly OrderChange[];
+  /** The shortest ways to order it. */
   readonly short: ShortOrders | undefined;
-  /** The names of all dishes, for the list beside an open one on a laptop. */
-  readonly menu: readonly PaneGroup[];
+  readonly dishes: readonly Dish[];
 }
 
 export async function loadDish(content: ContentCatalog, slug: string): Promise<LoadedDish> {
@@ -20,9 +19,5 @@ export async function loadDish(content: ContentCatalog, slug: string): Promise<L
     content.getShortOrders(slug),
     content.listDishes(),
   ]);
-  const menu = dishGroups(dishes).map(({ title, star, others }) => ({
-    title,
-    rows: [star, ...others].map(({ slug: id, name }) => ({ id, title: name })),
-  }));
-  return { dish, changes, short, menu };
+  return { dish, changes, short, dishes };
 }

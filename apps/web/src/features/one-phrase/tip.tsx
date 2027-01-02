@@ -1,8 +1,10 @@
 import type { PhraseLine, TopicPhrase } from "@streetthai/content";
 import { linesInTips, partsOfTip } from "@streetthai/content/phrase-pages";
 import { useRouteContext } from "@tanstack/react-router";
+import { useSlower } from "../../audio/slower-store.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { ClipError } from "../../components/play-button.tsx";
+import { slowerRate } from "../../components/slower-toggle.tsx";
 import { inWholeNames } from "../../lib/in-whole-names.ts";
 import { cn } from "../../lib/utils.ts";
 import { pageGate } from "../lines/line-gate.ts";
@@ -64,8 +66,9 @@ interface LineInTipProps {
 }
 
 function LineInTip({ line: { clip }, meaning, mark, children }: LineInTipProps) {
-  const { audio } = useRouteContext({ from: "__root__" });
-  const playback = useClipPlayback({ audio, url: clip?.url, preload: false });
+  const { audio, slower } = useRouteContext({ from: "__root__" });
+  const playbackRate = useSlower(slower) ? slowerRate : 1;
+  const playback = useClipPlayback({ audio, url: clip?.url, preload: false, playbackRate });
   return (
     <>
       <button

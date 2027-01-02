@@ -57,6 +57,37 @@ test("an answer and the line in the tip play in their place, and the sound of th
   expect(app.audio.started).toHaveLength(3);
 });
 
+test("an answer that is a question has what the Learner can say back, also both answers to an offer", async () => {
+  const app = await mountPlaces(phrase("bottle-of-water"));
+  const answers = page.getByRole("region", { name: "They may say" });
+  const back = answers.getByRole("button", { name: /^You can say: That's right! Play$/ });
+  await expect.element(back).toBeVisible();
+  const toAnOffer = [/^You can say: Yes, please\. Play$/, /^You can say: No, thank you\. Play$/];
+  for (const name of toAnOffer)
+    await expect.element(answers.getByRole("button", { name })).toBeVisible();
+  await back.click();
+  await expect
+    .element(answers.getByRole("button", { name: /^You can say: .* Stop$/ }))
+    .toBeVisible();
+  expect(app.audio.started).toHaveLength(1);
+  expectTargets(answers.element());
+});
+
+test("Slower is also for the answers, for what the Learner can say back, and for the line in the tip", async () => {
+  const app = await mountPlaces(phrase("not-spicy"));
+  await key("Slower").click();
+  for (const name of [
+    "Play: No chili at all, right?",
+    "You can say: That's right! Play",
+    "Play: No chili, please.",
+  ]) {
+    const before = app.audio.started.length;
+    await key(name).click();
+    await expect.poll(() => app.audio.started.length).toBeGreaterThan(before);
+    expect([name, app.audio.speed < 1]).toEqual([name, true]);
+  }
+});
+
 test("a tip that says a line of the Thailand Pass is plain text until the Learner has it", async () => {
   const without = await mountPlaces(phrase("how-do-you-say"));
   await expect.element(key("Learn it next")).toBeVisible();

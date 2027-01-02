@@ -271,14 +271,15 @@ const pwaApi = findPwaApi(pwaPlugins);
 /**
  * A page names dozens of files, so a piece of code that screens share has no other name than
  * its hash. A screen, a file of content, the code of the database and the parts for the old phrases keep
- * their names, because a page asks for few of them.
+ * their names, because a page asks for few of them. Every page starts with the names of all files, and a hash does not
+ * compress, so it has 7 characters in place of 8.
  */
 function shortName({ facadeModuleId }: ChunkPlace): string {
   return /\/src\/(?:content|routes)\/|\/packages\/db\/|\/storage-dexie\/|\/old-lines\/(?:day-on-home|old-phrase-stage)\./.test(
     facadeModuleId ?? "",
   )
-    ? "assets/[name]-[hash].js"
-    : "assets/[hash].js";
+    ? "assets/[name]-[hash:7].js"
+    : "assets/[hash:7].js";
 }
 
 interface ChunkPlace {

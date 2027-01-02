@@ -1,5 +1,5 @@
 import { Link, useRouteContext } from "@tanstack/react-router";
-import { useId } from "react";
+import { useId, type ReactNode } from "react";
 import { useClipPlayback, type ClipPlayback } from "../../audio/use-clip-playback.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { LockIcon } from "../../components/lock-icon.tsx";
@@ -187,6 +187,9 @@ export interface ReplyRowProps {
   playKey?: string | undefined;
   /** Whether it stands on a card of its own, as on a laptop. */
   isCard?: boolean;
+  playbackRate?: number;
+  /** What belongs to it, such as what the Learner can say back. */
+  children?: ReactNode;
 }
 
 /** What somebody else may say. It plays here, and nobody needs to show it to them. */
@@ -195,9 +198,11 @@ export function ReplyRow({
   preload = true,
   playKey,
   isCard = false,
+  playbackRate = 1,
+  children,
 }: ReplyRowProps) {
   const { audio } = useRouteContext({ from: "__root__" });
-  const playback = useClipPlayback({ audio, url: heard?.clip?.url, preload });
+  const playback = useClipPlayback({ audio, url: heard?.clip?.url, preload, playbackRate });
   useStageKeys(
     playKey === undefined || heard?.clip === undefined ? noKeys : { [playKey]: playback.toggle },
   );
@@ -208,14 +213,15 @@ export function ReplyRow({
   });
   const ids = { english: useId(), sounds: useId() };
   return (
-    <li data-slot="reply-row" data-line={id}>
+    <li
+      data-slot="reply-row"
+      data-line={id}
+      className={cn(isCard && "rounded-[1.375rem] bg-card px-4 py-2 text-card-foreground")}
+    >
       <div
         role="group"
         aria-labelledby={ids.english}
-        className={cn(
-          "flex min-h-15 items-center gap-3.5 py-1.5 wrap-anywhere",
-          isCard && "h-full rounded-[1.375rem] bg-card px-4 py-3.5 text-card-foreground",
-        )}
+        className="flex min-h-15 items-center gap-3.5 py-1.5 wrap-anywhere"
       >
         <PlayKey
           playback={playback}
@@ -236,6 +242,7 @@ export function ReplyRow({
           <ClipError playback={playback} className="pb-1 text-left" />
         </div>
       </div>
+      {children}
     </li>
   );
 }

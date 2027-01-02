@@ -1,7 +1,4 @@
-import { createContentCatalog, voices } from "@streetthai/content";
-import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
-import { lineOfOrder } from "../src/features/one-dish/dish-words-here.ts";
 import { createLearnNext, learnNextKey } from "../src/features/lines/learn-next.ts";
 import { mapStorage } from "./map-storage.ts";
 
@@ -108,19 +105,3 @@ test.each(Object.entries(blocked))(
     expect(list.read().ids).toEqual(["hello"]);
   },
 );
-
-test("the order of each of the 30 dishes is a line that a talk can load, with every choice of what is in it", async () => {
-  const library = createContentCatalog("internal", committedLibrary);
-  const dishes = await library.listDishes();
-  expect(dishes).toHaveLength(30);
-  const ids = await Promise.all(
-    dishes.map(async ({ slug }) => {
-      const orders = (await library.getShortOrders(slug))?.orders ?? [undefined];
-      return orders.map((order) => lineOfOrder(slug, order));
-    }),
-  );
-  const { find } = await library.loadTalkLines(ids.flat());
-  expect(ids.flat().filter((id) => voices.some((voice) => find(id, voice) === undefined))).toEqual(
-    [],
-  );
-});

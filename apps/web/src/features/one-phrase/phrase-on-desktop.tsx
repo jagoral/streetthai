@@ -114,7 +114,7 @@ function PhraseOnStage({ loaded: { card, tipLine }, place, onSound }: PhraseOnSt
         <SaveMessage save={save} className="text-ui-sm" />
       </KeysOnStage>
       <Tip card={card} place={place} brought={tipLine} className="max-w-190 pt-7 text-ui-lead" />
-      <Answers card={card} voice={voices.replyVoice} areCards className="pt-7" />
+      <Answers card={card} voices={voices} access={place.access} areCards className="pt-7" />
       {hasClip && <LearnItNext id={card.id} hasPromise className="pt-5" />}
       <OtherRows card={card} place={place} className="max-w-160 pt-3" />
     </StageFrame>

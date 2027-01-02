@@ -66,7 +66,8 @@ export function PhraseBody({ card, voices, place, tipLine, sound, keys }: Phrase
       {keys}
       <Answers
         card={card}
-        voice={voices.replyVoice}
+        voices={voices}
+        access={place.access}
         preload={sound !== undefined}
         className="pt-5.5 compact:pt-4"
       />

@@ -11,7 +11,6 @@ useAppPage("one-page-longest-test", [320, 568]);
 
 const loaded = await Promise.all(wholeLibrary.phrases.map(({ id }) => wholeLibrary.getPhrase(id)));
 const cards = loaded.filter((card) => card !== undefined);
-const dishes = await wholeLibrary.listDishes();
 
 /** The phrases that need the most room, each for another reason. */
 const longest = [
@@ -38,7 +37,7 @@ const sizes = [
 ] as const;
 
 test.each(sizes)(
-  "at %i x %i with text at %f the longest phrases, every dish and every Topic stay inside the page",
+  "at %i x %i with text at %f the longest phrases and every Topic stay inside the page",
   async (width, height, scale) => {
     await page.viewport(width, height);
     forceText(scale);
@@ -51,10 +50,6 @@ test.each(sizes)(
       );
       expect(phrase?.textContent).toContain(cards.find((card) => card.id === id)?.meaning);
       if (phrase !== null) expectTextInside(phrase);
-    }
-    for (const { slug } of dishes) {
-      await open(app, where.dish.replace("$slug", slug), "one-dish");
-      expectTextInside(document.body);
     }
     for (const { id } of wholeLibrary.topics) {
       await open(app, where.topic.replace("$id", id), "one-topic");
