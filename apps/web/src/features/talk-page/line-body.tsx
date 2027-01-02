@@ -22,7 +22,7 @@ export function LineBody({ moment }: LineBodyProps) {
       {...said}
       voice={voice}
       rows={rowsOfLines[moment.clip.line]}
-      acting={actingOf(moment.clip.line)}
+      acting={actingOf(moment.clip.line, said.line)}
       onEvent={(event) => {
         if (event.type === "heard") onHeard(event);
         else send(event.type === "go" ? moment.goOn : { ...moment.missed, word: event.word });

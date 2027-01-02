@@ -62,6 +62,8 @@ On the wall a thing never touches the gecko or the slippers, and brings the knob
 
 `isEvening` shows a picture of the street as the dark theme does, also on a light page, with everything that the story put there. It needs no file of its own, because the dark drawing already is the same place in the evening. So draw every new scene in a way that its dark side can tell "it is late" on a light page.
 
+`power-out` is a thing of `stall/dinner` and `ride/motorbike` that lies over the whole scene in the evening: a blue night with an opening around the one light that is left. Where the script puts it, the page of the talk is a blue night, too.
+
 ## The style
 
 The gecko sets it.

@@ -6,6 +6,7 @@ import {
   groundClassNames,
   heardType,
   lineType,
+  nightClassName,
   questionType,
   type TalkPlaceName,
 } from "./talk-classes.ts";
@@ -13,8 +14,8 @@ import {
 export interface TalkScreenProps {
   /** Whose place it is. It gives the page a light tint in the light theme. Without it the page is plain. */
   ground?: TalkPlaceName | undefined;
-  /** The page is dark in both themes, because it is night in the street. */
-  isDark?: boolean;
+  /** The page is a deep blue night in both themes, because the power is out in the street. */
+  isNight?: boolean;
   /** What the whole page does as it opens: two small jumps, the way into the dark, or the picture that comes out of it. */
   moves?: "thump" | "goes-dark" | "comes-up";
   /** From top to bottom a `Place`, a `TalkGround` and a `TalkFoot`, or a `SaidPage` instead of the last two. */
@@ -25,7 +26,7 @@ export interface TalkScreenProps {
  * One screen of a talk, as high as the phone. The foot never moves, the picture gives way first when there is much to
  * read, and then the middle scrolls. On a laptop the picture stands on the left over the full height.
  */
-export function TalkScreen({ ground, isDark = false, moves, children }: TalkScreenProps) {
+export function TalkScreen({ ground, isNight = false, moves, children }: TalkScreenProps) {
   return (
     <main
       data-slot="talk-screen"
@@ -35,7 +36,7 @@ export function TalkScreen({ ground, isDark = false, moves, children }: TalkScre
         "flex h-dvh flex-col overflow-hidden bg-background text-foreground compact:[--talk-largest-in-rows:25]",
         "lg:grid lg:grid-cols-[minmax(0,740fr)_minmax(0,700fr)] lg:grid-rows-[minmax(0,1fr)_auto] lg:*:data-[slot=place]:row-span-2",
         ground !== undefined && groundClassNames[ground],
-        isDark && "dark",
+        isNight && nightClassName,
       )}
     >
       {children}

@@ -17,7 +17,7 @@ export interface Shot {
   readonly direction: Direction;
   /** The Learner's own table stands there, with the cat and what the talk is about. */
   readonly hasTable: boolean;
-  /** The page is dark in both themes: late on evening 17, until the story goes on by day. */
+  /** The page is a deep blue night in both themes: the power is out in the street, until the story goes on by day. */
   readonly isNight: boolean;
 }
 
@@ -48,9 +48,7 @@ export function shotOf(
       ? wholeWall
       : doneView
     : (direction.view ?? (hasTable ? tableView : usualView(moment, scene, last)));
-  const isNight = isDone
-    ? last?.isNight === true
-    : moment.evening === 17 && moment.beat === "stays-open" && moment.isEvening === true;
+  const isNight = isDone ? last?.isNight === true : moment.things?.includes("power-out") === true;
   return { at, place, who, picture, ground, pointsTo, view, direction, hasTable, isNight };
 }
 

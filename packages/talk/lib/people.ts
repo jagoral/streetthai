@@ -170,9 +170,9 @@ const thingsAt = {
     "ice-bucket",
     "two-plates",
   ],
-  motorbike: ["box", "box-open", "box-with-ticket", "box-in-basket"],
+  motorbike: ["box", "box-open", "box-with-ticket", "box-in-basket", "power-out"],
   traffic: ["food-box"],
-  dinner: ["pies", "empty-chair"],
+  dinner: ["pies", "empty-chair", "power-out"],
   closed: ["three-fans"],
   "bus-station": ["bus", "helmet", "box"],
 } as const satisfies Partial<Readonly<Record<Place, readonly string[]>>>;
