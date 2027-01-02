@@ -6,17 +6,30 @@ import {
   StreetPicture,
   type StreetPictureFormat,
   type StreetPictureName,
+  type StreetThing,
 } from "../street-pictures/street-picture.tsx";
 import { cameraTime } from "./talk-classes.ts";
 
 export type PlacePicture =
-  | { readonly street: StreetSceneName; readonly gecko?: never; readonly things?: never }
+  | StreetScene[StreetSceneName]
   | {
       readonly gecko: GeckoMood;
       /** What the story puts on the wall behind him. Without it the wall is bare. */
       readonly things?: readonly WallThing[];
       readonly street?: never;
+      readonly isEvening?: never;
     };
+
+type StreetScene = {
+  readonly [Name in StreetSceneName]: {
+    readonly street: Name;
+    /** What the story puts there. Without it the street is as it always is. */
+    readonly things?: readonly StreetThing<Name>[];
+    /** It is late in the story, so the picture shows the evening, also on a light page. */
+    readonly isEvening?: boolean;
+    readonly gecko?: never;
+  };
+};
 
 export type StreetSceneName = {
   [Name in StreetPictureName]: "tile" extends StreetPictureFormat<Name> ? Name : never;
@@ -127,6 +140,8 @@ function ShotView({ shot: { picture, view }, walks, isMovable, tells, onGone }: 
           <StreetPicture
             name={picture.street}
             format="tile"
+            things={picture.things}
+            isEvening={picture.isEvening}
             isMovable={isMovable}
             className="size-full rounded-none"
           />

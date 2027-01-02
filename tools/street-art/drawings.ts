@@ -1,5 +1,6 @@
 import type { ThemeName } from "../../packages/ui/index.ts";
 import drawGecko from "./drawings/gecko.js";
+import streetThings from "./drawings/street-things.js";
 import wall from "./drawings/wall.js";
 
 /** The size a drawing is made for, in CSS pixels, and the limit of its file. */
@@ -36,6 +37,12 @@ const wallThingSize = {
   maxCompressedBytes: 1_500,
 } as const satisfies Size;
 
+const streetThingSize = {
+  width: 164,
+  height: 112,
+  maxCompressedBytes: 2_600,
+} as const satisfies Size;
+
 export const geckoMoods = ["asks", "sure", "wrong", "right", "asleep"] as const;
 
 export interface Drawing {
@@ -43,8 +50,10 @@ export interface Drawing {
   readonly file: string;
   /** What the app asks for: the picture, the place of the gecko, or the thing on his wall. */
   readonly name: string;
-  /** The format of the picture, or the mood of the gecko. */
+  /** The format of the picture, the mood of the gecko, or the thing in a scene. */
   readonly kind: string;
+  /** The file it lies over, when it is only a thing that the story puts there. */
+  readonly over?: string;
   readonly size: Size;
   /** The drawing as one whole `<svg>`. */
   readonly draw: (theme: ThemeName) => string;
@@ -76,13 +85,34 @@ export function wallThingDrawings(): readonly Drawing[] {
     file: `wall-${name}`,
     name,
     kind: "thing",
+    over: "gecko-wall-small-asks",
     size: wallThingSize,
     draw: (theme) => wall.draw({ name, theme }),
   }));
 }
 
+/** What the story may put into a street scene: each one a drawing as large as its tile with nothing but the thing. */
+export function streetThingDrawings(): readonly Drawing[] {
+  return Object.entries(streetThings.names).flatMap(([scene, things]) => {
+    const over = `${scene.replace("/", "-")}-tile`;
+    return things.map((thing) => ({
+      file: `${over}-${thing}`,
+      name: scene,
+      kind: thing,
+      over,
+      size: streetThingSize,
+      draw: (theme: ThemeName) => streetThings.draw({ scene, name: thing, theme }),
+    }));
+  });
+}
+
 export async function allDrawings(): Promise<readonly Drawing[]> {
-  return [...(await streetDrawings()), ...geckoDrawings(), ...wallThingDrawings()];
+  return [
+    ...(await streetDrawings()),
+    ...streetThingDrawings(),
+    ...geckoDrawings(),
+    ...wallThingDrawings(),
+  ];
 }
 
 export function geckoDrawings(): readonly Drawing[] {
@@ -113,6 +143,9 @@ const formatsOfGroup: Readonly<Record<string, readonly Format[]>> = {
 
 const formatsOfVariant: Readonly<Record<string, readonly Format[]>> = {
   "ploy/lunch-two-not-spicy": ["tile"],
+  "ploy/umbrellas": ["tile"],
+  "stall/salt": ["tile"],
+  "trips/bus-station": ["tile"],
 };
 
 interface ArtWish {
