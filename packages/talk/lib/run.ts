@@ -119,10 +119,13 @@ function afterSpeaking(
   if (now.kind === "speak") {
     const { state } = now;
     const help = helpAfter(state);
-    if (does(move, `help-${help}`) && state.help !== "whole") {
-      const { asksHelped } = stage.visit;
-      const shown = { ...now, state: { ...state, help } };
-      return { ...stage, visit: { ...stage.visit, asks: asksHelped, now: shown } };
+    if (state.help !== "whole" && state.help !== "read") {
+      const given = ([help, "read"] as const).find((one) => does(move, `help-${one}`));
+      if (given !== undefined) {
+        const { asksHelped } = stage.visit;
+        const shown = { ...now, state: { ...state, help: given } };
+        return { ...stage, visit: { ...stage.visit, asks: asksHelped, now: shown } };
+      }
     }
     const taken = linesToTake(state)?.lines.find((_, index) => does(move, pick(index)));
     if (taken !== undefined) return takeLine(stage, now, taken);
@@ -138,17 +141,17 @@ function afterSpeaking(
   }
   const turned: Turned = isLongEnough || isSilent ? "said" : "unsaid";
   if (now.kind === "say-after") {
-    const { line, counts } = now;
+    const { line, counts, means } = now;
     if (line === null) return goOn(stage);
     const isSaid = turned === "said";
-    const next = isSaid ? withLastTurn(stage, line) : stage;
+    const next = isSaid ? withLastTurn(stage, { line, means }) : stage;
     return goOn(counts ? noteLine(next, line, isSaid ? "unsure" : "unsaid") : next);
   }
   const { street } = stage.record;
-  const line = now.kind === "grow" ? now.grow.line : now.state.check.line;
+  const { line, means } = now.kind === "grow" ? now.grow.check : now.state.check;
   const isSaid = turned === "said";
   const spoken = isSaid
-    ? withLastTurn(withStreet(stage, { ...street, lastLine: line }), line)
+    ? withLastTurn(withStreet(stage, { ...street, lastLine: line }), { line, means })
     : stage;
   return now.kind === "grow"
     ? afterGrowing(spoken, now.grow, turned)
@@ -179,10 +182,11 @@ function takeLine(
   );
 }
 
-function withLastTurn(stage: Stage, line: LineId): Stage {
+function withLastTurn(stage: Stage, { line, means }: Pick<Check, "line" | "means">): Stage {
   const { visit } = stage;
-  const next = { ...stage, visit: { ...visit, lastTurn: { to: visit.to, line } } };
-  return withMet(next, line);
+  const lastTurn = { to: visit.to, line, ...(means !== null && { means }) };
+  const next = { ...stage, visit: { ...visit, lastTurn } };
+  return withMet(withMoreOfDay(next, line), line);
 }
 
 function withMet(stage: Stage, line: LineId): Stage {
@@ -263,8 +267,9 @@ function afterGrowing(stage: Stage, { line, again, check }: Grow, turned: Turned
 function afterMissedWord(stage: Stage, { state, day }: ShownLine, word: number): Stage | undefined {
   if (!Number.isInteger(word) || word < 0) return undefined;
   const noted = settled(stage, { state: { ...state, missedWord: word }, day });
+  const { visit } = noted;
   return show(
-    { ...noted, visit: { ...noted.visit, told: [] } },
+    { ...noted, visit: { ...visit, told: [], asks: visit.asksHelped } },
     { ...sayAfter(state.check.line, null), missedWord: word, means: state.check.means },
   );
 }
@@ -313,10 +318,23 @@ function tellDay(stage: Stage, day: PlannedDay, answer: Answer, after: readonly 
 function withMyDay(stage: Stage): Stage {
   const { chosen } = stage.visit;
   if (chosen === null) return stage;
-  const { day, answer, on, told } = chosen;
-  const next = { ...stage, visit: { ...stage.visit, chosen: null } };
-  const asked = told.findLast((one) => one.is === "voice");
-  return day.isPrivate ? next : myDay(next, { questionId: day.id, answer, asked, on });
+  const isTold = !chosen.day.isPrivate;
+  const next = {
+    ...stage,
+    visit: { ...stage.visit, chosen: null, toldDay: isTold ? chosen : null },
+  };
+  return isTold ? myDay(next, toldIn(chosen)) : next;
+}
+
+function withMoreOfDay(stage: Stage, line: LineId): Stage {
+  const { toldDay = null } = stage.visit;
+  if (toldDay === null || toldDay.answer.line === line) return stage;
+  const next = { ...stage, visit: { ...stage.visit, toldDay: null } };
+  return myDay(next, { ...toldIn(toldDay), more: line });
+}
+
+function toldIn({ day, answer, on, told }: Chosen): ToldOfDay {
+  return { questionId: day.id, answer, on, asked: told.findLast((one) => one.is === "voice") };
 }
 
 interface ToldOfDay {
@@ -324,9 +342,10 @@ interface ToldOfDay {
   readonly answer: Answer;
   readonly asked: ToldVoice | undefined;
   readonly on: Day;
+  readonly more?: LineId;
 }
 
-function myDay(stage: Stage, { questionId, answer, asked, on }: ToldOfDay): Stage {
+function myDay(stage: Stage, { questionId, answer, asked, on, more }: ToldOfDay): Stage {
   const { evening } = stage.visit;
   return note(
     stage,
@@ -335,6 +354,7 @@ function myDay(stage: Stage, { questionId, answer, asked, on }: ToldOfDay): Stag
       questionId,
       answer,
       ...(asked !== undefined && { questionLine: asked.clip.line, askedBy: asked.who.name }),
+      ...(more !== undefined && { more }),
       ...(evening !== null && { evening }),
     },
     on,
@@ -389,6 +409,7 @@ function goOn(from: Stage, first: readonly Planned[] = []): Stage {
   const { visit } = stage;
   let now = withNext({ ...stage, visit: { ...visit, told: [], held: null } }, first);
   for (;;) {
+    now = withoutDayThatIsOver(now);
     const [part, ...later] = now.visit.rest;
     const hasTold = now.visit.told.length > 0;
     if (part === undefined) {
@@ -454,6 +475,13 @@ function personIn(turns: readonly Planned[]): PersonId | undefined {
   return undefined;
 }
 
+function withoutDayThatIsOver(stage: Stage): Stage {
+  const { rest, toldDay = null } = stage.visit;
+  return toldDay === null || rest.length > toldDay.partsLeft
+    ? stage
+    : { ...stage, visit: { ...stage.visit, toldDay: null } };
+}
+
 interface Played {
   readonly stage: Stage;
   readonly isShown: boolean;
@@ -485,7 +513,11 @@ function play(stage: Stage, turn: Planned): Played {
     case "voice": {
       const own = turn.asked === null ? undefined : answers[turn.asked];
       if (own?.id === ownWordId && own.words !== undefined) {
-        return tell({ is: "own-word", who: turn.who, words: own.words });
+        const word: Told = { is: "own-word", who: turn.who, words: own.words };
+        return quiet({
+          ...stage,
+          visit: { ...visit, to: turn.who, told: [...visit.told, word] },
+        });
       }
       const isLost =
         turn.asked !== null && turn.instead !== null && ownLineIn(stage, turn) === undefined;
@@ -574,7 +606,8 @@ function withVoice(stage: Stage, turn: PlannedVoice): Stage {
     ...(means !== null && { means }),
     ...(turn.isToFamily && { isToFamily: true }),
   };
-  return withMet({ ...stage, visit: { ...visit, told: [...visit.told, voice] } }, line);
+  const told = [...visit.told, voice];
+  return withMet({ ...stage, visit: { ...visit, to: turn.who, told } }, line);
 }
 
 function withPlate(stage: Stage, turn: PlannedPlate): Stage {

@@ -1,7 +1,7 @@
 import type { SpokenLine } from "@streetthai/content";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { eachFrame } from "./talk-clock.ts";
-import type { TalkVoice } from "./talk-voice.ts";
+import { useTellsSound, type TalkVoice } from "./talk-voice.ts";
 
 export interface SpokenPart {
   readonly line: SpokenLine;
@@ -25,8 +25,9 @@ export interface SpokenParts {
  * Plays single words out of the clips of whole lines. The clock says when a word is over and not the player, so a clip
  * that does not load holds nothing up.
  */
-export function useSpokenParts({ audio, clock, isOff }: TalkVoice): SpokenParts {
+export function useSpokenParts({ audio, clock, isOff, onSound }: TalkVoice): SpokenParts {
   const [sounding, setSounding] = useState<SpokenPart>();
+  useTellsSound({ onSound }, sounding !== undefined);
   const running = useRef<RunningParts>(undefined);
 
   const stop = useCallback(() => {

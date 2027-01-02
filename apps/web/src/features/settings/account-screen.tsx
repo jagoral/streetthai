@@ -72,9 +72,10 @@ function Account({ connection, billingApi, clock, cannotReadSaved = false }: Acc
       <p className="pt-6">
         {cannotReadSaved ? accountCopy.phone.cannotRead : accountCopy.phone.keeps}
       </p>
-      <p id={signOutNoteId} className="pt-3">
-        {accountCopy.phone.signOut}
-      </p>
+      <div id={signOutNoteId}>
+        <p className="pt-3">{accountCopy.phone.signOut}</p>
+        <p className="pt-3">{accountCopy.phone.staysHere}</p>
+      </div>
       <h2 className="pt-13 pb-1 text-ui-sm font-medium text-muted-foreground">Your rights</h2>
       <div className="-mx-3">
         <SettingsLegalRow

@@ -219,7 +219,7 @@ const whereAreYouFrom = [
     "The whole street knows it, and so does he. But he has never asked you himself.",
     "He has never asked you this himself.",
   ),
-  needed(you("from-uk")),
+  firstOf([needed(you("from-uk"))], [go("Tell him")]),
 ] as const;
 
 const wantToGo = says.driver("core-want-to-go-but-cant", "“I want to go, but I can't,” he says.");

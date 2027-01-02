@@ -1,11 +1,13 @@
 import { useRouteContext } from "@tanstack/react-router";
-import { useEffect, useMemo, useSyncExternalStore } from "react";
+import { useMemo } from "react";
 import type { RouterContext } from "../../routes/__root.tsx";
-import { createLineMemory, type LineMemory } from "../daily-talk/line-memory.ts";
-import { createTalkSwitches, type TalkSwitches } from "../daily-talk/talk-switches.ts";
+import type { LineMemory } from "../daily-talk/line-memory.ts";
+import { talkMemoryOfApp } from "../daily-talk/talk-memory.ts";
+import type { TalkSwitches } from "../daily-talk/talk-switches.ts";
 import { useTalkVoice, type TalkVoice } from "../daily-talk/talk-voice.ts";
-import { createTalksDone, type TalksDone } from "../daily-talk/talks-done.ts";
-import { createDiary, type Diary, type DiaryNow } from "../days/diary.ts";
+import type { TalksDone } from "../daily-talk/talks-done.ts";
+import type { Diary, DiaryNow } from "../days/diary.ts";
+import { useDiaryNow, useLearnerDay } from "../days/use-diary.ts";
 import { createOpenedDays, type OpenedDaysStore } from "../days/opened-days.ts";
 import type { LocalDay } from "../old-lines/met-days.ts";
 import { createDaysNews, type DaysNews } from "./days-news.ts";
@@ -28,30 +30,14 @@ export function useMyDays(): MyDays {
   return myDaysOf(useRouteContext({ from: "__root__" }));
 }
 
-/** The diary, or `undefined` until the browser has taken the page over. */
+/** As `useDiaryNow` says, for the diary of the app. */
 export function useDiary(): DiaryNow | undefined {
-  const { diary } = useMyDays();
-  useSeenAgain(diary);
-  return useSyncExternalStore<DiaryNow | undefined>(diary.subscribe, diary.read, nobodys);
+  return useDiaryNow(useMyDays().diary);
 }
 
-/** The day that it is for the Learner, also on a page that stayed open over night. `undefined` as `useDiary` is. */
+/** As `useLearnerDay` says, for the diary of the app. */
 export function useToday(): LocalDay | undefined {
-  const { diary } = useMyDays();
-  useSeenAgain(diary);
-  return useSyncExternalStore<LocalDay | undefined>(diary.subscribe, diary.today, nobodys);
-}
-
-/** Lets the diary look again when somebody comes back to the page, or another tab has written. */
-function useSeenAgain(diary: Diary): void {
-  useEffect(() => {
-    const listening = new AbortController();
-    const { signal } = listening;
-    for (const moment of ["storage", "pageshow", "focus"]) {
-      window.addEventListener(moment, diary.refresh, { signal });
-    }
-    return () => listening.abort();
-  }, [diary]);
+  return useLearnerDay(useMyDays().diary);
 }
 
 export function useDaysPhone(): DaysPhone {
@@ -73,24 +59,19 @@ const all = new WeakMap<RouterContext["openStorage"], MyDays>();
 function myDaysOf({ openStorage, clock, metDays }: RouterContext): MyDays {
   const known = all.get(openStorage);
   if (known !== undefined) return known;
-  const diary = createDiary(openStorage, clock);
+  const { lineMemory, ...memory } = talkMemoryOfApp({
+    openStorage,
+    openDeviceStorage: () => window.localStorage,
+    clock,
+    metDays,
+  });
   const made: MyDays = {
-    diary,
-    memory: createLineMemory(openStorage, {
-      read: metDays.read,
-      daysAway: metDays.daysAway,
-      today: diary.today,
-    }),
-    talksDone: createTalksDone(openStorage),
-    switches: createTalkSwitches(() => window.localStorage),
+    ...memory,
+    memory: lineMemory,
     openedDays: createOpenedDays(openStorage),
     news: createDaysNews(),
     opened: new Set(),
   };
   all.set(openStorage, made);
   return made;
-}
-
-function nobodys(): undefined {
-  return undefined;
 }

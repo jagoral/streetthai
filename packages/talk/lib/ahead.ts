@@ -13,7 +13,7 @@ import {
   withOwed,
   type StartOptions,
 } from "./plan.ts";
-import type { TalkRecord } from "./record.ts";
+import type { Fact, TalkRecord } from "./record.ts";
 import { linesIn } from "./script-lines.ts";
 import type { BeforeVisit, ErrandCard } from "./script.ts";
 import { comebackFor, daysAway, daysUntilComeback, formOf, openBefore, storyOf } from "./story.ts";
@@ -51,12 +51,16 @@ export interface OpenToday {
   readonly recap: string;
 }
 
-/** "You told Ploy: Not yet." */
+/** "You were with Ploy." */
 export interface LeftTalk {
   /** "Go on, 2 minutes." */
   readonly minutes: number;
-  readonly line?: LineId;
+  /** Who stands before the Learner there. Missing between two people. */
   readonly to?: Speaker;
+  /** The last line that the Learner told this person, if there is one: "You told Ploy: Not yet." */
+  readonly line?: LineId;
+  /** The English of that line there. Missing: the English of the library. */
+  readonly means?: string;
 }
 
 /** The next Big Talk. The Learner has said `has` of its `of` lines. */
@@ -185,12 +189,19 @@ export function linesToLoad(ahead: LinesAhead): readonly LineId[] {
       ...(lastLine === null ? [] : [lastLine]),
       ...today.lines.map(({ line }) => line),
       ...Object.keys(record.visit?.leastTimes ?? {}).map((key) => clipOfKey(key).line),
+      ...record.owed.flatMap(linesInFact),
     ]),
   ];
 }
 
 export interface LinesAhead extends Pick<StartOptions, "record" | "learnNow"> {
   readonly world: WorldBeforeLines;
+}
+
+function linesInFact(fact: Fact): readonly LineId[] {
+  return fact.kind === "my-day"
+    ? [fact.answer.line ?? [], fact.questionLine ?? [], fact.more ?? []].flat()
+    : [];
 }
 
 function openToday({ question, recap, last, said }: Open): OpenToday {
@@ -224,12 +235,14 @@ function errandOf({ street }: TalkRecord, { scripts, memory }: TalkWorld): Erran
   return card === undefined || memory.knownLine(card.line).isNew ? undefined : card;
 }
 
-function leftTalk({ rest, lastTurn }: Visit): LeftTalk {
+function leftTalk({ rest, lastTurn, to }: Visit): LeftTalk {
   const seconds = secondsIn(rest.flatMap(({ turns }) => turns));
+  const isToThem = to !== null && lastTurn?.to?.id === to.id;
   return {
     minutes: Math.ceil((seconds + 1) / 60),
-    ...(lastTurn !== null && { line: lastTurn.line }),
-    ...(lastTurn !== null && lastTurn.to !== null && { to: lastTurn.to }),
+    ...(to !== null && { to }),
+    ...(isToThem && { line: lastTurn.line }),
+    ...(isToThem && lastTurn.means !== undefined && { means: lastTurn.means }),
   };
 }
 

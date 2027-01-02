@@ -109,7 +109,7 @@ export function LeftProgressRow({ leftProgress, device, onSignIn }: LeftProgress
             )}
             {` are removed from this ${device}. ${sent === "all" ? allComesBack : someComesBack} ${unlessDeleted}`}
             <span className="mt-3 block">
-              {`The name, the country, the work, the last talk at the drinks stall and the food choices that were entered on this ${device} are removed too, and do not come back.`}
+              {`What is only on this ${device} is removed too, and does not come back: the name, the country, the work, the days that were told, the last talks and the food choices.`}
             </span>
             {sent !== "all" && (
               <strong className="mt-3 block font-medium text-foreground">

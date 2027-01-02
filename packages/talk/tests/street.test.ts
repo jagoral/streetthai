@@ -1,6 +1,13 @@
 import { linesToRecord, talkLineMeanings } from "@streetthai/content/talk-lines";
 import { describe, expect, test } from "vitest";
-import { linesIn, startOneMore, type LineId, type TalkLibrary } from "../index.ts";
+import {
+  linesIn,
+  startOneMore,
+  talkLibrary,
+  type LineId,
+  type TalkLibrary,
+  type TalkWorld,
+} from "../index.ts";
 import { street } from "../street.ts";
 import {
   isForEverybody,
@@ -19,18 +26,26 @@ const today = remembering(publishedLibrary());
 const offline = remembering(publishedLibrary(isForEverybody));
 const offlineLater = remembering(withCoreLines(publishedLibrary(isForEverybody)));
 
-const toldWith = (library: TalkLibrary): readonly number[] =>
+const playingOnly = (library: TalkLibrary, plays: (line: LineId) => boolean): TalkLibrary => ({
+  ...library,
+  lengthOf: (clip) => (plays(clip.line) ? library.lengthOf(clip) : undefined),
+});
+
+const noCountry = { ownLines: { "from-uk": "country-not-chosen" } };
+
+const toldWith = (library: TalkLibrary, learner: Partial<TalkWorld> = {}): readonly number[] =>
   street.evenings.flatMap(({ evening }) => {
-    const world = worldOf({ evening, library, memory: memoryOf({ hello: 1 }) });
+    const world = worldOf({ evening, library, memory: memoryOf({ hello: 1 }), ...learner });
     const { record } = visit({ record: recordBefore(evening), world });
     return record.owed.some(({ kind }) => kind === "evening") ? [evening] : [];
   });
 
-const heldWith = (library: TalkLibrary): readonly string[] => {
+const heldWith = (library: TalkLibrary, learner: Partial<TalkWorld> = {}): readonly string[] => {
   const steps = Object.fromEntries(own.map((line) => [line, 3]));
   return street.bigTalks.flatMap(({ id, evening }) => {
     const held = new Set(street.bigTalks.flatMap((one) => (one.id === id ? [] : [one.id])));
-    const world = worldOf({ evening: evening + 1, held, library, memory: memoryOf(steps) });
+    const memory = memoryOf(steps);
+    const world = worldOf({ evening: evening + 1, held, library, memory, ...learner });
     const record = recordBefore(evening + 1);
     const talk = play(startOneMore({ record, world, minutes: 3, random: chanceOf(0.5) }));
     return talk.record.owed.some((fact) => fact.kind === "big-talk" && fact.talk === id)
@@ -80,6 +95,12 @@ describe("with the lines that are published today", () => {
   test("the whole story can be told, and every Big Talk can be held", () => {
     expect(toldWith(today)).toEqual(street.evenings.map(({ evening }) => evening));
     expect(heldWith(today)).toEqual(street.bigTalks.map(({ id }) => id));
+  });
+
+  test("the story goes on for whoever hasn't said which country they are from", () => {
+    const library = playingOnly(today, (line) => line !== "country-not-chosen");
+    expect(toldWith(library, noCountry)).toEqual(street.evenings.map(({ evening }) => evening));
+    expect(heldWith(library, noCountry)).toContain("dinner-at-the-stall");
   });
 
   test("the whole story can be told without a signal, too, when the phone has no line of the Pass", () => {
@@ -132,14 +153,20 @@ describe("with the lines that are published today", () => {
 const wordsAround = (line: string) =>
   Object.fromEntries(today.near({ line, voice: "female" }).map((one) => [one.line, one.word]));
 
-test("a dish that wasn't ordered has the word of its page, and its whole name where one word isn't enough", () => {
-  expect(wordsAround("order-khao-pad-chicken")).toMatchObject({
+test("the wrong plate is the same dish with something else, and one word says what", () => {
+  expect(wordsAround("order-khao-pad-chicken")).toEqual({
     "order-khao-pad-pork": "pork",
-    "order-green-curry-chicken": "green curry",
-    "order-khao-man-gai": "khao man gai",
+    "order-khao-pad-seafood": "seafood",
+    "order-khao-pad-shrimp": "shrimp",
   });
-  expect(wordsAround("order-pad-see-ew-pork")).toMatchObject({
+});
+
+test("a dish that comes in one way only is mixed up with others, by their whole names", () => {
+  expect(wordsAround("order-som-tam")).toMatchObject({
     "order-pad-thai-seafood": "pad thai with seafood",
+  });
+  expect(wordsAround("order-mango-sticky-rice")).toMatchObject({
+    "order-khao-man-gai": "khao man gai",
   });
 });
 
@@ -199,5 +226,40 @@ describe("the scripts", () => {
     }
     const near = Object.entries(street.beliefs).filter(([, all]) => all.some((one) => one.near));
     expect(near.map(([line]) => line)).toEqual(["have-this-one"]);
+  });
+
+  test("the plate that came instead has a name that fits into “So tonight you eat …”", () => {
+    const { near } = talkLibrary({
+      lines: published,
+      voice: "female",
+      days: [],
+      plays: isForEverybody,
+      dishes: [
+        {
+          id: "khao-pad",
+          words: "fried rice",
+          kinds: [
+            { line: "order-khao-pad-chicken", name: "Chicken" },
+            { line: "order-khao-pad-pork", name: "Pork" },
+            { line: "order-khao-pad-shrimp", name: "Shrimp" },
+          ],
+        },
+        {
+          id: "pad-thai",
+          words: "pad thai",
+          kinds: [
+            { line: "order-pad-thai-chicken", name: "Chicken" },
+            { line: "order-pad-thai-plain", name: "Plain", words: "plain pad thai" },
+          ],
+        },
+        { id: "som-tam", words: "som tam" },
+      ],
+    });
+    const wordsNear = (line: LineId) => near({ line, voice: "female" }).map(({ word }) => word);
+    expect(wordsNear("order-khao-pad-chicken")).toEqual(["pork", "shrimp"]);
+    expect(wordsNear("order-pad-thai-chicken")).toEqual(["plain pad thai"]);
+    expect(wordsNear("order-som-tam")).toEqual(
+      expect.arrayContaining(["pad thai with chicken", "plain pad thai"]),
+    );
   });
 });

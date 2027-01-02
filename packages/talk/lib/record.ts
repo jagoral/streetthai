@@ -56,6 +56,8 @@ export interface MyDayFact extends FactBase {
   readonly questionLine?: LineId;
   /** By the name that the Learner knows now: "Ploy". */
   readonly askedBy?: string;
+  /** What they said next about the same thing: "It was really delicious." The fact then comes once more, with it. */
+  readonly more?: LineId;
   /** Missing in one more talk. */
   readonly evening?: number;
 }

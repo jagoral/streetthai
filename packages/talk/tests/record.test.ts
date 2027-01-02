@@ -9,6 +9,7 @@ import {
   startEvening,
   startOneMore,
   talkToday,
+  withSilence,
   type LineId,
   type Moment,
   type Move,
@@ -188,7 +189,7 @@ test("taking help keeps the turn, and a second tap on it changes nothing", () =>
   );
   const moment = moments.at(-1);
   if (moment?.kind !== "speak" || moment.help === undefined) throw new Error("Nobody spoke.");
-  const { help: first, ...rest } = moment;
+  const { help: first, cannotHear: _, ...rest } = moment;
   const helped = afterMove(record, first, world.day);
   const second = { ...first, does: "help-whole" } as const;
   const asks = "Tell him:";
@@ -207,6 +208,19 @@ test("starting twice, or coming back tomorrow, goes on where the Learner left", 
   expect(start(left)).toBe(left);
   expect(start(left, { day: dayAfter(6) })).toBe(left);
   expect(talkToday(left, { ...world, day: dayAfter(1) }).state).toBe("left");
+});
+
+test("whoever never wants to speak from now on does so in the same visit, and what they said stays", () => {
+  const { record } = play(start(), (moment) =>
+    moment.kind === "speak" ? undefined : goodLearner(moment),
+  );
+  const quiet = withSilence(record, true);
+  expect(momentNow(record)).toMatchObject({ kind: "speak", isSilent: false });
+  expect(momentNow(quiet)).toMatchObject({ kind: "speak", isSilent: true });
+  expect({ ...quiet, visit: null }).toEqual({ ...record, visit: null });
+  expect(withSilence(quiet, true)).toBe(quiet);
+  expect(withSilence(quiet, false)).toEqual(record);
+  expect(withSilence(newRecord, true)).toBe(newRecord);
 });
 
 test("the Learner can also begin an Evening again that they left, and what they said still counts", () => {

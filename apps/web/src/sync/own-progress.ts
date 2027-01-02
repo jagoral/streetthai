@@ -212,8 +212,8 @@ export function createOwnProgress(options: OwnProgressOptions): OwnProgress {
 }
 
 /**
- * A name, a country, a work or a talk at the drinks stall that somebody left before the first sign-in here. It never
- * travels, but whoever signs in would see it as their own.
+ * A name, a country, a work, a told day or a talk that somebody left before the first sign-in here. It never travels, but
+ * whoever signs in would see it as their own.
  */
 function enteredBefore(storage: AreaStorage): UnclaimedProgress | undefined {
   if (storage.getItem(guestsFirstKey) === null) return undefined;

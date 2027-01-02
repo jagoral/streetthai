@@ -5,6 +5,7 @@
 ## The record settles itself, so a crash never counts a line wrongly
 
 - **The record is its own outbox.** What a visit changes outside of it, such as how a line went, stands in `owed` until the app has written it and calls `settleFacts`. A crash between the two writes a fact again, for its own day, which changes nothing there.
+- **The page writes each tap at once** ([`talk-store.ts`](../../apps/web/src/features/talk-page/talk-store.ts)): it reads the stored record again, because another tab may have gone on, changes it, saves it whole, writes what is owed and settles that. It does the last two also when it opens. Two tabs that stop between any two writes lose nothing in the random walks of `bun run verify:sync`.
 - **A move belongs to one moment.** Each moment carries a number, and a move with an older one gives back the very same record. A second tap and another tab need no rule of their own.
 - **A visit of another version is dropped alone.** Its parts change with the app. What is owed and what the Learner told stay.
 - **What the Learner told never leaves the phone** ([ADR-0008](0008-better-auth-and-rxdb-sync.md)). `loadTalkLines` still gets the ids of the lines, because they are only content.
@@ -16,13 +17,14 @@ It hears nothing and says so. Three things count together: the help they took, t
 | What they do in one turn | Result for the line memory |
 | :--- | :--- |
 | Say it without help and without a missed word | `passed` |
-| Take the English as help, or miss a word, or nod first and then tell them after all | `unsure` |
+| Take the English as help, or read what the other one says, or miss a word, or nod first and then tell them after all | `unsure` |
 | Say a new line, or one that the voice said first after a week away, or misunderstand a voice | `unsure` |
 | Take the whole line, or the English and miss a word, or let a mistake about themselves pass | `failed` |
 | Say nothing, or too little twice, or nod where the other one was right | `unsaid` |
 
 - **Somebody is nearly right, or believes something wrong.** A cook serves the dish with one other word, and one time in three it is the right one. About the Learner themselves nobody can say a line back, because Thai leaves out the "I", so somebody asks what shows their mistake: "What did you have?" to whoever has eaten nothing. Both are data in [`street.ts`](../../packages/talk/street.ts), and [`checks.ts`](../../packages/talk/lib/checks.ts) holds every rule about them.
 - **A new line is never `passed`,** because it stood there. A line that the Learner never said is never asked for from a situation alone: it opens as a new one, and in one minute a voice says it first.
+- **The wrong plate is the same dish with something else,** such as pork for chicken, so that one word tells them apart. Only a dish that comes in one way is mixed up with a **Near Line**.
 - **What people have wrong was chosen by AI readers,** and no Thai person has read it yet.
 - **No choice between voices in a talk.** It tested the ear of somebody who wanted to speak.
 - **Whoever never wants to be asked to speak counts by what they do.** No line of theirs is `unsaid`, or all would come back every day. Whoever finds the right line without help has `passed` it, and so has whoever nods where the other one was right. So their course is as long as that of everybody else.
@@ -51,6 +53,10 @@ In one minute a new line comes when at most two lines are due and the last visit
 
 ## The story goes on without a line that can't be played
 
-Each place in a script names several lines, the best first, then an English sentence. The plan takes the first that plays: recorded, and on the phone. Inside the talk a line of the **Thailand Pass** plays for everybody. So a second choice is for a recording that is missing, or that the phone doesn't have without a signal. The whole story can be told without a signal and before the last line is recorded, and [`tests/street.test.ts`](../../packages/talk/tests/street.test.ts) proves it with the published library. Only a question with fewer than two true answers left is not asked.
+Each place in a script names several lines, the best first, then an English sentence. The plan takes the first that plays: recorded, and on the phone while there is no signal. The **Thailand Pass** makes no difference here ([ADR-0012](0012-entitlements-and-paddle-checkout.md)). So the whole story can be told before the last line is recorded, and also with the free lines alone, and [`tests/street.test.ts`](../../packages/talk/tests/street.test.ts) proves it with the published library. Only a question with fewer than two true answers left is not asked.
+
+While there is a signal, the phone loads the clips of the next visit ahead, about 90 to 230 of them or 2 to 6 MB, and keeps them until that visit is over. Without a signal only clips on the phone count. When too few are there to tell the story, the visit has none, and the **Evening** waits for the next one.
+
+A Big Talk that was held can be held again from *My Days* (`startTalkAgain`). It changes neither the story nor what stays open. An **Evening** that was left in its middle begins from its start after it, because the record holds one visit.
 
 New lines come in the order in which the next Big Talks need them. `bun run simulate "3 min, every day" 400` in the package walks 400 people through 84 days and shows what a change of these rules does to the number of lines and to the length of a visit.

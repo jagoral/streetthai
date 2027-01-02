@@ -144,6 +144,8 @@ describe("Evening 2: who told this woman?", () => {
       expect(of(played, "done")).toHaveLength(1);
     }
     expect(turnsOf(on(2, {}, ownWord))).toContain("after my lasagne");
+    const own = of(on(2, {}, ownWord), "say-after").find((turn) => turn.ownWord !== undefined);
+    expect(own).toMatchObject({ ownWord: "my lasagne", to: { name: "Ploy" } });
   });
 
   test("leaves the plate and the question “With what?” out of one minute", () => {
