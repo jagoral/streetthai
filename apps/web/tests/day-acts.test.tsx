@@ -17,7 +17,7 @@ async function heardAtSea(): Promise<MountedDays> {
   await button("Hear it first").click();
   expect(wave()).toBeNull();
   await soundEnds(app, 1);
-  await expect.element(button("Say it again")).toBeVisible();
+  await expect.element(button("Hear it again")).toBeVisible();
   return app;
 }
 
@@ -36,9 +36,9 @@ test("one wave comes after the voice, once, and the still picture stands there a
   await waveComes(app);
   await letPass(app, 7000);
   await expect.poll(wave, { interval: 4 }).toBeNull();
-  await button("Hear it").click();
+  await button("Hear it again").click();
   await soundEnds(app, 2);
-  await expect.element(button("Hear it")).toBeVisible();
+  await expect.element(button("Hear it again")).toBeVisible();
   for (let frame = 0; frame < 30; frame += 1) {
     app.phone.clock.advance(20);
     app.catchUp();
@@ -50,7 +50,7 @@ test("whoever plays the line again in the middle of the wave sends it away", asy
   const app = await heardAtSea();
   await waveComes(app);
   await letPass(app, 600);
-  await button("Hear it").click();
+  await button("Hear it again").click();
   await letPass(app, 500);
   expect(wave()).toBeNull();
 });
@@ -58,6 +58,7 @@ test("whoever plays the line again in the middle of the wave sends it away", asy
 test("the cat at the empty table moves once its parts are there, and then stands still", async () => {
   const app = await mountDays(where.days);
   await expect.poll(head, { interval: 4 }).not.toBeNull();
+  await expect.poll(() => app.phone.clock.running, { interval: 4 }).toBe(true);
   const before = head()?.getAttribute("transform");
   await letPass(app, 1800);
   expect(head()?.getAttribute("transform")).not.toBe(before);

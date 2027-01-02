@@ -1,5 +1,6 @@
 import { flushSync } from "react-dom";
 import { describe, expect, test } from "vitest";
+import { iSaidIt } from "../src/features/daily-talk/said-button.tsx";
 import { talksDoneKey } from "../src/features/daily-talk/talks-done.ts";
 import { talkRecordKey } from "../src/features/talk-page/talk-record-key.ts";
 import type { AreaStorage } from "../src/lib/area.ts";
@@ -56,20 +57,6 @@ async function begun(walker: Walker = red, setup: FirstVisitSetup = {}): Promise
 
 const clipsOf = ({ audio }: OpenVisit) => audio.started.map((url) => url.split("/").at(-1));
 
-/** Holds the button for this time, as somebody does with the space bar. */
-async function hold(visit: OpenVisit, ms: number): Promise<void> {
-  await visit.until(() => visit.button(/^Speak/) !== undefined);
-  visit.button(/^Speak/)?.dispatchEvent(spaceBar("keydown"));
-  await visit.until(() => visit.button("Done") !== undefined);
-  visit.pass(ms);
-  visit.button("Done")?.dispatchEvent(spaceBar("keyup"));
-  await visit.settle();
-}
-
-function spaceBar(type: "keydown" | "keyup"): KeyboardEvent {
-  return new KeyboardEvent(type, { key: " ", bubbles: true });
-}
-
 describe("the whole visit", () => {
   test("rule 18: no screen asks for an account, a name or an address", async () => {
     const visit = await begun();
@@ -121,7 +108,7 @@ describe("the whole visit", () => {
     phone.open().switches.neverSpeak.set(true);
     const visit = await begun(red, { phone });
     await walkToEnd(visit, red);
-    expect(visit.buttons().map(nameOf)).not.toContain("Speak hold or tap");
+    expect(visit.buttons().map(nameOf)).not.toContain(iSaidIt);
     expect(visit.results).toContain("hello passed");
     expect(visit.visit?.said).toEqual([]);
   });
@@ -172,30 +159,37 @@ function finger(button: HTMLElement | undefined, ...types: readonly string[]): v
 
 const tap = (button: HTMLElement | undefined) => finger(button, "pointerdown", "click");
 
-test("“Speak” that is held at once on a new screen counts, and a short tap there doesn’t", async () => {
+test("a tap in the first moment of a screen doesn’t count, and one after the line does", async () => {
   const visit = await begun();
   await walkUntil(visit, red, "say-and-you");
   await visit.speak();
   await visit.settle();
-  const speak = () => visit.button(/^Speak/);
+  const said = () => visit.button(iSaidIt);
   tap(visit.button("Go on"));
   expect(visit.visit?.step).toBe("hello");
-  await expect.poll(() => speak() !== undefined, { interval: 1 }).toBe(true);
-  finger(speak(), "pointerdown");
-  visit.letPass(100);
-  finger(speak(), "pointerup", "click");
-  visit.letPass(150);
-  expect(visit.button("Done")).toBeUndefined();
-
+  await expect.poll(() => said() !== undefined, { interval: 1 }).toBe(true);
   const before = visit.results.length;
-  finger(speak(), "pointerdown");
-  visit.pass(300);
-  const held = visit.button("Done");
-  expect(held).toBeDefined();
-  visit.pass(4000);
-  finger(held, "pointerup", "click");
+  visit.letPass(100);
+  tap(said());
+  expect(visit.visit?.step).toBe("hello");
+
+  visit.letPass(4000);
+  tap(said());
   await visit.isAt("answer-her");
   expect(visit.results.slice(before)).toEqual(["hello passed"]);
+});
+
+test("a tap sooner than the line can be said goes on in silence, and the line counts as not said", async () => {
+  const visit = await begun();
+  await walkUntil(visit, red, "say-and-you");
+  await visit.speak();
+  await visit.settle();
+  tap(visit.button("Go on"));
+  await expect.poll(() => visit.button(iSaidIt) !== undefined, { interval: 1 }).toBe(true);
+  visit.letPass(300);
+  tap(visit.button(iSaidIt));
+  await visit.isAt("answer-her");
+  expect(visit.results.at(-1)).toBe("hello unsaid");
 });
 
 test("the second of two fast taps skips no screen, and the bar answers at once", async () => {
@@ -339,24 +333,6 @@ describe("the three lines", () => {
     await walkUntil(visit, red, "hello");
     await visit.speak();
     await visit.isAt("answer-her");
-  });
-
-  test("rule 8: too short is asked once, and the second time goes on as unsaid", async () => {
-    const visit = await begun();
-    await walkUntil(visit, red, "hello");
-    await visit.speak(600);
-    expect(visit.visit?.step).toBe("hello");
-    await visit.speak(600);
-    await visit.isAt("answer-her");
-    expect(visit.results.at(-1)).toBe("hello unsaid");
-  });
-
-  test("rule 7: one syllable is never too short", async () => {
-    const visit = await begun();
-    await walkUntil(visit, red, "stairs");
-    await hold(visit, 200);
-    await visit.isAt("whole-answer");
-    expect(visit.visit?.step).toBe("whole-answer");
   });
 
   test("Help has two steps, and a line with the whole help is not known", async () => {

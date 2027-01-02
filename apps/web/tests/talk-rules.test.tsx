@@ -1,6 +1,7 @@
 import type { Minutes } from "@streetthai/talk";
 import { designTokens } from "@streetthai/ui";
 import { beforeEach, expect, test } from "vitest";
+import { iSaidIt } from "../src/features/daily-talk/said-button.tsx";
 import { page, userEvent } from "vitest/browser";
 import { linesOfFirstWeeks, OpenTalk } from "./talk-page-harness.tsx";
 import { nameOf } from "./talk-in-hand.ts";
@@ -53,7 +54,7 @@ test("rule 8: a line said after one step of help is unsure, and after the whole 
 });
 
 test("rule 14: a plate that is right stays right, and no two words are compared after it", async () => {
-  for (const way of ["Just nod", "Speak"]) {
+  for (const way of ["Just nod", iSaidIt]) {
     const phone = new TalkPhone();
     const talk = await opened(2, 3, { phone, random: () => 0.1 });
     await walkTo(talk, isPlate);
@@ -62,7 +63,7 @@ test("rule 14: a plate that is right stays right, and no two words are compared 
     const again = new OpenTalk({ phone, random: () => 0.9 });
     await again.press(/^Go on/);
     expect(again.audio.started.at(-1)).toBe(plate);
-    if (way === "Speak") await again.speak();
+    if (way === iSaidIt) await again.speak();
     else await again.press(way);
     expect(wordsOfScreen(again)).not.toContain("You ordered");
     await walkToTheEnd(again);

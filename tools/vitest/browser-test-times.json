@@ -66,7 +66,7 @@
   "apps/web/tests/help-in-time.test.tsx": 3.3,
   "apps/web/tests/high-polite-note.test.tsx": 3.9,
   "apps/web/tests/hobbies.test.tsx": 6.3,
-  "apps/web/tests/hold-to-say.test.tsx": 2.7,
+  "apps/web/tests/said-button.test.tsx": 0.6,
   "apps/web/tests/home-answer.test.tsx": 4.5,
   "apps/web/tests/home-focus-late.test.tsx": 0.2,
   "apps/web/tests/home-key-late.test.tsx": 0.3,

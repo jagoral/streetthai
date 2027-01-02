@@ -136,13 +136,7 @@ function SayDayOnStage({ day, line, lineOf, onVoice }: SayDayOnStageProps) {
           />
         </div>
       </Words>
-      <DayKeysOnStage
-        line={line.spoken}
-        run={run}
-        neverSpeaks={neverSpeaks}
-        clock={voice.clock}
-        hasHint={false}
-      />
+      <DayKeysOnStage line={line.spoken} run={run} neverSpeaks={neverSpeaks} clock={voice.clock} />
     </>
   );
 }

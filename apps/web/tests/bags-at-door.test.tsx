@@ -30,10 +30,7 @@ async function openDoor({
   await walkTo(talk, (words) => words.includes("Golf brought you a mango"));
   await expect.poll(() => isGeckoReady(talk), { interval: 4 }).toBe(true);
   await talk.settle();
-  talk.button(/^Speak/)?.click();
-  await talk.until(() => talk.button("Done") !== undefined);
-  talk.pass(2000);
-  talk.button("Done")?.click();
+  await talk.sayAndTap();
   await talk.until(() => bags(talk).length === 3);
   return talk;
 }

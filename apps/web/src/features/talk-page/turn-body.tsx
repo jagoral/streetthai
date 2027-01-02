@@ -14,7 +14,6 @@ import { cn } from "../../lib/utils.ts";
 import { LinePictureView } from "../acts/line-picture.tsx";
 import { useLinePicture } from "../acts/use-line-picture.ts";
 import { useStageKeys } from "../../stage/stage-keys.ts";
-import type { SayEvent } from "../daily-talk/hold-to-say.tsx";
 import { lineOfWords } from "../daily-talk/line-part.ts";
 import { LetterNote } from "../daily-talk/letter-note.tsx";
 import { NewLine } from "../daily-talk/new-line.tsx";
@@ -24,7 +23,7 @@ import { TalkFoot, type TurnFootEvent } from "../daily-talk/talk-foot.tsx";
 import { GroundText, TalkGround, ThaiWord } from "../daily-talk/talk-screen.tsx";
 import type { LineEnd } from "../daily-talk/use-line-voice.ts";
 import { useSpokenParts } from "../daily-talk/use-spoken-parts.ts";
-import { VoiceDots, type TurnPhase } from "../daily-talk/voice-dots.tsx";
+import { LineAfterTurn, type TurnPhase } from "../daily-talk/line-after-turn.tsx";
 import { wordsOfOption } from "./choice-body.tsx";
 import { hasCard, HeardCard } from "./heard-card.tsx";
 import { LinesToChoose } from "./lines-to-choose.tsx";
@@ -32,7 +31,7 @@ import type { StoryNow } from "./scenes.ts";
 import { rowsOfLines } from "./stage-directions.ts";
 import { lineOf, useTalkNow } from "./talk-now.ts";
 import { timeToSee } from "./use-own-press.ts";
-import { noEars, startingLarge } from "../daily-talk/talk-text.ts";
+import { startingLarge, toTheRoom } from "../daily-talk/talk-text.ts";
 import { sentencesOf, withAsked } from "./turn-words.ts";
 import { useAfter } from "../daily-talk/use-after.ts";
 
@@ -70,7 +69,6 @@ function LineTurn({ turn, after }: TurnBodyProps) {
   const isLow = useLowPhone();
   const clip = clipOf(turn, talk.voice);
   const { line, meaning } = lineOf(talk, clip, turn.means);
-  const [phase, setPhase] = useState<"ready" | "speaking">("ready");
   const [waiting, setWaiting] = useState<Move>();
   const [end, setEnd] = useState<LineEnd>();
   const [isCardOver, setIsCardOver] = useState(!hasCard(turn.told));
@@ -78,7 +76,6 @@ function LineTurn({ turn, after }: TurnBodyProps) {
   const [isOneWord, setIsOneWord] = useState(false);
   const missed = turn.kind === "say-after" ? turn.missedWord : undefined;
   const helped = turn.kind === "speak" ? turn.helped : "none";
-  const isSpeaking = phase === "speaking";
   const isOver = after !== undefined || waiting !== undefined;
   const standsThere =
     turn.kind === "speak"
@@ -119,18 +116,12 @@ function LineTurn({ turn, after }: TurnBodyProps) {
   });
   useEffect(() => () => sendWhatWaits(), []);
 
-  const letPass = turn.kind === "speak" && !isOver && !isSpeaking ? turn.letPass : undefined;
+  const letPass = turn.kind === "speak" && !isOver ? turn.letPass : undefined;
   useStageKeys({ n: letPass && (() => send(letPass)) });
 
   function say(move: Move) {
     if (turn.kind === "say-after") setWaiting(move);
     else send(move);
-  }
-
-  function hear(event: SayEvent) {
-    setPhase(event.type === "began" ? "speaking" : "ready");
-    if (event.type === "said") say({ ...turn.said, ms: event.ms });
-    else if ("ms" in event) send({ ...turn.said, ms: event.ms });
   }
 
   function act(event: TurnFootEvent) {
@@ -141,14 +132,15 @@ function LineTurn({ turn, after }: TurnBodyProps) {
       case "slower":
         setSlowerTaps((taps) => taps + 1);
         return;
+      case "said":
+        say({ ...turn.said, ms: event.ms });
+        return;
+      case "unsaid":
       case "done":
         say(turn.cannotTalk);
         return;
       case "canTalk":
         onCanTalk(event.canTalk);
-        return;
-      default:
-        hear(event);
     }
   }
 
@@ -157,15 +149,7 @@ function LineTurn({ turn, after }: TurnBodyProps) {
     if (hasFailed && turn.kind === "speak" && turn.cannotHear !== undefined) send(turn.cannotHear);
   }
 
-  const shownPhase: TurnPhase = isOver
-    ? "heard"
-    : isSpeaking
-      ? "speaking"
-      : turn.isSecondTry
-        ? "tooShort"
-        : speaking === "quietly"
-          ? "quietly"
-          : "ready";
+  const shownPhase: TurnPhase = isOver ? "heard" : speaking === "quietly" ? "quietly" : "ready";
   const words = wordsOf(turn, meaning, line);
   const toChoose = turn.kind === "speak" && speaking !== "aloud" ? turn.toChoose : undefined;
   const either = turn.kind === "speak" && !isOver ? turn.either : undefined;
@@ -184,7 +168,7 @@ function LineTurn({ turn, after }: TurnBodyProps) {
     </QuietButton>
   );
   const dots = (below?: ReactNode) => (
-    <VoiceDots
+    <LineAfterTurn
       line={line}
       phase={shownPhase}
       voice={voice}
@@ -198,7 +182,7 @@ function LineTurn({ turn, after }: TurnBodyProps) {
       }}
     >
       {below}
-    </VoiceDots>
+    </LineAfterTurn>
   );
 
   return (
@@ -215,7 +199,7 @@ function LineTurn({ turn, after }: TurnBodyProps) {
             <HeardCard
               at={turn.at}
               told={turn.told}
-              isHushed={isSpeaking || isOver}
+              isHushed={isOver}
               isSmall={isLow && toChoose !== undefined}
               onHeard={hearCard}
             />
@@ -231,7 +215,7 @@ function LineTurn({ turn, after }: TurnBodyProps) {
             comes={turn.kind === "grow" ? "grows" : "stands"}
             moved={moved}
             first={turn.kind === "grow" ? picturedIn(clip.line, line) : undefined}
-            isHushed={isSpeaking || isOver}
+            isHushed={isOver}
             slowerTaps={slowerTaps}
             rows={rowsOfLines[clip.line]}
             canChange={turn.change !== undefined}
@@ -256,9 +240,9 @@ function LineTurn({ turn, after }: TurnBodyProps) {
           dots(
             <>
               {justNod}
-              {saysWhoHears(turn, story) && (
+              {speaking === "aloud" && saysWhoHears(turn, story) && (
                 <p className="max-w-72 pt-1.5 text-ui-note text-balance text-muted-foreground">
-                  {noEars}
+                  {toTheRoom}
                 </p>
               )}
             </>,
@@ -285,7 +269,6 @@ function LineTurn({ turn, after }: TurnBodyProps) {
         speaking={speaking}
         chooses={toChoose !== undefined}
         help={helpOf(turn, standsThere)}
-        wasTooShort={turn.isSecondTry}
         isOver={isOver}
         instead={
           hasPicture ? (
@@ -299,7 +282,6 @@ function LineTurn({ turn, after }: TurnBodyProps) {
             </div>
           ) : undefined
         }
-        hasHint={turn.explainsButton}
         clock={voice.clock}
         onEvent={act}
       />
@@ -318,16 +300,13 @@ function OwnWordTurn({ turn, words }: OwnWordTurnProps) {
   const particle = useMemo(() => lineWords(thanks).filter((word) => word.isParticle), [thanks]);
   const word = particle[0];
   const polite = useMemo<WordLine>(() => lineOfWords(thanks, particle), [particle, thanks]);
-  const [phase, setPhase] = useState<"ready" | "speaking">("ready");
   const parts = useSpokenParts(voice);
   const isHeard = hasCard(turn.told);
 
   function act(event: TurnFootEvent) {
     if (event.type === "canTalk") onCanTalk(event.canTalk);
-    if (event.type === "done") send(turn.cannotTalk);
-    if (event.type === "began") parts.stop();
-    setPhase(event.type === "began" ? "speaking" : "ready");
-    if ("ms" in event) send({ ...turn.said, ms: event.ms });
+    if (event.type === "done" || event.type === "unsaid") send(turn.cannotTalk);
+    if (event.type === "said") send({ ...turn.said, ms: event.ms });
   }
 
   const sayWord =
@@ -338,9 +317,7 @@ function OwnWordTurn({ turn, words }: OwnWordTurnProps) {
     <>
       <TalkGround
         screen={`${turn.at}`}
-        card={
-          isHeard && <HeardCard at={turn.at} told={turn.told} isHushed={phase === "speaking"} />
-        }
+        card={isHeard && <HeardCard at={turn.at} told={turn.told} />}
       >
         <GroundText
           over={
@@ -359,21 +336,13 @@ function OwnWordTurn({ turn, words }: OwnWordTurnProps) {
             Hear the polite word
           </QuietButton>
         )}
-        <VoiceDots
+        <LineAfterTurn
           line={polite}
-          phase={phase === "speaking" ? phase : speaking === "quietly" ? "quietly" : phase}
+          phase={speaking === "quietly" ? "quietly" : "ready"}
           voice={voice}
         />
       </TalkGround>
-      <TalkFoot
-        form="turn"
-        line={polite}
-        speaking={speaking}
-        wasTooShort={turn.isSecondTry}
-        hasHint={turn.explainsButton}
-        clock={voice.clock}
-        onEvent={act}
-      />
+      <TalkFoot form="turn" line={polite} speaking={speaking} clock={voice.clock} onEvent={act} />
     </>
   );
 }

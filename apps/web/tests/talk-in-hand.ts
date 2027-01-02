@@ -1,6 +1,7 @@
 import { flushSync } from "react-dom";
 import { expect } from "vitest";
 import { ClipPlaybackError, type ClipEnd, type PlayOptions } from "../src/audio/audio-player.ts";
+import { iSaidIt } from "../src/features/daily-talk/said-button.tsx";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 
@@ -56,13 +57,18 @@ export abstract class TalkInHand {
     await this.settle();
   }
 
-  /** Speaks for a time in ms: taps, speaks and taps. */
+  /** Says the line for a time in ms, and then taps that it was said. */
   async speak(ms = 4000): Promise<void> {
-    await this.until(() => this.button(/^Speak/) !== undefined);
-    this.button(/^Speak/)?.click();
-    await this.until(() => this.button("Done") !== undefined);
-    this.pass(ms);
-    await this.press("Done");
+    await this.until(() => this.button(iSaidIt) !== undefined);
+    this.letPass(ms);
+    await this.press(iSaidIt);
+  }
+
+  /** The same while the voices wait, so nothing settles after the tap. */
+  async sayAndTap(ms = 2000): Promise<void> {
+    await this.until(() => this.button(iSaidIt) !== undefined);
+    this.letPass(ms);
+    this.button(iSaidIt)?.click();
   }
 
   /**

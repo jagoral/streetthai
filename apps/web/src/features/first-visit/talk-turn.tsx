@@ -1,9 +1,8 @@
 import { useState, type ReactNode } from "react";
-import type { SayEvent } from "../daily-talk/hold-to-say.tsx";
 import { LetterNote } from "../daily-talk/letter-note.tsx";
 import { TalkFoot, type TurnFootEvent } from "../daily-talk/talk-foot.tsx";
 import { GroundText, TalkGround } from "../daily-talk/talk-screen.tsx";
-import { VoiceDots } from "../daily-talk/voice-dots.tsx";
+import { LineAfterTurn } from "../daily-talk/line-after-turn.tsx";
 import { useAfter } from "../daily-talk/use-after.ts";
 import { useLowPhone } from "../talk-page/use-media.ts";
 import { AnswerCards } from "./answer-cards.tsx";
@@ -48,22 +47,12 @@ export function TalkTurn({ others, shortBefore, ...turn }: TalkTurnProps) {
 
 function SpokenTurn({ card, before, over, asks, showsMeaning, note, says }: SpokenTurnProps) {
   const { voice, lettersTold, send, onCanTalk } = useVisitNow();
-  const [isSpeaking, setIsSpeaking] = useState(false);
-  const [wasTooShort, setWasTooShort] = useState(false);
   const [help, setHelp] = useState<HelpTaken>("none");
   const [slowerTaps, setSlowerTaps] = useState(0);
   const line = inOneBreath(says);
   if (line === undefined) return null;
   const isWhole = help === "whole";
   const meaning = says.map((one) => one.meaning).join(" ");
-
-  function hear(event: SayEvent): void {
-    setIsSpeaking(event.type === "began");
-    if (event.type === "tooShort") setWasTooShort(true);
-    if (event.type === "said" || event.type === "unsaid") {
-      send({ type: "turn", how: event.type, help });
-    }
-  }
 
   function act(event: TurnFootEvent): void {
     switch (event.type) {
@@ -79,13 +68,13 @@ function SpokenTurn({ card, before, over, asks, showsMeaning, note, says }: Spok
       case "done":
         return;
       default:
-        hear(event);
+        send({ type: "turn", how: event.type, help });
     }
   }
 
   return (
     <>
-      <TalkGround screen={help} card={card && <VisitCard {...card} isHushed={isSpeaking} />}>
+      <TalkGround screen={help} card={card && <VisitCard {...card} />}>
         {before}
         <div role={help === "none" ? undefined : "status"}>
           <GroundText
@@ -100,7 +89,7 @@ function SpokenTurn({ card, before, over, asks, showsMeaning, note, says }: Spok
             <HelpLine
               key={one.line.thai}
               said={one}
-              isSaidFirst={index === 0 && !isSpeaking}
+              isSaidFirst={index === 0}
               slowerTaps={index === 0 ? slowerTaps : 0}
               largest={says.length > 1 ? 30 : 40}
             />
@@ -108,11 +97,7 @@ function SpokenTurn({ card, before, over, asks, showsMeaning, note, says }: Spok
         {note !== undefined && help === "none" && (
           <div className="text-ui-lead text-balance text-muted-foreground">{note}</div>
         )}
-        <VoiceDots
-          line={line}
-          phase={isSpeaking ? "speaking" : wasTooShort ? "tooShort" : "ready"}
-          voice={voice}
-        />
+        <LineAfterTurn line={line} phase="ready" voice={voice} />
         {isWhole && <LetterNote line={line} told={lettersTold} />}
       </TalkGround>
       <TalkFoot
@@ -120,8 +105,6 @@ function SpokenTurn({ card, before, over, asks, showsMeaning, note, says }: Spok
         line={line}
         speaking="aloud"
         help={isWhole ? "slower" : "help"}
-        wasTooShort={wasTooShort}
-        hasHint
         clock={voice.clock}
         onEvent={act}
       />
