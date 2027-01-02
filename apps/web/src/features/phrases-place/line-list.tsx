@@ -5,7 +5,7 @@ import type { StoredLine } from "../lines/row-line.ts";
 import { useRowLines } from "../lines/use-row-lines.ts";
 import { placeLinkClassName } from "../three-places/place-parts.tsx";
 import { passHeading } from "../phrases/pass-heading.ts";
-import type { PhraseListName } from "../saved/list-search.ts";
+import type { PhraseSearch } from "../one-phrase/phrase-search.ts";
 import type { ClipPlayback } from "../../audio/use-clip-playback.ts";
 import type { PhrasesPlace } from "./use-phrases-place.ts";
 
@@ -15,7 +15,8 @@ export interface LineListProps {
   /** What the page is called, for the way back. */
   from: string;
   brought?: readonly StoredLine[] | undefined;
-  list?: PhraseListName | undefined;
+  /** What the page of a line has to know of this list. */
+  search?: PhraseSearch | undefined;
   /** What a locked line says under its English, unless it is the Thailand Pass alone. */
   lockedNote?: ((topicId: string) => string) | undefined;
   /** The line that plays now as a part of a longer playback. */
@@ -31,7 +32,7 @@ export function LineList({
   place: { access, lines, phrases },
   from,
   brought,
-  list,
+  search,
   lockedNote = () => passHeading,
   inTurn,
 }: LineListProps) {
@@ -69,7 +70,7 @@ export function LineList({
               line={line}
               from={from}
               hasPage={phrase !== undefined && pageGate(phrase, access, lines) === "open"}
-              list={list}
+              search={search}
               preload={index < mostPreloaded}
               heardInTurn={inTurn?.id === id ? inTurn.playback : undefined}
             />

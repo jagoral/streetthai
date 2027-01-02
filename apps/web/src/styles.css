@@ -1271,6 +1271,10 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
       }
     }
 
+    html:has([data-places] main > [data-slot="screen-footer"]) {
+      scroll-padding-bottom: 176px;
+    }
+
     html:has([data-slot="topic"]) {
       scroll-padding-top: calc(3.5rem + env(safe-area-inset-top, 0px));
       scroll-padding-bottom: 148px;

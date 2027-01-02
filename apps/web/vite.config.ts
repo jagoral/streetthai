@@ -100,6 +100,20 @@ const phrasePages = new RegExp(
 );
 
 /**
+ * The pages behind Phrases under `/new`, which have no HTML of their own until they take the place of those of today. So
+ * the phone stores none for them, and `appShell` stands in for each that this version knows.
+ */
+const pagesBehindPhrases = new RegExp(
+  `^(?:${where.dishes}|${[
+    [where.phrase, phrases.map(({ id }) => id)] as const,
+    [where.dish, dishes.map(({ slug }) => slug)] as const,
+    [where.topic, topics.map(({ id }) => id)] as const,
+  ]
+    .map(([route, ids]) => `${route.replace(/\$\w+$/, "")}(?:${ids.join("|")})`)
+    .join("|")})/?(?:\\?|$)`,
+);
+
+/**
  * Gives the app the mode whose content was checked above. Vite also reads env files, which this config
  * does not, so without this the bundle could run in another mode.
  */
@@ -119,6 +133,7 @@ export const tanstackStartOptions = {
       (path !== "/sounds" || catalog.hasSoundIntro) &&
       (path !== "/hello" || catalog.hasFirstConversation) &&
       (path !== "/stall" || catalog.hasStallTalk) &&
+      !pagesBehindPhrases.test(path) &&
       (!/^\/phrases\/words\/?$/.test(path) || wordSets.length > 0),
   },
   pages: prerenderedRoutes.map((path) => ({ path })),
@@ -153,7 +168,7 @@ export const pwaOptions = {
     globPatterns: ["**/*.{js,css,html,png,svg,woff2,mp3}"],
     globIgnores: [sharePicture.file],
     navigateFallback: appShell,
-    navigateFallbackAllowlist: [phrasePages],
+    navigateFallbackAllowlist: [phrasePages, pagesBehindPhrases],
     ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^list$/, /^set$/, /^from$/, /^show$/],
     clientsClaim: true,
     skipWaiting: true,

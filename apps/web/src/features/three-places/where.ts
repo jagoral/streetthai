@@ -9,6 +9,10 @@ export const where = {
   place: "/new/phrases/places/$id",
   practise: "/new/phrases/practise",
   lines: "/new/phrases/lines",
+  phrase: "/new/phrases/$id",
+  dishes: "/new/food",
+  dish: "/new/food/$slug",
+  topic: "/new/topics/$id",
 } as const;
 
 /** Whether a path is a page of the three places, and not one of the tabs or a page that opens from them. */
@@ -16,7 +20,19 @@ export function isInPlaces(path: string): boolean {
   return /^\/new(\/|$)/.test(path);
 }
 
+/** Whether a page is one phrase, dish or Topic. Its own keys stand on a phone where the bar stands elsewhere. */
+export function hasOwnKeys(path: string): boolean {
+  return /^\/new\/(food|topics|phrases(?!\/(lines|places|practise)(\/|$)))\/[^/]+\/?$/.test(path);
+}
+
+/** Whether a page opens from Phrases, although its address does not begin with that one. */
+export function isBehindPhrases(path: string): boolean {
+  return /^\/new\/(food|topics)(\/|$)/.test(path);
+}
+
 /** How deep a page of the three places lies, for the way in which the screen changes. Today's tabs, at 0, lie over all of them. */
 export function depthInPlaces(path: string): number {
-  return path === where.today || path === where.days || path === where.phrases ? -1 : -0.5;
+  if (path === where.today || path === where.days || path === where.phrases) return -1;
+  if (path === where.dishes || path.startsWith("/new/topics/")) return -0.4;
+  return hasOwnKeys(path) ? -0.2 : -0.5;
 }

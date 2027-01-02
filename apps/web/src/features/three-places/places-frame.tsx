@@ -8,6 +8,7 @@ import { useTabChange } from "../../lib/use-tab-change.ts";
 import { RailAccount } from "../account/rail-account.tsx";
 import { placeItems } from "./place-items.tsx";
 import { tellAgain } from "./tapped-again.ts";
+import { hasOwnKeys, isBehindPhrases, where } from "./where.ts";
 
 export interface PlacesFrameProps {
   children: ReactNode;
@@ -15,7 +16,8 @@ export interface PlacesFrameProps {
 
 /**
  * The frame of the three places: the bar on a phone, which stands on solid ground so that no text shines through it,
- * and the rail on a laptop, with the account and Settings at its foot.
+ * and the rail on a laptop, with the account and Settings at its foot. One phrase and one dish have keys of their own in
+ * the place of the bar.
  */
 export function PlacesFrame({ children }: PlacesFrameProps) {
   const { billingApi, clock, db } = useRouteContext({ from: "__root__" });
@@ -24,6 +26,7 @@ export function PlacesFrame({ children }: PlacesFrameProps) {
   const screen = useRef<HTMLDivElement>(null);
   const current = placeOf(path);
   const name = placeItems[current]?.label ?? "";
+  const hasBar = !hasOwnKeys(path);
   useTabChange(screen, current);
   return (
     <>
@@ -47,25 +50,30 @@ export function PlacesFrame({ children }: PlacesFrameProps) {
             {children}
           </div>
         </div>
-        <div
-          aria-hidden="true"
-          data-slot="tab-fade"
-          className="pointer-events-none fixed inset-x-0 bottom-0 z-30 h-[calc(var(--tab-clear)+16px)] bg-linear-to-b from-transparent to-background to-88% sideways:h-(--tab-clear) lg:hidden"
-        />
-        <TabBar
-          items={placeItems}
-          current={current}
-          change={atOnce}
-          onTap={(tab) => {
-            if (placeItems[tab]?.to === path) tellAgain();
-          }}
-        />
+        {hasBar && (
+          <>
+            <div
+              aria-hidden="true"
+              data-slot="tab-fade"
+              className="pointer-events-none fixed inset-x-0 bottom-0 z-30 h-[calc(var(--tab-clear)+16px)] bg-linear-to-b from-transparent to-background to-88% sideways:h-(--tab-clear) lg:hidden"
+            />
+            <TabBar
+              items={placeItems}
+              current={current}
+              change={atOnce}
+              onTap={(tab) => {
+                if (placeItems[tab]?.to === path) tellAgain();
+              }}
+            />
+          </>
+        )}
       </div>
     </>
   );
 }
 
 function placeOf(path: string): number {
-  const at = placeItems.findLastIndex(({ to }) => path === to || path.startsWith(`${to}/`));
+  const place = isBehindPhrases(path) ? where.phrases : path;
+  const at = placeItems.findLastIndex(({ to }) => place === to || place.startsWith(`${to}/`));
   return Math.max(at, 0);
 }
