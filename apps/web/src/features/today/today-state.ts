@@ -12,6 +12,7 @@ import { anotherTalk } from "./another-talk.ts";
 import type { DiaryDay, DiaryEntry, TalkHeld } from "../days/diary-entry.ts";
 import type { LocalDay } from "../old-lines/met-days.ts";
 import type { HowToBegin } from "../talk-page/use-talk.ts";
+import { firstQuestion } from "./new-here.ts";
 import { gainOf, type Gain, type LinesOfToday } from "./gain.ts";
 import { firstShown, type FirstDone, type FirstNow } from "./first-today.ts";
 
@@ -270,8 +271,6 @@ function starting(minutes: Minutes): Pick<TodayShown, "large" | "small" | "asksL
 }
 
 const startTalk = "Start the talk";
-
-export const firstQuestion = "Somebody on your street would like to say hello.";
 
 const placeNames: Readonly<Record<Place, string>> = {
   desk: "at Ploy’s desk",

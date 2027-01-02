@@ -1,13 +1,14 @@
 import { pictureOf, sceneAt, sceneOfBigTalk, wall, type StoryNow } from "../talk-page/scenes.ts";
-import { view } from "../daily-talk/place-view.ts";
 import type { Talk } from "../talk-page/use-talk.ts";
 import type { Trouble } from "../acts/gecko-trouble.ts";
-import { wallView } from "./gecko-at-first.tsx";
+import { bananaView, deskView, wallView } from "./first-views.ts";
 import { todayShown, type TodayNow, type TodayShown } from "./today-state.ts";
 import type { PlacePicture } from "../daily-talk/place.tsx";
 
+export type LookNow = Pick<TodayNow, "length" | "entries" | "first" | "lines">;
+
 /** What *Today* shows for this talk: its words, and the picture of what they are about. */
-export function lookOf(talk: Talk, now: Pick<TodayNow, "length" | "entries" | "first" | "lines">) {
+export function lookOf(talk: Talk, now: LookNow) {
   const { today, moment, nextEvening, day, lines, voice } = talk;
   const shown = todayShown({
     ...now,
@@ -82,12 +83,10 @@ function withTrouble(picture: PlacePicture, trouble: Trouble): PlacePicture {
 /** Ploy's desk stands for a talk with her, and her bananas for what came of it. */
 function firstPicture({ is, onWall }: TodayShown) {
   if (is === "first-visit-done") {
-    return { picture: desk, view: view(1.9, 0.62, 0.9, wallView.height), ground: "desk" } as const;
+    return { picture: desk, view: bananaView, ground: "desk" } as const;
   }
   const isAtDesk = is === "from-old-app" || (is === "first-visit-left" && !onWall);
-  return isAtDesk
-    ? ({ picture: desk, view: view(1.35, 0.66, 0.36, wallView.height), ground: "desk" } as const)
-    : undefined;
+  return isAtDesk ? ({ picture: desk, view: deskView, ground: "desk" } as const) : undefined;
 }
 
-const desk = { street: "ploy/desk" } as const;
+const desk: PlacePicture = { street: "ploy/desk" };

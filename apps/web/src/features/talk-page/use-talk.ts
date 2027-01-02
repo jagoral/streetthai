@@ -53,6 +53,8 @@ export interface Talk {
   /** The screen of the visit that runs or that was left. */
   readonly moment: Moment | undefined;
   readonly today: TalkToday;
+  /** The same for another day, if nobody talks until then. */
+  readonly todayOn: (day: LocalDay) => TalkToday;
   /** The day that it is for the Learner. */
   readonly day: LocalDay;
   readonly hasSignal: boolean;
@@ -161,6 +163,8 @@ export function useTalk(source: TalkSource): Talk | undefined {
   return {
     moment,
     today,
+    todayOn: (other) =>
+      talkToday(record, talkWorld(texts, { ...learner, today: () => other }, has)),
     day,
     hasSignal,
     recordingsAhead,

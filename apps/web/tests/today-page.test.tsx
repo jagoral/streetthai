@@ -55,8 +55,8 @@ async function tapTooEarly(phone: TalkPhone) {
       },
     },
   });
-  await expect.poll(() => start()?.textContent).toBe("Start");
-  await expect.poll(() => today()?.querySelector('[data-slot="gecko"]')).not.toBeNull();
+  await expect.poll(() => start()?.textContent).toMatch(/^Start/);
+  await expect.poll(() => today()?.querySelector('[data-slot="first-picture"]')).not.toBeNull();
   expect(isWaiting()).toBe("true");
   start()?.click();
   return { app, letRead };

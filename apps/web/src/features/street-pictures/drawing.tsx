@@ -78,7 +78,12 @@ function useParts(file: string | undefined): string | undefined {
 
 async function loadParts(file: string): Promise<string | undefined> {
   const response = await fetch(file);
-  const [, symbol] = symbolInFile.exec(await response.text()) ?? [];
+  return partsIn(await response.text());
+}
+
+/** What a file draws, for an element that has the size of the file. */
+export function partsIn(text: string): string | undefined {
+  const [, symbol] = symbolInFile.exec(text) ?? [];
   return symbol === undefined ? undefined : `<svg ${symbol}</svg>`;
 }
 

@@ -1,7 +1,10 @@
 import { createFileRoute, useHydrated, useLocation } from "@tanstack/react-router";
-import { lazy, Suspense, useRef } from "react";
-import { GeckoAtFirst } from "../features/today/gecko-at-first.tsx";
-import { TodayView } from "../features/today/today-view.tsx";
+import { useRef, useState } from "react";
+import { drawnInPage } from "../features/today/first-picture.tsx";
+import { knownScenes, sceneToShow } from "../features/today/first-scene.ts";
+import { SceneMark, SceneShown } from "../features/today/first-marks.tsx";
+import { TodayFirst, type TodayFirstProps } from "../features/today/today-first.tsx";
+import { useTodayParts } from "../features/today/use-today-parts.ts";
 import { pageTitle } from "../lib/page-title.ts";
 
 export const Route = createFileRoute("/new/")({
@@ -9,19 +12,41 @@ export const Route = createFileRoute("/new/")({
   component: TodayRoute,
 });
 
+/** The scripts of the page are only for its HTML. The page that React draws after them has the same scene. */
 function TodayRoute() {
-  const isSoundMissing = useLocation({ select: ({ state }) => state.isSoundMissing === true });
   const early = useRef(false);
-  const waiting = <TodayView picture={<GeckoAtFirst />} early={early} />;
   return useHydrated() ? (
-    <Suspense fallback={waiting}>
-      <TodayOpen isSoundMissing={isSoundMissing} early={early} />
-    </Suspense>
+    <TodayHere early={early} />
   ) : (
-    waiting
+    <>
+      <SceneMark />
+      <TodayFirst scene={undefined} early={early} isFromServer />
+      <SceneShown />
+    </>
   );
 }
 
-const TodayOpen = lazy(async () => ({
-  default: (await import("../features/today/today-open.tsx")).TodayOpen,
-}));
+function TodayHere({ early }: Pick<TodayFirstProps, "early">) {
+  const isSoundMissing = useLocation({ select: ({ state }) => state.isSoundMissing === true });
+  const { openStorage, clock, dailyTalk, content } = Route.useRouteContext();
+  const [scene] = useState(() => {
+    try {
+      return sceneToShow((key) => openStorage().getItem(key), clock.now(), knownScenes);
+    } catch {
+      return undefined;
+    }
+  });
+  const [drawn] = useState(drawnInPage);
+  const parts = useTodayParts(dailyTalk, content);
+  return parts === undefined ? (
+    <TodayFirst scene={scene} drawn={drawn} early={early} />
+  ) : (
+    <parts.TodayOpen
+      dailyTalk={parts.dailyTalk}
+      isSoundMissing={isSoundMissing}
+      scene={scene}
+      drawn={drawn}
+      early={early}
+    />
+  );
+}

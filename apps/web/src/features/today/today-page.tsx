@@ -18,7 +18,10 @@ import { browserClock, type TalkClock } from "../daily-talk/talk-clock.ts";
 import { where } from "../three-places/where.ts";
 import { GainCard } from "./gain-card.tsx";
 import { KeptThing, ToldToday } from "./today-kept.tsx";
-import { GeckoAtFirst } from "./gecko-at-first.tsx";
+import { FirstPicture } from "./first-picture.tsx";
+import { scenes, type FirstScene } from "./first-scene.ts";
+import { newHere } from "./new-here.ts";
+import { useKeptScenes } from "./use-kept-scenes.ts";
 import { talkChange } from "./talk-change.ts";
 import { lookOf, tellsOfTrouble } from "./today-look.ts";
 import type { Trouble } from "../acts/gecko-trouble.ts";
@@ -31,12 +34,18 @@ import { TodayView, type TodayViewProps } from "./today-view.tsx";
 export interface TodayPageProps extends TalkSource, Pick<TodayViewProps, "early"> {
   /** Three sounds of the last talk did not come. */
   isSoundMissing: boolean;
+  /** What stood there before this page. Missing for somebody quite new. */
+  scene?: FirstScene | undefined;
+  /** Its picture, as it was drawn. */
+  drawn?: string | undefined;
   clock?: TalkClock;
 }
 
 /** *Today*, with what the talks and the diary of this phone know. */
 export function TodayPage({
   isSoundMissing,
+  scene,
+  drawn,
   early,
   clock = browserClock,
   ...source
@@ -59,6 +68,7 @@ export function TodayPage({
       }),
     [entries, first, lineMemory, minutes, spokenToday, talk],
   );
+  useKeptScenes(source.dailyTalk, talk, first);
   const ahead = look && (look.shown.large.goesTo ?? "talk");
   useEffect(() => {
     if (ahead === undefined) return;
@@ -82,10 +92,11 @@ export function TodayPage({
     firstDone && entries.find(({ day, kind }) => kind === "day" && day === first.visit?.day);
   return (
     <TodayView
-      shown={look?.shown}
+      shown={look?.shown ?? (scene === undefined ? newHere : undefined)}
+      waits={scene}
       picture={
         look === undefined ? (
-          <GeckoAtFirst />
+          <FirstPicture scene={scene ?? scenes.newHere} drawn={drawn} />
         ) : (
           <TodayPlace
             key={look.trouble}
@@ -110,7 +121,7 @@ export function TodayPage({
           )}
         </>
       }
-      ground={look?.ground}
+      ground={look?.ground ?? (scene ?? scenes.newHere).ground}
       held={
         <>
           {saysWhere && <WhereIsEverything saved={source.saved.length} />}
