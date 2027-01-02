@@ -158,7 +158,7 @@ describe("a line that comes back for practice, in every Evening, length and voic
   test("never says something else than the story or another line of this visit", () => {
     const against = plans.flatMap(({ name, story, practised }) =>
       practised.flatMap(({ line, isEarlier }, index) =>
-        [...(isEarlier ? [] : story), ...before(practised, index)]
+        [...(isEarlier ? [] : story), ...otherLines(practised, index)]
           .filter((other) => areOpposite(line, other))
           .map((other) => `${name}: ${line} against ${other}`),
       ),
@@ -199,7 +199,7 @@ describe("a line that comes back for practice, in every Evening, length and voic
 });
 
 /** The other lines of the same time: of tonight, or of the look backs. */
-function before(practised: readonly Practised[], index: number): readonly string[] {
+function otherLines(practised: readonly Practised[], index: number): readonly string[] {
   return practised
     .slice(0, index)
     .filter(({ isEarlier }) => isEarlier === practised[index]?.isEarlier)

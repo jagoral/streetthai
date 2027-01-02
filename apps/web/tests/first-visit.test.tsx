@@ -107,13 +107,13 @@ describe("the whole visit", () => {
     expect(visit.talk.talksDone.nextEvening()).toBe(2);
   });
 
-  test("rules 10 and 13: “I can’t talk here” lasts to the end, and no line counts as said", async () => {
+  test("rules 10 and 13: “I can’t talk here” lasts to the end, and a right choice counts as with “Never ask me to speak”", async () => {
     const visit = await begun();
     await walkUntil(visit, red, "say-hello");
     await visit.press("I can't talk here");
     await walkToEnd(visit, red);
     expect(visit.visit?.said).toEqual([]);
-    expect(new Set(visit.results.map((one) => one.split(" ")[1]))).toEqual(new Set(["unsaid"]));
+    expect(visit.results).toContain("hello passed");
   });
 
   test("rule 23: “Never ask me to speak” asks for a choice, also in the visit of another day", async () => {
