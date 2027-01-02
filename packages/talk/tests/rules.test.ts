@@ -765,7 +765,9 @@ describe("a Big Talk", () => {
     const memory = memoryOf(Object.fromEntries(allLines.map((line) => [line, 1])));
     const world = worldOf({ evening: 9, memory });
     const whole = wholeTalk(recordBefore(9), world, "lunch-with-ploy");
-    const told = whole.flatMap(({ clip, since }) => (since === undefined ? [] : [[clip.line, since]]));
+    const told = whole.flatMap(({ clip, since }) =>
+      since === undefined ? [] : [[clip.line, since]],
+    );
     expect(told).toEqual([["delicious", "The food comes, and you try it."]]);
   });
 

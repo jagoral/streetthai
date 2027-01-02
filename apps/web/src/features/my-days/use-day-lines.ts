@@ -40,9 +40,9 @@ export function useDayLines(ids: readonly string[]): DayLines {
       voice,
       isWaiting: wanted !== "" && of !== wanted,
       answers: lines,
-      lineOf(id, of = voice) {
+      lineOf(id, by = voice) {
         if (id === undefined || lines === undefined || !known.has(id)) return undefined;
-        return [of, ...voices].flatMap((one) => lines.find(id, one) ?? [])[0];
+        return [by, ...voices].flatMap((one) => lines.find(id, one) ?? [])[0];
       },
     };
   }, [loaded, voice, wanted]);

@@ -85,7 +85,12 @@ type Copying =
   | { readonly state: "making" | "failed" }
   | { readonly state: "ready"; readonly copy: DiaryCopy };
 
-function useCopy(): { readonly copying: Copying; readonly tryAgain: () => void } {
+interface MakingCopy {
+  readonly copying: Copying;
+  readonly tryAgain: () => void;
+}
+
+function useCopy(): MakingCopy {
   const { clock, content, db } = useRouteContext({ from: "__root__" });
   const { diary } = useMyDays();
   const phone = useDaysPhone();

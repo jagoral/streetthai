@@ -78,6 +78,9 @@ async function show({ address, ends, setup = hers, act }: Shown): Promise<Mounte
   return app;
 }
 
+const bars = () =>
+  [...document.querySelectorAll("nav")].filter((bar) => bar.checkVisibility()).length;
+
 const shownWords = () => document.body.innerText.split(/\s+/).filter((word) => word !== "");
 
 test.each(Object.entries(pages))(
@@ -99,6 +102,7 @@ test.each(Object.entries(pages))(
 test.each(Object.entries(pages))("%s holds on a phone of 320 by 568", async (_name, shown) => {
   await page.viewport(320, 568);
   await show(shown);
+  expect(document.documentElement.scrollWidth).toBe(320);
   expectTextInside(document.body);
   expectTargets(document.body);
   expectWordsWhole(document.body);
@@ -108,7 +112,9 @@ test.each(Object.entries(pages))("%s can be read in the dark", async (_name, sho
   document.documentElement.classList.add("dark");
   await show(shown);
   for (const key of document.querySelectorAll('[data-slot="three-keys"] button')) key.remove();
-  expectReadable(document.querySelector("main") ?? document.body);
+  const main = document.querySelector("main");
+  expect(main).not.toBeNull();
+  if (main !== null) expectReadable(main);
 });
 
 test.each(Object.entries(pages))("%s holds on a laptop of 1024 by 768", async (_name, shown) => {
@@ -188,8 +194,6 @@ test("three hundred days, a word of 40 letters and an entry that nobody can read
 });
 
 test("the tab bar stands on the list and not on a day, where the thumb needs the keys", async () => {
-  const bars = () =>
-    [...document.querySelectorAll("nav")].filter((bar) => bar.checkVisibility()).length;
   const list = await mountDays(where.days, hers);
   await expect.poll(bars).toBe(1);
   await list.close();

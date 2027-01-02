@@ -354,8 +354,13 @@ const keepClassName =
 
 const noRows: readonly RowOnPage[] = [];
 
+interface PaneWords {
+  readonly title: string;
+  readonly below: string;
+}
+
 /** The date stands at the other end of the row, so the small words do without it. */
-function paneWords(entry: DiaryEntry): { readonly title: string; readonly below: string } {
+function paneWords(entry: DiaryEntry): PaneWords {
   switch (entry.kind) {
     case "day":
       return {

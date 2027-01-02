@@ -214,18 +214,17 @@ export const firstWeek: readonly Told[] = twoMonths.filter((told) => told.day <=
 export const firstDay: readonly Told[] = twoMonths.slice(0, 1);
 
 /** The 42 lines that they have said from memory on two days or more. */
-export const learnedLines: readonly string[] = [
-  ...["not-spicy", "how-much", "check-bill", "too-spicy", "iced-coffee", "have-this-one"],
-  ...["delicious", "its-good", "not-very-good", "to-this-place"],
-  ...["stop-here", "missed-my-bus", "good-idea", "im-good", "a-haircut"],
-  ...["hello", "thank-you", "sorry", "yes-please", "no-thank-you", "say-that-again"],
-  ...["speak-slowly", "dont-know", "eaten-yet", "eaten-already", "not-yet-hungry", "and-you"],
-  ...["live-here", "yes-i-like-it", "out-for-walk", "where-toilet"],
-  ...["work-online", "work-at-a-company", "less-sweet"],
-  ...["less-spicy", "can-eat-spicy", "doesnt-work"],
-  ...["this-is-my-friend", "so-hot-today", "sea-is-beautiful", "its-raining"],
-  "one-hour-massage",
-];
+export const learnedLines: readonly string[] = `
+  not-spicy how-much check-bill too-spicy iced-coffee have-this-one
+  delicious its-good not-very-good to-this-place stop-here missed-my-bus
+  good-idea im-good a-haircut hello thank-you sorry
+  yes-please no-thank-you say-that-again speak-slowly dont-know eaten-yet
+  eaten-already not-yet-hungry and-you live-here yes-i-like-it out-for-walk
+  where-toilet work-online work-at-a-company less-sweet less-spicy can-eat-spicy
+  doesnt-work this-is-my-friend so-hot-today sea-is-beautiful its-raining one-hour-massage
+`
+  .trim()
+  .split(/\s+/);
 
 function byDate(one: Told, other: Told): number {
   return one.day < other.day ? -1 : one.day === other.day ? 0 : 1;

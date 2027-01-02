@@ -23,7 +23,7 @@ const streetPictureDir = join(import.meta.dirname, "../src/features/street-pictu
  * 265 and 624 phrases, which take 7.7, 14.3 and 17.1 MB, or 1.9, 3.1 and 3.5 MB compressed. A new kind of
  * page gets an allowance of its own, as a Build-up has for its two pages and its row in the lists of its
  * Topic; `fixed` stays. The Sound Spelling intro and Listen to answers each have one for their page and
- * their code, and the three places have one for their 13 pages, their code and the English of the replies.
+ * their code, and the three places have one for their 17 pages, their code and the English of the replies.
  * A Word Set has one for its page, its pack and its row, and `wordList` is for their list and their code.
  * Each picture of a Topic or a Word Set has one too, because the pictures come one batch at a time, and
  * none may be larger than it. A picture of a dish has one for the average, and `largestDishPicture` is for

@@ -29,15 +29,16 @@ function Bar({ news: { words, undo }, onOver }: BarProps) {
   const { clock } = useRouteContext({ from: "__root__" });
   const button = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    let isHere = true;
-    void (async () => {
-      do await clock.sleep(timeToRead);
-      while (isHere && button.current?.matches(":focus-visible, :hover") === true);
-      if (isHere) onOver();
-    })();
-    return () => {
-      isHere = false;
+    const leaving = new AbortController();
+    const { signal } = leaving;
+    const wait = async (): Promise<void> => {
+      await clock.sleep(timeToRead);
+      if (signal.aborted) return;
+      if (button.current?.matches(":focus-visible, :hover") === true) return wait();
+      onOver();
     };
+    void wait();
+    return () => leaving.abort();
   }, [clock, onOver]);
   return (
     <div className="flex min-h-13 items-center gap-2 rounded-3xl bg-primary py-1 pr-2 pl-5 text-ui-note text-primary-foreground shadow-lg transition-[opacity,translate] duration-240 ease-settle motion-safe:starting:translate-y-3 motion-safe:starting:opacity-0">

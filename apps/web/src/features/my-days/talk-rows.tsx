@@ -30,7 +30,11 @@ export function TalksBefore({ talks, className }: TalksBeforeProps) {
 
 type ShownTalk = Pick<TalkHeld, "talk" | "name" | "picture">;
 
-function TalkBefore({ talk: { talk, name, picture } }: { readonly talk: ShownTalk }) {
+interface TalkBeforeProps {
+  talk: ShownTalk;
+}
+
+function TalkBefore({ talk: { talk, name, picture } }: TalkBeforeProps) {
   return (
     <li>
       <Link

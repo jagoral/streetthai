@@ -16,7 +16,7 @@ import { metLinesIn, joinLines, keptLines, lineChecksKey, type KeptLines } from 
 
 /**
  * Remembers how well the Learner can say each line, and when it should come back. `sync/area-stores.ts` decides what of
- * it goes to the account. No screen asks it yet: the first one that does adds it to the composition root (`router.tsx`).
+ * it goes to the account.
  */
 export interface LineMemory {
   /** What is known now. What was read stays as it is when a check is noted after it, so read again then. */

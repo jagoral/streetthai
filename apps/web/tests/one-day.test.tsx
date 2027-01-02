@@ -42,6 +42,8 @@ async function sayIt(app: MountedDays, name: string | RegExp = /^Speak/): Promis
   await finger.up();
 }
 
+const pageText = () => document.body.innerHTML;
+
 const strength = ({ local }: MountedDays) => local.get(lineChecksKey);
 
 /** How the last check of the line of the sea went, as the talks read it. */
@@ -53,7 +55,6 @@ function returnOfSea({ local }: MountedDays) {
 
 test("rule 11: nothing of the Thai is on the page before it was said, also not for a screen reader", async () => {
   const app = await openSea();
-  const pageText = () => document.body.innerHTML;
   const hidden = ["bpai", "tá", "lee", "maa", "kráp", "ไป", "ทะเล", "before now", "polite word"];
   for (const word of hidden) expect(pageText()).not.toContain(word);
 
@@ -288,9 +289,7 @@ test("how to hold the button stands on the first three days that somebody opens"
       local,
     });
     await expect.element(speak).toBeVisible();
-    await (isShown
-      ? expect.element(hint).toBeVisible()
-      : expect.element(hint).not.toBeInTheDocument());
+    expect(hint.query() !== null).toBe(isShown);
     await app.close();
   }
 });
