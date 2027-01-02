@@ -173,7 +173,7 @@ test("only a live build may be listed by search engines", () => {
 test("no build lets a search engine list the three places, which nothing links to yet", () => {
   expect(placesRule).toEqual({ "/new/**": { headers: { "x-robots-tag": "noindex, nofollow" } } });
   const open = prerenderedRoutes.filter((route) => /^\/new\b/.test(route));
-  expect(open).toHaveLength(18);
+  expect(open).toHaveLength(19);
   expect(nitroOptions.routeRules).toMatchObject(placesRule);
 });
 
@@ -254,6 +254,7 @@ test("the four root tabs, the page that stands in for others, the Settings scree
     "/earlier",
     "/new",
     "/new/talk",
+    "/new/start",
     "/new/days",
     "/new/days/told",
     "/new/days/hear",
