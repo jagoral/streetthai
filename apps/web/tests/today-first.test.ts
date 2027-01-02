@@ -134,7 +134,7 @@ describe("after it, until the day changes", () => {
       is: "first-visit-done",
       question: "Done for now.",
       firstDone: { next: "Who told this woman about your banana?", hasUnderstood: true },
-      large: { words: "One more now", how: "evening" },
+      large: { words: "One more talk now", how: "evening" },
       between: "Saved in this browser.",
     });
     expect(now.large.goesTo).toBeUndefined();

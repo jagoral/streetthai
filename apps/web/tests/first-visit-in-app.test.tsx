@@ -136,7 +136,7 @@ test("after the visit Today has the six lines, the banana, and Evening 2 behind 
   await expect.poll(() => page.getByRole("dialog").getByRole("button").elements().length).toBe(6);
   await button("All right").click();
   await expect.element(page.getByRole("link", { name: /Now in My days/ })).toBeVisible();
-  await button("One more now").click();
+  await button("One more talk now").click();
   await expect.poll(app.address).toBe(where.talk);
   expect(JSON.parse(phone.local.get(talkRecordKey) ?? "{}")).toMatchObject({
     visit: { evening: 2 },

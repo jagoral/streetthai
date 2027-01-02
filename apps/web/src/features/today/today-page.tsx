@@ -66,17 +66,16 @@ export function TodayPage({
     if (ahead === "talk") loadTalk().catch(() => undefined);
   }, [ahead, router]);
   const start = useCallback(
-    ({ minutes: chosen, how, keepsLength, goesTo }: TodayButton) => {
+    ({ minutes: chosen, how, goesTo }: TodayButton) => {
       if (goesTo === "first visit") {
         void navigate({ to: where.start, viewTransition: talkChange });
         return;
       }
-      if (keepsLength) length.keep(chosen);
       talk?.begin(chosen, how, () => {
         void navigate({ to: where.talk, viewTransition: talkChange });
       });
     },
-    [length, navigate, talk],
+    [navigate, talk],
   );
   const { told, held, gain, firstDone, saysWhere } = look?.shown ?? {};
   const banana =
@@ -130,6 +129,7 @@ export function TodayPage({
       isSoundMissing={isSoundMissing}
       recordingsAhead={talk?.recordingsAhead}
       onStart={start}
+      onLength={length.keep}
       early={early}
     />
   );
