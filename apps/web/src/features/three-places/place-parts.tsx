@@ -4,8 +4,10 @@ import { NavGlyph, settingsItem } from "../../components/nav-items.tsx";
 import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { useHere, useWayBack, type WayBack as Way } from "../../lib/came-from.tsx";
+import { wayBackMark } from "../../lib/early-back.tsx";
 import { useOpener } from "../../lib/focus-return.ts";
 import { cn } from "../../lib/utils.ts";
+import { isPlainClick } from "../../stage/list-stage.tsx";
 import { usePlaceOnPage } from "./use-place-on-page.ts";
 
 export interface PlacePageProps {
@@ -66,16 +68,22 @@ export interface WayBackProps {
   to: Way;
   /** A quiet note at the other end, such as "AI voice". */
   note?: string | undefined;
+  /** Hears a tap on the way back. */
+  onBack?: () => void;
   /** What else stands at the other end, such as Save. */
   children?: ReactNode;
 }
 
-export function WayBack({ to, note, children }: WayBackProps) {
+export function WayBack({ to, note, onBack, children }: WayBackProps) {
   const { name, link } = useWayBack(to);
   return (
     <header className="flex min-h-15 flex-wrap items-center justify-between gap-x-3 pt-1">
       <Link
         {...link}
+        onClick={(event) => {
+          if (isPlainClick(event)) onBack?.();
+        }}
+        {...wayBackMark}
         aria-label={`Back to ${name}`}
         className="-ml-3 flex min-h-11 items-center gap-0.5 rounded-full pr-4 text-ui-lead font-medium touch-control transition-[scale,background-color] duration-120 ease-settle active:scale-98 active:bg-muted motion-reduce:active:scale-100"
       >

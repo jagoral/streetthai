@@ -6,7 +6,7 @@ import { linesOfTopic, yoursAlready } from "../one-topic/topic-lines.ts";
 import { linesOfPlace, type PlacedLines } from "../phrases-place/place-lines.ts";
 import { showNames, yourLines } from "../phrases-place/phrases-words.ts";
 import { where } from "../three-places/where.ts";
-import type { PhraseSearch } from "./phrase-search.ts";
+import { ownLists, type PhraseSearch } from "./phrase-search.ts";
 
 /** The list in which an open phrase stands. */
 export interface ListOfLine {
@@ -37,8 +37,8 @@ export function listOfLine(id: string, search: PhraseSearch, source: ListSource)
   const inTopic = listOfTopic(topic, lines);
   const has = ({ groups }: ListOfLine) => groups.some(({ ids }) => ids.includes(id));
   if (search.list === "topic") return inTopic;
-  if (search.list !== undefined && search.list !== "found") {
-    const { list } = search;
+  const list = ownLists.find((name) => name === search.list);
+  if (list !== undefined) {
     const own = {
       way: { name: yourLines, link: { to: where.lines, search: { show: list } } },
       groups: [{ title: showNames[list], ids: list === "saved" ? saved : lines[list] }],

@@ -4,6 +4,7 @@ import { useCallback } from "react";
 import { useShow } from "../lines/show-line.tsx";
 import { useLearnerLinesStore } from "../lines/use-learner-lines.tsx";
 import type { PhraseVoices } from "../phrases/phrase-voices.tsx";
+import { useAtReplies } from "../phrases/use-at-replies.ts";
 import { useLargeLine, type LargeLine } from "../phrases/use-large-line.ts";
 
 /** The large line of an open phrase, the own one or an answer, and what the keys do. */
@@ -14,7 +15,7 @@ export interface OnePhrase extends Omit<LargeLine, "close"> {
   readonly holdOut: (button: HTMLElement) => void;
 }
 
-/** Plays and shows the lines of an open phrase, whose own line then counts as used lately. With `playsAtOnce` it plays as the page opens. */
+/** Plays and shows the lines of an open phrase, whose own line then counts as used lately. With `playsAtOnce` it plays as the page opens. The address of the replies opens it with the first one large. */
 export function useOnePhrase(
   card: TopicPhrase,
   voices: PhraseVoices,
@@ -30,7 +31,7 @@ export function useOnePhrase(
     audio,
     slower,
     motion: undefined,
-    opensWithReply: false,
+    opensWithReply: useAtReplies(),
     playsAtOnce,
   });
   const isOwn = reply === undefined;

@@ -1,4 +1,4 @@
-import { Navigate, ScriptOnce, createFileRoute } from "@tanstack/react-router";
+import { Navigate, ScriptOnce, createFileRoute, useHydrated } from "@tanstack/react-router";
 import { useAccess } from "../billing/access-store.ts";
 import { useTopicAccess } from "../billing/last-access.ts";
 import { ScreenFrame } from "../components/screen-frame.tsx";
@@ -11,8 +11,10 @@ import { PhraseOnDesktop } from "../features/one-phrase/phrase-on-desktop.tsx";
 import { PhraseOnPhone } from "../features/one-phrase/phrase-on-phone.tsx";
 import type { PhraseSearch } from "../features/one-phrase/phrase-search.ts";
 import { readPhraseSearch } from "../features/one-phrase/phrase-search.parse.ts";
+import { phraseListNames } from "../features/saved/list-search.ts";
 import { PhraseVoicesProvider } from "../features/phrases/phrase-voices.tsx";
 import { SavedProvider } from "../features/saved/use-saved.tsx";
+import { EarlyBack } from "../lib/early-back.tsx";
 import { pageTitle } from "../lib/page-title.ts";
 import { ByWidth } from "../stage/by-width.tsx";
 
@@ -22,7 +24,7 @@ export const Route = createFileRoute("/new/phrases/$id")({
     (await import("../features/one-phrase/load-phrase.ts")).loadPhrase(
       context.content,
       params.id,
-      location.search,
+      location,
     ),
   head: ({ loaderData }) => pageTitle(loaderData?.title),
   component: PhrasePage,
@@ -33,12 +35,14 @@ function PhrasePage() {
   const { card } = loaded;
   const { access, clock, content, db, firstSave, lastAccess, saved, stage } =
     Route.useRouteContext();
-  const search = readPhraseSearch(Route.useSearch());
+  const asked = readPhraseSearch(Route.useSearch());
+  const search = useHydrated() ? asked : {};
   const gate = pageGate(card, useTopicAccess(useAccess(access), lastAccess), useLearnerLines());
   const learner = useLearnerVoiceChoice(db);
   useOwnMark(card);
   if (gate === "unknown") return <ScreenFrame slot="phrase-unknown">{null}</ScreenFrame>;
-  if (gate === "locked") return <Navigate to="/plans" search={{ phrase: card.id }} replace />;
+  if (gate === "locked")
+    return <Navigate to="/plans" search={paywallSearch(card.id, search)} replace />;
   const mark = ownMark(card);
   return (
     <PhraseVoicesProvider learner={learner} memory={stage}>
@@ -51,6 +55,7 @@ function PhrasePage() {
         phraseId={card.id}
       >
         <EarlyTaps />
+        <EarlyBack />
         {mark !== undefined && <ScriptOnce>{mark}</ScriptOnce>}
         <ByWidth
           phone={<PhraseOnPhone loaded={loaded} search={search} />}
@@ -59,4 +64,16 @@ function PhrasePage() {
       </SavedProvider>
     </PhraseVoicesProvider>
   );
+}
+
+/** What the page of the Thailand Pass keeps of the way here, for its own way back. */
+function paywallSearch(phrase: string, { list, set, simple, from }: PhraseSearch) {
+  const kept = phraseListNames.find((name) => name === list);
+  return {
+    phrase,
+    ...(kept !== undefined && { list: kept }),
+    ...(set !== undefined && { set }),
+    ...(simple !== undefined && { simple }),
+    ...(from !== undefined && { from }),
+  };
 }
