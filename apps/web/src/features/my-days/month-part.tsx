@@ -63,8 +63,7 @@ function ClosedPart({ row, entries, opened, toggle }: MonthPartProps) {
     <Headed
       name={row.name}
       aside={
-        row.kind === "month" &&
-        row.canBeHeard && <HearMonthLink month={row.id} name={row.name} />
+        row.kind === "month" && row.canBeHeard && <HearMonthLink month={row.id} name={row.name} />
       }
       onToggle={() => toggle(row.id)}
       isOpen={isOpenYear}

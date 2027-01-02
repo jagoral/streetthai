@@ -44,11 +44,7 @@ export function DiaryRow({ entry, entries }: DiaryRowProps) {
         className={cn(rowClassName, rowLooks[entry.kind])}
       >
         {entry.kind === "day" && (
-          <DayPicture
-            name={entry.picture}
-            travels={entry.id}
-            className="h-16 w-18 rounded-2xl"
-          />
+          <DayPicture name={entry.picture} travels={entry.id} className="h-16 w-18 rounded-2xl" />
         )}
         {entry.kind === "talk" && (
           <DayPicture

@@ -47,13 +47,7 @@ export function DayKeys({ line, run, neverSpeaks, clock, hasHint }: DayKeysProps
         )
       }
     >
-      <RoundKey
-        line={line}
-        run={run}
-        neverSpeaks={neverSpeaks}
-        clock={clock}
-        hasHint={hasHint}
-      />
+      <RoundKey line={line} run={run} neverSpeaks={neverSpeaks} clock={clock} hasHint={hasHint} />
     </ThreeKeys>
   );
 }

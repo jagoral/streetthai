@@ -39,9 +39,8 @@ export function DaysPane({ days, openId, onKeepCopy }: DaysPaneProps) {
       scroller={list}
       keepsFocus
       field={
-        rows.length > 1 && days !== undefined && (
-          <MonthButtons rows={rows} list={list} days={days} />
-        )
+        rows.length > 1 &&
+        days !== undefined && <MonthButtons rows={rows} list={list} days={days} />
       }
       notice={
         asks && (
@@ -88,7 +87,7 @@ function MonthButtons({ rows, list, days }: MonthButtonsProps) {
   }, [list, rows]);
 
   return (
-    <div className="-ml-1 flex gap-1.5 overflow-x-auto p-1 [scrollbar-width:none]">
+    <div className="-ml-1 flex gap-1 overflow-x-auto snug:gap-1.5 p-1 [scrollbar-width:none]">
       {rows.map((row) => (
         <button
           key={row.id}
@@ -102,7 +101,7 @@ function MonthButtons({ rows, list, days }: MonthButtonsProps) {
           }}
           className={cn(
             daysLinkClassName,
-            "min-h-11 shrink-0 rounded-full px-3 text-[0.875rem] snug:px-3.25",
+            "min-h-11 shrink-0 rounded-full px-2.5 text-[0.875rem] snug:px-3.25",
             row.id === current && "bg-tab-pill",
           )}
         >
@@ -366,7 +365,10 @@ function paneWords(entry: DiaryEntry): { readonly title: string; readonly below:
         below: `${entry.who}, for real`,
       };
     case "talk":
-      return { title: entry.name, below: `A whole talk${entry.isFromMemory ? " from memory" : ""}` };
+      return {
+        title: entry.name,
+        below: `A whole talk${entry.isFromMemory ? " from memory" : ""}`,
+      };
     default:
       return entry satisfies never;
   }

@@ -1,10 +1,5 @@
 import { expect, test } from "vitest";
-import {
-  addressOfDay,
-  addressOfTalk,
-  dayAt,
-  talkAt,
-} from "../src/features/days/day-address.ts";
+import { addressOfDay, addressOfTalk, dayAt, talkAt } from "../src/features/days/day-address.ts";
 import { noteReturn } from "../src/features/days/day-return.ts";
 import { createOpenedDays } from "../src/features/days/opened-days.ts";
 import { otherDish, ownAnswer } from "../src/features/days/other-answer.ts";
@@ -76,7 +71,14 @@ test("a line that no check of this phone knows counts, as after a copy was opene
 test("how to hold the button stands on the first three days that are opened, and on the first one after a week", () => {
   const local = new Map<string, string>();
   const opened = createOpenedDays(() => mapStorage(local));
-  const shown = ["2027-01-02", "2027-01-02", "2027-01-03", "2027-01-04", "2027-01-10", "2027-01-17"];
+  const shown = [
+    "2027-01-02",
+    "2027-01-02",
+    "2027-01-03",
+    "2027-01-04",
+    "2027-01-10",
+    "2027-01-17",
+  ];
   expect(shown.map((today) => opened.open(today))).toEqual([true, true, true, false, false, true]);
   const again = createOpenedDays(() => mapStorage(local));
   expect(again.open("2027-01-17")).toBe(false);

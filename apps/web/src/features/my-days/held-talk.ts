@@ -36,12 +36,12 @@ export async function loadHeldTalk(
 ): Promise<readonly LineInTalk[]> {
   const bigTalks = street.bigTalks.filter((talk) => talk.id === id);
   const scripts = { ...onlyWholeTalks, bigTalks };
-  const { voice, memory, today, country = noCountry } = learner;
+  const { voice, today, country = noCountry } = learner;
   const ids = [...new Set([...linesIn(scripts).map(({ line }) => line), country])];
   const lines = await content.loadTalkLines(ids);
   const world = {
     scripts,
-    memory,
+    memory: { ...learner.memory, due: () => [] },
     evening: Infinity,
     held: new Set<string>(),
     day: today,

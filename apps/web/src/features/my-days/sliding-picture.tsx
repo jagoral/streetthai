@@ -32,9 +32,7 @@ export function SlidingPicture({ name, place }: SlidingPictureProps) {
             "absolute inset-0",
             shown.last !== undefined && "transition-[translate] duration-420 ease-sheet",
             shown.last !== undefined &&
-              (shown.isLater
-                ? "starting:[translate:100%_0]"
-                : "starting:[translate:-100%_0]"),
+              (shown.isLater ? "starting:[translate:100%_0]" : "starting:[translate:-100%_0]"),
           )}
         >
           <DayPicture name={shown.name} className="size-full" />

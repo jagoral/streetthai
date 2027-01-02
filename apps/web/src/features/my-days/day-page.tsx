@@ -83,12 +83,7 @@ function OpenDay({ day, entries, lines }: OpenDayProps) {
           data-slot="day-moved"
           className="group/day flex h-full flex-col transition-[translate] duration-300 ease-settle motion-reduce:transition-none @max-[17.5rem]:h-auto @max-[17.5rem]:min-h-dvh"
         >
-          <DayTop
-            day={day}
-            entries={entries}
-            near={near}
-            onChange={() => setIsChanging(true)}
-          />
+          <DayTop day={day} entries={entries} near={near} onChange={() => setIsChanging(true)} />
           {line === undefined ? (
             <DayMiddle>
               <DayWordsOver day={day} heading="h1" />

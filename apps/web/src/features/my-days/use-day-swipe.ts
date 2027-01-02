@@ -12,7 +12,8 @@ export type GoToDay = (day: DiaryDay | undefined) => void;
 export function useGoToDay(entries: readonly DiaryEntry[]): GoToDay {
   const navigate = useNavigate();
   return (day) => {
-    if (day !== undefined) void navigate({ ...wayToDay(entries, day), replace: true, resetScroll: false });
+    if (day !== undefined)
+      void navigate({ ...wayToDay(entries, day), replace: true, resetScroll: false });
   };
 }
 

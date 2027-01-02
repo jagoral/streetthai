@@ -190,13 +190,7 @@ function Diary({ page, days }: DiaryProps) {
         </section>
       )}
       {rows.map((row) => (
-        <MonthPart
-          key={row.id}
-          row={row}
-          entries={now.entries}
-          opened={opened}
-          toggle={toggle}
-        />
+        <MonthPart key={row.id} row={row} entries={now.entries} opened={opened} toggle={toggle} />
       ))}
       <InAllPart rows={inAll} />
       <TalksBefore talks={talksBeforeThisPhone} />
@@ -223,4 +217,3 @@ function Diary({ page, days }: DiaryProps) {
 }
 
 const talkLinkClassName = cn(actionClassName, "bg-primary text-primary-foreground");
-

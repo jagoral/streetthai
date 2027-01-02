@@ -190,11 +190,7 @@ function useLinesOfTalk(id: string | undefined): readonly LineInTalk[] | undefin
     const { country } = conversationStore.read();
     import("./held-talk.ts")
       .then(({ loadHeldTalk }) =>
-        loadHeldTalk(
-          content,
-          { memory: memory.read(), today: diary.today(), voice, country },
-          id,
-        ),
+        loadHeldTalk(content, { memory: memory.read(), today: diary.today(), voice, country }, id),
       )
       .then(
         (loaded) => isCurrent && setLines(loaded),

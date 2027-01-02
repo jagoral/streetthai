@@ -34,6 +34,7 @@ import {
   movingPictures,
   type MovingPictures,
 } from "../src/features/words/moving/moving-pictures.ts";
+import type { DaysPhone } from "../src/features/my-days/days-phone.ts";
 import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { createListScroll } from "../src/lib/list-scroll.ts";
 import { createOpenWords } from "../src/features/words/open-words.ts";
@@ -62,7 +63,12 @@ import { Route as soundsRoute } from "../src/routes/sounds.tsx";
 import { Route as topicRoute } from "../src/routes/topics.$id.tsx";
 import { Route as placesRoute } from "../src/routes/new.tsx";
 import { Route as todayRoute } from "../src/routes/new.index.tsx";
-import { Route as daysRoute } from "../src/routes/new.days.tsx";
+import { Route as daysRoute } from "../src/routes/new.days.index.tsx";
+import { Route as dayRoute } from "../src/routes/new.days.told.tsx";
+import { Route as monthRoute } from "../src/routes/new.days.hear.tsx";
+import { Route as heldRoute } from "../src/routes/new.days.held.tsx";
+import { Route as peopleRoute } from "../src/routes/new.days.people.tsx";
+import { Route as talkRoute } from "../src/routes/new_.talk.tsx";
 import { Route as placesPhrasesRoute } from "../src/routes/new.phrases.index.tsx";
 import { Route as linesRoute } from "../src/routes/new.phrases.lines.tsx";
 import { Route as placeRoute } from "../src/routes/new.phrases.places.$id.tsx";
@@ -139,6 +145,10 @@ export interface AppSetup {
   persist?: () => Promise<boolean>;
   /** The library, unless it is the frozen one. */
   content?: ContentCatalog;
+  /** When the app opens, unless it is `day0`. */
+  now?: Date;
+  /** What *My days* asks of the phone. */
+  daysPhone?: DaysPhone;
 }
 
 export interface MountedApp {
@@ -185,7 +195,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
   const connection = device?.(own) ?? own;
   const server = new FakeBillingServer(signedInAs);
   serve?.(server);
-  const clock = new FakeClock();
+  const clock = new FakeClock(setup.now);
   if (setup.neverAnswers === true) {
     clock.hold();
     server.answer = () => new Promise(() => {});
@@ -246,6 +256,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     conversationStore: createConversationStore(() => localStorage),
     stallVisits: createStallVisits(() => localStorage),
     movingPictures: setup.movingPictures ?? movingPictures,
+    ...(setup.daysPhone !== undefined && { daysPhone: setup.daysPhone }),
   };
   const router = createRouter({
     routeTree,
@@ -316,8 +327,13 @@ function joinRoutes() {
   place(settingsRoute, tabsRoute, { id: "/settings", path: "/settings" });
   place(placesRoute, rootRoute, { id: where.today, path: where.today });
   place(todayRoute, placesRoute, { id: "/", path: "/" });
+  place(talkRoute, rootRoute, { id: "/new_/talk", path: where.talk });
   for (const [route, path] of [
     [daysRoute, where.days],
+    [dayRoute, where.day],
+    [monthRoute, where.month],
+    [heldRoute, where.held],
+    [peopleRoute, where.people],
     [placesPhrasesRoute, where.phrases],
     [linesRoute, where.lines],
     [placeRoute, where.place],
@@ -331,6 +347,10 @@ function joinRoutes() {
     placesRoute.addChildren([
       todayRoute,
       daysRoute,
+      dayRoute,
+      monthRoute,
+      heldRoute,
+      peopleRoute,
       placesPhrasesRoute,
       linesRoute,
       placeRoute,
@@ -352,6 +372,7 @@ function joinRoutes() {
     politeWordRoute,
     helloRoute,
     stallRoute,
+    talkRoute,
   ]);
 }
 

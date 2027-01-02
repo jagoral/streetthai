@@ -6,6 +6,7 @@ import { MoreSign } from "../../components/more-sign.tsx";
 import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
 import { cn } from "../../lib/utils.ts";
 import { StageFrame } from "../../stage/stage-frame.tsx";
+import { useStageWindow } from "../../stage/stage-window.ts";
 import type { DiaryDay, DiaryEntry } from "../days/diary-entry.ts";
 import { daysNextTo } from "../days/diary-page.ts";
 import { ChangeDay } from "./change-day.tsx";
@@ -95,6 +96,7 @@ interface SayDayOnStageProps extends Pick<DayLines, "lineOf"> {
 function SayDayOnStage({ day, line, lineOf }: SayDayOnStageProps) {
   const { stage } = useRouteContext({ from: "__root__" });
   const [isHeardAtOnce] = useState(() => stage.takePlay(day.id));
+  const largest = useLargestWord();
   const voice = useDaysVoice();
   const { switches } = useMyDays();
   const neverSpeaks = useDeviceSwitch(switches.neverSpeak);
@@ -103,7 +105,7 @@ function SayDayOnStage({ day, line, lineOf }: SayDayOnStageProps) {
     <>
       <Words isOpen={run.isOpen}>
         <DayWordsOver day={day} heading="h2" className={bigWordsClassName} />
-        <div className="pt-5.5">
+        <div className="pt-3 snug:pt-5.5">
           <DayBody
             day={day}
             line={line}
@@ -112,7 +114,7 @@ function SayDayOnStage({ day, line, lineOf }: SayDayOnStageProps) {
             lineOf={lineOf}
             hasHint={false}
             neverSpeaks={neverSpeaks}
-            largest={50}
+            largest={largest}
           />
         </div>
       </Words>
@@ -139,8 +141,8 @@ export interface TwoSidesProps {
  */
 export function TwoSides({ picture, children }: TwoSidesProps) {
   return (
-    <div className="group/day my-auto flex h-[min(33.75rem,calc(100dvh-7.5rem))] min-h-80 flex-col gap-4.5 pb-4 max-snug:h-[calc(100dvh-6rem)] snug:grid snug:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] snug:gap-10 snug:pb-0 min-[1400px]:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] min-[1400px]:gap-12">
-      <div className="min-h-0 max-snug:h-72.5 max-snug:shrink-[1000] max-snug:group-has-data-open/day:h-37.5">
+    <div className="group/day my-auto flex h-[min(35.5rem,calc(100dvh-7.5rem))] min-h-80 flex-col gap-4.5 pb-4 max-snug:h-[calc(100dvh-6rem)] snug:grid snug:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] snug:gap-10 snug:pb-0 roomy:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] roomy:gap-12">
+      <div className="min-h-0 max-snug:h-72.5 max-snug:shrink-[1000] max-snug:group-has-data-open/day:h-28">
         {picture}
       </div>
       <div className="flex min-h-0 flex-col max-snug:flex-1 max-snug:shrink-0">{children}</div>
@@ -166,6 +168,17 @@ export function Words({ isOpen = false, children }: WordsProps) {
   );
 }
 
-const topClassName = cn(daysLinkClassName, "min-h-11 gap-1.5 rounded-full px-3.5 text-ui-note snug:px-4");
+/** The largest word of a line beside or under its picture, in px. */
+export function useLargestWord(): number {
+  return useStageWindow().width < besideFrom ? 40 : 46;
+}
+
+/** From this width on the words stand beside the picture: `snug`. */
+const besideFrom = 1200;
+
+const topClassName = cn(
+  daysLinkClassName,
+  "min-h-11 gap-1.5 rounded-full px-3.5 text-ui-note snug:px-4",
+);
 
 const bigWordsClassName = "text-[2rem]/[1.15] tracking-[-0.03em] snug:text-[2.375rem]/[1.15]";

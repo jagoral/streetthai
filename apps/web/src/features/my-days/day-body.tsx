@@ -37,7 +37,9 @@ export function DayBody(props: DayBodyProps) {
           !isOpen && (
             <>
               <p className="text-ui-lead font-medium text-balance">
-                {neverSpeaks ? "Say it in your head, then compare." : "Say it aloud in Thai, then compare."}
+                {neverSpeaks
+                  ? "Say it in your head, then compare."
+                  : "Say it aloud in Thai, then compare."}
               </p>
               {!neverSpeaks && (
                 <p className="pt-0.5 text-ui-note text-balance text-muted-foreground">

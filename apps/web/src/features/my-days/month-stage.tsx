@@ -5,7 +5,7 @@ import { StageFrame } from "../../stage/stage-frame.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import { roundClassName } from "../daily-talk/hold-to-say.tsx";
 import { PlayGlyph } from "../steps/step-player.tsx";
-import { TwoSides, Words } from "./day-stage.tsx";
+import { TwoSides, useLargestWord, Words } from "./day-stage.tsx";
 import { daysLinkClassName } from "./days-classes.ts";
 import {
   DayHeard,
@@ -49,6 +49,7 @@ interface RunOnStageProps extends MonthStageProps {
 
 function RunOnStage({ month, onShow }: RunOnStageProps) {
   const { run, shown } = useRunOfMonth(month);
+  const largest = useLargestWord();
   const id = shown?.day.id;
   useEffect(() => onShow(id), [id, onShow]);
   useStageKeys({ " ": run.toggle, ArrowDown: run.later, ArrowUp: run.earlier });
@@ -63,7 +64,7 @@ function RunOnStage({ month, onShow }: RunOnStageProps) {
         }
       >
         <Words isOpen>
-          {shown !== undefined && <DayHeard shown={shown} run={run} largest={50} />}
+          {shown !== undefined && <DayHeard shown={shown} run={run} largest={largest} />}
         </Words>
         <MonthLine month={month} at={run.at} className="my-3" />
         <div className="flex min-h-28 shrink-0 items-center gap-3.5">

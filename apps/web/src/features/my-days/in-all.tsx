@@ -16,7 +16,7 @@ export function InAllPart({ rows }: InAllPartProps) {
   if (rows.length === 0) return null;
   return (
     <PlacePart title="In all" className="pt-7.5">
-      <ul className="divide-y divide-border pt-1.5">
+      <ul className="*:border-t *:border-border pt-1.5">
         {rows.map((row) => (
           <InAllRow key={row.of} {...row} />
         ))}
