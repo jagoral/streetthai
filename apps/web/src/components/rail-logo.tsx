@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, type LinkProps } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { logoPaths } from "../lib/logo-paths.ts";
 import { browserMotion, type RideMotion } from "../ride/ride-motion.ts";
@@ -7,13 +7,14 @@ import { ballHome, createLogoRide, type LogoPose } from "./logo-ride.ts";
 
 export interface RailLogoProps {
   motion?: RideMotion | undefined;
+  to?: LinkProps["to"];
 }
 
 /**
  * The mark at the top of the rail, which goes Home. A press sends its ball over the letter, as it rides
  * over a phrase, and back into the ring; more presses knock it up on the way.
  */
-export function RailLogo({ motion = browserMotion }: RailLogoProps) {
+export function RailLogo({ motion = browserMotion, to = "/" }: RailLogoProps) {
   const letter = useRef<SVGGElement>(null);
   const ball = useRef<SVGPathElement>(null);
   const [ride] = useState(createLogoRide);
@@ -43,7 +44,7 @@ export function RailLogo({ motion = browserMotion }: RailLogoProps) {
 
   return (
     <Link
-      to="/"
+      to={to}
       aria-label="StreetThai"
       tabIndex={-1}
       draggable={false}

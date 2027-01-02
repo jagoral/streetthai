@@ -122,6 +122,7 @@ export function DishScreen({
   return (
     <ScreenFrame
       slot="dish-page"
+      className={cn(place.showsOrderFirst === true && "says-order-first")}
       headerClassName="dish-cloth contents"
       header={
         <>

@@ -6,6 +6,8 @@ import type { DishSearch } from "./dish-way-back.ts";
 export interface FoodPlace {
   /** The menu, with its title. The way back of a dish leads there. */
   readonly menu: WayBack;
+  /** Whether what somebody says comes before what the dish is, where a low phone has no room for both over the keys. */
+  readonly showsOrderFirst?: boolean;
   readonly wayTo: (slug: string, search?: DishSearch) => LinkProps;
 }
 

@@ -78,6 +78,7 @@ export function opensLater(met: number): string {
 
 /** The way on from there. */
 export const toNextPhrase = "Go to your next phrase";
+export const toToday = "Go to Today";
 
 /** How a run went, in numbers of answers. */
 export interface RunCounts {
