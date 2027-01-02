@@ -1,6 +1,6 @@
 import { expect, test, type Browser } from "@playwright/test";
 import { fakeCheckout, issuedCode } from "../fake-checkout.ts";
-import { landingTitle, startAndSkip } from "../first-phrase.ts";
+import { landingTitle, goToPloy, choosePoliteWord, startWith } from "../first-steps.ts";
 import { Device, isExchange } from "./device.ts";
 
 test.afterEach(() => Device.closeAll());
@@ -17,9 +17,11 @@ const emailOf = (person: string) => {
 
 test("what was learned before the sign-in and after it is on both devices", async ({ browser }) => {
   const [phone, laptop] = await open(browser);
+  await phone.openedBefore("hello", "how-much");
   await phone.save("hello");
   await phone.save("how-much");
   await phone.signInAndAdd(emailOf("ann"));
+  await laptop.openedBefore("sorry");
   await laptop.save("sorry");
   await laptop.signInAndAdd(emailOf("ann"));
 
@@ -114,7 +116,7 @@ test("a sign-out empties the device, and the next sign-in brings everything back
   await phone.expectSaved("hello");
 });
 
-test("whoever has an account signs in on the first page of a new device, and goes to Home and not into the introduction", async ({
+test("whoever has an account signs in on the first page of a new device, and goes to Today and not into the first visit", async ({
   browser,
 }) => {
   const ann = emailOf("ann");
@@ -122,10 +124,9 @@ test("whoever has an account signs in on the first page of a new device, and goe
   await phone.save("hello");
   await phone.signInAndAdd(ann);
   const laptop = await Device.openNew(browser, "laptop");
-  const home = laptop.page.getByRole("heading", { name: "StreetThai", level: 1 });
   await laptop.load("/");
   await laptop.signInOnFirstPage(ann);
-  await expect(home).toBeVisible();
+  await expect(laptop.today).toBeVisible();
   expect(await laptop.politeWord()).toBe("krap");
   await laptop.expectSaved("hello");
 
@@ -134,21 +135,21 @@ test("whoever has an account signs in on the first page of a new device, and goe
     phone.page.getByText(/^Signed out\. The progress is safe in the account\./),
   ).toBeVisible();
   await phone.signInOnFirstPage(ann);
-  await expect(phone.page.getByRole("heading", { name: "StreetThai", level: 1 })).toBeVisible();
+  await expect(phone.today).toBeVisible();
   await phone.expectSaved("hello");
 });
 
-test("somebody who signs in on the first page without a word in the account chooses it, and goes to Home", async ({
+test("somebody who signs in on the first page without a word in the account goes to Today, and chooses it in the first visit", async ({
   browser,
 }) => {
   const phone = await Device.openNew(browser, "phone");
   await phone.load("/");
   await phone.signInOnFirstPage(emailOf("new"));
-  await expect(phone.page).toHaveURL(/\/polite-word$/);
-  await expect(phone.page.locator("html")).toHaveAttribute("data-hydrated", "true");
-  await phone.page.getByRole("radio", { name: /^Women usually say/ }).click();
-  await phone.page.getByRole("button", { name: "Go on" }).click();
-  await expect(phone.page.getByRole("heading", { name: "StreetThai", level: 1 })).toBeVisible();
+  await expect(phone.today).toBeVisible();
+  expect(await phone.politeWord()).toBeUndefined();
+  await phone.page.getByRole("button", { name: "Start", exact: true }).click();
+  await goToPloy(phone.page);
+  await choosePoliteWord(phone.page, "kâ");
   expect(await phone.politeWord()).toBe("ka");
 });
 
@@ -206,12 +207,13 @@ test("on a new device the polite word of the account counts, and nobody is asked
   await phone.signInAndAdd(ann);
   const laptop = await Device.openNew(browser, "laptop");
   await laptop.load("/");
-  await startAndSkip(laptop.page, "Women");
-  await expect(laptop.page.getByRole("heading", { name: "StreetThai" })).toBeVisible();
+  await startWith(laptop.page, "kâ");
   await laptop.signIn(ann);
   expect(await laptop.politeWord()).toBe("krap");
   await laptop.visit("/");
-  await expect(laptop.page.getByRole("heading", { name: "StreetThai" })).toBeVisible();
+  await expect(laptop.page.getByRole("heading", { level: 1 })).toHaveText(
+    "Ploy is still at lunch.",
+  );
   await expect(laptop.page.getByRole("radio")).toHaveCount(0);
   await laptop.expectSaved("hello");
 });
@@ -296,8 +298,10 @@ test("after a session has ended nobody sees the phrases, in no tab, until their 
 }) => {
   const laptop = await Device.open(browser, "laptop");
   const ann = emailOf("ann");
+  await laptop.openedBefore("hello");
   await laptop.save("hello");
   await laptop.signInAndAdd(ann);
+  await laptop.expectOpened("hello");
   const second = await laptop.secondTab();
   await laptop.visit("/phrases/hello", second);
   await laptop.askApi((route) => route.fulfill({ status: 401, body: "Sign in to the hotel" }));
@@ -422,6 +426,8 @@ test("two tabs of one laptop save, and after a sign-out in one the other shows n
   await laptop.signOut();
   await expect(second.getByRole("dialog"), "only the tab that signed out says so").toHaveCount(0);
   await laptop.start();
+  await expect(second).toHaveURL("/");
+  await laptop.load("/phrases/sorry", second);
   await expect(second.getByRole("button", { name: "Save phrase" })).toHaveAttribute(
     "aria-pressed",
     "false",

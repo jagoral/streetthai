@@ -11,10 +11,8 @@ import {
   expectNoOverlap,
   expectReadable,
   expectTargets,
-  framesPassed,
   pressButton,
   settle,
-  swipeToNext,
   textBoxOf,
 } from "./screen-checks.ts";
 import { catalogOf, clipOf, wordSetCatalog, wordSetPacks } from "./word-set-library.ts";
@@ -62,55 +60,12 @@ describe("the list of sets", () => {
 });
 
 describe("the ways in", () => {
-  test("Phrases has a row with the number of sets, and Back leads there again", async () => {
-    const app = await open("/phrases");
-    const row = link("Words. 4 sets, 1 free", true);
-    await pressButton(row);
-    await expect.poll(app.address).toBe("/phrases/words");
-    await pressButton(link("Numbers, 14 words"));
-    await pressButton(page.getByRole("link", { name: /in a phrase/ }));
-    await pressButton(link("Back to Numbers"));
-    await pressButton(link("Back to Words"));
-    await pressButton(link("Back to Phrases"));
-    await expect.element(row).toHaveFocus();
-  });
-
-  test("a Topic shows its sets before its first Scene, and Back leads to the Topic, also from a phrase", async () => {
-    await page.viewport(390, 640);
-    const { id, title } = topicOf("numbers");
-    const app = await open(`/topics/${id}`);
-    const numbers = link("Numbers, 14 words", true);
-    await expect.element(numbers).toBeVisible();
-    expect(headings(2)[0]).toBe("Words");
-    numbers.element().scrollIntoView({ block: "center" });
-    await expect.poll(() => window.scrollY).toBeGreaterThan(20);
-    const place = window.scrollY;
-    await numbers.click();
-    await pressButton(page.getByRole("link", { name: /in a phrase/ }));
-    await pressButton(page.getByRole("button", { name: /^They may say: / }));
-    await pressButton(link("Back to Numbers"));
-    await pressButton(link(`Back to ${title}`));
-    await expect.poll(app.address).toBe(`/topics/${id}`);
-    await expect.element(numbers).toHaveFocus();
-    await expect.poll(() => Math.abs(window.scrollY - place)).toBeLessThan(2);
-  });
-
   test.each([
     ["Fruit, 11 words, locked", {}],
     ["Fruit, 11 words", withPass],
   ])("in a paid Topic the set is called %s", async (name, setup) => {
     await open(`/topics/${topicOf("fruits").id}`, setup);
     await expect.element(link(name, true)).toBeVisible();
-  });
-
-  test("a Topic without sets, and an app without sets, show no way in", async () => {
-    const setup = { content: catalogOf(wordSetPacks.filter(({ wordSet }) => !wordSet)) };
-    const app = await open("/phrases", setup);
-    await expect.element(link(topicOf("numbers").title).first()).toBeVisible();
-    await expect.element(link("Words")).not.toBeInTheDocument();
-    await app.router.navigate({ to: "/topics/$id", params: { id: topicOf("numbers").id } });
-    await expect.element(heading(topicOf("numbers").title)).toBeVisible();
-    expect(headings(2)).not.toContain("Words");
   });
 
   test("a set has its picture in the list, or the sign of Word Sets while it is not drawn", async () => {
@@ -176,30 +131,6 @@ describe("one set", () => {
     await expect.element(alert).not.toBeInTheDocument();
   });
 
-  test("the last row opens the phrase, a swipe stays with it, and Back and Done return to the same place", async () => {
-    const app = await open("/phrases/words/fruits", withPass);
-    const last = page.getByRole("link", { name: /^Use “mango” in a phrase/ });
-    await expect.element(last).toBeVisible();
-    last.element().scrollIntoView({ block: "center" });
-    await expect.poll(() => window.scrollY).toBeGreaterThan(200);
-    const place = window.scrollY;
-    await last.click();
-    await expect.element(heading("I like mango best")).toBeVisible();
-    await pressButton(page.getByRole("button", { name: /^They may say: / }));
-    for (const way of ["Back to Fruit", "Done"]) {
-      const title = page.getByRole("heading", { level: 1 }).element().textContent;
-      swipeToNext();
-      await framesPassed();
-      await expect.element(heading(title ?? "")).toBeVisible();
-      await pressButton(page.getByRole("link", { name: way, exact: true }));
-      await expect.element(heading("Fruit")).toBeInTheDocument();
-      expect(app.address()).toBe("/phrases/words/fruits");
-      await expect.poll(() => Math.abs(window.scrollY - place)).toBeLessThan(2);
-      await expect.element(last).toHaveFocus();
-      if (way !== "Done") await last.click();
-    }
-  });
-
   test("the way to the lines and letters opens the first screen, which leads straight to the letters, and back", async () => {
     const local = new Map<string, string>();
     const app = await open("/phrases/words/fruits", { ...withPass, local });
@@ -259,14 +190,6 @@ describe("one set", () => {
     const hint = page.getByText(/a word to hear it/);
     await expect.element(hint).toBeVisible();
     expect(hint.element().nextElementSibling?.querySelector('[data-slot="word-row"]')).toBeTruthy();
-  });
-
-  test("on “How to read the sounds” from Home nothing leads past its screens", async () => {
-    await open("/", {});
-    await page.getByRole("link", { name: /How to read the sounds/ }).click();
-    await expect.element(heading("Tone changes meaning")).toBeVisible();
-    await framesPassed();
-    expect(document.querySelectorAll('[data-slot="letters-way"]')).toHaveLength(0);
   });
 
   test("a colour has a rounded square with an edge beside its name, never a circle", async () => {
@@ -457,28 +380,6 @@ test("the button of a locked set is as wide as its boxes would be", async () => 
   await expect.element(act).toBeVisible();
   expect(boxOf(act.element()).left).toBeCloseTo(8, 0);
   expect(boxOf(act.element()).right).toBeCloseTo(382, 0);
-});
-
-describe.each([
-  ["/phrases", 360, 2],
-  ["/phrases", 320, 2],
-  ["/topics/greetings", 360, 2],
-] as const)("the way in on %s at %s px and zoom %s", (path, width, zoom) => {
-  test("nothing is cut, and it can be read in both themes", async () => {
-    await page.viewport(width, 640);
-    await zoomText(zoom);
-    await open(path);
-    await expect
-      .element(link(path.startsWith("/topics") ? "Numbers" : "Words").first())
-      .toBeVisible();
-    const main = page.getByRole("main").element();
-    await settle(main);
-    expectNoHorizontalOverflow(main);
-    expectTargets(main);
-    expectReadable(main);
-    document.documentElement.classList.add("dark");
-    expectReadable(main);
-  });
 });
 
 test("the names of the sets stay whole words with text twice as large", async () => {

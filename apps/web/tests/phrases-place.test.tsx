@@ -379,6 +379,18 @@ function linesWithoutThai(): readonly Element[] {
   ];
 }
 
+test("what was looked for is gone after another place", async () => {
+  await mountPlaces(where.phrases);
+  const field = page.getByRole("searchbox");
+  await field.fill("water");
+  await expect.element(title("Search in Phrases")).toBeInTheDocument();
+  await page.getByRole("button", { name: "Clear" }).click();
+  await field.fill("water");
+  await page.getByRole("link", { name: "My days" }).first().click();
+  await page.getByRole("link", { name: "Phrases" }).first().click();
+  await expect.element(field).toHaveValue("");
+});
+
 test.each([
   [320, 568],
   [740, 360],
@@ -407,6 +419,7 @@ test.each([
       .elements()
       .slice(0, 4)) {
       await pressButton(page.elementLocator(button));
+      await expect.element(page.getByRole("dialog")).toBeVisible();
       const thai = document.querySelector<HTMLElement>("[data-slot=thai-to-hold-out]");
       await expect.poll(() => thai?.querySelectorAll("span.block").length ?? 0).toBeGreaterThan(0);
       thai?.querySelector("[data-slot=ruler]")?.setAttribute("style", "display: none");

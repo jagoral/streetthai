@@ -1186,9 +1186,14 @@
     #street-glass .start:has(small) {
       flex-direction: column;
       gap: calc(4 * var(--u));
-      height: calc(76 * var(--u));
+      height: auto;
+      min-height: calc(76 * var(--u));
+      padding: calc(8 * var(--u)) calc(20 * var(--u));
       font-size: calc(21 * var(--u));
       line-height: 1.15;
+      text-align: center;
+      white-space: normal;
+      text-wrap: balance;
     }
 
     #street-glass .start small {

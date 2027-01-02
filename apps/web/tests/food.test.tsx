@@ -44,8 +44,8 @@ test("/food lists every loaded dish and each row opens /food/$slug", async () =>
   const dishes = [packDish("khao-soi"), worstCaseDish()];
   const { router } = mountFood(dishes, "/food");
 
-  await expect.element(page.getByRole("heading", { level: 1, name: "Food" })).toBeVisible();
-  const rows = page.getByRole("main").getByRole("link");
+  await expect.element(page.getByRole("heading", { level: 1, name: "Dishes" })).toBeVisible();
+  const rows = page.getByRole("main").getByRole("list").getByRole("link");
   await expect.element(rows.first()).toBeVisible();
   expect(rows.elements().map((row) => row.getAttribute("href"))).toEqual(
     dishes.map(({ slug }) => `/food/${slug}`),
@@ -57,8 +57,8 @@ test("/food lists every loaded dish and each row opens /food/$slug", async () =>
   await expect.element(page.getByRole("heading", { level: 1, name: "Khao soi" })).toBeVisible();
   expect(router.state.location.pathname).toBe("/food/khao-soi");
 
-  await page.getByRole("link", { name: "Back to Food" }).click();
-  await expect.element(page.getByRole("heading", { level: 1, name: "Food" })).toBeVisible();
+  await page.getByRole("link", { name: "Back to Dishes" }).click();
+  await expect.element(page.getByRole("heading", { level: 1, name: "Dishes" })).toBeVisible();
 });
 
 test.each(["light", "dark"] as const)(
@@ -225,7 +225,9 @@ test("the choice is still there after a look at a dish, and Show all dishes take
   await page.getByRole("button", { name: "Show all dishes" }).click();
   await expect.element(tasteButton("Spicy")).toHaveFocus();
   await expect.element(tasteButton("Spicy")).toHaveAttribute("aria-pressed", "false");
-  expect(page.getByRole("main").getByRole("link").elements()).toHaveLength(packDishes().length);
+  expect(page.getByRole("main").getByRole("listitem").getByRole("link").elements()).toHaveLength(
+    packDishes().length,
+  );
 });
 
 test("everything that can be hot says so in the whole menu, also to a screen reader", async () => {
@@ -287,7 +289,7 @@ test("the dish page shows the name, the order and Show the vendor, and nothing o
   const words = main.querySelectorAll('[data-slot="word-button"]');
   expect(words.length).toBeGreaterThan(3);
   expect(controlNames(main).filter((name) => name !== "")).toEqual([
-    "Back to Food",
+    "Back to Dishes",
     "Play your order",
     "Slower",
     expect.stringMatching(new RegExp(`^Play: ${dish.name}, `)),

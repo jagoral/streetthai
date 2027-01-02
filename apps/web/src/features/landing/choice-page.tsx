@@ -8,7 +8,7 @@ import {
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode, type Ref } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
-import { ClipError } from "../../components/play-button.tsx";
+import { ClipError } from "../../components/clip-error.tsx";
 import { asTitle } from "../../lib/as-title.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";

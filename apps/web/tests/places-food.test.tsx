@@ -9,7 +9,7 @@ useAppPage("places-food-test", [390, 844]);
 
 const dishes = await wholeLibrary.listDishes();
 
-test("rule 2: Dishes is the menu of today, and each of its links stays in the three places", async () => {
+test("rule 2: Dishes is the whole menu, in the three places", async () => {
   await mountPlaces(where.dishes);
   await expect.element(title("Dishes")).toBeVisible();
   const links = [...document.querySelectorAll("main a[data-dish]")];
@@ -18,15 +18,14 @@ test("rule 2: Dishes is the menu of today, and each of its links stays in the th
   );
   await page.getByRole("button", { name: "Not spicy" }).click();
   await expect.element(page.getByRole("heading", { name: "Not spicy: 16 dishes" })).toBeVisible();
-  expect(linksToToday()).toEqual([]);
   expect(tabs()).toEqual(["Today", "My days", "Phrases"]);
 });
 
-test("a dish does all that it does today: wishes, the meat, Learn to say it, the vendor, and it remembers", async () => {
+test("a dish does all that it did: wishes, the meat, Learn to say it, the vendor, and it remembers", async () => {
   const app = await mountPlaces(where.dishes);
   await page.getByRole("link", { name: "Pad kra pao", exact: true }).click();
   await expect.element(title("Pad kra pao")).toBeVisible();
-  expect([...linksToToday(), ...tabs()]).toEqual([]);
+  expect(tabs()).toEqual([]);
 
   await wish("Fried egg").click();
   await expect.element(wish("Fried egg")).toHaveAttribute("aria-pressed", "true");
@@ -112,17 +111,11 @@ test("rule 24: on a laptop the arrow keys go through the dishes, and Escape lead
   await userEvent.keyboard("{ArrowDown}");
   await expect.poll(app.address).toBe(dish("khao-man-gai"));
   await expect.element(page.getByRole("link", { name: "Back to Dishes" })).toBeVisible();
-  expect(linksToToday()).toEqual([]);
   expect(tabs()).toEqual(["Today", "My days", "Phrases"]);
   await userEvent.keyboard("{Escape}");
   await expect.poll(app.address).toBe(where.dishes);
   await expect.element(page.getByRole("link", { name: "Khao man gai", exact: true })).toHaveFocus();
 });
-
-/** The links that lead to the food of today. */
-function linksToToday(): readonly string[] {
-  return [...document.querySelectorAll('a[href^="/food"]')].map((link) => link.outerHTML);
-}
 
 /** The tabs that somebody sees in the bar or the rail. */
 function tabs(): readonly (string | null)[] {

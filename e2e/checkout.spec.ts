@@ -9,7 +9,6 @@ test("a locked phrase opens the Paywall, and starting the free days opens the ph
 }) => {
   const [locked] = shopping.phrases;
   if (locked === undefined) throw new Error("the committed pack has no phrase");
-  const title = locked.meaning.replace(/\.$/, "");
   const { opened, agreements } = await fakeCheckout(page);
 
   await page.goto(`/phrases/${locked.id}`);
@@ -18,9 +17,10 @@ test("a locked phrase opens the Paywall, and starting the free days opens the ph
   await expect(
     page.getByRole("heading", { level: 2, name: "Thailand Pass", exact: true }),
   ).toBeVisible();
-  await expect(
-    page.getByRole("link", { name: /^Paying and shopping, .*, locked, open$/ }),
-  ).toBeVisible();
+  await expect(page.getByRole("link", { name: "Buy and pay" })).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
   await expect(page.getByText("PADDLE.NET* STREETTHAI")).toBeVisible();
 
   await page.getByRole("button", { name: "Try free for 7 days" }).click();
@@ -47,8 +47,10 @@ test("a locked phrase opens the Paywall, and starting the free days opens the ph
   expect(agreements).toEqual([expect.objectContaining(agreedToFreeDays)]);
   await page.getByRole("button", { name: "Open the phrase" }).click();
 
-  await expect(page.getByRole("heading", { level: 2, name: title, exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 2, name: locked.meaning, exact: true }),
+  ).toBeVisible();
   expect(new URL(page.url()).pathname).toBe(`/phrases/${locked.id}`);
-  await expect(page.getByRole("link", { name: `${title}, open` })).toBeVisible();
+  await expect(page.getByRole("link", { name: `${locked.meaning}, open` })).toBeVisible();
   await expect(page.getByRole("link", { name: /, locked$/ })).toHaveCount(0);
 });

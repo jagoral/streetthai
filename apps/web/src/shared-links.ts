@@ -15,7 +15,7 @@ export interface SharedLink {
 export const sharePicture = { file: "share-picture.png", width: 1200, height: 630 } as const;
 
 /**
- * The pages that have a text and a picture of their own in a chat: the landing page, Food and every Topic. The words
+ * The pages that have a text and a picture of their own in a chat: the landing page, the dishes and every Topic. The words
  * are the ones on the page, or what a Topic says that the Learner can say after it.
  */
 export function sharedLinks({
@@ -26,7 +26,7 @@ export function sharedLinks({
   const landing = { route: "/", title: streetWords.title.join(" "), text: streetWords.examples };
   const food = {
     route: "/food",
-    title: "Food",
+    title: "Dishes",
     text: "Open a dish to learn how to order it in Thai.",
   };
   return [

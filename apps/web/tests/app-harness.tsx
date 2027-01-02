@@ -13,6 +13,7 @@ import { renderToString } from "react-dom/server";
 import { afterEach, beforeAll, beforeEach, expect, onTestFinished } from "vitest";
 import { page } from "vitest/browser";
 import { networkClips } from "../src/audio/kept-clips.ts";
+import { PageNotFound } from "../src/components/page-problem.tsx";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { createAccessStore } from "../src/billing/access-store.ts";
 import { createPaymentNotes } from "../src/billing/payment-note.ts";
@@ -47,18 +48,11 @@ import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { createListScroll } from "../src/lib/list-scroll.ts";
 import { createOpenWords } from "../src/features/words/open-words.ts";
 import { Route as rootRoute, type RouterContext } from "../src/routes/__root.tsx";
-import { Route as tabsRoute } from "../src/routes/_tabs.tsx";
-import { Route as foodRoute } from "../src/routes/_tabs/food.tsx";
-import { Route as homeRoute } from "../src/routes/_tabs/index.tsx";
-import { Route as dishRoute } from "../src/routes/food.$slug.tsx";
 import { Route as helloRoute } from "../src/routes/hello.tsx";
 import { Route as politeWordRoute } from "../src/routes/polite-word.tsx";
 import { Route as stallRoute } from "../src/routes/stall.tsx";
-import { Route as phrasesRoute } from "../src/routes/_tabs/phrases.tsx";
 import { Route as buildUpRepliesRoute } from "../src/routes/phrases.build.$id.replies.tsx";
 import { Route as buildUpRoute } from "../src/routes/phrases.build.$id.tsx";
-import { Route as repliesRoute } from "../src/routes/phrases.$id.replies.tsx";
-import { Route as phraseRoute } from "../src/routes/phrases.$id.tsx";
 import { Route as wordSetRoute } from "../src/routes/phrases.words.$id.tsx";
 import { Route as wordsRoute } from "../src/routes/phrases.words.index.tsx";
 import { Route as plansRoute } from "../src/routes/plans.tsx";
@@ -68,26 +62,26 @@ import { Route as pricesRoute } from "../src/routes/prices.tsx";
 import { Route as savedRoute } from "../src/routes/saved.tsx";
 import { Route as helpRoute } from "../src/routes/settings.help.tsx";
 import { Route as soundsRoute } from "../src/routes/sounds.tsx";
-import { Route as topicRoute } from "../src/routes/topics.$id.tsx";
-import { Route as placesRoute } from "../src/routes/new.tsx";
-import { Route as todayRoute } from "../src/routes/new.index.tsx";
-import { Route as placesFoodRoute } from "../src/routes/new.food.index.tsx";
-import { Route as placesDishRoute } from "../src/routes/new.food.$slug.tsx";
-import { Route as placesRepliesRoute } from "../src/routes/new.phrases.$id.replies.tsx";
-import { Route as placesPhraseRoute } from "../src/routes/new.phrases.$id.tsx";
-import { Route as placesTopicRoute } from "../src/routes/new.topics.$id.tsx";
-import { Route as daysRoute } from "../src/routes/new.days.index.tsx";
-import { Route as dayRoute } from "../src/routes/new.days.told.tsx";
-import { Route as monthRoute } from "../src/routes/new.days.hear.tsx";
-import { Route as heldRoute } from "../src/routes/new.days.held.tsx";
-import { Route as peopleRoute } from "../src/routes/new.days.people.tsx";
-import { Route as startRoute } from "../src/routes/new_.start.tsx";
-import { Route as talkRoute } from "../src/routes/new_.talk.tsx";
-import { Route as placesPhrasesRoute } from "../src/routes/new.phrases.index.tsx";
-import { Route as linesRoute } from "../src/routes/new.phrases.lines.tsx";
-import { Route as placeRoute } from "../src/routes/new.phrases.places.$id.tsx";
-import { Route as practiseRoute } from "../src/routes/new.phrases.practise.tsx";
-import { Route as settingsRoute } from "../src/routes/_tabs/settings.tsx";
+import { Route as placesRoute } from "../src/routes/_places.tsx";
+import { Route as todayRoute } from "../src/routes/_places.index.tsx";
+import { Route as placesFoodRoute } from "../src/routes/_places.food.index.tsx";
+import { Route as placesDishRoute } from "../src/routes/_places.food.$slug.tsx";
+import { Route as placesRepliesRoute } from "../src/routes/_places.phrases.$id.replies.tsx";
+import { Route as placesPhraseRoute } from "../src/routes/_places.phrases.$id.tsx";
+import { Route as placesTopicRoute } from "../src/routes/_places.topics.$id.tsx";
+import { Route as daysRoute } from "../src/routes/_places.days.index.tsx";
+import { Route as dayRoute } from "../src/routes/_places.days.told.tsx";
+import { Route as monthRoute } from "../src/routes/_places.days.hear.tsx";
+import { Route as heldRoute } from "../src/routes/_places.days.held.tsx";
+import { Route as peopleRoute } from "../src/routes/_places.days.people.tsx";
+import { Route as startRoute } from "../src/routes/start.tsx";
+import { Route as talkRoute } from "../src/routes/talk.tsx";
+import { Route as placesPhrasesRoute } from "../src/routes/_places.phrases.index.tsx";
+import { Route as linesRoute } from "../src/routes/_places.phrases.lines.tsx";
+import { Route as placeRoute } from "../src/routes/_places.phrases.places.$id.tsx";
+import { Route as practiseRoute } from "../src/routes/_places.phrases.practise.tsx";
+import { Route as beforeRoute } from "../src/routes/new.$.tsx";
+import { Route as settingsRoute } from "../src/routes/settings.index.tsx";
 import { where } from "../src/features/three-places/where.ts";
 import { createFoodText } from "../src/features/food/food-text.ts";
 import { focusNewTitles } from "../src/lib/title-focus.ts";
@@ -108,6 +102,16 @@ import { FakeClickSounds, clickSoundsSetting } from "./fake-click-sounds.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
 import { mapStorage } from "./map-storage.ts";
 import { loadFonts, type PageSize } from "./screen-checks.ts";
+
+/** Pages load a part of their code late. It comes with this file, so that no test waits for it on a busy computer. */
+await Promise.all([
+  import("@streetthai/db"),
+  import("../src/features/first-visit/visit-open.tsx"),
+  import("../src/features/one-phrase/load-phrase.ts"),
+  import("../src/features/one-topic/load-topic.ts"),
+  import("../src/features/phrases-place/load-place.ts"),
+  import("../src/features/today/today-open.tsx"),
+]);
 
 let dbName = "";
 
@@ -193,7 +197,7 @@ export interface MountedApp {
   close: () => Promise<void>;
 }
 
-/** Home, the Topics, the phrase pages, Saved and the Paywall with their real routes, on a device of their own. */
+/** The app with its real routes, on a device of its own. */
 export async function mountApp(path: string, setup: AppSetup = {}): Promise<MountedApp> {
   const {
     saved = [],
@@ -301,6 +305,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
       context,
       history: createMemoryHistory({ initialEntries: [...entries] }),
       scrollRestoration: true,
+      defaultNotFoundComponent: PageNotFound,
     });
   const container = document.createElement("div");
   document.body.append(container);
@@ -357,34 +362,9 @@ const routeTree = joinRoutes();
 /** Joins the pages as `routeTree.gen.ts` does, without the API route, whose code runs on a server only. */
 function joinRoutes() {
   Object.assign(rootRoute.options, { shellComponent: undefined });
-  place(tabsRoute, rootRoute, { id: "/_tabs" });
-  place(homeRoute, tabsRoute, { id: "/", path: "/" });
-  place(foodRoute, tabsRoute, { id: "/food", path: "/food" });
-  place(dishRoute, rootRoute, { id: "/food/$slug", path: "/food/$slug" });
-  place(phrasesRoute, tabsRoute, { id: "/phrases", path: "/phrases" });
-  place(phraseRoute, rootRoute, { id: "/phrases/$id", path: "/phrases/$id" });
-  place(repliesRoute, phraseRoute, { id: "/replies", path: "/replies" });
-  place(buildUpRoute, rootRoute, { id: "/phrases/build/$id", path: "/phrases/build/$id" });
-  place(buildUpRepliesRoute, buildUpRoute, { id: "/replies", path: "/replies" });
-  place(wordsRoute, rootRoute, { id: "/phrases/words/", path: "/phrases/words/" });
-  place(wordSetRoute, rootRoute, { id: "/phrases/words/$id", path: "/phrases/words/$id" });
-  place(plansRoute, rootRoute, { id: "/plans", path: "/plans" });
-  place(answersRoute, rootRoute, { id: "/answers", path: "/answers" });
-  place(earlierRoute, rootRoute, { id: "/earlier", path: "/earlier" });
-  place(pricesRoute, rootRoute, { id: "/prices", path: "/prices" });
-  place(savedRoute, rootRoute, { id: "/saved", path: "/saved" });
-  place(helpRoute, rootRoute, { id: "/settings/help", path: "/settings/help" });
-  place(soundsRoute, rootRoute, { id: "/sounds", path: "/sounds" });
-  place(helloRoute, rootRoute, { id: "/hello", path: "/hello" });
-  place(politeWordRoute, rootRoute, { id: "/polite-word", path: "/polite-word" });
-  place(stallRoute, rootRoute, { id: "/stall", path: "/stall" });
-  place(topicRoute, rootRoute, { id: "/topics/$id", path: "/topics/$id" });
-  place(settingsRoute, tabsRoute, { id: "/settings", path: "/settings" });
-  place(placesRoute, rootRoute, { id: where.today, path: where.today });
-  place(todayRoute, placesRoute, { id: "/", path: "/" });
-  place(talkRoute, rootRoute, { id: "/new_/talk", path: where.talk });
-  place(startRoute, rootRoute, { id: "/new_/start", path: where.start });
+  place(placesRoute, rootRoute, { id: "/_places" });
   for (const [route, path] of [
+    [todayRoute, where.today],
     [daysRoute, where.days],
     [dayRoute, where.day],
     [monthRoute, where.month],
@@ -399,12 +379,32 @@ function joinRoutes() {
     [placesDishRoute, where.dish],
     [placesTopicRoute, where.topic],
   ] as const) {
-    const inPlaces = path.slice(where.today.length);
-    place(route, placesRoute, { id: inPlaces, path: inPlaces });
+    place(route, placesRoute, { id: path, path });
   }
   place(placesRepliesRoute, placesPhraseRoute, { id: "/replies", path: "/replies" });
+  for (const [route, path] of [
+    [talkRoute, where.talk],
+    [startRoute, where.start],
+    [buildUpRoute, "/phrases/build/$id"],
+    [wordsRoute, "/phrases/words/"],
+    [wordSetRoute, "/phrases/words/$id"],
+    [plansRoute, "/plans"],
+    [answersRoute, "/answers"],
+    [pricesRoute, "/prices"],
+    [settingsRoute, "/settings/"],
+    [helpRoute, "/settings/help"],
+    [soundsRoute, "/sounds"],
+    [stallRoute, "/stall"],
+    [helloRoute, "/hello"],
+    [earlierRoute, "/earlier"],
+    [politeWordRoute, "/polite-word"],
+    [savedRoute, "/saved"],
+    [beforeRoute, "/new/$"],
+  ] as const) {
+    place(route, rootRoute, { id: path, path });
+  }
+  place(buildUpRepliesRoute, buildUpRoute, { id: "/replies", path: "/replies" });
   return rootRoute.addChildren([
-    tabsRoute.addChildren([homeRoute, phrasesRoute, foodRoute, settingsRoute]),
     placesRoute.addChildren([
       todayRoute,
       daysRoute,
@@ -423,22 +423,21 @@ function joinRoutes() {
     ]),
     talkRoute,
     startRoute,
-    dishRoute,
-    phraseRoute.addChildren([repliesRoute]),
     buildUpRoute.addChildren([buildUpRepliesRoute]),
     wordsRoute,
     wordSetRoute,
     plansRoute,
     answersRoute,
-    earlierRoute,
     pricesRoute,
-    savedRoute,
+    settingsRoute,
     helpRoute,
     soundsRoute,
-    topicRoute,
-    politeWordRoute,
-    helloRoute,
     stallRoute,
+    helloRoute,
+    earlierRoute,
+    politeWordRoute,
+    savedRoute,
+    beforeRoute,
   ]);
 }
 

@@ -160,7 +160,7 @@ export function TalkWords({
                 data-early={isEarly ? "" : undefined}
                 data-sounds={sounding === word.from ? "" : undefined}
                 className={cn(
-                  "shrink-0 origin-top-left transition-opacity duration-120 ease-linear",
+                  "shrink-0 origin-top-left word-fade",
                   isEarly &&
                     (isAlone
                       ? "transition-none"
@@ -236,7 +236,7 @@ function WordFace({ word, meaning, isThere, onPress, children }: WordFaceProps) 
           data-slot="word-meaning"
           data-there={isThere}
           className={cn(
-            "block whitespace-nowrap text-muted-foreground transition-opacity duration-120 ease-linear",
+            "block whitespace-nowrap text-muted-foreground word-fade",
             !isThere && "opacity-0",
             meaningType,
           )}
@@ -253,7 +253,7 @@ function WordFace({ word, meaning, isThere, onPress, children }: WordFaceProps) 
       aria-label={nameOf(word, meaning)}
       disabled={!isThere}
       onClick={onPress}
-      className="block min-h-11 min-w-11 touch-control text-left transition-[scale] duration-120 ease-settle active:scale-96 motion-reduce:active:scale-100"
+      className="word-press"
     >
       {face}
     </button>
@@ -292,7 +292,7 @@ function WordStrokes({
             data-slot="talk-syllable"
             data-voice={voice}
             className={cn(
-              "transition-opacity duration-120 ease-linear",
+              "word-fade",
               voice === "ahead" && "opacity-0",
               voice === "now" && onlyVoiceDraws,
             )}

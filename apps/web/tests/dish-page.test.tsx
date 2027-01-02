@@ -36,8 +36,8 @@ afterEach(resetZoom);
 
 test.each([
   ["?list=words", "Back to Words", "/phrases/words"],
-  ["", "Back to Food", "/food"],
-  ["?list=saved", "Back to Food", "/food"],
+  ["", "Back to Dishes", "/food"],
+  ["?list=saved", "Back to Dishes", "/food"],
 ])("on a phone, Back on /food/khao-soi%s is %s", async (search, name, address) => {
   const app = await mountApp(`/food/khao-soi${search}`, { content });
   await page.getByRole("link", { name, exact: true }).click();
@@ -56,10 +56,12 @@ test("on a desktop, the arrow and Escape lead back to the search, also from the 
   await expect.poll(app.address).toMatch(/^\/phrases\/words/);
 });
 
-test("on a desktop, Escape on a dish from the menu leads to Food", async () => {
+test("on a desktop, Escape on a dish from the menu leads to Dishes", async () => {
   await page.viewport(1280, 800);
   const app = await mountApp("/food/khao-soi", { content });
-  await expect.element(page.getByRole("link", { name: "Back to Food", exact: true })).toBeVisible();
+  await expect
+    .element(page.getByRole("link", { name: "Back to Dishes", exact: true }))
+    .toBeVisible();
   await userEvent.keyboard("{Escape}");
   await expect.poll(app.address).toBe("/food");
 });
@@ -221,7 +223,7 @@ test("on a phone the arrow leads back to the place in Food where the dish was op
   const place = window.scrollY;
   expect(place).toBeGreaterThan(300);
   row.element().dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
-  await page.getByRole("link", { name: "Back to Food", exact: true }).click();
+  await page.getByRole("link", { name: "Back to Dishes", exact: true }).click();
   await expect.poll(app.address).toBe("/food");
   await expect.poll(() => window.scrollY).toBe(place);
 });
@@ -336,7 +338,7 @@ test.each([
       boxOf(warning.element()).top,
     );
     expectNoHorizontalOverflow(page.getByRole("main").element());
-    await page.getByRole("link", { name: "Back to Food", exact: true }).click();
+    await page.getByRole("link", { name: "Back to Dishes", exact: true }).click();
     await expect.poll(app.address).toBe("/food");
   },
 );
@@ -383,7 +385,7 @@ test.each([
     for (const extra of extras.elements()) await pressButton(page.elementLocator(extra));
     const main = page.getByRole("main").element();
     await settle(main);
-    const back = page.getByRole("link", { name: "Back to Food", exact: true });
+    const back = page.getByRole("link", { name: "Back to Dishes", exact: true });
     const name = page.getByRole("heading", { level: 1 });
     expectNoOverlap([back.element(), name.element()]);
     expectNoHorizontalOverflow(main);
@@ -442,7 +444,7 @@ test.each([
 ])("at %i x %i the way back stays in sight at the end of the page", async (width, height) => {
   await page.viewport(width, height);
   const { address } = await mountApp("/food/pad-kra-pao", { content: today });
-  const back = page.getByRole("link", { name: "Back to Food", exact: true });
+  const back = page.getByRole("link", { name: "Back to Dishes", exact: true });
   await expect.element(back).toBeVisible();
   window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" });
   expect(window.scrollY).toBeGreaterThan(50);

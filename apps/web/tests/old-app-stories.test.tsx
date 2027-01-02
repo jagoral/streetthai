@@ -88,6 +88,10 @@ test("somebody who only saw the landing page begins with the two soups", async (
 
 test("who left Bee halfway sees no soups, and their hello is not taught again", async () => {
   const { expectNothingLost } = await openOn("leftBeeHalfway", where.today);
+  await page
+    .getByRole("region", { name: /^Learn the Thai/ })
+    .getByRole("button", { name: /^Start free/ })
+    .click();
   await expect.element(page.getByText("Three of the four lines are new.")).toBeVisible();
   await button("Talk to Ploy").click();
   await expect.element(firstDay).toBeVisible();

@@ -3,7 +3,7 @@ import { linesInTips, partsOfTip } from "@streetthai/content/phrase-pages";
 import { useRouteContext } from "@tanstack/react-router";
 import { useSlower } from "../../audio/slower-store.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
-import { ClipError } from "../../components/play-button.tsx";
+import { ClipError } from "../../components/clip-error.tsx";
 import { slowerRate } from "../../components/slower-toggle.tsx";
 import { inWholeNames } from "../../lib/in-whole-names.ts";
 import { cn } from "../../lib/utils.ts";

@@ -3,10 +3,9 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { cn } from "../lib/utils.ts";
 import { actionClassName, iconButtonClassName } from "./action-class.ts";
 import { Chevron } from "./chevron.tsx";
-import { learnName } from "./learn-name.ts";
 import { LogoMark } from "./logo-mark.tsx";
 
-/** What stands at an address that the app does not have: its words, a line that breaks off, and Learn. */
+/** What stands at an address that the app does not have: its words, a line that breaks off, and *Today*. */
 export function PageNotFound() {
   return (
     <PageProblem
@@ -22,7 +21,7 @@ export function PageNotFound() {
           "bg-primary text-primary-foreground lg:w-auto lg:px-8.5 lg:active:scale-98",
         )}
       >
-        Go to {learnName}
+        Go to Today
       </Link>
     </PageProblem>
   );
@@ -32,7 +31,7 @@ export interface PageNotLoadedProps {
   onTryAgain: () => void;
 }
 
-/** A phone screen that failed. Try again is the main button, and Learn is the way out. */
+/** A phone screen that failed. Try again is the main button, and *Today* is the way out. */
 export function PageNotLoaded({ onTryAgain }: PageNotLoadedProps) {
   const { history } = useRouter();
   const canGoBack = useCanGoBack();
@@ -64,7 +63,7 @@ export function PageNotLoaded({ onTryAgain }: PageNotLoadedProps) {
         Try again
       </button>
       <Link to="/" className={cn(actionClassName, "min-h-13")}>
-        Go to {learnName}
+        Go to Today
       </Link>
     </PageProblem>
   );

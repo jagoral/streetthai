@@ -1,6 +1,6 @@
 import type { TopicPhrase } from "@streetthai/content";
 import { useRouteContext } from "@tanstack/react-router";
-import { useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import {
@@ -9,6 +9,7 @@ import {
   BottomSheetHeader,
   BottomSheetTrigger,
 } from "../../components/ui/bottom-sheet.tsx";
+import { takeEarlyTap } from "../../lib/early-tap.ts";
 import { openerIn } from "../../lib/focus-return.ts";
 import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
 import { cn } from "../../lib/utils.ts";
@@ -40,6 +41,16 @@ export function PhraseDots({ card, voices, explained }: PhraseDotsProps) {
   const button = useRef<HTMLButtonElement | null>(null);
   const sounds = useSoundsOpener(openerIn("more", card.id));
   const soundsRef = sounds?.ref;
+  const keepButton = useCallback(
+    (element: HTMLButtonElement | null) => {
+      button.current = element;
+      soundsRef?.(element);
+    },
+    [soundsRef],
+  );
+  useEffect(() => {
+    if (takeEarlyTap(button.current)) setOpen("more");
+  }, []);
   const { voice, onVoiceChange } = voices;
   return (
     <>
@@ -48,10 +59,7 @@ export function PhraseDots({ card, voices, explained }: PhraseDotsProps) {
         onOpenChange={(next) => setOpen(next ? "more" : undefined)}
       >
         <BottomSheetTrigger
-          ref={(element) => {
-            button.current = element;
-            soundsRef?.(element);
-          }}
+          ref={keepButton}
           aria-label="More"
           className={cn(iconButtonClassName, "-mr-2.5")}
         >

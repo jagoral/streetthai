@@ -3,7 +3,7 @@ import { Link, useRouteContext } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { Chevron } from "../../components/chevron.tsx";
-import { ClipError } from "../../components/play-button.tsx";
+import { ClipError } from "../../components/clip-error.tsx";
 import { cn } from "../../lib/utils.ts";
 import { useHere } from "../../lib/came-from.tsx";
 import {

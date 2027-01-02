@@ -2,9 +2,9 @@ import type { RouteComponent } from "@tanstack/react-router";
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { AppErrorView } from "../src/components/app-error-view.tsx";
-import { LearnerShell } from "../src/components/app-shell.tsx";
 import { createAsking } from "../src/lib/change-version.ts";
 import { PageNotFound, PageNotLoaded } from "../src/components/page-problem.tsx";
+import { PlacesShell } from "./places-shell.tsx";
 import { mountPaths, useRidePage } from "./ball-ride-harness.tsx";
 import {
   boxOf,
@@ -17,13 +17,13 @@ import { zoomText } from "./zoom-text.ts";
 
 useRidePage();
 
-test("a page that is not here says so, takes the focus and offers only Home", async () => {
+test("a page that is not here says so, takes the focus and offers only Today", async () => {
   mountProblem(() => <PageNotFound />);
   const title = page.getByRole("heading", { level: 1, name: "This page isn't here" });
   await expect.element(title).toHaveFocus();
   expect(page.getByRole("button").elements()).toHaveLength(0);
   await expect.element(page.getByRole("link")).toHaveAttribute("href", "/");
-  await page.getByRole("link", { name: "Go to Learn" }).click();
+  await page.getByRole("link", { name: "Go to Today" }).click();
   await expect.element(page.getByText("the Home tab")).toBeVisible();
 });
 
@@ -49,8 +49,8 @@ test.each(["light", "dark"] as const)(
   async (theme) => {
     document.documentElement.classList.toggle("dark", theme === "dark");
     await zoomText(2);
-    mountProblem(() => <PageNotLoaded onTryAgain={() => {}} />, LearnerShell);
-    const home = page.getByRole("link", { name: "Go to Learn" });
+    mountProblem(() => <PageNotLoaded onTryAgain={() => {}} />, PlacesShell);
+    const home = page.getByRole("link", { name: "Go to Today" });
     await expect.element(home).toBeInTheDocument();
     const main = page.getByRole("main").element();
     expectNoHorizontalOverflow(main);
@@ -64,14 +64,14 @@ test.each(["light", "dark"] as const)(
 test("from 1024px the page stands beside the rail with a button as wide as its words", async () => {
   await page.viewport(1280, 800);
   mountProblem(() => <PageNotFound />);
-  const home = page.getByRole("link", { name: "Go to Learn" });
+  const home = page.getByRole("link", { name: "Go to Today" });
   await expect.element(home).toBeVisible();
   expect(boxOf(home.element()).width).toBeLessThan(240);
 });
 
 test("from 1024px a page that failed has Try again too, as wide as its words", async () => {
   await page.viewport(1280, 800);
-  mountProblem(() => <AppErrorView />, LearnerShell);
+  mountProblem(() => <AppErrorView />, PlacesShell);
   await expect.element(page.getByRole("alert")).toBeVisible();
   const button = page.getByRole("button", { name: "Try again" });
   await expect.element(button).toBeVisible();
@@ -88,7 +88,7 @@ test.each([
     await page.viewport(width, 844);
     const asking = createAsking();
     asking.set(true);
-    mountProblem(() => <AppErrorView asking={asking} />, LearnerShell);
+    mountProblem(() => <AppErrorView asking={asking} />, PlacesShell);
     const main = page.getByRole("main");
     await expect.element(main).toHaveAttribute("aria-busy", "true");
     expect(main.element().textContent).toBe("");

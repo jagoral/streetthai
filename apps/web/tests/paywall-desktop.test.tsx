@@ -19,15 +19,15 @@ import {
 import { expectReadable, settle } from "./screen-checks.ts";
 
 const locked = phraseCard("split-bill");
-const lockedTopic = "Paying and shopping, 8 phrases, locked, open";
+const places = page.getByText("the places", { exact: true });
 const buyButton = page.getByRole("button", { name: buyWords });
 
 usePaywallPage("streetthai-paywall-desktop-test");
 
 describe("the offer of a locked phrase", () => {
-  test("stands beside the Topics with the one of the phrase open, and arrows walk on", async () => {
-    const { router, calls } = await mountDesktopPaywall({ phrase: locked });
-    await expect.element(row(lockedTopic)).toBeVisible();
+  test("stands beside the list of Phrases and says what the Pass has", async () => {
+    await mountDesktopPaywall({ phrase: locked });
+    await expect.element(places).toBeVisible();
     await expect.element(title("Thailand Pass")).toBeVisible();
     const words = page.getByRole("main").element().textContent;
     for (const line of [
@@ -41,18 +41,12 @@ describe("the offer of a locked phrase", () => {
       "Replies you may hear back to 34 of them",
       "Some of these phrases come back for practice, as the free ones do.",
       "20 more sets of words, and 5 more sentences to build",
-      "Always free: 15 phrases with their replies, 7 sets of words, 3 sentences to build, 6 dishes, “Listen to prices”, “Listen to answers” with the free phrases, “How to read the sounds” and the first conversation.",
+      "Always free: 15 phrases with their replies, 7 sets of words, 3 sentences to build, 6 dishes, “Listen to prices”, “Listen to answers” with the free phrases, “How to read the sounds” and your daily talk.",
       "Payments are taken by Paddle and show on your statement as PADDLE.NET* STREETTHAI.",
       "You sign in and give a card or PayPal. You pay $0 today.",
     ]) {
       expect(words).toContain(line);
     }
-    focus(row(lockedTopic).element());
-
-    await userEvent.keyboard("{ArrowDown}");
-    await expect.element(page.getByText("the Topic getting-around")).toBeVisible();
-    expect(router.history.length).toBe(1);
-    expect(calls).toEqual([]);
   });
 
   test("a screen reader hears that the Pass page opened, and what for", async () => {
@@ -62,7 +56,7 @@ describe("the offer of a locked phrase", () => {
       .toBe(`Thailand Pass. ${locked.meaning}`);
   });
 
-  test("shows no offer and no lock until the server has answered", async () => {
+  test("shows no offer until the server has answered", async () => {
     const answer = Promise.withResolvers<void>();
     await mountDesktopPaywall({
       phrase: locked,
@@ -71,40 +65,33 @@ describe("the offer of a locked phrase", () => {
     });
     await expect.element(title(locked.meaning)).toBeVisible();
     expect(buyButton.elements()).toHaveLength(0);
-    expect(document.querySelector('a[aria-label*="locked"]')).toBeNull();
     answer.resolve();
     await expect.element(buyButton).toBeVisible();
   });
 
-  test("the list rests while a payment runs", async () => {
-    const { paddle, clock, router } = await openCheckout({ phrase: locked });
+  test("the list rests while a payment runs, and works again after the checkout was closed", async () => {
+    const { paddle, clock } = await openCheckout({ phrase: locked });
+    await expect.element(page.getByText("the places rest")).toBeInTheDocument();
+    await checkout.getByRole("button", { name: "Close" }).click();
+    await expect.element(places).toBeVisible();
+    await buyButton.click();
+    await agree();
     clock.hold();
     paddle.emit("checkout.completed");
     await expect
       .element(page.getByRole("button", { name: "Starting your free days..." }))
       .toBeVisible();
     await expect.element(checkout).not.toBeInTheDocument();
-    await userEvent.keyboard("{ArrowDown}");
-    await row("First days, 15 phrases").click();
-    expect(router.state.location.href).toBe("/plans?phrase=split-bill");
+    await expect.element(page.getByText("the places rest")).toBeVisible();
   });
 
-  test("the list works again after the checkout was closed", async () => {
-    await openCheckout({ phrase: locked });
-    await checkout.getByRole("button", { name: "Close" }).click();
-    await expect.element(buyButton).toBeVisible();
-    await row("First days, 15 phrases").click();
-    await expect.element(page.getByText("the Topic first-days")).toBeVisible();
-  });
-
-  test("the news opens the phrase, and the locks in the list are gone", async () => {
+  test("the news opens the phrase", async () => {
     const { server, paddle, calls } = await openCheckout({ phrase: locked });
     server.freeDaysUntil(daysAfter(7));
     paddle.emit("checkout.completed");
     const news = page.getByRole("dialog", { name: "Your 7 free days have started" });
     await expect.element(news.getByRole("heading", { level: 2 })).toHaveFocus();
     await expect.element(news.getByRole("button", { name: "Open the phrase" })).toBeVisible();
-    await expect.poll(() => document.querySelector('a[aria-label*="locked"]')).toBeNull();
     await userEvent.keyboard("{Escape}");
     expect(calls).toEqual(["phrase"]);
   });
@@ -113,26 +100,24 @@ describe("the offer of a locked phrase", () => {
 describe("the offer of a locked Topic", () => {
   const topic = "shopping";
 
-  test("has the Topic on top beside the Topics, and Back, Escape and its row go back", async () => {
+  test("has the Topic on top beside the list of Phrases, and Back and Escape go back", async () => {
     const { calls } = await mountDesktopPaywall({ topic });
-    await expect.element(row(lockedTopic)).toBeVisible();
+    await expect.element(places).toBeVisible();
     const stage = document.querySelector("[data-ride-scroller]");
     await expect.element(buyButton).toBeVisible();
     expect(stage?.textContent).toContain("Paying and shoppingWith the Thailand Pass");
     await page.getByRole("button", { name: "Back" }).click();
     await userEvent.keyboard("{Escape}");
-    await row(lockedTopic).click();
-    expect(calls).toEqual(["close", "close", "close"]);
+    expect(calls).toEqual(["close", "close"]);
   });
 
-  test("all three wait while a payment runs, and a new Pass has one button that opens the Topic", async () => {
+  test("both wait while a payment runs, and a new Pass has one button that opens the Topic", async () => {
     const { server, paddle, clock, calls } = await openCheckout({ topic });
     const letGo = clock.hold();
     paddle.emit("checkout.completed");
     await expect.element(checkout).not.toBeInTheDocument();
     await userEvent.keyboard("{Escape}");
     await page.getByRole("button", { name: "Back" }).click({ force: true });
-    await row(lockedTopic).click();
     expect(calls).toEqual([]);
 
     server.freeDaysUntil(daysAfter(7));
@@ -287,8 +272,4 @@ function row(name: string) {
 
 function title(name: string) {
   return page.getByRole("heading", { level: 2, name, exact: true });
-}
-
-function focus(element: Element): void {
-  if (element instanceof HTMLElement) element.focus();
 }

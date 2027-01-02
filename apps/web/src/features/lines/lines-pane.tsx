@@ -25,6 +25,8 @@ export interface PaneGroup {
 export interface LinesPaneProps {
   /** Where the way back leads when no page of the three places led here. */
   back: WayBack;
+  /** What the page behind `back` calls its scrolled place, when it is none of the three places. */
+  scrolled?: string | undefined;
   groups: readonly PaneGroup[];
   openId: string;
   linkOf: (id: string) => LinkProps;
@@ -38,11 +40,22 @@ export interface LinesPaneProps {
  * The list beside an open line or dish on a laptop. A click on another row opens it and plays it; the arrow keys open the
  * next one silently. Escape goes back, and "/" to the search.
  */
-export function LinesPane({ back, groups, openId, linkOf, isPlaying, onReplay }: LinesPaneProps) {
+export function LinesPane({
+  back,
+  scrolled,
+  groups,
+  openId,
+  linkOf,
+  isPlaying,
+  onReplay,
+}: LinesPaneProps) {
   const { stage } = useRouteContext({ from: "__root__" });
   const navigate = useNavigate();
   const { name, link } = useWayBack(back);
   const rows = groups.flatMap((group) => group.rows);
+  const keepPlace = () => {
+    if (scrolled !== undefined) stage.backTo = scrolled;
+  };
   const inPane = (id: string) => ({ ...linkOf(id), state: true, replace: true }) as const;
   const step = useRowSteps(
     rows,
@@ -52,7 +65,10 @@ export function LinesPane({ back, groups, openId, linkOf, isPlaying, onReplay }:
   useStageKeys({
     ArrowDown: () => step(1),
     ArrowUp: () => step(-1),
-    Escape: () => void navigate(link),
+    Escape: () => {
+      keepPlace();
+      void navigate(link);
+    },
     "/": () => void navigate({ to: where.phrases, state: { opensSearch: true } }),
   });
   return (
@@ -63,6 +79,7 @@ export function LinesPane({ back, groups, openId, linkOf, isPlaying, onReplay }:
         <Link
           {...link}
           {...wayBackMark}
+          onClick={keepPlace}
           aria-label={`Back to ${name}`}
           aria-keyshortcuts="Escape"
           className="flex size-11 shrink-0 items-center justify-center rounded-full transition-colors duration-120 ease-settle hover:bg-muted active:bg-tab-pill"

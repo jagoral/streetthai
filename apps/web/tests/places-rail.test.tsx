@@ -39,27 +39,6 @@ test.each(pagesThatStay)(
   },
 );
 
-test.each([
-  ["/phrases/words", "Phrases"],
-  ["/prices", "Learn"],
-  ["/settings", "Settings"],
-])("%s has the rail of today for everybody else", async (path, marked) => {
-  await mountPlaces(path);
-  await expect.poll(rail).toEqual(["Learn", "Phrases", "Food", "Settings", "Sign in"]);
-  expect(markedInRail()).toEqual([marked]);
-});
-
-test("the tab Phrases has the rail of today again, also after the three places", async () => {
-  const app = await mountPlaces(where.practise);
-  await open(app, "/phrases/words");
-  await expect.poll(rail).toContain("My days");
-  await app.router.navigate({ to: "/phrases" });
-  await expect.poll(rail).toContain("Learn");
-  await app.router.navigate({ to: "/phrases/words" });
-  await expect.element(page.getByRole("link", { name: "Back to Phrases" })).toBeVisible();
-  expect(rail()).toContain("Learn");
-});
-
 test("Settings opened from Words leads back to Words, and that one to where it was opened", async () => {
   const app = await mountPlaces(where.practise);
   await open(app, "/phrases/words");
@@ -87,10 +66,31 @@ test("Listen to answers leads on to Today for somebody who comes from the three 
     .toHaveAttribute("href", where.today);
 });
 
-test("Listen to answers leads on to the next phrase on Learn for everybody else", async () => {
-  await mountPlaces("/answers");
+test("Back leads to the list that opened the phrase this time, and not to an earlier one", async () => {
+  const app = await mountPlaces(where.practise);
+  await open(app, "/phrases/how-much");
   await expect
-    .element(page.getByRole("link", { name: /^Go to your next phrase/ }))
+    .element(page.getByRole("link", { name: "Back to Listen and practise" }))
+    .toBeVisible();
+  await app.router.navigate({ to: "/phrases/words/$id", params: { id: "numbers" } });
+  await app.router.navigate({
+    to: where.phrase,
+    params: { id: "how-much" },
+    search: { set: "numbers" },
+  });
+  await expect.element(page.getByRole("link", { name: "Back to Numbers" })).toBeVisible();
+});
+
+test("Settings opened from a page that is not here leads back to Today", async () => {
+  const app = await mountPlaces(where.today);
+  app.router.history.push("/nothing");
+  await expect
+    .element(page.getByRole("heading", { level: 1, name: "This page isn't here" }))
+    .toBeVisible();
+  await page.getByRole("link", { name: "Settings" }).click();
+  await expect.poll(app.address).toBe("/settings");
+  await expect
+    .element(page.getByRole("link", { name: "Back to Today" }))
     .toHaveAttribute("href", "/");
 });
 

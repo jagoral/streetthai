@@ -182,11 +182,11 @@ function hasWords(field: Element): boolean {
 }
 
 /**
- * Whether a page may hold progress that is only in memory: the first conversation, the Sound Spelling
+ * Whether a page may hold progress that is only in memory: the talk, the first visit, the Sound Spelling
  * intro, a Build-up, a Word Set, the price and answer exercises, the checkout and signing in.
  */
 function hasProgress(path: string): boolean {
-  return /^\/(hello|sounds|prices|answers|plans|phrases\/build|phrases\/words|settings\/account)(\/|$)/.test(
+  return /^\/(talk|start|sounds|prices|answers|plans|phrases\/build|phrases\/words|settings\/account)(\/|$)/.test(
     path,
   );
 }

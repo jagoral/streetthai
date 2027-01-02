@@ -1,4 +1,3 @@
-import { noPlaces } from "../src/features/topics/places.ts";
 import { loadFonts, pressButton, type PageSize } from "./screen-checks.ts";
 import { resetZoom } from "./zoom-text.ts";
 import type { PhraseCard, TopicSummary } from "@streetthai/content";
@@ -59,7 +58,6 @@ const counts = {
   hasPrices: true,
   hasAnswers: true,
   hasSoundIntro: true,
-  hasFirstConversation: true,
 };
 const unmounts: (() => Promise<void>)[] = [];
 let dbName = "";
@@ -200,9 +198,8 @@ async function preparePaywall({
         clock={clock}
         counts={counts}
         phrase={phrase}
-        topics={frozenCatalog.topics}
+        listOfPhrases={(isResting) => <p>{isResting ? "the places rest" : "the places"}</p>}
         sets={[]}
-        places={noPlaces}
         topic={frozenCatalog.topics.find(({ id }) => id === topic) ?? topicWith(phrase?.id)}
         accessStore={accessStore}
         memory={memory}

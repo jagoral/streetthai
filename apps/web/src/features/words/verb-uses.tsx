@@ -10,7 +10,7 @@ import { useEffect, useId, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { useVoiced } from "../../components/device-marks.tsx";
-import { ClipError } from "../../components/play-button.tsx";
+import { ClipError } from "../../components/clip-error.tsx";
 import { toneText } from "../../components/tone-syllables.tsx";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { ignoreHeldKey, keepFocus } from "../../stage/stage-keys.ts";

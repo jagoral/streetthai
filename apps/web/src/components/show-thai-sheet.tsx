@@ -3,7 +3,7 @@ import type { ClipPlayback } from "../audio/use-clip-playback.ts";
 import { cn } from "../lib/utils.ts";
 import { iconButtonClassName } from "./action-class.ts";
 import { CloseIcon } from "./close-icon.tsx";
-import { ClipError } from "./play-button.tsx";
+import { ClipError } from "./clip-error.tsx";
 import { SheetClose, SheetContent, SheetTitle, type SheetContentProps } from "./ui/sheet.tsx";
 
 export interface ShowThaiSheetProps extends Pick<SheetContentProps, "finalFocus"> {

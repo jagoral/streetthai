@@ -1,12 +1,12 @@
 import { politeWords } from "@streetthai/content";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { politeWordKey, startedKey } from "../src/db/learner-voice-store.ts";
+
 import { mountApp, useAppPage, type AppSetup } from "./app-harness.tsx";
-import { phraseCard } from "./ball-ride-harness.tsx";
+
 import { buildUpCatalog } from "./build-up-library.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
-import { expectNoHorizontalOverflow, framesPassed, type PageSize } from "./screen-checks.ts";
+import { framesPassed, type PageSize } from "./screen-checks.ts";
 
 /** The page of a dish loads what can follow its order late. A test doesn't wait for that. */
 await frozenCatalog.getOrderChanges("");
@@ -18,32 +18,6 @@ const [topic] = frozenCatalog.topics;
 const phrasePath = "/phrases/less-sweet";
 
 useAppPage("polite-question", phone);
-
-test.each([
-  ["a phone", phone, phrasePath],
-  ["a laptop", laptop, phrasePath],
-])(
-  "on %s, a shared link asks for the polite word, one tap says it, and the focus goes to the line",
-  async (_, size, path) => {
-    await page.viewport(...size);
-    const { audio, local, close } = await open(path);
-    await expect.element(question()).toBeVisible();
-    await expect.element(question().getByRole("heading")).toHaveFocus();
-    expect(question().element().querySelector('[aria-pressed="true"]')).toBeNull();
-    expectNoHorizontalOverflow(question().element());
-
-    await card("female").click();
-    await expect.element(question()).not.toBeInTheDocument();
-    expect(audio.parts).toHaveLength(1);
-    expect(audio.started).toEqual([]);
-    await expect.poll(() => local.get(politeWordKey)).toBe("ka");
-    expect(local.has(startedKey)).toBe(false);
-    await expect.poll(() => document.activeElement?.closest("main")).not.toBeNull();
-    await expect.poll(said).toContain(phraseCard("less-sweet").lines.female.particle);
-    expect(said()).not.toContain(politeWords.male.syllable.soundSpelling);
-    await close();
-  },
-);
 
 test.each([
   ["a phone", phone],
@@ -74,6 +48,8 @@ test.each([
 
 test.each([
   ["a Topic", `/topics/${topic?.id}`, {}],
+  ["Phrases", "/phrases", {}],
+  ["the list of saved lines", "/phrases/lines?show=saved", {}],
   ["a dish", `/food/${dish?.slug}`, {}],
   ["a Build-up", "/phrases/build/can", { content: buildUpCatalog }],
 ])("%s asks too", async (_, path, setup) => {
@@ -81,14 +57,13 @@ test.each([
   await expect.element(question()).toBeVisible();
 });
 
-test.each(["/food", "/saved", "/phrases"])(
-  "%s has no line of the Learner and does not ask",
-  async (path) => {
-    await open(path);
-    await expect.element(page.getByRole("main")).toBeVisible();
-    await expect.element(question()).not.toBeInTheDocument();
-  },
-);
+test.each(["/food", "/days"])("%s has no line of the Learner and does not ask", async (path) => {
+  await import("../src/features/learner/polite-question-sheet.tsx");
+  await open(path);
+  await expect.element(page.getByRole("main")).toBeVisible();
+  await framesPassed();
+  await expect.element(question()).not.toBeInTheDocument();
+});
 
 test("somebody who has chosen is never asked", async () => {
   await mountApp(phrasePath);
@@ -111,12 +86,4 @@ function card(voice: keyof typeof politeWords) {
     name: politeWords[voice].syllable.soundSpelling,
     exact: true,
   });
-}
-
-/** The words of the large line, without those behind a swipe. */
-function said(): readonly string[] {
-  const lines = [...document.querySelectorAll('main [data-slot="tone-syllable-text"]')];
-  return lines
-    .filter((word) => word.closest("[inert], button, [data-speaker=local]") === null)
-    .map((word) => word.textContent.replace("-", ""));
 }

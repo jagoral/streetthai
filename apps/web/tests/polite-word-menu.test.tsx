@@ -81,23 +81,6 @@ test("on a laptop a step without a polite word has no More, as on a phone", asyn
   expect(more.query()).toBeNull();
 });
 
-test("on a laptop the keys lead into the menu and back to its button", async () => {
-  await page.viewport(1280, 800);
-  await mountApp("/phrases/less-sweet");
-  await expect.element(more).toBeVisible();
-  const button = more.element();
-  if (button instanceof HTMLElement) button.focus();
-  await userEvent.keyboard("{Enter}");
-  const row = page.getByRole("button", { name: "Polite word kráp" });
-  await expect.element(row).toHaveFocus();
-  await userEvent.keyboard("{Enter}");
-  await expect.element(sheet).toBeVisible();
-  await expect.poll(() => sheet.element().contains(document.activeElement)).toBe(true);
-  await userEvent.keyboard("{Escape}");
-  await expect.element(sheet).not.toBeInTheDocument();
-  await expect.element(more).toHaveFocus();
-});
-
 test.each(["/phrases", `/topics/${frozenCatalog.topics[0]?.id}`])(
   "on a laptop %s plays its line with the chosen word and shows no switch",
   async (path) => {

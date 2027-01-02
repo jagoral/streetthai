@@ -1,22 +1,19 @@
 import { collectConsoleProblems } from "./console-problems.ts";
 import { signInWithPass } from "./fake-pass.ts";
-import { firstPhraseTitle, landingTitle } from "./first-phrase.ts";
+import { landingTitle } from "./first-steps.ts";
 import { expect, guardNetwork, test } from "./network-guard.ts";
 
 test.use({ isNew: true });
 
-const choiceTitle = `Choose your polite “${firstPhraseTitle()}”`;
+const todayTitle = "Your new colleague has a question.";
 
 /**
- * Somebody signed in with a word who has not started: the landing page leads them to Home. Then the page with their
- * choice, and Home itself.
- * The star marks a word that was just chosen, which counts before the one in the database.
+ * Somebody signed in with a word, who has started or not. The star marks a word that was just chosen, which counts before the
+ * one in the database.
  */
 const visitors = [
-  { path: "/", word: "krap", title: "StreetThai" },
-  { path: "/polite-word", word: "krap", title: choiceTitle, chosen: /^Men usually say/ },
-  { path: "/polite-word", word: "ka*", title: choiceTitle, chosen: /^Women usually say/ },
-  { path: "/", word: "ka*", hasStarted: true, title: "StreetThai" },
+  { path: "/", word: "krap" },
+  { path: "/", word: "ka*", hasStarted: true },
 ];
 
 // PLATFORM: vite@8 compiles the client on the first visit, which can take longer than a check waits.
@@ -63,12 +60,12 @@ test("the index route hydrates in the stored theme, for a guest and signed in, w
 
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
   await expect(page.locator("html")).toHaveClass("dark");
-  await expect(page.getByRole("heading", { level: 1, name: "StreetThai" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: todayTitle })).toBeVisible();
   await expect(page.getByRole("link", { name: "Account" })).toBeVisible();
   await page.waitForLoadState("networkidle");
   expect(consoleProblems).toEqual([]);
 
-  for (const { path, word, hasStarted = false, title, chosen } of visitors) {
+  for (const { path, word, hasStarted = false } of visitors) {
     await page.evaluate(
       (kept) => {
         localStorage.setItem("streetthai.polite-word.v1", kept.word);
@@ -79,9 +76,7 @@ test("the index route hydrates in the stored theme, for a guest and signed in, w
     );
     await page.goto(path);
     await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
-    await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
-    if (chosen !== undefined)
-      await expect(page.getByRole("radio", { checked: true })).toHaveAccessibleName(chosen);
+    await expect(page.getByRole("heading", { level: 1, name: todayTitle })).toBeVisible();
     await page.waitForLoadState("networkidle");
     expect(consoleProblems).toEqual([]);
   }

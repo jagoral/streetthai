@@ -35,7 +35,7 @@ export function withTodayPreload(
   }
   const at = html.search(todayInHtml);
   if (at < 0) throw new TodayFileError("the page of Today in the HTML");
-  return `${html.slice(0, at)}${preloadScript("document.scene", [...later])}${html.slice(at)}`;
+  return `${html.slice(0, at)}${preloadScript('document.scene&&!("landing"in document.documentElement.dataset)', [...later])}${html.slice(at)}`;
 }
 
 /** The lines and the code that reads them have the same name. */

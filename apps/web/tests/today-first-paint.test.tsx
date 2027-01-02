@@ -79,14 +79,14 @@ test.each(states)("the next start of %s begins with the picture that stays", asy
 
 test("somebody quite new has nothing over Today, and is asked on a page with lines", async () => {
   const phone = await phones.new();
-  const { router } = await mountApp("/new", {
+  const { router } = await mountApp("/", {
     content: wholeLibrary,
     local: phone.local,
     hasNoWord: true,
   });
   await expect.element(page.getByRole("button", { name: /^Start/ })).toBeVisible();
   expect(document.querySelector('[role="dialog"]')).toBeNull();
-  await router.navigate({ to: "/new/phrases" });
+  await router.navigate({ to: "/phrases" });
   await expect.element(page.getByRole("dialog", { name: "Choose your polite word" })).toBeVisible();
 });
 

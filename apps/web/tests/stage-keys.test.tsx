@@ -2,6 +2,8 @@ import { useState, type ReactNode } from "react";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { AppFrame } from "../src/components/app-shell.tsx";
+import { SideRail } from "../src/components/side-rail.tsx";
+import { placeItems } from "../src/features/three-places/place-items.tsx";
 import { useStageKeys, type StageKeys } from "../src/stage/stage-keys.ts";
 import { mountScreen, useRidePage } from "./ball-ride-harness.tsx";
 import { pressAtOnce } from "./screen-checks.ts";
@@ -10,8 +12,8 @@ useRidePage([1280, 800]);
 
 test("in the menu on the left Esc, Space and the numbers work, and Enter and the arrows stay with the menu", async () => {
   const pressed = mountKeys(null);
-  await expect.element(page.getByRole("link", { name: "Food" })).toBeVisible();
-  focus(page.getByRole("link", { name: "Food" }).element());
+  await expect.element(page.getByRole("link", { name: "Phrases" })).toBeVisible();
+  focus(page.getByRole("link", { name: "Phrases" }).element());
   await userEvent.keyboard("{ArrowDown}{ArrowUp} 2{Escape}");
   expect(pressed).toEqual([" ", "2", "Escape"]);
 });
@@ -93,7 +95,7 @@ function mountKeys(children: ReactNode): readonly string[] {
     ]),
   );
   mountScreen(() => (
-    <AppFrame>
+    <AppFrame rail={<SideRail items={placeItems} current={-1} />}>
       <Stage keys={keys} />
       {children}
     </AppFrame>

@@ -30,7 +30,7 @@ test("the talk is asked for while Today is read, before anybody taps Start", asy
   phone.hadTalk(daysBefore(phone.day, 1), 3);
   const { clips, signal } = phone.open();
   const files = filesAskedFor();
-  await mountApp("/new", {
+  await mountApp("/", {
     content: wholeLibrary,
     local: phone.local,
     now: new Date(`${phone.day}T19:00:00`),

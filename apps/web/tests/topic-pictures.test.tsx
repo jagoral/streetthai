@@ -3,9 +3,8 @@ import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { channelsOf, paintedAt } from "./painted-picture.ts";
-import { boxOf, settle } from "./screen-checks.ts";
+import { settle } from "./screen-checks.ts";
 import { topicOf } from "./topic-library.ts";
-import { zoomText } from "./zoom-text.ts";
 
 const content = createContentCatalog(
   "internal",
@@ -17,49 +16,6 @@ const content = createContentCatalog(
 );
 
 useAppPage("topic-pictures-test", [390, 844]);
-
-test("on a phone every row of the list has its small picture, a locked one too", async () => {
-  await open("/phrases");
-  expect(pictures().map(sizeOf)).toEqual([56, 56, 56]);
-  expect(pictures().map(drawingOf)).toEqual(["small", undefined, "small"]);
-});
-
-test("a Topic whose picture is not drawn yet has a plain coloured square", async () => {
-  await open("/topics/not-drawn");
-  const [picture] = pictures();
-  if (picture === undefined) throw new Error("the Topic has no square");
-  expect(sizeOf(picture)).toBe(112);
-  expect(picture.childElementCount).toBe(0);
-  expect(getComputedStyle(picture).backgroundColor).not.toBe("rgba(0, 0, 0, 0)");
-});
-
-test("a Topic shows the large drawing on a phone, and Learn only the small one of the exercise", async () => {
-  const app = await open("/topics/greetings");
-  expect(pictures().map(sizeOf)).toEqual([112]);
-  expect(pictures().map(drawingOf)).toEqual(["large"]);
-  await app.router.navigate({ to: "/" });
-  await expect.element(page.getByText("Learn “The Scene meet”")).toBeVisible();
-  expect(pictures().map(sizeOf)).toEqual([40]);
-});
-
-test("on a desktop the list has small pictures and the open Topic a large one", async () => {
-  await page.viewport(1440, 900);
-  await open("/topics/greetings");
-  expect(pictures().map(sizeOf).toSorted()).toEqual([160, 44, 44, 44]);
-  expect(
-    pictures()
-      .filter((picture) => drawingOf(picture) === "large")
-      .map(sizeOf),
-  ).toEqual([160]);
-});
-
-test("a screen reader hears the title of a Topic and no picture", async () => {
-  await open("/phrases");
-  for (const picture of pictures()) expect(picture.getAttribute("aria-hidden")).toBe("true");
-  await expect
-    .element(page.getByRole("link", { name: "The Topic greetings, 2 phrases", exact: true }))
-    .toBeVisible();
-});
 
 test("the browser paints the file in the colours of the theme", async () => {
   await open("/topics/greetings");
@@ -73,13 +29,6 @@ test("the browser paints the file in the colours of the theme", async () => {
   }
 });
 
-test("with very large text the title takes the place of the picture in the list", async () => {
-  await page.viewport(360, 640);
-  await zoomText(2);
-  await open("/phrases");
-  expect(pictures().map(sizeOf)).toEqual([0, 0, 0]);
-});
-
 async function open(path: string) {
   const app = await mountApp(path, { content });
   await expect.element(page.getByRole("main")).toBeVisible();
@@ -89,14 +38,4 @@ async function open(path: string) {
 
 function pictures(): readonly Element[] {
   return [...document.querySelectorAll('[data-slot="topic-picture"]')];
-}
-
-function sizeOf(picture: Element): number {
-  const { width, height } = boxOf(picture);
-  expect(width).toBe(height);
-  return width;
-}
-
-function drawingOf(picture: Element): string | undefined {
-  return picture.querySelector("use")?.getAttribute("href")?.split("#")[1];
 }

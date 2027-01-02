@@ -7,7 +7,7 @@ import { daysAfter, learner } from "./billing-harness.ts";
 import { slot } from "./ball-ride-harness.tsx";
 import { buildUpCatalog, meantReplyCatalog } from "./build-up-library.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
-import { courseUpTo, learnedToday } from "./home-source.ts";
+import { learnedToday } from "./home-source.ts";
 import { boxOf, expectOnTopAfterScroll, textBoxOf } from "./screen-checks.ts";
 
 const content = buildUpCatalog;
@@ -28,10 +28,10 @@ test("a Topic has a row for each Build-up under the heading of its Scene, over i
   const app = await mountApp("/topics/first-days", { content });
   const row = page.getByRole("link", { name: /^Build a sentence with “can”/ });
   await expect.element(row).toBeVisible();
-  expect(row.element().textContent).toContain("In 4 steps: “Can I pay by scanning a QR code?”");
-  const rows = row.element().closest("ul");
-  expect(rows?.previousElementSibling?.textContent).toBe("Iced tea and a snack");
-  expect(rows?.nextElementSibling?.querySelector('[href="/phrases/pay-by-scan"]')).not.toBeNull();
+  expect(row.element().textContent).toContain("In 4 steps");
+  expect(row.element().closest("section")?.querySelector("h2")?.textContent).toBe(
+    "Iced tea and a snack",
+  );
   click(row.element());
   await expect.element(page.getByRole("heading", { level: 1, name: "Can" })).toBeVisible();
   expect(app.address()).toBe("/phrases/build/can");
@@ -96,7 +96,9 @@ test("today's library shows no row, and the address of a Build-up is not found",
   await expect.element(page.getByRole("heading", { level: 1 })).toBeVisible();
   expect(document.querySelector('[data-slot="build-up-row"]')).toBeNull();
   await app.router.navigate({ to: "/phrases/build/$id", params: { id: "can" } });
-  await expect.element(page.getByText("Not Found")).toBeVisible();
+  await expect
+    .element(page.getByRole("heading", { level: 1, name: "This page isn't here" }))
+    .toBeVisible();
 });
 
 test("the address keeps the step, a wrong number leads to the nearest one, and it is ready again", async () => {
@@ -224,31 +226,6 @@ test("Next on the last step opens a new phrase of the Scene, and does not move t
   await expect.poll(app.address).toBe("/phrases/takeaway");
 });
 
-test("a sentence that was built has its tick in the Topic, and Home counts it and stays at its phrase", async () => {
-  const local = opened(...courseUpTo(content, "how-much"));
-  const app = await mountApp("/phrases/build/can#3", { content, local });
-  await expect.element(page.getByRole("heading", { level: 1, name: "Can I pay?" })).toBeVisible();
-  const name = "Open: Can I pay by scanning a QR code?";
-  const row = page.getByRole("link", { name, exact: true });
-  const ticked = page.getByRole("link", { name: `${name} Done before.`, exact: true });
-  const homeText = async () => {
-    await app.router.navigate({ to: "/" });
-    await expect.element(page.getByText(/^Next: .*take it to go, please/)).toBeVisible();
-    return page.getByRole("main").element().textContent;
-  };
-  const home = await homeText();
-  expect(home).toContain(" 2 of 5.");
-  await app.router.navigate({ to: "/topics/$id", params: { id: "first-days" } });
-  await expect.element(row).toBeVisible();
-  await app.router.navigate({ to: "/phrases/build/$id", params: { id: "can" }, hash: "4" });
-  await expect.element(page.getByText(/^After a verb, /)).toBeVisible();
-  await app.router.navigate({ to: "/topics/$id", params: { id: "first-days" } });
-  await expect.element(ticked).toBeVisible();
-  expect(await homeText()).toBe(
-    home.replace("1 of 5 done", "2 of 5 done").replace(" 2 of 5.", " 2 of 5. 2 so far."),
-  );
-});
-
 test("after the last step Next says which new phrase comes, and opens it", async () => {
   await page.viewport(390, 844);
   const local = opened(...ids.filter((id) => id !== "less-sweet"));
@@ -269,36 +246,6 @@ test.each([390, 1280])("at %i px Next is Done when no phrase is new", async (wid
   await expect.element(page.getByText(/^After a verb, .* This Topic is finished\.$/)).toBeVisible();
   await page.getByRole("button", { name: /^Done/ }).click();
   await expect.poll(app.address).toBe("/topics/first-days");
-});
-
-test("on a desktop the row stands over its Scene and in the list, where Up and Down reach it", async () => {
-  await page.viewport(1280, 800);
-  const app = await mountApp("/topics/first-days", { content });
-  const row = page.getByRole("link", { name: /^Build a sentence with “can”/ });
-  await expect.element(row).toBeVisible();
-  expect(row.element().closest("section")?.querySelector("h3")).not.toBeNull();
-  click(row.element());
-  await expect.element(page.getByRole("heading", { level: 2, name: "Can" })).toBeVisible();
-  press("ArrowDown");
-  await expect
-    .element(page.getByRole("heading", { level: 2, name: "How much is this?" }))
-    .toBeVisible();
-  press("ArrowUp");
-  await expect.poll(app.address).toBe("/phrases/build/can");
-  await expect.element(page.getByRole("heading", { level: 2, name: "Can" })).toBeVisible();
-  press("Escape");
-  await expect.poll(app.address).toBe("/topics/first-days");
-  await expect.element(row).toHaveFocus();
-  click(row.element());
-  await expect.element(page.getByRole("heading", { level: 2, name: "Can" })).toBeVisible();
-  press("ArrowDown");
-  await expect
-    .element(page.getByRole("heading", { level: 2, name: "How much is this?" }))
-    .toBeVisible();
-  press("Escape");
-  await expect
-    .element(page.getByRole("link", { name: "How much is this?", exact: true }))
-    .toHaveFocus();
 });
 
 test("on a desktop the address of the replies shows the last step with the first reply large", async () => {

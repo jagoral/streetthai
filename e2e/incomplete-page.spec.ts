@@ -1,6 +1,6 @@
 import { setTimeout } from "node:timers/promises";
 import type { Page } from "@playwright/test";
-import { landingTitle } from "./first-phrase.ts";
+import { landingTitle } from "./first-steps.ts";
 import { expect, test } from "./network-guard.ts";
 
 const anyScript = /\/assets\/index-[\w-]+\.js$/;
@@ -99,7 +99,7 @@ test("styles that come late, as on a slow line, bring no reload and no sentence"
   await expect(alert(page)).toBeHidden();
 });
 
-test("a tap on Play before the app runs brings one line, which goes when Play works", async ({
+test("a tap on Play before the app runs brings one line, which goes when the line plays", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 360, height: 740 });
@@ -111,7 +111,7 @@ test("a tap on Play before the app runs brings one line, which goes when Play wo
   await page.clock.install();
   await page.goto("/phrases/hello", { waitUntil: "commit" });
   const line = page.getByText("This page is still loading.");
-  const play = page.getByRole("button", { name: "Play your line" });
+  const play = page.getByRole("button", { name: "Play: Hello!" }).last();
   await expect(play).toBeVisible();
   await play.click();
   await play.click();
@@ -122,9 +122,6 @@ test("a tap on Play before the app runs brings one line, which goes when Play wo
   await expect(line).toHaveText(
     "This page is still loading. If nothing changes, close it and open it again.",
   );
-  app.resolve();
-  await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
-  await expect(line).toBeHidden();
   const plays = page.evaluate(
     () =>
       new Promise<void>((resolve) => {
@@ -135,7 +132,9 @@ test("a tap on Play before the app runs brings one line, which goes when Play wo
         };
       }),
   );
-  await play.click();
+  app.resolve();
+  await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+  await expect(line).toBeHidden();
   await plays;
 });
 
@@ -157,17 +156,14 @@ test("a tap on More before the app runs opens its window as soon as the app runs
   await sheet.getByRole("button", { name: "Close" }).click();
   await expect(sheet).toBeHidden();
   await expect(more).toBeFocused();
-  await page.getByRole("link", { name: "Next phrase" }).click();
-  await expect(page).toHaveURL("/phrases/my-name-sam");
+  await page.getByRole("link", { name: "Back to First words" }).click();
+  await expect(page).toHaveURL("/phrases/places/first");
   await expect(sheet).toBeHidden();
 });
 
 for (const [button, address, viewport] of [
   ["on a phone", "/phrases/hello", { width: 390, height: 844 }],
   ["on a laptop", "/phrases/hello", { width: 1280, height: 800 }],
-  ["on a page of its own on a phone", "/new/phrases/hello", { width: 390, height: 844 }],
-  ["on a page of its own on a laptop", "/new/phrases/hello", { width: 1280, height: 800 }],
-  ["on Home of a laptop", "/", { width: 1280, height: 800 }],
 ] as const) {
   test(`a tap on Save ${button} before the app runs saves the phrase, and a second one later keeps it saved`, async ({
     page,
@@ -197,7 +193,7 @@ test("a tap on Start of Today before the app runs opens the first visit of someb
   await page.setViewportSize({ width: 390, height: 844 });
   await startedBefore(page);
   await startEarly(page, "Start");
-  await expect(page).toHaveURL("/new/start");
+  await expect(page).toHaveURL("/start");
   await expect(page.getByRole("button", { name: "Spicy soup" })).toBeVisible();
 });
 
@@ -222,7 +218,7 @@ test.describe("for somebody new", () => {
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     const letGo = await holdApp(page);
-    await page.goto("/new/start", { waitUntil: "commit" });
+    await page.goto("/start", { waitUntil: "commit" });
     const played = page.evaluate(
       () =>
         new Promise<string>((resolve) => {
@@ -255,11 +251,11 @@ for (const [size, viewport] of [
       localStorage.setItem("streetthai.talks-done.v1", '["evening:1"]'),
     );
     await startEarly(page, "Start the talk");
-    await expect(page).toHaveURL("/new/talk");
+    await expect(page).toHaveURL("/talk");
     await expect(page.getByRole("button", { name: "Leave the talk" })).toBeVisible();
   });
 
-  for (const address of ["/new/phrases", "/new/phrases/hello", "/new/phrases/places/first"]) {
+  for (const address of ["/phrases", "/phrases/hello", "/phrases/places/first"]) {
     test(`a tap on Play on ${address} on a ${size} before the app runs plays the line`, async ({
       page,
     }) => {
@@ -291,7 +287,7 @@ for (const [size, viewport] of [
   }
 }
 
-for (const address of ["/new/phrases", "/new/phrases/hello"]) {
+for (const address of ["/phrases", "/phrases/hello"]) {
   test(`a tap on Show on ${address} before the app runs holds the Thai out`, async ({ page }) => {
     await startedBefore(page);
     const letGo = await holdApp(page);
@@ -324,9 +320,9 @@ test.describe("with the app stored on the phone", () => {
     await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
     await page
       .getByRole("navigation", { name: "Main" })
-      .getByRole("link", { name: "Settings" })
+      .getByRole("link", { name: "Phrases" })
       .click();
-    await expect(page.getByRole("heading", { level: 1, name: "Settings" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Phrases" })).toBeVisible();
     expect(pages()).toBe(2);
     expect(missing).toBe(0);
     await expect(alert(page)).toBeHidden();
@@ -356,15 +352,15 @@ for (const [name, viewport] of [
     });
     await page
       .getByRole("navigation", { name: "Main" })
-      .getByRole("link", { name: "Settings" })
+      .getByRole("link", { name: "Phrases" })
       .click();
     await expect(page.locator("main[aria-busy=true]")).toBeAttached();
     await expect(page.getByRole("button", { name: "Try again" })).toHaveCount(0);
     answer.resolve();
     await expect.poll(pages).toBe(2);
     await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
-    await expect(page).toHaveURL("/settings");
-    await expect(page.getByRole("heading", { level: 1, name: "Settings" })).toBeVisible();
+    await expect(page).toHaveURL("/phrases");
+    await expect(page.getByRole("heading", { level: 1, name: "Phrases" })).toBeVisible();
     expect(pages()).toBe(2);
   });
 }
@@ -386,16 +382,16 @@ test("on a first visit, a tab whose files are gone says so while the server is s
   });
   await page
     .getByRole("navigation", { name: "Main" })
-    .getByRole("link", { name: "Settings" })
+    .getByRole("link", { name: "Phrases" })
     .click();
   await asked;
   await expect(
     page.getByRole("heading", { level: 1, name: "This page didn't load" }),
   ).toBeVisible();
-  await expect(page).toHaveURL("/settings");
+  await expect(page).toHaveURL("/phrases");
   expect(pages()).toBe(1);
   await page.getByRole("button", { name: "Try again" }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "Settings" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Phrases" })).toBeVisible();
   expect(pages()).toBe(2);
 });
 
@@ -449,7 +445,7 @@ async function startedBefore(page: Page): Promise<void> {
 /** Opens *Today* on a slow line and presses its large button while the page is only HTML. */
 async function startEarly(page: Page, name: string): Promise<void> {
   const letGo = await holdApp(page);
-  await page.goto("/new", { waitUntil: "commit" });
+  await page.goto("/", { waitUntil: "commit" });
   await page.getByRole("button", { name, exact: true }).click({ force: true });
   await expect(page.locator("html")).not.toHaveAttribute("data-hydrated", "true");
   await letGo();

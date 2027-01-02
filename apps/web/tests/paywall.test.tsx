@@ -64,7 +64,7 @@ describe("the offer", () => {
       "Replies you may hear back to 34 of them",
       "Some of these phrases come back for practice, as the free ones do.",
       "20 more sets of words, and 5 more sentences to build",
-      "Always free: 15 phrases with their replies, 7 sets of words, 3 sentences to build, 6 dishes, “Listen to prices”, “Listen to answers” with the free phrases, “How to read the sounds” and the first conversation.",
+      "Always free: 15 phrases with their replies, 7 sets of words, 3 sentences to build, 6 dishes, “Listen to prices”, “Listen to answers” with the free phrases, “How to read the sounds” and your daily talk.",
       "Refunds: if you cancel in the free days, you pay nothing. If a payment is taken after you cancelled, we give it back without being asked. For any other payment we do not promise a refund, but your local consumer rights still apply, and you can write to support@streetthai.app. Payments are taken by Paddle and show on your statement as PADDLE.NET* STREETTHAI.",
     ];
     const places = inOrder.map((line) => words?.indexOf(line));

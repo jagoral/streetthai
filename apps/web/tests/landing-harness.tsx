@@ -121,7 +121,7 @@ let unmountLast: (() => void) | undefined;
 const phrase = frozenPack.phrases.find(({ id }) => id === "not-spicy");
 if (phrase === undefined) throw new Error("the frozen pack has no first phrase");
 
-export const landingContent: LandingContent = { phrase, freePhrases: 15, hasConversation: true };
+export const landingContent: LandingContent = { phrase, freePhrases: 15 };
 
 /** The first phrase with the meanings of its words, which the frozen pack does not have. */
 export const explained: TopicPhrase = {

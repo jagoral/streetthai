@@ -10,7 +10,7 @@ const content = catalogOf([
   ...wordSetPacks,
   ...frozenPacks.filter(({ id }) => id === "shopping" || id === "thin-slice"),
 ]);
-const answersName = "Listen to answers. Opens after six phrases";
+
 const freeName = "Listen to prices. Free. Pick the price you hear";
 const numbers = "/phrases/words/numbers";
 
@@ -18,15 +18,6 @@ useAppPage("listen-to-prices-desktop-test", [1280, 600]);
 
 beforeEach(async () => {
   await resetZoom();
-});
-
-test("Learn has both exercises in one line under the player, and the list of Phrases has neither", async () => {
-  const app = await open("/");
-  await expect.element(link(freeName)).toBeVisible();
-  expect(boxOf(link(answersName).element()).top).toBe(boxOf(link(freeName).element()).top);
-  await app.router.navigate({ to: "/phrases" });
-  await expect.element(link("Words. 4 sets, 1 free")).toBeVisible();
-  await expect.element(link(answersName)).not.toBeInTheDocument();
 });
 
 test("the first sentence after the bare numbers says so beside Play, and nothing moves for it", async () => {
@@ -49,15 +40,7 @@ test("the first sentence after the bare numbers says so beside Play, and nothing
 });
 
 describe.each(["Escape", "the cross"])("%s", (way) => {
-  test("leads back to Learn, to the way there", async () => {
-    const app = await open("/");
-    await link(freeName).click();
-    await leave(way);
-    await expect.poll(app.address).toBe("/");
-    await expect.element(link(freeName)).toHaveFocus();
-  });
-
-  test.each(["/topics/shopping", numbers, `${numbers}?from=topic`])(
+  test.each([numbers, `${numbers}?from=topic`])(
     "leads back to %s, to the same place and the same link",
     async (address) => {
       const app = await open(address);
@@ -109,18 +92,6 @@ test("from a set that was opened in a Topic, the second way back leads to that T
   await expect.element(link("Numbers, 14 words")).toHaveFocus();
 });
 
-test("in the Topic it is one line without a picture between the story and the first Scene", async () => {
-  await open("/topics/shopping");
-  await expect.element(onStage()).toBeVisible();
-  const line = onStage().element();
-  const scene = stage().querySelector("h3");
-  if (scene === null) throw new Error("the Topic has no Scene");
-  expect(line.querySelector("img, [data-slot=topic-picture]")).toBeNull();
-  expect(boxOf(line).height).toBe(44);
-  expect(boxOf(line).bottom).toBeLessThan(boxOf(scene).top);
-  expect(line.compareDocumentPosition(scene)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
-});
-
 test("no other Topic and no other set leads to the exercise", async () => {
   const app = await open("/topics/greetings");
   await expect.element(link("Numbers, 14 words")).toBeVisible();
@@ -144,11 +115,7 @@ test("after Play all the row at the end of the words is in sight, over the butto
   await expect.poll(() => boxOf(onStage().element()).bottom).toBeLessThanOrEqual(boxOf(foot).top);
 });
 
-test.each([
-  ["/", 1280, 1],
-  ["/topics/shopping", 1024, 1.5],
-  [numbers, 1024, 1.5],
-] as const)(
+test.each([[numbers, 1024, 1.5]] as const)(
   "%s at %i px and zoom %d can be read and clicked in both themes",
   async (path, width, zoom) => {
     await page.viewport(width, 800);
@@ -173,7 +140,6 @@ function link(name: string | RegExp) {
   return page.getByRole("link", { name, exact: true });
 }
 
-/** The row in the list left of the stage, which comes first. */
 /** The link on the stage. */
 function onStage() {
   return link(freeName).last();

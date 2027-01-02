@@ -163,8 +163,8 @@ export function StreetScenes({
           </li>
           <li>
             <div className="answers">
-              <SayButton {...button("glad")} by="Bee" isOut={choice.answer !== "eaten"} />
-              <SayButton {...button("come")} by="Bee" isOut={choice.answer !== "hungry"} />
+              <SayButton {...button("glad")} by="Ploy" isOut={choice.answer !== "eaten"} />
+              <SayButton {...button("come")} by="Ploy" isOut={choice.answer !== "hungry"} />
             </div>
           </li>
         </ol>

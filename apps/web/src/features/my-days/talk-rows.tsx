@@ -62,12 +62,12 @@ export function useShownTalks(talks: readonly string[]): readonly ShownTalk[] | 
   useEffect(() => {
     if (wanted === "") return;
     let isCurrent = true;
-    import("./held-talk.ts").then(
-      ({ shownTalk }) => {
-        if (isCurrent) setShown(wanted.split(" ").flatMap((id) => shownTalk(id) ?? []));
-      },
-      () => isCurrent && setShown(none),
-    );
+    import("./held-talk.ts")
+      .then(({ shownTalk }) => wanted.split(" ").flatMap((id) => shownTalk(id) ?? []))
+      .then(
+        (talked) => isCurrent && setShown(talked),
+        () => isCurrent && setShown(none),
+      );
     return () => {
       isCurrent = false;
     };

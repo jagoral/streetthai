@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode, type RefObject } from "react";
 import { LockIcon } from "../../components/lock-icon.tsx";
-import { navItems } from "../../components/nav-items.tsx";
+import { settingsItem } from "../../components/nav-items.tsx";
 import { WarningIcon } from "../../components/warning-icon.tsx";
 import { localDay, reminderDay } from "../../billing/pass-dates.ts";
 import { cn } from "../../lib/utils.ts";
@@ -265,4 +265,4 @@ const cardIcon = (
     <path d="M3 10h18M7 14.5h3" />
   </>
 );
-const settingsIcon = navItems.find(({ to }) => to === "/settings")?.outline;
+const settingsIcon = settingsItem.outline;

@@ -87,10 +87,9 @@ export function WordsPane({
       }),
   );
   const back = useWayBack(wayBack(phraseBehind, topicBehind));
-  const goBack = (by: "key" | "click") => {
+  const goBack = () => {
     if (phraseBehind !== undefined) memory.returnsTo = { id: phraseBehind.id, step: undefined };
-    else if (topicBehind === undefined) memory.leftList = { name: "words", by };
-    else memory.backTo = phrasesOf(topicBehind.id);
+    else if (topicBehind !== undefined) memory.backTo = phrasesOf(topicBehind.id);
   };
   useEffect(() => {
     if (openId !== undefined) memory.lastOpen.set(wordsList, openId);
@@ -105,7 +104,7 @@ export function WordsPane({
           Escape: isOffer
             ? undefined
             : () => {
-                goBack("key");
+                goBack();
                 void navigate(back.link);
               },
         },
@@ -148,7 +147,7 @@ export function WordsPane({
           aria-disabled={waiting}
           onClick={(event) => {
             if (waiting) event.preventDefault();
-            else if (isPlainClick(event)) goBack(event.detail === 0 ? "key" : "click");
+            else if (isPlainClick(event)) goBack();
           }}
           className="flex size-11 shrink-0 items-center justify-center rounded-full transition-colors duration-120 ease-settle hover:bg-muted active:bg-tab-pill"
         >

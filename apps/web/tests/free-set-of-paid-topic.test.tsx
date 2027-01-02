@@ -31,7 +31,7 @@ test.each(screens)(
     const app = await mountApp("/topics/fruit", { content });
     await expect.element(page.getByRole("link", { name: "See the Thailand Pass" })).toBeVisible();
     await link("Fruit, 11 words").click();
-    await expect.poll(app.address).toBe("/phrases/words/fruits?from=topic");
+    await expect.poll(app.address).toBe("/phrases/words/fruits");
     await page.getByRole("button", { name: /^mango,/ }).click();
     expect(app.audio.started).toEqual([clipOf("word-mango")]);
   },

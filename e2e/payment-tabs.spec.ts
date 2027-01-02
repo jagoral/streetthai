@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test";
 import { fakeCheckout, issuedCode } from "./fake-checkout.ts";
-import { landingTitle } from "./first-phrase.ts";
+import { landingTitle } from "./first-steps.ts";
 import { expect, test } from "./network-guard.ts";
 
 test.use({ serviceWorkers: "block", viewport: { width: 390, height: 844 } });

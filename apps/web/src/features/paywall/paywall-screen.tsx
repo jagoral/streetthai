@@ -1,12 +1,11 @@
-import type { TopicSummary, WordSetSummary } from "@streetthai/content";
-import { Suspense } from "react";
+import type { WordSetSummary } from "@streetthai/content";
+import { Suspense, type ReactNode } from "react";
 import type { ClickSoundsSetting } from "../../audio/click-sounds-setting.ts";
 import type { AccessStore } from "../../billing/access-store.ts";
 import { ByWidth } from "../../stage/by-width.tsx";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { SignInSheet } from "../account/sign-in-sheet.tsx";
 import type { PhraseSave, SavedHere } from "../saved/use-saved.tsx";
-import type { Places } from "../topics/places.ts";
 import { offerLead } from "./offer-lead.ts";
 import type { OfferCounts } from "./offer.ts";
 import { PaywallDesktop, PaywallDesktopFrame } from "./paywall-desktop.tsx";
@@ -17,12 +16,10 @@ import { usePaywall, type PaywallOptions } from "./use-paywall.ts";
 export interface PaywallScreenProps extends PaywallOptions {
   readonly counts: OfferCounts;
   readonly onClose: () => void;
-  /** The Topics that stand beside the offer on a desktop, unless Settings led there. */
-  readonly topics: readonly TopicSummary[];
+  /** The list of Phrases beside the offer of a phrase or a Topic on a desktop. It rests while a payment runs. */
+  readonly listOfPhrases: (isResting: boolean) => ReactNode;
   /** All Word Sets, and the locked one that led here. */
   readonly sets: readonly WordSetSummary[];
-  /** Where the Learner is. The list of Topics shows how much of each was opened. */
-  readonly places: Places;
   readonly set?: WordSetSummary | undefined;
   readonly accessStore: AccessStore;
   readonly memory: StageMemory;

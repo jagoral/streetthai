@@ -31,7 +31,7 @@ describe("the list", () => {
     const theme = page.getByRole("group", { name: "Theme" });
     await expect.element(theme).toBeVisible();
     expect(theme.element().querySelectorAll("button")).toHaveLength(3);
-    expect(main.querySelectorAll("a, button")).toHaveLength(4 + 3);
+    expect(main.querySelectorAll("a, button")).toHaveLength(1 + 4 + 3);
     expect(main.textContent).not.toMatch(/\bPro\b|\bplans?\b|monthly|annual|offline/i);
   });
 

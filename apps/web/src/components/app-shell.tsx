@@ -1,11 +1,6 @@
-import { Outlet, useChildMatches } from "@tanstack/react-router";
-import { useEffect, useRef, type AriaRole, type ReactNode } from "react";
+import { useEffect, type AriaRole, type ReactNode } from "react";
 import { watchPointerFocus } from "../lib/pointer-focus.ts";
-import { useTabChange } from "../lib/use-tab-change.ts";
 import { cn } from "../lib/utils.ts";
-import { navItems, useCurrentNavIndex } from "./nav-items.tsx";
-import { SideRail } from "./side-rail.tsx";
-import { TabBar, useTabIndex } from "./tab-bar.tsx";
 
 export interface AppShellProps {
   title: string;
@@ -24,9 +19,7 @@ export interface BodyTextProps {
 }
 
 export interface AppFrameProps {
-  /** The foot of the desktop rail. */
-  foot?: ReactNode;
-  /** What stands in the place of the rail of today. */
+  /** The desktop rail. */
   rail?: ReactNode;
   /** Whether the open screen fills the window, without the rail. */
   isWhole?: boolean;
@@ -34,46 +27,14 @@ export interface AppFrameProps {
 }
 
 /** The frame of the whole app: from 1024px every screen but a whole one stands right of the rail. */
-export function AppFrame({ foot, rail, isWhole = false, children }: AppFrameProps) {
-  const current = useCurrentNavIndex();
+export function AppFrame({ rail, isWhole = false, children }: AppFrameProps) {
   useEffect(() => watchPointerFocus(document), []);
   return (
     <>
       <StatusBarGround />
-      {!isWhole && (rail ?? <SideRail items={navItems} current={current} foot={foot} />)}
+      {!isWhole && rail}
       <div className={isWhole ? undefined : "lg:pl-24 landing:pl-0"}>{children}</div>
     </>
-  );
-}
-
-/**
- * The learner shell around the four root tabs: the current tab screen renders through its
- * `<Outlet />`, above the floating tab bar on phones and tablets. The screen fades out behind the bar.
- */
-export function LearnerShell() {
-  const screen = useRef<HTMLDivElement>(null);
-  const path = useChildMatches({ select: ([match]) => match?.fullPath });
-  useTabChange(
-    screen,
-    navItems.findIndex(({ to }) => to === path),
-  );
-  return (
-    <div
-      data-learner-shell=""
-      className="group/shell lg:[--tab-clear:--spacing(8)] landing:[--tab-clear:0px]"
-    >
-      <div className="overflow-x-clip">
-        <div ref={screen} data-slot="tab-screen">
-          <Outlet />
-        </div>
-      </div>
-      <div
-        aria-hidden="true"
-        data-slot="tab-fade"
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-30 h-[calc(var(--tab-clear)+16px)] bg-linear-to-b from-transparent to-background to-88% sideways:h-(--tab-clear) lg:hidden landing:hidden"
-      />
-      <TabBar items={navItems} current={useTabIndex()} />
-    </div>
   );
 }
 

@@ -37,6 +37,8 @@ export interface AccountStageProps extends SettingsListProps {
   unclaimed?: UnclaimedOffer | undefined;
   /** Whether this device cannot read the saved phrases, so that nothing reaches the account. */
   cannotReadSaved?: boolean;
+  /** The row that brings the days of a copy back. */
+  copy?: ReactNode;
 }
 
 /** The account on a desktop. */
@@ -46,6 +48,7 @@ export function AccountStage(props: AccountStageProps) {
     leftProgress: _left,
     unclaimed: _unclaimed,
     cannotReadSaved: _cannotReadSaved,
+    copy: _copy,
     ...list
   } = props;
   return (
@@ -63,6 +66,7 @@ function Account({
   leftProgress,
   unclaimed,
   cannotReadSaved = false,
+  copy,
 }: AccountStageProps) {
   const { db } = useStreetThaiDb(connection);
   const session = useLearnerSession(billingApi.session);
@@ -108,6 +112,7 @@ function Account({
         cannotReadSaved={cannotReadSaved}
       >
         {alsoHere}
+        {copy !== undefined && <div className="mt-4 -ml-3 max-w-120">{copy}</div>}
       </SignedIn>
     );
   }
@@ -117,6 +122,7 @@ function Account({
     <>
       <SigningIn title={title} email={emailField} signIn={signIn} />
       {alsoHere}
+      {copy !== undefined && <div className="mt-6 -ml-3 max-w-120">{copy}</div>}
     </>
   );
 }

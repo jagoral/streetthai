@@ -11,7 +11,7 @@ import {
 import { flushSync } from "react-dom";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { LogoMark } from "../../components/logo-mark.tsx";
-import { ClipError } from "../../components/play-button.tsx";
+import { ClipError } from "../../components/clip-error.tsx";
 import { paintAroundPage } from "../../components/theme-provider.tsx";
 import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
 import { cn } from "../../lib/utils.ts";

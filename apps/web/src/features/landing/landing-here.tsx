@@ -1,13 +1,10 @@
-import { useHydrated, useNavigate, useRouteContext } from "@tanstack/react-router";
+import { useHydrated, useRouteContext } from "@tanstack/react-router";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useLearnerSession } from "../../billing/use-entitlement.ts";
 import { ErrorFallback } from "../../components/error-fallback.tsx";
 import { hasExchange } from "../../lib/area-switch.ts";
 import type { SentBefore } from "../../lib/signed-out.ts";
 import { useIsDesktop } from "../../stage/stage-window.ts";
-import { openPlace } from "../conversation/conversation-address.ts";
-import { goOnLabel, startAgainLabel } from "../conversation/conversation-labels.ts";
-import type { Place } from "../conversation/conversation-places.ts";
 import { useLearner } from "../learner/use-learner-voice.ts";
 import type { LandingContent } from "./landing-content.ts";
 import type { LandingAccountWay, LandingStatus } from "./landing-frame.tsx";
@@ -21,17 +18,12 @@ export interface LandingHereProps {
   street: StreetContent | undefined;
   startRefs: StartRefs;
   onStart: (from: StartPlace) => void;
-  onResume: ((place: Place, from: StartPlace) => Promise<void>) | undefined;
 }
 
-/** The landing page. Only the browser knows whether somebody has left a conversation, so its button changes then. */
-export function LandingHere({ content, street, startRefs, onStart, onResume }: LandingHereProps) {
-  const { audio, db, conversationStore, content: catalog } = useRouteContext({ from: "__root__" });
+/** The landing page, with the sign-in of somebody who was here before. */
+export function LandingHere({ content, street, startRefs, onStart }: LandingHereProps) {
+  const { audio, db, content: catalog } = useRouteContext({ from: "__root__" });
   const hydrated = useHydrated();
-  const choices = conversationStore.read();
-  const kept = hydrated && onResume !== undefined ? conversationStore.readPlace() : undefined;
-  const left = kept && openPlace(kept, choices);
-  const practice = left?.part === "learn" ? undefined : conversationStore.readPractice();
   const { isKnown } = useLearner(db);
   const { way, window } = useLandingAccount(hydrated);
 
@@ -48,16 +40,6 @@ export function LandingHere({ content, street, startRefs, onStart, onResume }: L
         audio={audio}
         remembered={rememberedStreet}
         onStart={onStart}
-        resume={
-          left &&
-          onResume && {
-            label: goOnLabel(left, choices),
-            startAgain: startAgainLabel(left, choices, practice),
-            onResume: (from) => void onResume(left, from),
-            onStartAgain: () =>
-              practice === undefined ? onStart("first") : void onResume(practice, "first"),
-          }
-        }
         startRefs={startRefs}
         account={way}
         isLive={hydrated}
@@ -82,7 +64,6 @@ function useLandingAccount(hydrated: boolean): LandingAccountHere {
   const { db, billingApi, clock, progressSync, places, soundsMark } = useRouteContext({
     from: "__root__",
   });
-  const navigate = useNavigate();
   const session = useLearnerSession(billingApi.session);
   const [isSigningIn, setSigningIn] = useState(false);
   const [signedOut] = useState(() => progressSync?.left.signedOut());
@@ -92,10 +73,6 @@ function useLandingAccount(hydrated: boolean): LandingAccountHere {
     places.refresh();
     soundsMark.refresh();
   }, [places, soundsMark]);
-  const chooseWord = useCallback(
-    () => void navigate({ to: "/polite-word", replace: true }),
-    [navigate],
-  );
   if (SignInHere === undefined) return { way: undefined, window: null };
   const isSignedIn = hydrated && session !== null;
   return {
@@ -120,7 +97,6 @@ function useLandingAccount(hydrated: boolean): LandingAccountHere {
             item={item}
             sync={progressSync}
             onNewest={showNewest}
-            onWordless={chooseWord}
           />
         </Suspense>
       </ErrorFallback>

@@ -1,6 +1,6 @@
 import { helpTitle } from "./help-title.ts";
 import type { PhraseCard } from "@streetthai/content";
-import { lazy, Suspense, useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef, type ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { BillingApiClient } from "../../billing/api-client.ts";
 import type { Clock } from "../../billing/clock.ts";
@@ -37,6 +37,8 @@ export interface SettingsViewProps {
   readonly onSignInOpenChange: (open: boolean) => void;
   readonly leftProgress?: SettingsProgress | undefined;
   readonly unclaimed?: UnclaimedOffer | undefined;
+  /** The row that brings the days of a copy back. */
+  readonly copy?: ReactNode;
 }
 
 /**
@@ -66,6 +68,7 @@ function SettingsRows({
   onSignInOpenChange,
   leftProgress,
   unclaimed,
+  copy,
 }: SettingsViewProps) {
   const { db } = useStreetThaiDb(connection);
   const session = useLearnerSession(billingApi.session);
@@ -142,7 +145,8 @@ function SettingsRows({
             detailClassName="mt-0.5"
           />
         </li>
-        <li className="pt-4.5">
+        {copy !== undefined && <li className="pt-4.5">{copy}</li>}
+        <li className={copy === undefined ? "pt-4.5" : undefined}>
           <SettingsLinkRow
             to="/settings/help"
             focusReturn={focusReturn}

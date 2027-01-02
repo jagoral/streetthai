@@ -13,7 +13,7 @@ afterEach(() => {
 });
 
 describe("a page that nobody has touched", () => {
-  test.each(["/", "/phrases/hello", "/hello"])("opens %s anew in the new version", (path) => {
+  test.each(["/", "/phrases/hello", "/days"])("opens %s anew in the new version", (path) => {
     const app = openAt(path);
     app.time = 12_000;
     app.takeOver();
@@ -155,7 +155,8 @@ describe("back from the background", () => {
   });
 
   test.each([
-    "/hello",
+    "/talk",
+    "/start",
     "/sounds",
     "/prices",
     "/answers",

@@ -3,7 +3,7 @@ import { useEffect, useId } from "react";
 import { useClipPlayback, type ClipPlayback } from "../../audio/use-clip-playback.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { LockIcon } from "../../components/lock-icon.tsx";
-import { ClipError } from "../../components/play-button.tsx";
+import { ClipError } from "../../components/clip-error.tsx";
 import { useHere } from "../../lib/came-from.tsx";
 import { openerIn, useOpener } from "../../lib/focus-return.ts";
 import { cn } from "../../lib/utils.ts";
@@ -74,7 +74,7 @@ export function LineRow({
   const here = useHere(from);
   const words = (
     <>
-      <span id={ids.english} className="text-ui-md font-medium lg:text-ui-lead">
+      <span id={ids.english} className="line-english">
         {hasPage ? <WithArrow>{meaning}</WithArrow> : meaning}
         <PhraseWarning phrase={{ id }} />
       </span>
@@ -85,14 +85,10 @@ export function LineRow({
       )}
     </>
   );
-  const wordsClassName = "flex min-h-11 min-w-0 flex-col justify-center gap-px py-0.5";
+  const wordsClassName = "line-words";
   return (
     <li data-slot="line-row" data-line={id}>
-      <div
-        role="group"
-        aria-labelledby={ids.english}
-        className="flex min-h-15.5 items-center gap-3.5 py-1.5 wrap-anywhere"
-      >
+      <div role="group" aria-labelledby={ids.english} className="line-box min-h-15.5">
         <PlayKey
           playback={playback}
           meaning={meaning}
@@ -104,8 +100,8 @@ export function LineRow({
             playback.toggle();
           }}
         />
-        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3.5">
-          <div className="min-w-0 flex-[1_1_8em] text-ui-md lg:text-ui-lead">
+        <div className="line-sides">
+          <div className="line-main">
             {hasPage ? (
               <Link
                 to={where.phrase}
@@ -114,10 +110,7 @@ export function LineRow({
                 state={here}
                 {...opener}
                 aria-label={`${nameInList({ id, meaning }, false)} Open`}
-                className={cn(
-                  wordsClassName,
-                  "touch-control rounded-xl transition-opacity duration-120 ease-settle active:opacity-60",
-                )}
+                className={cn(wordsClassName, "line-press")}
               >
                 {words}
               </Link>
@@ -181,7 +174,7 @@ export function LockedLineRow({
         state={useHere(from)}
         {...opener}
         aria-label={`${meaning} ${isLocked ? "Locked. " : ""}${note}`}
-        className="flex min-h-15 items-center gap-3.5 rounded-xl py-1.5 text-muted-foreground touch-control transition-opacity duration-120 ease-settle wrap-anywhere active:opacity-60"
+        className="line-box min-h-15 text-muted-foreground line-press"
       >
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="text-ui-lead">{meaning}</span>
@@ -209,11 +202,7 @@ export function ReplyRow({ line: { id, meaning, heard } }: ReplyRowProps) {
   const ids = { english: useId(), sounds: useId() };
   return (
     <li data-slot="reply-row" data-line={id}>
-      <div
-        role="group"
-        aria-labelledby={ids.english}
-        className="flex min-h-15 items-center gap-3.5 py-1.5 wrap-anywhere"
-      >
+      <div role="group" aria-labelledby={ids.english} className="line-box min-h-15">
         <PlayKey
           playback={playback}
           meaning={meaning}
@@ -242,7 +231,7 @@ export interface MissingLineRowProps {
 /** Holds the place of a line whose words are on their way, or says that they cannot come. */
 export function MissingLineRow({ isWaiting }: MissingLineRowProps) {
   return (
-    <li data-slot="missing-line-row" className="flex min-h-15.5 items-center gap-3.5 py-1.5">
+    <li data-slot="missing-line-row" className="line-box min-h-15.5">
       <span aria-hidden="true" className="size-11 shrink-0 rounded-full bg-card opacity-60" />
       <p className="text-ui-md text-muted-foreground">
         {isWaiting ? (
@@ -255,8 +244,7 @@ export function MissingLineRow({ isWaiting }: MissingLineRowProps) {
   );
 }
 
-export const quietPillClassName =
-  "flex min-h-11 min-w-16 shrink-0 items-center justify-center rounded-full bg-muted px-3.5 text-ui-note font-medium touch-control transition-[scale,background-color] duration-120 ease-settle active:scale-96 active:bg-secondary motion-reduce:active:scale-100 forced-colors:border";
+export const quietPillClassName = "quiet-pill";
 
 interface WithArrowProps {
   children: string;
@@ -267,12 +255,9 @@ function WithArrow({ children }: WithArrowProps) {
   return (
     <>
       {children.slice(0, lastWord)}
-      <span className="inline-block max-w-full">
+      <span className="line-end">
         {children.slice(lastWord)}
-        <Chevron
-          direction="forward"
-          className="ml-1 inline-block size-4.5 align-[-0.2em] opacity-75"
-        />
+        <Chevron direction="forward" className="line-arrow" />
       </span>
     </>
   );
@@ -320,11 +305,9 @@ export function PlayKey({
       disabled={hasNoClip}
       onClick={({ timeStamp }) => onPlay(timeStamp)}
       className={cn(
-        isOnCard ? "bg-muted hover:bg-secondary" : "bg-card hover:bg-muted",
-        isWholeRow
-          ? "after:absolute after:inset-0"
-          : "active:scale-96 motion-reduce:active:scale-100",
-        "flex size-11 shrink-0 items-center justify-center rounded-full text-card-foreground touch-control transition-[scale,background-color] duration-120 ease-settle active:bg-tab-pill disabled:opacity-40 forced-colors:border",
+        isOnCard ? "bg-muted hover:bg-secondary" : "play-key-plain",
+        isWholeRow ? "after:absolute after:inset-0" : "play-key-press",
+        "play-key",
       )}
     >
       <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill="currentColor">

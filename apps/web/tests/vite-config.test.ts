@@ -10,7 +10,8 @@ import { BUILD_MODE } from "../src/build-mode.ts";
 import { loadBuildContent } from "../src/build-content.ts";
 import viteConfig, {
   indexingRules,
-  placesRule,
+  isNavigationBefore,
+  leadOnInWorker,
   nitroOptions,
   picturesWithoutHash,
   prerenderedRoutes,
@@ -129,27 +130,35 @@ test("the page that stands in answers for the phrases of this version, and leave
   expect([...others, ...addedLater].filter(standsIn)).toEqual([]);
 });
 
-test("the pages behind Phrases under /new open from the page that stands in, and the phone stores none of them", async () => {
-  const { phrases, topics, listDishes } = createContentCatalog(BUILD_MODE, committedLibrary);
-  const known = [
-    where.dishes,
-    ...phrases.map(({ id }) => where.phrase.replace("$id", id)),
-    ...phrases
-      .filter(({ replies }) => replies > 0)
-      .map(({ id }) => where.replies.replace("$id", id)),
-    ...topics.map(({ id }) => where.topic.replace("$id", id)),
-    ...(await listDishes()).map(({ slug }) => where.dish.replace("$slug", slug)),
-  ];
-  const { navigateFallbackAllowlist } = pwaOptions.workbox;
-  const standsIn = (path: string) => navigateFallbackAllowlist.some((one) => one.test(path));
-  for (const suffix of ["", "/", "?list=learned", "?place=eat"])
-    expect(known.filter((route) => !standsIn(`${route}${suffix}`))).toEqual([]);
+test.each([
+  ["/hello", "/"],
+  ["/earlier?utm_source=mail", "/?utm_source=mail"],
+  ["/polite-word/", "/"],
+  ["/saved", "/phrases/lines?show=saved"],
+  ["/saved?list=saved", "/phrases/lines?list=saved&show=saved"],
+  ["/new", "/"],
+  ["/new/talk", "/talk"],
+  ["/new/phrases/hello/replies?set=numbers", "/phrases/hello/replies?set=numbers"],
+  ["/new//example.com", "/example.com"],
+  ["/new/saved", "/saved"],
+])("the worker leads %s on to %s", async (before, now) => {
+  const url = new URL(before, "https://streetthai.app");
+  expect(isNavigationBefore({ request: { mode: "navigate" }, url })).toBe(true);
+  expect(isNavigationBefore({ request: { mode: "cors" }, url })).toBe(false);
+  const answer = await leadOnInWorker({ url });
+  expect([answer.status, answer.headers.get("location")]).toEqual([
+    307,
+    `https://streetthai.app${now}`,
+  ]);
+});
+
+test("the addresses of before have no page of their own, and no other address leads on", () => {
+  const before = ["/hello", "/earlier", "/polite-word", "/saved", "/new", "/new/talk"];
   const { filter } = tanstackStartOptions.prerender;
-  expect(known.filter((path) => filter({ path }))).toEqual([]);
-  expect(known.filter((path) => prerenderedRoutes.includes(path))).toEqual([]);
-  const others = [where.today, where.days, where.phrases, where.lines, where.practise];
-  const addedLater = known.map((route) => `${route}-too`);
-  expect([...others, ...addedLater].filter(standsIn)).toEqual([]);
+  expect(before.filter((path) => filter({ path }))).toEqual([]);
+  expect(before.filter((path) => prerenderedRoutes.includes(path))).toEqual([]);
+  const others = [where.today, where.days, where.phrases, where.dishes, "/newer", "/saved-too"];
+  expect(others.filter(leadsOn)).toEqual([]);
   expect(others.filter((path) => !filter({ path }))).toEqual([]);
 });
 
@@ -184,13 +193,6 @@ test("only a live build may be listed by search engines", () => {
   expect(indexingRules("user-testing")).toEqual(hidden);
   expect(indexingRules("internal")).toEqual(hidden);
   expect(nitroOptions.routeRules).toMatchObject(indexingRules(BUILD_MODE));
-});
-
-test("no build lets a search engine list the three places, which nothing links to yet", () => {
-  expect(placesRule).toEqual({ "/new/**": { headers: { "x-robots-tag": "noindex, nofollow" } } });
-  const open = prerenderedRoutes.filter((route) => /^\/new\b/.test(route));
-  expect(open).toHaveLength(19);
-  expect(nitroOptions.routeRules).toMatchObject(placesRule);
 });
 
 test("the service worker build fails loudly when Nitro has not set its public output folder", () => {
@@ -233,7 +235,7 @@ test("the app runs in the build mode whose content was checked, whatever an env 
   });
 });
 
-test("the four root tabs, the page that stands in for others, the Settings screens, every Topic page, loaded Phrase Card, Build-up, Word Set and dish page, the complete Sound Spelling intro and First Conversation, the price drill and the legal pages are prerendered through both Nitro routeRules and tanstackStart pages", async () => {
+test("the three places, the page that stands in for others, the Settings screens, every Topic page, loaded Phrase Card, Build-up, Word Set and dish page, the complete Sound Spelling intro, the price drill and the legal pages are prerendered through both Nitro routeRules and tanstackStart pages", async () => {
   const catalog = createContentCatalog(BUILD_MODE, committedLibrary);
   const topicPages = catalog.topics.map(({ id }) => `/topics/${id}`);
   const phraseCards = catalog.phrases.map(({ id }) => `/phrases/${id}`);
@@ -254,10 +256,7 @@ test("the four root tabs, the page that stands in for others, the Settings scree
     ...(catalog.wordSets.length === 0 ? [] : ["/phrases/words"]),
     ...catalog.wordSets.map(({ id }) => `/phrases/words/${id}`),
     ...(catalog.hasSoundIntro ? ["/sounds"] : []),
-    "/polite-word",
-    ...(catalog.hasFirstConversation ? ["/hello"] : []),
     ...(catalog.hasStallTalk ? ["/stall"] : []),
-    "/saved",
     "/food",
     ...dishPages,
     "/settings",
@@ -267,26 +266,23 @@ test("the four root tabs, the page that stands in for others, the Settings scree
     "/settings/help",
     "/prices",
     "/answers",
-    "/earlier",
-    "/new",
-    "/new/talk",
-    "/new/start",
-    "/new/days",
-    "/new/days/told",
-    "/new/days/hear",
-    "/new/days/held",
-    "/new/days/people",
-    "/new/phrases",
-    "/new/phrases/places/eat",
-    "/new/phrases/places/around",
-    "/new/phrases/places/help",
-    "/new/phrases/places/buy",
-    "/new/phrases/places/first",
-    "/new/phrases/places/people",
-    "/new/phrases/places/room",
-    "/new/phrases/places/out",
-    "/new/phrases/practise",
-    "/new/phrases/lines",
+    "/talk",
+    "/start",
+    "/days",
+    "/days/told",
+    "/days/hear",
+    "/days/held",
+    "/days/people",
+    "/phrases/places/eat",
+    "/phrases/places/around",
+    "/phrases/places/help",
+    "/phrases/places/buy",
+    "/phrases/places/first",
+    "/phrases/places/people",
+    "/phrases/places/room",
+    "/phrases/places/out",
+    "/phrases/practise",
+    "/phrases/lines",
     "/privacy",
     "/terms",
     "/refund",
@@ -299,12 +295,10 @@ test("the four root tabs, the page that stands in for others, the Settings scree
   const { filter } = tanstackStartOptions.prerender;
   expect(filter({ path: "/sounds" })).toBe(catalog.hasSoundIntro);
   expect(filter({ path: "/phrases/words/" })).toBe(catalog.wordSets.length > 0);
-  expect(filter({ path: "/hello" })).toBe(catalog.hasFirstConversation);
   expect(filter({ path: "/stall" })).toBe(catalog.hasStallTalk);
   expect(filter({ path: "/plans" })).toBe(true);
   expect(nitroOptions.routeRules).toEqual({
     ...indexingRules(BUILD_MODE),
-    ...placesRule,
     ...Object.fromEntries(routes.map((path) => [path, { prerender: true }])),
     ...Object.fromEntries(
       picturesWithoutHash.map((path) => [
@@ -314,3 +308,10 @@ test("the four root tabs, the page that stands in for others, the Settings scree
     ),
   });
 });
+
+function leadsOn(path: string): boolean {
+  return isNavigationBefore({
+    request: { mode: "navigate" },
+    url: new URL(path, "https://streetthai.app"),
+  });
+}

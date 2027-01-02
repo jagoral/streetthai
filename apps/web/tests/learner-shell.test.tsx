@@ -1,17 +1,17 @@
 import { designTokens, designTokensCss } from "@streetthai/ui";
 import { afterEach, beforeAll, beforeEach, expect, test } from "vitest";
 import { cdp, page } from "vitest/browser";
-import { AppFrame, AppShell, LearnerShell } from "../src/components/app-shell.tsx";
+import { AppShell } from "../src/components/app-shell.tsx";
 import globalCss from "../src/styles.css?inline";
+import { PlacesShell } from "./places-shell.tsx";
 import { mountRoutes, type MountedRoutes } from "./router-harness.tsx";
 import { changeSize, loadFonts, rgb } from "./screen-checks.ts";
 import { holdAnimations } from "./stepped-motion.ts";
 
 const tabs = [
-  { name: "Learn", path: "/" },
+  { name: "Today", path: "/" },
+  { name: "My days", path: "/days" },
   { name: "Phrases", path: "/phrases" },
-  { name: "Food", path: "/food" },
-  { name: "Settings", path: "/settings" },
 ] as const;
 
 const mounted: MountedRoutes[] = [];
@@ -37,8 +37,8 @@ afterEach(async () => {
   });
 });
 
-test("the tab bar links Home, Phrases, Food and Settings and fills the current tab", async () => {
-  mountShell("/food");
+test("the tab bar links Today, My days and Phrases and fills the current tab", async () => {
+  mountShell("/days");
 
   const nav = page.getByRole("navigation", { name: "Main" });
   await expect.element(nav).toBeVisible();
@@ -47,10 +47,10 @@ test("the tab bar links Home, Phrases, Food and Settings and fills the current t
     tabs.map(({ name, path }) => [name, path]),
   );
 
-  const food = nav.getByRole("link", { name: "Food" });
-  await expect.element(food).toHaveAttribute("aria-current", "page");
-  await expectLensOver(food.element());
-  for (const name of ["Learn", "Phrases", "Settings"]) {
+  const days = nav.getByRole("link", { name: "My days" });
+  await expect.element(days).toHaveAttribute("aria-current", "page");
+  await expectLensOver(days.element());
+  for (const name of ["Today", "Phrases"]) {
     const link = nav.getByRole("link", { name });
     await expect.element(link).not.toHaveAttribute("aria-current");
     expectUnfilledTab(link.element());
@@ -61,7 +61,7 @@ test("tapping a tab navigates to its screen and moves the fill to that tab", asy
   const { router } = mountShell("/");
   const nav = page.getByRole("navigation", { name: "Main" });
   await expect
-    .element(nav.getByRole("link", { name: "Learn" }))
+    .element(nav.getByRole("link", { name: "Today" }))
     .toHaveAttribute("aria-current", "page");
 
   await nav.getByRole("link", { name: "Phrases" }).click();
@@ -72,10 +72,10 @@ test("tapping a tab navigates to its screen and moves the fill to that tab", asy
     .element(nav.getByRole("link", { name: "Phrases" }))
     .toHaveAttribute("aria-current", "page");
   await expect
-    .element(nav.getByRole("link", { name: "Learn" }))
+    .element(nav.getByRole("link", { name: "Today" }))
     .not.toHaveAttribute("aria-current");
   await expectLensOver(nav.getByRole("link", { name: "Phrases" }).element());
-  expectUnfilledTab(nav.getByRole("link", { name: "Learn" }).element());
+  expectUnfilledTab(nav.getByRole("link", { name: "Today" }).element());
 });
 
 test("a tap on a tab starts its icon at once, while the lens lifts and travels there", async () => {
@@ -98,12 +98,12 @@ test("a tap on a tab starts its icon at once, while the lens lifts and travels t
     if (event instanceof AnimationEvent) played.push(event.animationName);
   });
 
-  await nav.getByRole("link", { name: "Settings" }).click();
+  await nav.getByRole("link", { name: "Phrases" }).click();
 
   await settled;
   expect(phases).toEqual(["lifted", "resting"]);
-  expect(new Set(played)).toEqual(new Set(["act-turn"]));
-  await expectLensOver(nav.getByRole("link", { name: "Settings" }).element());
+  expect(new Set(played)).toEqual(new Set(["act-tilt"]));
+  await expectLensOver(nav.getByRole("link", { name: "Phrases" }).element());
 
   await changeSize(1280, 800);
   await expect.element(nav).toBeVisible();
@@ -120,7 +120,7 @@ test("hiding a nav mid-animation never replays its icon when it shows again", as
   const started = new Promise((resolve) => {
     lens.addEventListener("animationstart", resolve, { once: true });
   });
-  await nav.getByRole("link", { name: "Settings" }).click();
+  await nav.getByRole("link", { name: "Phrases" }).click();
   await started;
 
   await changeSize(1280, 800);
@@ -139,16 +139,16 @@ test("a tap on the open tab starts its act again, and a tab opened without a tap
   await expect.element(nav).toBeVisible();
   await holdAnimations();
 
-  await nav.getByRole("link", { name: "Learn" }).click();
+  await nav.getByRole("link", { name: "Today" }).click();
   await expect.poll(actingIcon).not.toBeNull();
   const first = actingIcon();
-  await nav.getByRole("link", { name: "Learn" }).click();
+  await nav.getByRole("link", { name: "Today" }).click();
   await expect.poll(() => actingIcon() !== null && actingIcon() !== first).toBe(true);
   for (const animation of nav.element().getAnimations({ subtree: true })) animation.finish();
   await expect.poll(actingIcon).toBeNull();
 
-  router.history.push("/food");
-  await expectLensOver(nav.getByRole("link", { name: "Food" }).element());
+  router.history.push("/days");
+  await expectLensOver(nav.getByRole("link", { name: "My days" }).element());
   expect(playingIcons(nav.element())).toEqual([]);
 });
 
@@ -158,15 +158,15 @@ test("tapping away and back before the first frame keeps the lens on the current
   const nav = page.getByRole("navigation", { name: "Main" });
   await expect.element(nav).toBeVisible();
 
-  for (const name of ["Settings", "Learn"]) {
+  for (const name of ["Phrases", "Today"]) {
     const link = nav.getByRole("link", { name }).element();
     if (link instanceof HTMLElement) link.click();
   }
 
   await expect.poll(() => router.state.location.pathname).toBe("/");
-  await expectLensOver(nav.getByRole("link", { name: "Learn" }).element());
+  await expectLensOver(nav.getByRole("link", { name: "Today" }).element());
   await expect.poll(() => lensElement().getAnimations({ subtree: true }).length).toBe(0);
-  await expectLensOver(nav.getByRole("link", { name: "Learn" }).element());
+  await expectLensOver(nav.getByRole("link", { name: "Today" }).element());
 });
 
 test.each([
@@ -176,8 +176,8 @@ test.each([
   if (motion === "full") await allowMotion();
   mountShell("/");
   const nav = page.getByRole("navigation", { name: "Main" });
-  const food = nav.getByRole("link", { name: "Food" });
-  await expect.element(food).toBeVisible();
+  const days = nav.getByRole("link", { name: "My days" });
+  await expect.element(days).toBeVisible();
   const scales = () =>
     nav
       .getByRole("link")
@@ -186,7 +186,7 @@ test.each([
 
   const frame = window.frameElement?.getBoundingClientRect();
   const zoom = (frame?.width ?? innerWidth) / innerWidth;
-  const box = food.element().getBoundingClientRect();
+  const box = days.element().getBoundingClientRect();
   const point = {
     x: (frame?.left ?? 0) + (box.left + box.width / 2) * zoom,
     y: (frame?.top ?? 0) + (box.top + box.height / 2) * zoom,
@@ -198,7 +198,7 @@ test.each([
     ...point,
   });
   try {
-    await expect.poll(scales).toEqual(["none", "none", pressed, "none"]);
+    await expect.poll(scales).toEqual(["none", pressed, "none"]);
   } finally {
     await cdp().send("Input.dispatchMouseEvent", {
       type: "mouseReleased",
@@ -215,23 +215,23 @@ test("rapid taps back and forth land the lens on the last tab", async () => {
   mountShell("/");
   const nav = page.getByRole("navigation", { name: "Main" });
 
-  for (const name of ["Settings", "Phrases", "Settings", "Phrases"]) {
+  for (const name of ["Phrases", "My days", "Phrases", "My days"]) {
     await nav.getByRole("link", { name }).click();
   }
 
   await expect
-    .element(nav.getByRole("link", { name: "Phrases" }))
+    .element(nav.getByRole("link", { name: "My days" }))
     .toHaveAttribute("aria-current", "page");
-  await expectLensOver(nav.getByRole("link", { name: "Phrases" }).element());
+  await expectLensOver(nav.getByRole("link", { name: "My days" }).element());
 });
 
 test("reduced motion moves the lens without playing any icon", async () => {
   mountShell("/");
   const nav = page.getByRole("navigation", { name: "Main" });
 
-  await nav.getByRole("link", { name: "Food" }).click();
+  await nav.getByRole("link", { name: "My days" }).click();
 
-  await expectLensOver(nav.getByRole("link", { name: "Food" }).element());
+  await expectLensOver(nav.getByRole("link", { name: "My days" }).element());
   expect(lensElement().getAttribute("data-tab-lens")).toBe("resting");
   expect(playingIcons(nav.element())).toEqual([]);
   expect(actingIcon()).toBeNull();
@@ -249,18 +249,16 @@ test("from 1024px the rail replaces the tab bar, fills the current tab and plays
     if (event instanceof AnimationEvent) played.push(event.animationName);
   });
 
-  await nav.getByRole("link", { name: "Food" }).click();
+  await nav.getByRole("link", { name: "My days" }).click();
 
-  const food = nav.getByRole("link", { name: "Food" });
-  await expect.element(food).toHaveAttribute("aria-current", "page");
+  const days = nav.getByRole("link", { name: "My days" });
+  await expect.element(days).toHaveAttribute("aria-current", "page");
   const pill = rgb(designTokens.light.color.tabPill);
-  await expect.poll(() => pillColor(food.element())).toBe(pill);
+  await expect.poll(() => pillColor(days.element())).toBe(pill);
   await expect
-    .poll(() => pillColor(nav.getByRole("link", { name: "Learn" }).element()))
+    .poll(() => pillColor(nav.getByRole("link", { name: "Today" }).element()))
     .toBe("rgba(0, 0, 0, 0)");
-  await expect
-    .poll(() => new Set(played))
-    .toEqual(new Set(["rail-swell", "tab-bowl", "tab-steam"]));
+  await expect.poll(() => new Set(played)).toEqual(new Set(["rail-swell", "tab-hop"]));
   expect(nav.element().getBoundingClientRect().width).toBe(96);
   expect(page.getByRole("main").element().getBoundingClientRect().left).toBeGreaterThanOrEqual(96);
 });
@@ -269,18 +267,18 @@ test("a rail item grows under the pointer with a light that follows it, never sc
   await page.viewport(1280, 800);
   mountShell("/");
   const nav = page.getByRole("navigation", { name: "Main" });
-  const food = nav.getByRole("link", { name: "Food" });
-  await expect.element(food).toBeVisible();
+  const days = nav.getByRole("link", { name: "My days" });
+  await expect.element(days).toBeVisible();
   await allowMotion();
   const part = (name: string) => {
-    const element = food.element().querySelector(`[${name}]`);
+    const element = days.element().querySelector(`[${name}]`);
     if (element === null) throw new Error(`The rail item has no ${name}`);
     return getComputedStyle(element);
   };
-  await nav.getByRole("link", { name: "Settings" }).hover();
+  await nav.getByRole("link", { name: "Phrases" }).hover();
   await expect.poll(() => part("data-rail-light").opacity).toBe("0");
 
-  await food.hover({ position: { x: 12, y: 20 } });
+  await days.hover({ position: { x: 12, y: 20 } });
 
   await expect.poll(() => part("data-rail-pill").scale).toBe("1.04");
   await expect.poll(() => part("data-rail-light").opacity).toBe("1");
@@ -290,42 +288,17 @@ test("a rail item grows under the pointer with a light that follows it, never sc
   expect(scrollWidth).toBe(clientWidth);
 
   const bloomed: string[] = [];
-  food.element().addEventListener("transitionstart", ({ target }) => {
+  days.element().addEventListener("transitionstart", ({ target }) => {
     if (target instanceof HTMLElement && target.matches("[data-rail-bloom]")) bloomed.push("bloom");
   });
-  await food.click();
+  await days.click();
   await expect.poll(() => bloomed.length).toBeGreaterThan(0);
   await expect.poll(() => part("data-rail-bloom").opacity).toBe("0");
 });
 
-test("the rail stays on pushed screens and marks the tab that owns them", async () => {
-  await page.viewport(1280, 800);
-  const { router } = mountShell("/prices");
-  const nav = page.getByRole("navigation", { name: "Main" });
-  const current = () =>
-    nav
-      .getByRole("link")
-      .elements()
-      .filter((link) => link.getAttribute("aria-current") === "page")
-      .map((link) => link.textContent);
-  await expect.element(nav).toBeVisible();
-  for (const [path, owner] of [
-    ["/prices", "Learn"],
-    ["/answers", "Learn"],
-    ["/saved", "Phrases"],
-    ["/phrases/how-much", "Phrases"],
-    ["/plans?phrase=how-much", "Phrases"],
-    ["/plans", "Settings"],
-    ["/terms", "Settings"],
-  ] as const) {
-    router.history.push(path);
-    await expect.poll(current).toEqual([owner]);
-  }
-});
-
 test.each([
-  { from: "/", to: "Settings", shift: 16 },
-  { from: "/settings", to: "Phrases", shift: -16 },
+  { from: "/", to: "Phrases", shift: 16 },
+  { from: "/phrases", to: "My days", shift: -16 },
 ])("from $from the $to screen comes in from its side", async ({ from, to, shift }) => {
   await allowMotion();
   mountShell(from);
@@ -350,7 +323,7 @@ test.each([
 });
 
 test("a solid ground fills the status bar, so iOS does not blur the top of a screen", async () => {
-  mountShell("/settings");
+  mountShell("/phrases");
   await expect.element(page.getByRole("navigation", { name: "Main" })).toBeVisible();
   const ground = document.querySelector('[data-slot="status-bar-ground"]');
   if (ground === null) throw new Error("the status bar has no ground");
@@ -371,7 +344,7 @@ test("at 360px the tab bar floats inside the safe areas without overflow", async
   await cdp().send("Emulation.setSafeAreaInsetsOverride", {
     insets: { top: 47, left: 20, right: 24, bottom: 34 },
   });
-  mountShell("/settings");
+  mountShell("/phrases");
 
   const nav = page.getByRole("navigation", { name: "Main" });
   await expect.element(nav).toBeVisible();
@@ -396,18 +369,8 @@ test("at 360px the tab bar floats inside the safe areas without overflow", async
 function mountShell(initialPath: string): MountedRoutes {
   const routes = mountRoutes({
     initialPath,
-    layout: () => (
-      <AppFrame>
-        <LearnerShell />
-      </AppFrame>
-    ),
-    routes: [
-      ...tabs.map(({ name, path }) => ({ path, component: () => <AppShell title={name} /> })),
-      ...["/prices", "/saved", "/phrases/$id", "/plans", "/terms"].map((path) => ({
-        path,
-        component: () => <AppShell title={path} />,
-      })),
-    ],
+    layout: PlacesShell,
+    routes: tabs.map(({ name, path }) => ({ path, component: () => <AppShell title={name} /> })),
   });
   mounted.push(routes);
   return routes;

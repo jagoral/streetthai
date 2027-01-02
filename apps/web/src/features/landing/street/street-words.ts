@@ -8,7 +8,7 @@ export const streetWords = {
   start: "Start free",
   goOn: "Go on",
   title: ["Learn the Thai you", "need to live in Thailand"],
-  what: "StreetThai teaches you everyday phrases, right in your browser.",
+  what: "StreetThai teaches you to talk with the people on your street, right in your browser.",
   examples: "Order a drink, tell the driver where to stop, and chat with the neighbours.",
   hear: "Hear it",
   sound: { on: "Turn on sound", off: "Turn off sound" },
@@ -17,7 +17,7 @@ export const streetWords = {
   ride: ["Get dropped off", "where you want"],
   tone: { title: ["One tone turns", "far into near"], hint: "Pull the ball down" },
   bee: {
-    title: ["Your neighbour Bee asks", "if you’ve eaten"],
+    title: ["Ploy at the next desk asks", "if you’ve eaten"],
     aside: "It’s another way of saying hello.",
   },
   lights: {
@@ -43,7 +43,7 @@ export const forWhom = {
 } as const satisfies Readonly<Record<Voice, string>>;
 
 export const freePhrasesNote = (count: number) =>
-  [`${count} free phrases,`, "no account needed"] as const;
+  [`${count} free phrases, no account needed.`, "The first word takes a minute."] as const;
 
 export const swapLabel = (meaning: string) => `Or say: “${typeset(meaning)}”`;
 
@@ -115,7 +115,8 @@ const sameQuestions = [
   },
   {
     ask: "Does it check my pronunciation?",
-    answer: "No. Listen, follow the line under each word and say it out loud.",
+    answer:
+      "No. You say it out loud, tap, and hear the voice say it, so you can compare. The app never turns on your microphone.",
   },
   {
     ask: "Do I have to install anything?",

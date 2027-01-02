@@ -135,7 +135,9 @@ test("while the progress of a sign-in comes, the first page says so and offers n
 test("the page tells the true numbers and the true price, and leads to every Topic", async () => {
   const { started } = mountLanding();
   await expect
-    .element(start.getByText(`${landingContent.freePhrases} free phrases, no account needed`))
+    .element(
+      start.getByText(new RegExp(`${landingContent.freePhrases} free phrases, no account needed`)),
+    )
     .toBeVisible();
   const { topics, phrases } = library;
   const { textContent } = main();

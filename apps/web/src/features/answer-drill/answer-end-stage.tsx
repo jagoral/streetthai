@@ -1,3 +1,4 @@
+import { where } from "../three-places/where.ts";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useId, useRef } from "react";
 import { cn } from "../../lib/utils.ts";
@@ -8,9 +9,8 @@ import { ExitLink } from "../price-drill/exit-link.tsx";
 import { useLateEnter } from "../price-drill/use-late-enter.ts";
 import type { AnswerEndProps } from "./answer-end-screen.tsx";
 import { answersToHear, countsOf, lineOf, missedAnswers } from "./answer-run.ts";
-import { endNote, endTitle, moreAnswers } from "./answers-words.ts";
+import { endNote, endTitle, moreAnswers, toToday } from "./answers-words.ts";
 import { keepOnDoubleTap, MissedAnswers, RunBars, unlessDoubleTap } from "./missed-answers.tsx";
-import { useWayOn } from "./use-way-on.ts";
 
 export interface AnswerEndStageProps extends AnswerEndProps {
   /** Leaves as `exit` does, for Escape. */
@@ -31,7 +31,6 @@ export function AnswerEndStage({
   motion = browserMotion,
 }: AnswerEndStageProps) {
   const navigate = useNavigate();
-  const wayOn = useWayOn();
   const titleId = useId();
   const title = useRef<HTMLHeadingElement>(null);
   const missed = missedAnswers(run);
@@ -41,7 +40,7 @@ export function AnswerEndStage({
   const note = endNote(counts);
 
   useEffect(() => title.current?.focus({ preventScroll: true }), []);
-  const enter = !isUnderstood ? onRetry : (onAgain ?? (() => void navigate({ to: wayOn.to })));
+  const enter = !isUnderstood ? onRetry : (onAgain ?? (() => void navigate({ to: where.today })));
   useStageKeys({ Escape: onClose, Enter: enter }, useLateEnter(motion));
 
   return (
@@ -103,12 +102,12 @@ export function AnswerEndStage({
         )}
         {isUnderstood && onAgain === undefined && (
           <Link
-            to={wayOn.to}
+            to={where.today}
             onClick={keepOnDoubleTap}
             aria-keyshortcuts="Enter"
             className={cn(stagePill, "w-auto px-8 snug:w-auto roomy:w-auto grand:w-auto")}
           >
-            {wayOn.words}
+            {toToday}
             <KeyHint>Enter</KeyHint>
           </Link>
         )}

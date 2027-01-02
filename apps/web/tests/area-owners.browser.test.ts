@@ -5,7 +5,6 @@ import { createHttpBillingApiClient } from "../src/billing/api-client.ts";
 import { createBrowserSessionStore } from "../src/billing/session-store.ts";
 import { politeMark } from "../src/components/device-marks.tsx";
 import { createDbConnection } from "../src/db/use-street-thai-db.ts";
-import { wordlessScript } from "../src/features/landing/landing-marks.tsx";
 import { createSavedStore } from "../src/features/saved/saved-store.ts";
 import { signOut } from "../src/features/settings/account-screen.tsx";
 import { createPlaceStore } from "../src/features/topics/places.ts";
@@ -149,20 +148,17 @@ function paintedFirst() {
   new Function(politeMark)();
   const isKa = dataset["polite"] === "ka";
   delete dataset["polite"];
-  const opened: string[] = [];
-  new Function("location", wordlessScript)({ replace: (address: string) => opened.push(address) });
-  return { isKa, goesToLanding: opened.length > 0 };
+  return { isKa };
 }
 
-const nobody = { voice: undefined, opened: [], saved: [], isKa: false, goesToLanding: true };
+const nobody = { voice: undefined, opened: [], saved: [], isKa: false };
 const ann = {
   voice: "female",
   opened: ["hello"],
   saved: ["hello"],
   isKa: true,
-  goesToLanding: false,
 };
-const ben = { voice: "male", opened: ["bye"], saved: ["bye"], isKa: false, goesToLanding: false };
+const ben = { voice: "male", opened: ["bye"], saved: ["bye"], isKa: false };
 
 async function annLearns(tab: ReturnType<typeof openTab>) {
   tab.learner.choose("female");

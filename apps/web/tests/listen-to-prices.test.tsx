@@ -28,34 +28,13 @@ const withPass: AppSetup = {
   signedInAs: learner,
   serve: (server) => server.passUntil(daysAfter(30)),
 };
-const answersName = "Listen to answers. Opens after six phrases";
+
 const freeName = "Listen to prices. Free. Pick the price you hear";
 
 useAppPage("listen-to-prices-test", [390, 640]);
 
 beforeEach(async () => {
   await resetZoom();
-});
-
-test("Learn has both exercises under the steps of today, and Phrases has neither", async () => {
-  const app = await open("/");
-  await expect.element(link(freeName)).toBeVisible();
-  await expect.element(link(answersName)).toBeVisible();
-  await app.router.navigate({ to: "/phrases" });
-  await expect.element(link("Words. 4 sets, 1 free")).toBeVisible();
-  await expect.element(link(freeName)).not.toBeInTheDocument();
-  await expect.element(link(answersName)).not.toBeInTheDocument();
-});
-
-test("with a Pass the way on Learn does not speak of what is free", async () => {
-  await open("/", withPass);
-  await expect.element(link("Listen to prices. Pick the price you hear")).toBeVisible();
-});
-
-test("a build without prices has no way to them on Learn", async () => {
-  await open("/", { content: catalogOf(wordSetPacks) });
-  await expect.element(page.getByRole("button", { name: "Choose a Topic" })).toBeVisible();
-  await expect.element(link(freeName)).not.toBeInTheDocument();
 });
 
 test("a keyboard finds the row of a Word Set over Play all", async () => {
@@ -66,13 +45,11 @@ test("a keyboard finds the row of a Word Set over Play all", async () => {
 });
 
 const waysIn = [
-  { from: "/", back: "/" },
   { from: "/phrases/words/numbers", back: "/phrases/words/numbers" },
   {
     from: "/phrases/words/numbers?from=topic",
     back: "/phrases/words/numbers?from=topic",
   },
-  { from: "/topics/shopping", back: "/topics/shopping" },
 ] as const;
 
 describe.each(waysIn)("from $from", ({ from, back }) => {
@@ -96,13 +73,12 @@ describe.each(waysIn)("from $from", ({ from, back }) => {
 });
 
 test.each(["/prices", "/prices?set=gone", "/prices?topic=gone"])(
-  "%s opened by itself leads to Learn",
+  "%s opened by itself leads to Today",
   async (address) => {
     const app = await open(address);
     await expect.element(question()).toBeVisible();
     await pressButton(link("Close"));
     await expect.poll(app.address).toBe("/");
-    await expect.element(title("StreetThai")).toHaveFocus();
   },
 );
 
@@ -217,15 +193,6 @@ test("only Numbers and the Topic about paying lead to the exercise", async () =>
     .not.toBeInTheDocument();
 });
 
-test("in the Topic the row stands between the story and the first Scene", async () => {
-  await open("/topics/shopping");
-  const row = link(freeName);
-  await expect.element(row).toBeVisible();
-  const [first] = document.querySelectorAll("main h2");
-  if (first === undefined) throw new Error("the Topic has no Scene");
-  expect(row.element().compareDocumentPosition(first)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
-});
-
 test("after Numbers the row stands under the one that opens the phrase", async () => {
   await open("/phrases/words/numbers");
   const phrase = page.getByRole("link", { name: /in a phrase/ });
@@ -254,26 +221,24 @@ test.each([
   expect(boxOf(phrase.element()).top).toBeGreaterThanOrEqual(0);
 });
 
-describe.each([
-  ["/", 360, 1],
-  ["/", 320, 2],
-  ["/phrases/words/numbers", 320, 2],
-  ["/topics/shopping", 320, 2],
-] as const)("%s at %s px and zoom %s", (path, width, zoom) => {
-  test("nothing is cut, and it can be read in both themes", async () => {
-    await page.viewport(width, 640);
-    await zoomText(zoom);
-    await open(path);
-    await expect.element(link(freeName)).toBeInTheDocument();
-    const main = page.getByRole("main").element();
-    await settle(main);
-    expectNoHorizontalOverflow(main);
-    expectTargets(main);
-    expectReadable(main);
-    document.documentElement.classList.add("dark");
-    expectReadable(main);
-  });
-});
+describe.each([["/phrases/words/numbers", 320, 2]] as const)(
+  "%s at %s px and zoom %s",
+  (path, width, zoom) => {
+    test("nothing is cut, and it can be read in both themes", async () => {
+      await page.viewport(width, 640);
+      await zoomText(zoom);
+      await open(path);
+      await expect.element(link(freeName)).toBeInTheDocument();
+      const main = page.getByRole("main").element();
+      await settle(main);
+      expectNoHorizontalOverflow(main);
+      expectTargets(main);
+      expectReadable(main);
+      document.documentElement.classList.add("dark");
+      expectReadable(main);
+    });
+  },
+);
 
 test.each([
   [195, 1],

@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { where } from "../features/three-places/where.ts";
 import { useLastPlace, wayTo } from "../lib/came-from.tsx";
 import { cn } from "../lib/utils.ts";
 import { Chevron } from "./chevron.tsx";
@@ -7,14 +8,9 @@ export interface ToThePlacesProps {
   className?: string;
 }
 
-/**
- * The way back to the three places on a page of today that has none of its own, such as Settings. The bar of today goes
- * away beside it, because it leads to other places. Without a way back there is nothing here, and the bar stays.
- */
+/** The way back to the three places on a page that has none of its own, such as Settings, and to *Today* when none of them led here. */
 export function ToThePlaces({ className }: ToThePlacesProps) {
-  const from = useLastPlace();
-  if (from === undefined) return null;
-  const { name, link } = wayTo(from);
+  const { name, link } = wayTo(useLastPlace() ?? { name: "Today", href: where.today });
   return (
     <Link
       {...link}

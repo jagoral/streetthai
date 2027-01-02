@@ -14,7 +14,7 @@ export interface SideRailProps {
   current: number;
   /** What stands at the bottom, such as signing in. */
   foot?: ReactNode;
-  /** Where the logo leads, unless it is Learn. */
+  /** Where the logo leads, unless it is *Today*. */
   home?: LinkProps["to"];
 }
 
