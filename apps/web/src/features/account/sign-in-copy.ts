@@ -29,7 +29,7 @@ export const accountCopy = {
     signOut:
       "After you sign out, the app starts empty. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again.",
     staysHere:
-      "Your days stay on this phone, hidden until you sign in again. If the app cannot send everything first, it tells you and keeps your progress here, too.",
+      "Your days stay on this phone, hidden. If anything cannot be sent first, the app tells you and keeps it.",
     deletion,
   },
   device: {
@@ -39,7 +39,7 @@ export const accountCopy = {
     signOut:
       "After you sign out, the app starts empty. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again.",
     staysHere:
-      "Your days stay on this device, hidden until you sign in again. If the app cannot send everything first, it tells you and keeps your progress here, too.",
+      "Your days stay on this device, hidden. If anything cannot be sent first, the app tells you and keeps it.",
     deletion,
   },
 } as const;

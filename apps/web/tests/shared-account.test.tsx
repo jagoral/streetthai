@@ -57,7 +57,7 @@ test.each([
   await expect
     .element(signOut)
     .toHaveAccessibleDescription(
-      `After you sign out, the app starts empty. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again. Your days stay on this ${device}, hidden until you sign in again. If the app cannot send everything first, it tells you and keeps your progress here, too.`,
+      `After you sign out, the app starts empty. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again. Your days stay on this ${device}, hidden. If anything cannot be sent first, the app tells you and keeps it.`,
     );
   const words = document.body.textContent;
   expect(words).toContain(

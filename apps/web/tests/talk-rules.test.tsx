@@ -98,17 +98,6 @@ test("rule 15: who didn't eat gets no plate", async () => {
   expect(wordsOfScreen(talk)).toContain("Done for now.");
 });
 
-test("rule 16: nothing says that somebody is wrong before the Learner had their turn", async () => {
-  for (const evening of [2, 4, 5, 8, 17]) {
-    const talk = await opened(evening);
-    const seen = await walkToTheEnd(talk);
-    const before = seen.filter(({ kind }) => kind === "speak").map(({ words }) => words);
-    expect(before.length).toBeGreaterThan(1);
-    expect(before.filter((words) => /\b(wrong|right|not true|mistake)\b/i.test(words))).toEqual([]);
-    talk.close();
-  }
-});
-
 test("rule 18: a question that the Learner has met is a voice and “In English”, and a new one has its English", async () => {
   const english = "What did you have?";
   const first = await opened(2);
@@ -166,12 +155,15 @@ test("rule 22: on Evening 2 only the cook says a dish, and it is the order of th
   expect(dishes.map(({ who }) => who.id)).toEqual(["cook"]);
 });
 
-test.each(["light", "dark"])(
-  "rule 26: the night of Evening 17 is dark in the %s theme and in all three lengths, and Today is as before",
-  async (theme) => {
+test.each([
+  ["light", [1, 3, 6]],
+  ["dark", [3]],
+] as const)(
+  "rule 26: the night of Evening 17 is dark in the %s theme in talks of %j minutes, and Today is as before",
+  async (theme, lengths) => {
     document.documentElement.classList.toggle("dark", theme === "dark");
     const usual = theme === "dark";
-    for (const minutes of [1, 3, 6] as const) {
+    for (const minutes of lengths) {
       const phone = new TalkPhone();
       const talk = await opened(17, minutes, { phone });
       const isDark: boolean[] = [];

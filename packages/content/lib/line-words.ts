@@ -76,12 +76,13 @@ export function placeOfWords(
   return at === -1 ? undefined : at;
 }
 
+/** What two words have in common that sound the same, such as "gin/mid". */
+export function sameWordKey({ isParticle, syllables }: LineWord): string | undefined {
+  if (isParticle) return "particle";
+  return syllables.map(({ soundSpelling, tone }) => `${soundSpelling}/${tone}`).join("-");
+}
+
 interface SyllableGroup {
   readonly from: number;
   readonly syllables: Syllable[];
-}
-
-function sameWordKey({ isParticle, syllables }: LineWord): string | undefined {
-  if (isParticle) return "particle";
-  return syllables.map(({ soundSpelling, tone }) => `${soundSpelling}/${tone}`).join("-");
 }
