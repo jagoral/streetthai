@@ -54,7 +54,9 @@ export const geckoFiles = ${filesByName(geckoDrawings())};
 export const geckoSizes = ${sizesByName(geckoPlaces)};
 
 export const wallThingFiles = {
-${(await wallThingDrawings()).map(({ name, file }) => `  ${quoted(name)}: ${inCamelCase(file)},`).join("\n")}
+${wallThingDrawings()
+  .map(({ name, file }) => `  ${quoted(name)}: ${inCamelCase(file)},`)
+  .join("\n")}
 } as const;
 `;
 }

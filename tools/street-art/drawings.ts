@@ -1,5 +1,6 @@
 import type { ThemeName } from "../../packages/ui/index.ts";
 import drawGecko from "./drawings/gecko.js";
+import wall from "./drawings/wall.js";
 
 /** The size a drawing is made for, in CSS pixels, and the limit of its file. */
 export interface Size {
@@ -70,19 +71,18 @@ export async function streetDrawings(): Promise<readonly Drawing[]> {
 }
 
 /** What may stand on the wall behind the small gecko: each one a drawing of the whole wall with nothing but the thing. */
-export async function wallThingDrawings(): Promise<readonly Drawing[]> {
-  const { default: art }: ArtFile = await import("./drawings/wall.js");
-  return art.names.map((name) => ({
+export function wallThingDrawings(): readonly Drawing[] {
+  return wall.names.map((name) => ({
     file: `wall-${name}`,
     name,
     kind: "thing",
     size: wallThingSize,
-    draw: (theme) => art.draw({ name, format: "thing", theme, width: wallThingSize.width }),
+    draw: (theme) => wall.draw({ name, theme }),
   }));
 }
 
 export async function allDrawings(): Promise<readonly Drawing[]> {
-  return [...(await streetDrawings()), ...geckoDrawings(), ...(await wallThingDrawings())];
+  return [...(await streetDrawings()), ...geckoDrawings(), ...wallThingDrawings()];
 }
 
 export function geckoDrawings(): readonly Drawing[] {
