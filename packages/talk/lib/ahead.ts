@@ -145,7 +145,7 @@ export function wholeTalk(
   return turns.flatMap((turn, index): readonly LineOfTalk[] => {
     if (turn.is === "place") hasMoved = index > 0;
     if (turn.is === "story" && hasMoved) {
-      since = turn.text;
+      since = turn.sentence.text;
       hasMoved = false;
     }
     if (turn.is !== "voice" && turn.is !== "line") return [];

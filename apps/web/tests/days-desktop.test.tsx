@@ -80,6 +80,7 @@ test("rule 11: the Thai of a day is not on the stage before it was said", async 
 
 test("rule 27: no key moves on the stage from the first tap to the end of the voice", async () => {
   const app = await mountDays(seaDay, { told: twoMonths });
+  await expect.element(button("Speak")).toBeVisible();
   const place = boxOf(button("Speak").element());
   await userEvent.keyboard("[Space>]");
   await expect.element(button("Done")).toBeVisible();

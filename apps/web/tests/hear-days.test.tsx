@@ -27,6 +27,13 @@ const fewDays = [
   dayTold("2026-12-20", { english: "I was reading.", line: "word-reading" }),
 ];
 
+/** The recording of a line, once the list has asked for it. */
+async function clipInList(app: MountedDays, name: string): Promise<string> {
+  const find = () => app.audio.loaded.find((url) => url.includes(name));
+  await expect.poll(find).toBeDefined();
+  return find() ?? "";
+}
+
 /** The silence after a day. */
 const rest = (app: MountedDays) => letPass(app, 1220);
 
@@ -61,7 +68,7 @@ test("Hear December plays the days in their order, rests after each one, and end
 
 test("the tap on Hear December starts the first sound, because a phone lets none begin later", async () => {
   const app = await mountDays(where.days, { told: twoMonths });
-  await expect.poll(() => app.audio.loaded.length).toBeGreaterThan(0);
+  await clipInList(app, "pad-thai-fresh-shrimp");
   await link("Hear December").click();
   await expect.poll(() => app.audio.started).toHaveLength(1);
   expect(app.audio.prepared).toEqual(app.audio.started);
@@ -123,6 +130,8 @@ test("the two arrows go through the month, and Stop keeps the day", async () => 
 test("without a signal only the days whose sound is on the phone are in the month", async () => {
   const app = await mountDays(where.days, { told: twoMonths });
   const clip = app.audio;
+  const first = await clipInList(app, "pad-thai-fresh-shrimp");
+  const last = await clipInList(app, "play-games");
   await link("Hear December").click();
   await expect.poll(() => clip.started).toHaveLength(1);
   await link("Back to My days").click();
@@ -137,9 +146,6 @@ test("without a signal only the days whose sound is on the phone are in the mont
   expect(app.audio.silent).toBeUndefined();
   await link("Back to My days").click();
 
-  const [first] = clip.started;
-  const last = app.audio.loaded.find((url) => url.includes("play-games"));
-  if (first === undefined || last === undefined) throw new Error("no clip was loaded");
   for (const url of [first, last]) app.phone.clips.set(url, new Blob());
   await link("Hear December").click();
   await expect.element(answer("Pad thai with fresh shrimp.")).toBeVisible();

@@ -32,6 +32,8 @@ interface Shown {
 
 const hers: DaysSetup = { told: twoMonths, learned: learnedLines };
 
+const peopleHeard = twoMonths.filter(({ kind }) => kind === "real").length;
+
 const saidDay: Shown = {
   address: `${where.day}#2026-12-02`,
   ends: "The app can’t hear you.",
@@ -62,12 +64,20 @@ const pages: Readonly<Record<string, Shown>> = {
   "a day that was said": saidDay,
   "a day with its first word": helpedDay,
   "an own word": { address: `${where.day}#2026-11-03`, ends: "is your own word" },
-  "a month": { address: `${where.month}#2026-12`, ends: "Later day" },
+  "a month": { address: `${where.month}#2026-12`, ends: "Pad thai with fresh shrimp." },
   "a whole talk": {
     address: `${where.held}#2026-11-11.lunch-with-ploy`,
     ends: "Hear the whole talk",
   },
-  "the real people": { address: where.people, ends: "A colleague said, 5 Nov" },
+  "the real people": {
+    address: where.people,
+    ends: "A colleague said, 5 Nov",
+    act: async () => {
+      await expect
+        .poll(() => document.querySelectorAll('[data-slot="spoken-row"]').length)
+        .toBe(peopleHeard);
+    },
+  },
 };
 
 async function show({ address, ends, setup = hers, act }: Shown): Promise<MountedDays> {

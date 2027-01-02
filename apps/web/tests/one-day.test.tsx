@@ -184,6 +184,7 @@ test("a day can be said with the keyboard alone, from the list to the line", asy
   while (document.activeElement !== link("Say it in Thai").element()) await userEvent.tab();
   await userEvent.keyboard("{Enter}");
   await expect.element(title("Not yet. I'm hungry!")).toBeVisible();
+  await expect.element(speak).toBeVisible();
 
   await userEvent.keyboard("[Space>]");
   await letPass(app, 2000);
