@@ -17,6 +17,8 @@ export interface NewWordsProps {
   over: ReactNode;
   /** What is new in the line, under it. */
   note: ReactNode;
+  /** Stands after the turn, while the page waits. */
+  after?: ReactNode;
   /** Waits for "Once more" or "Go on" after the turn. In a talk it goes on by itself. */
   waits: boolean;
   /** "Not kâ? Change it" */
@@ -24,7 +26,7 @@ export interface NewWordsProps {
 }
 
 /** A line that the Learner says for the first time: it grows, they say it, and the voice says it after them. */
-export function NewWords({ said, over, note, waits, change }: NewWordsProps) {
+export function NewWords({ said, over, note, after, waits, change }: NewWordsProps) {
   const { voice, speaking, lettersTold, send, onCanTalk, onHeard } = useVisitNow();
   const { line, meaning } = said;
   const [phase, setPhase] = useState<"ready" | "speaking" | "heard" | "over">("ready");
@@ -88,7 +90,7 @@ export function NewWords({ said, over, note, waits, change }: NewWordsProps) {
         />
         <div role={phase === "over" ? "status" : undefined} className="text-ui-lead text-balance">
           {phase === "over" && waits
-            ? "That was the voice again. Say it once more with it, or go on."
+            ? (after ?? "That was the voice again. Say it once more with it, or go on.")
             : note}
         </div>
         <VoiceDots
@@ -139,14 +141,14 @@ export function NewWords({ said, over, note, waits, change }: NewWordsProps) {
   );
 }
 
-/** Why there is a button to speak at all. It stands at the first turn of the visit. */
-export function WhyButton() {
-  return (
-    <>
-      Now you. Hold the button while you speak, or tap, speak, tap. So Ploy knows when you are done.
-      No microphone: only your room hears you.
-    </>
-  );
+/** The one thing that the first turn needs. The button says "hold or tap", and while they speak the page says how to end. */
+export function HowToSpeak() {
+  return <>Now you. Hold the button while you speak.</>;
+}
+
+/** Once they have spoken, and may wonder who heard it. */
+export function WhoHeard() {
+  return <>This app never listens: only your room heard you. Say it once more, or go on.</>;
 }
 
 /** The last word of a line, which is the polite one. */

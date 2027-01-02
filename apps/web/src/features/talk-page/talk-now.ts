@@ -41,6 +41,8 @@ export interface TalkNow {
   /** The moment whose card says "AI voice". */
   readonly firstCardAt: number | undefined;
   readonly send: (move: Move) => void;
+  /** The line that the Learner chose last, where it didn't fit. The next page names it beside the one that does. */
+  readonly choseInstead: Clip | undefined;
   /** A voice is over. The page moves the focus then, and counts the sounds that didn't come, where `end` tells it. */
   readonly onHeard: (end?: LineEnd) => void;
   /** Moves the focus to the first words, for a second view of the same moment. */

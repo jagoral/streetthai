@@ -26,6 +26,8 @@ export interface SaidPageProps {
   /** The line that the Learner has just said. Another line opens the page anew. */
   line: WordLine;
   meaning: string;
+  /** What stands before the line, where "It sounds like this:" would say too little. */
+  over?: ReactNode;
   voice: TalkVoice;
   /** Where the sense breaks a long line: the places of the words of each row. */
   rows?: readonly WordRow[] | undefined;
@@ -50,7 +52,18 @@ export function SaidPage(props: SaidPageProps) {
 }
 
 function OpenPage(props: SaidPageProps) {
-  const { line, meaning, voice, rows, acting, pictured, moved, children, onEvent } = props;
+  const {
+    line,
+    meaning,
+    over = "It sounds like this:",
+    voice,
+    rows,
+    acting,
+    pictured,
+    moved,
+    children,
+    onEvent,
+  } = props;
   const [first] = useState(() => [{ line, speed: "usual" } as const]);
   const said = useLineVoice({
     line,
@@ -95,7 +108,7 @@ function OpenPage(props: SaidPageProps) {
     <>
       <TalkGround>
         <GroundText
-          over="It sounds like this:"
+          over={over}
           size="line"
           beside={
             !voice.isOff && <LinePlay isPlaying={said.isPlaying} onPress={play} surface="ground" />

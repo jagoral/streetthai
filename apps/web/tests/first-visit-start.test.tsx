@@ -78,7 +78,7 @@ test("a soup that was tapped can be tapped again when the visit could not load",
   await expect.poll(() => asked.length).toBe(2);
   asked[1]?.();
   await expect.poll(() => chosen).toEqual(["spicy"]);
-  expect(isPressed()).toBe("false");
+  await expect.poll(isPressed).toBe("false");
 });
 
 test("somebody in the middle of their visit has something to tap when it could not load", async () => {

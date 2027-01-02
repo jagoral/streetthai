@@ -1,4 +1,4 @@
-import type { Moment } from "@streetthai/talk";
+import type { Clip, Moment, Move } from "@streetthai/talk";
 import { useCallback, useEffect, useEffectEvent, useRef, useState, type MouseEvent } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
@@ -267,6 +267,7 @@ function RunningTalk({
   const [moved] = useState(() => new Set<string>());
   const [thing, setThing] = useState<ThingInPlace>();
   const [fourth, setFourth] = useState<FourthBagIs>("away");
+  const [choseInstead, setChoseInstead] = useState<Clip>();
   const [hushedAt, setHushedAt] = useState<number>();
   const middle = useRef<HTMLDivElement>(null);
 
@@ -332,7 +333,11 @@ function RunningTalk({
     onCanTalk: (canTalk) => onChange({ canTalk }),
     firstCardAt,
     moved,
-    send: talk.send,
+    send: (move) => {
+      setChoseInstead(clipThatDidNotFit(moment, move));
+      talk.send(move);
+    },
+    choseInstead,
     focusWords,
     onHeard: (end) => {
       if (end !== undefined) onHeard(end);
@@ -463,6 +468,11 @@ function hung(now: FourthBagIs): FourthBagIs {
 /** The bag that the line is about stands there already. */
 function hasBag({ picture }: Shot): boolean {
   return picture.things?.some((thing) => thing === "bag") === true;
+}
+
+function clipThatDidNotFit(moment: Moment, move: Move): Clip | undefined {
+  if (moment.kind !== "speak" || !("does" in move) || move.does !== "take-other") return undefined;
+  return moment.toChoose?.find(({ press }) => press.does === move.does)?.clip;
 }
 
 function isTurn(moment: Moment): moment is Turn {

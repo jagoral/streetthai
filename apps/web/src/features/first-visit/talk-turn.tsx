@@ -5,6 +5,7 @@ import { TalkFoot, type TurnFootEvent } from "../daily-talk/talk-foot.tsx";
 import { GroundText, TalkGround } from "../daily-talk/talk-screen.tsx";
 import { VoiceDots } from "../daily-talk/voice-dots.tsx";
 import { useAfter } from "../daily-talk/use-after.ts";
+import { useLowPhone } from "../talk-page/use-media.ts";
 import { AnswerCards } from "./answer-cards.tsx";
 import { WordLink } from "./plain-screen.tsx";
 import { VisitCard, type VisitCardProps } from "./visit-card.tsx";
@@ -145,6 +146,7 @@ function HelpLine({ said, isSaidFirst, slowerTaps, largest }: HelpLineProps) {
 /** For "I can't talk here": the Learner taps the lines that they would say, in their order. */
 function TappedTurn({ card, before, over, asks, showsMeaning, note, says, others }: TalkTurnProps) {
   const { voice, speaking, send, onCanTalk } = useVisitNow();
+  const isLow = useLowPhone();
   const [tapped, setTapped] = useState<readonly string[]>([]);
   const [hasMissed, setHasMissed] = useState(false);
   const [missed, setMissed] = useState<string>();
@@ -185,7 +187,7 @@ function TappedTurn({ card, before, over, asks, showsMeaning, note, says, others
         </div>
         <AnswerCards
           stands="below"
-          largest={28}
+          largest={isLow ? 22 : 28}
           onChoose={choose}
           cards={all.map((one) => ({
             id: idOf(one),
@@ -195,7 +197,7 @@ function TappedTurn({ card, before, over, asks, showsMeaning, note, says, others
           }))}
         />
       </TalkGround>
-      <div className="flex min-h-16 shrink-0 items-start justify-center pb-[max(16px,env(safe-area-inset-bottom,0px))] lg:mx-auto lg:w-full lg:max-w-125">
+      <div className="flex min-h-16 shrink-0 items-start justify-center compact:min-h-14 compact:pb-2 pb-[max(16px,env(safe-area-inset-bottom,0px))] lg:mx-auto lg:w-full lg:max-w-125">
         {speaking === "quietly" && (
           <WordLink onPress={() => onCanTalk(true)}>I can talk now</WordLink>
         )}

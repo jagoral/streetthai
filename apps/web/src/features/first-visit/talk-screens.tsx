@@ -10,7 +10,7 @@ import { StreetPicture } from "../street-pictures/street-picture.tsx";
 import { PictureCards, SoupCards } from "./answer-cards.tsx";
 import { CardsBelow } from "./desk-screens.tsx";
 import { LinesInTurn, type SaidInTalk } from "./lines-in-turn.tsx";
-import { NewWords, politeWordOf, useGoOnAfter, WhyButton } from "./new-words.tsx";
+import { NewWords, politeWordOf, useGoOnAfter, HowToSpeak } from "./new-words.tsx";
 import { WordLink } from "./plain-screen.tsx";
 import { SoupPicture } from "./soup-picture.tsx";
 import { SoupAnswers } from "./soup-screens.tsx";
@@ -30,7 +30,7 @@ export function SayHello() {
       over="Ploy is back. Say to her:"
       asks={lines.own("hello", own).meaning}
       showsMeaning
-      note={isFirstTurn ? <WhyButton /> : "Help is one tap away."}
+      note={isFirstTurn ? <HowToSpeak /> : "Help is one tap away."}
       says={[lines.own("hello", own)]}
       others={[lines.own("there-yet#1", own), lines.own("and-you", own)]}
     />
