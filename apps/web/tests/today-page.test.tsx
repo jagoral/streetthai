@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { learnNextKey } from "../src/features/lines/learn-next.ts";
 import { talkRecordKey } from "../src/features/talk-page/talk-record-key.ts";
+import { talkLengthKey } from "../src/features/today/talk-length.ts";
 import type { TodayName } from "../src/features/today/today-state.ts";
 import { useAppPage, type MountedApp } from "./app-harness.tsx";
 import { wholeLibrary } from "./places-device.ts";
@@ -66,11 +67,19 @@ test.each(names)("the page shows the state %s", async (name) => {
   expect(document.querySelectorAll("h1")).toHaveLength(1);
 });
 
-test("a small button starts at once with its length, and the next talk has it in the large one", async () => {
+const lengthOf = (name: string) => page.getByRole("radio", { name, exact: true });
+
+test("a length is only chosen, one button starts the talk with it, and the next talk has it, too", async () => {
   const phone = phoneBefore({ evening: 4 });
   const app = await openToday(phone);
-  await button("Start with 1 minute").click();
+  await expect.element(page.getByRole("group", { name: "How long do you have?" })).toBeVisible();
+  await expect.element(lengthOf("3 minutes")).toBeChecked();
+  await lengthOf("1 minute").click();
+  expect(app.address()).toBe("/new");
+  await expect.element(lengthOf("1 minute")).toBeChecked();
+  await userEvent.keyboard("{Enter}");
   await expect.poll(app.address).toBe("/new/talk");
+  expect(phone.local.get(talkLengthKey)).toBe("1");
   expect(JSON.parse(phone.local.get(talkRecordKey) ?? "{}")).toMatchObject({
     visit: { minutes: 1, evening: 4 },
   });
@@ -119,7 +128,7 @@ test("the picture does the same as the large button", async () => {
 
 test("Back after a talk does not open the talk again", async () => {
   const app = await openToday(phoneBefore({ evening: 4 }), "/new", { before: ["/new/days"] });
-  await button("Start, 3 minutes").click();
+  await button("Start the talk").click();
   await expect.poll(app.address).toBe("/new/talk");
   await button("Leave the talk").click();
   await expect.poll(state).toBe("left");
@@ -178,7 +187,7 @@ test("the same tap begins no second talk on a day that had one", async () => {
 test("whoever taps nothing before the phone has read its data stays on Today", async () => {
   const app = await openToday(phoneBefore({ evening: 4 }));
   await expect.poll(isWaiting).toBe("false");
-  expect(start()?.textContent).toContain("Start, 3 minutes");
+  expect(start()?.textContent).toContain("Start the talk");
   expect(app.address()).toBe("/new");
 });
 
@@ -186,10 +195,26 @@ test("the talk of today brings the line that the Learner chose with “Learn it 
   const phone = phoneBefore({ evening: 4 });
   phone.local.set(learnNextKey, JSON.stringify({ taken: ["wifi-password"] }));
   const app = await openToday(phone);
-  await button("Start, 3 minutes").click();
+  await button("Start the talk").click();
   await expect.poll(app.address).toBe("/new/talk");
   await expect.element(button("Leave the talk")).toBeVisible();
   expect(phone.local.get(talkRecordKey)).toContain("wifi-password");
+});
+
+test("after a long time one minute is chosen, which nothing keeps, and another tap on Start comes along", async () => {
+  const phone = await phones["long-away"]();
+  const app = await openToday(phone);
+  await expect.element(lengthOf("1 minute")).toBeChecked();
+  expect(phone.local.has(talkLengthKey)).toBe(false);
+  document
+    .querySelector<HTMLInputElement>('[data-slot="talk-length"] label:last-child input')
+    ?.click();
+  start()?.click();
+  start()?.click();
+  await expect.poll(app.address).toBe("/new/talk");
+  expect(JSON.parse(phone.local.get(talkRecordKey) ?? "{}")).toMatchObject({
+    visit: { minutes: 6, evening: 8 },
+  });
 });
 
 test("Enter starts the talk while nothing else has the focus", async () => {

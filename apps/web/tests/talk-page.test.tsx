@@ -202,7 +202,7 @@ test("rule 23: who leaves comes back to the same screen, also after a restart wi
   const words = wordsOfScreen(talk);
   await talk.press("Leave the talk");
   expect(wordsOfScreen(talk)).toMatch(/^You were at /);
-  expect(namesOf(talk)).toEqual([expect.stringMatching(/^Go on, \d minutes?$/), "Begin again"]);
+  expect(namesOf(talk)).toEqual([expect.stringMatching(/^Go on, \d minutes? left$/), "Begin again"]);
   await talk.press(/^Go on/);
   expect(wordsOfScreen(talk).replace(/You (told|asked) [^:]+: [^.?!]+[.?!] /, "")).toBe(words);
   talk.close();

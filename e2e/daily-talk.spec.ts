@@ -29,7 +29,7 @@ test("a whole evening is held without a signal, from Start on Today to its pictu
   page.on("requestfailed", (request) => failed.push(new URL(request.url()).pathname));
   await page.clock.install();
   await page.goto("/new");
-  const start = page.getByRole("button", { name: "Start, 3 minutes" });
+  const start = page.getByRole("button", { name: "Start the talk" });
   await expect(start).toBeVisible();
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
   await waitForTalksOnPhone(page);

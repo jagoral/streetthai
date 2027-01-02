@@ -71,7 +71,9 @@ export interface TodayShown {
   readonly question: string;
   readonly note?: string;
   readonly large: TodayButton;
-  /** Between the large button and the small ones. */
+  /** The Learner chooses how long it takes. The length of the large button is the one that is chosen already. */
+  readonly asksLength?: true;
+  /** Under the large button. */
   readonly between?: string;
   readonly small: readonly TodayButton[];
   /** What they take with them from today. It stands over the question. */
@@ -90,12 +92,8 @@ export interface TodayShown {
 
 export interface TodayButton {
   readonly words: string;
-  /** What a screen reader says, where the words alone are too short. */
-  readonly name?: string;
   readonly minutes: Minutes;
   readonly how: HowToBegin;
-  /** The Learner chose this length, so the large button has it next time. */
-  readonly keepsLength?: true;
   /** It leads to the first visit and not to a talk. */
   readonly goesTo?: "first visit";
   /** It goes on where the Learner left. */
@@ -164,10 +162,9 @@ function beforeTalk(now: TodayNow): TodayShown {
       onWall: false,
       lead: "You have every line for this talk now.",
       question: `${bigTalk.title}.`,
-      note: "From memory. Help is there if you get stuck.",
-      large: { words: `Start, ${minutesIn(6)}`, minutes: 6, how: "one more" },
-      between: "Or go on with the story:",
-      small: lengths.filter((one) => one < 6).map(startWith),
+      note: "From memory, in about 6 minutes. Help is there if you get stuck.",
+      large: { words: startTalk, minutes: 6, how: "one more" },
+      small: [{ words: "Go on with the story instead", minutes: length, how: "evening" }],
     };
   }
   const note =
@@ -211,7 +208,7 @@ function leftInTheMiddle(now: TodayNow, left: LeftTalk): TodayShown {
     ...(english !== undefined && { said: `“${english}”` }),
     question: asks?.endsWith("?") ? asks : "The street waits for you.",
     large: {
-      words: `Go on, ${minutesIn(left.minutes)}`,
+      words: `Go on, ${left.minutes === 1 ? "1 minute" : `${left.minutes} minutes`} left`,
       minutes: length,
       how: isEvening ? "evening" : "one more",
       goesOn: true,
@@ -264,23 +261,15 @@ function oneMoreTalk({ today, length }: TodayNow): TodayButton {
   return { words: anotherTalk, minutes: length, how };
 }
 
-function starting(minutes: Minutes): Pick<TodayShown, "large" | "small"> {
+function starting(minutes: Minutes): Pick<TodayShown, "large" | "small" | "asksLength"> {
   return {
-    large: { words: `Start, ${minutesIn(minutes)}`, minutes, how: "evening" },
-    small: lengths.filter((one) => one !== minutes).map(startWith),
+    large: { words: startTalk, minutes, how: "evening" },
+    asksLength: true,
+    small: [],
   };
 }
 
-function startWith(minutes: Minutes): TodayButton {
-  const words = minutesIn(minutes);
-  return { words, name: `Start with ${words}`, minutes, how: "evening", keepsLength: true };
-}
-
-function minutesIn(minutes: number): string {
-  return minutes === 1 ? "1 minute" : `${minutes} minutes`;
-}
-
-const lengths: readonly Minutes[] = [1, 3, 6];
+const startTalk = "Start the talk";
 
 export const firstQuestion = "Somebody on your street would like to say hello.";
 
