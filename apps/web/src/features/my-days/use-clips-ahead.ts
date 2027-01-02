@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { savesData } from "../../lib/saves-data.ts";
 import { daysEarlier } from "../days/day-words.ts";
 import type { DiaryEntry } from "../days/diary-entry.ts";
-import type { LocalDay } from "../old-lines/met-days.ts";
+import type { LocalDay } from "../met-days/met-days.ts";
 import { linesOfEntry } from "./copy-of-days.ts";
 import type { DayLines } from "./use-day-lines.ts";
 

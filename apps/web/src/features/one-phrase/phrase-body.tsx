@@ -2,7 +2,7 @@ import type { TopicPhrase } from "@streetthai/content";
 import type { ReactNode } from "react";
 import { ClipError } from "../../components/play-button.tsx";
 import { cn } from "../../lib/utils.ts";
-import { useOwnHint } from "../conversation/own-words.ts";
+import { useOwnHint } from "../about-you/own-words.ts";
 import { useHighPoliteNote } from "../learner/high-polite-note.ts";
 import { LearnItNext } from "../lines/learn-it-next.tsx";
 import type { PhraseVoices } from "../phrases/phrase-voices.tsx";
@@ -93,7 +93,7 @@ export function PhraseBody({ card, voices, place, tipLine, open, keys }: PhraseB
       {own.clip !== undefined && (
         <LearnItNext key={card.id} id={card.id} hasPromise className="pt-4" />
       )}
-      <OtherRows card={card} place={place} className="pt-4" />
+      <OtherRows card={card} place={place} isBeside={open === undefined} className="pt-4" />
     </div>
   );
 }

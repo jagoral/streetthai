@@ -5,7 +5,7 @@ import { ClipError } from "../../components/play-button.tsx";
 import { slowerRate } from "../../components/slower-toggle.tsx";
 import { SpelledLine } from "../../components/spelled-line.tsx";
 import { PickNow } from "../answer-drill/answer-choices.tsx";
-import { otherVoice } from "../conversation/conversation-places.ts";
+import { otherVoice } from "../learner/other-voice.ts";
 import { SoundLine } from "../price-drill/sound-line.tsx";
 import { useFirstHearing } from "../price-drill/use-first-hearing.ts";
 import { StallChoice } from "./stall-choice.tsx";

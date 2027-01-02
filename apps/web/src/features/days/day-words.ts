@@ -1,4 +1,4 @@
-import type { LocalDay } from "../old-lines/met-days.ts";
+import type { LocalDay } from "../met-days/met-days.ts";
 
 /** `2026-12` of `2026-12-28`. */
 export function monthOf(day: LocalDay): string {

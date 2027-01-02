@@ -30,7 +30,7 @@ import { usePhraseCards } from "../phrases/use-phrase-cards.ts";
 import type { FocusReturn } from "../../lib/focus-return.ts";
 import { SkippedNote } from "../conversation/skipped-note.tsx";
 import { finishName } from "../old-lines/names.ts";
-import type { DayEnd } from "../old-lines/met-days.ts";
+import type { DayEnd } from "../met-days/met-days.ts";
 import { HomeSave } from "../saved/save-button.tsx";
 import { SavedProvider, useSavedHere, type Saving } from "../saved/use-saved.tsx";
 import { FinishedNote } from "../topics/finished-note.tsx";

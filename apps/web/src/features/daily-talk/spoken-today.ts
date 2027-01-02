@@ -1,4 +1,4 @@
-import type { LocalDay } from "../old-lines/met-days.ts";
+import type { LocalDay } from "../met-days/met-days.ts";
 
 /**
  * The lines that the Learner said aloud today, so that *Today* never claims it of a line that they only tapped. A check

@@ -1,4 +1,4 @@
-import { usualScale } from "./own-name.ts";
+import { usualScale } from "../about-you/own-name.ts";
 
 export interface WrittenWordProps {
   children: string;

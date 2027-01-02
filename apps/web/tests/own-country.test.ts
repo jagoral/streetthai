@@ -7,7 +7,7 @@ import {
 } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
-import { contentWithCountry } from "../src/features/conversation/own-country.ts";
+import { contentWithCountry } from "../src/features/about-you/own-country.ts";
 import { countryLibrary } from "./own-country-library.ts";
 import { wordsOfPhrase } from "../src/features/words/phrase-words.ts";
 

@@ -1,6 +1,6 @@
 import type { ContentCatalog } from "@streetthai/content";
 import type { HomeSource } from "../src/features/home/use-next-on-home.ts";
-import { metDaysKey } from "../src/features/old-lines/met-days.ts";
+import { metDaysKey } from "../src/features/met-days/met-days.ts";
 import { createPlaceStore, type PlaceStore } from "../src/features/topics/places.ts";
 import { FakeClock } from "./billing-harness.ts";
 

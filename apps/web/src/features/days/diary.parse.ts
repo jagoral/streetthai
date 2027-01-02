@@ -1,6 +1,6 @@
 import * as z from "zod/mini";
 import { currentLineId } from "../daily-talk/line-ids.ts";
-import type { LocalDay } from "../old-lines/met-days.ts";
+import type { LocalDay } from "../met-days/met-days.ts";
 import type { KeptEntry } from "./diary-entry.ts";
 
 /** Reads one entry, or `undefined` when it is none. Its lines get the ids that they have today. */

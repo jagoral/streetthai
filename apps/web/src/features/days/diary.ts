@@ -1,6 +1,6 @@
 import type { Clock } from "../../billing/clock.ts";
 import { keysOf, type AreaStorage } from "../../lib/area.ts";
-import type { LocalDay } from "../old-lines/met-days.ts";
+import type { LocalDay } from "../met-days/met-days.ts";
 import { readCopy } from "./copy-data.ts";
 import {
   identityOf,

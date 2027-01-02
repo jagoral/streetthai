@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import type { LocalDay, MetDaysStore } from "./met-days.ts";
+import type { LocalDay, MetDaysStore } from "../met-days/met-days.ts";
 
 /**
  * The day of the Learner. It changes when they come back to the app on another day, such as with a phone that was

@@ -1,4 +1,4 @@
-import type { LocalDay } from "../old-lines/met-days.ts";
+import type { LocalDay } from "../met-days/met-days.ts";
 import { monthAndYear, monthName, monthOf, monthsEarlier } from "./day-words.ts";
 import { isDay, type DiaryDay, type DiaryEntry } from "./diary-entry.ts";
 import type { DiaryNow } from "./diary.ts";

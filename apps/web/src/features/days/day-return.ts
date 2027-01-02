@@ -1,5 +1,5 @@
 import type { LineMemory } from "../daily-talk/line-memory.ts";
-import type { LocalDay } from "../old-lines/met-days.ts";
+import type { LocalDay } from "../met-days/met-days.ts";
 
 export interface SaidDay {
   readonly line: string;

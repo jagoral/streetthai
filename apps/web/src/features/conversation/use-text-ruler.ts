@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { usualScale } from "./own-name.ts";
+import { usualScale } from "../about-you/own-name.ts";
 import { roughRuler, type TextRuler } from "./line-fit.ts";
 
 /**

@@ -5,7 +5,7 @@ import { ClipError } from "../../components/play-button.tsx";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { useBallRide } from "../../ride/use-ball-ride.ts";
 import { AnswerWords } from "../answer-drill/answer-words.tsx";
-import { otherVoice } from "../conversation/conversation-places.ts";
+import { otherVoice } from "../learner/other-voice.ts";
 import { isLowScreen, StallButton, StallFrame, StallHeading } from "./stall-frame.tsx";
 import { inBaht, pricesBefore } from "./stall-plan.ts";
 import type { StallPageProps } from "./stall-talk.tsx";

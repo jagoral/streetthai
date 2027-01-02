@@ -4,7 +4,7 @@ import { linesIn, parseTalkRecord, talkLibrary, wholeTalk } from "@streetthai/ta
 import { street } from "@streetthai/talk/street";
 import type { KnownLines } from "../daily-talk/line-memory.ts";
 import type { TalkHeld } from "../days/diary-entry.ts";
-import type { LocalDay } from "../old-lines/met-days.ts";
+import type { LocalDay } from "../met-days/met-days.ts";
 
 /** One line of a whole talk, with who says it. */
 export interface LineInTalk {

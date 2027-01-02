@@ -9,7 +9,7 @@ import type { Voice } from "@streetthai/content";
 import { useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { onTestFinished } from "vitest";
-import { createConversationStore } from "../src/features/conversation/conversation-store.ts";
+import { createConversationStore } from "../src/features/about-you/conversation-store.ts";
 import { knownBefore } from "../src/features/first-visit/known-before.ts";
 import { SoupsPage } from "../src/features/first-visit/soups-page.tsx";
 import { idsOfVisit, visitLines } from "../src/features/first-visit/visit-lines.ts";

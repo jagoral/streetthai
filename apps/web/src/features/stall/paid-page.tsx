@@ -5,7 +5,7 @@ import { ClipError } from "../../components/play-button.tsx";
 import { SpelledLine } from "../../components/spelled-line.tsx";
 import { useLateEnter } from "../price-drill/use-late-enter.ts";
 import { PlayGlyph } from "../steps/step-player.tsx";
-import { otherVoice } from "../conversation/conversation-places.ts";
+import { otherVoice } from "../learner/other-voice.ts";
 import { StallButton, StallFrame, StallHeading } from "./stall-frame.tsx";
 import { inBaht, priceOf, type StallPlan } from "./stall-plan.ts";
 import type { StallRun } from "./stall-run.ts";

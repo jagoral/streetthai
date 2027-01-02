@@ -7,7 +7,7 @@ import {
 import { expect, test } from "vitest";
 import type { AfterTheEnd } from "../src/features/old-lines/after-the-end.ts";
 import { doneDay, endOfDay } from "../src/features/old-lines/day-done.ts";
-import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
+import { createMetDaysStore } from "../src/features/met-days/met-days.ts";
 import { daySteps } from "../src/features/old-lines/day-steps.ts";
 import { chooseDay } from "../src/features/old-lines/end-of-day.ts";
 import { nextOnHome } from "../src/features/topics/next-phrase.ts";

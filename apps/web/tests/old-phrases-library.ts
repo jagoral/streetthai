@@ -4,7 +4,7 @@ import {
   libraryFrom,
   parseStudioPack,
 } from "@streetthai/content";
-import { metDaysKey } from "../src/features/old-lines/met-days.ts";
+import { metDaysKey } from "../src/features/met-days/met-days.ts";
 import { placesKey } from "../src/features/topics/places.ts";
 import { frozenPack } from "./frozen-pack.ts";
 import { topicOf } from "./topic-library.ts";

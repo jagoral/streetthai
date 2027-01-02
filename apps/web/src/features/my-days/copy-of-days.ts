@@ -1,7 +1,7 @@
 import { voices, type ContentCatalog, type Voice } from "@streetthai/content";
 import type { DiaryEntry } from "../days/diary-entry.ts";
 import type { DiaryCopy } from "../days/make-copy.ts";
-import type { LocalDay } from "../old-lines/met-days.ts";
+import type { LocalDay } from "../met-days/met-days.ts";
 import type { DaysPhone } from "./days-phone.ts";
 
 export interface DaysToCopy {

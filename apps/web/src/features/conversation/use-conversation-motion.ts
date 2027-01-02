@@ -11,7 +11,7 @@ import {
   type Thrown,
 } from "./conversation-ball.ts";
 import { zoomOf } from "./use-page-room.ts";
-import type { Place } from "./conversation-places.ts";
+import type { Place } from "../about-you/conversation-places.ts";
 import type { Change } from "./conversation-run.ts";
 
 export interface ConversationMotionOptions {

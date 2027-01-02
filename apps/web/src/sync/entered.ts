@@ -1,5 +1,5 @@
-import { parseChoices } from "../features/conversation/choices.parse.ts";
-import { conversationKey } from "../features/conversation/conversation-store.ts";
+import { parseChoices } from "../features/about-you/choices.parse.ts";
+import { conversationKey } from "../features/about-you/conversation-store.ts";
 import { joinLines, keptLines, lineChecksKey } from "../features/daily-talk/kept-lines.ts";
 import { stallVisitKey } from "../features/stall/stall-visits.ts";
 import { foodMemoryKey } from "../features/food/food-text.ts";

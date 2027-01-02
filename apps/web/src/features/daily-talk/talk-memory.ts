@@ -2,7 +2,7 @@ import type { Clock } from "../../billing/clock.ts";
 import type { AreaStorage } from "../../lib/area.ts";
 import type { SettingStorage } from "../../lib/device-switch.ts";
 import { createDiary, type Diary } from "../days/diary.ts";
-import type { MetDaysStore } from "../old-lines/met-days.ts";
+import type { MetDaysStore } from "../met-days/met-days.ts";
 import { createLineMemory, type LineMemory } from "./line-memory.ts";
 import { createLettersTold, type LettersTold } from "./letters-told.ts";
 import { createSpokenToday, type SpokenToday } from "./spoken-today.ts";

@@ -21,7 +21,7 @@ import {
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
-import type { LocalDay } from "../old-lines/met-days.ts";
+import type { LocalDay } from "../met-days/met-days.ts";
 import { useLearnerDay } from "../days/use-diary.ts";
 import { changeTalk } from "./change-talk.ts";
 import type { DailyTalk } from "./daily-talk.ts";

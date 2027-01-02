@@ -4,7 +4,7 @@ import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { SpelledLine } from "../../components/spelled-line.tsx";
 import { cn } from "../../lib/utils.ts";
 import { DishPicture } from "../food/dish-picture.tsx";
-import { otherVoice } from "../conversation/conversation-places.ts";
+import { otherVoice } from "../learner/other-voice.ts";
 import { meantWords } from "../phrases/word-meanings.ts";
 import { PickResult } from "./pick-result.tsx";
 import { SaidLine } from "./said-line.tsx";

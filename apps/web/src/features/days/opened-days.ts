@@ -1,5 +1,5 @@
 import type { SettingStorage } from "../../lib/device-switch.ts";
-import type { LocalDay } from "../old-lines/met-days.ts";
+import type { LocalDay } from "../met-days/met-days.ts";
 import { daysEarlier } from "./day-words.ts";
 import { openedDaysKey } from "./diary-keys.ts";
 import { parseOpenedDays, type OpenedDays } from "./diary.parse.ts";

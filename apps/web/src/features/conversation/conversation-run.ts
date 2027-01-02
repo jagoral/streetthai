@@ -7,7 +7,7 @@ import {
   type Part,
   type Place,
   type StepKey,
-} from "./conversation-places.ts";
+} from "../about-you/conversation-places.ts";
 import {
   endPages,
   gapAt,
