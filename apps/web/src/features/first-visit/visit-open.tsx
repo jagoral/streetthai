@@ -17,17 +17,26 @@ export interface VisitOpenProps extends Pick<VisitPageProps, "onOpenChange" | "o
 /** The first visit of the person who uses this browser. It suspends until the lines are there. */
 export function VisitOpen({ onOpenChange, onSoundOffChange, start }: VisitOpenProps) {
   const context = useRouteContext({ from: "__root__" });
-  const { dailyTalk: open, content, audio, db, metDays, openStorage, places } = context;
+  const {
+    dailyTalk: open,
+    content,
+    audio,
+    db,
+    metDays,
+    openStorage,
+    places,
+    conversationStore,
+  } = context;
   const dailyTalk = use(open());
   const navigate = useNavigate();
   const { voice: polite } = useLearner(db);
-  const [known] = useState(
-    () => createLearnerLines({ openStorage, metDays, places, content }).read().taught,
+  const [before] = useState(() =>
+    knownBefore({
+      taught: createLearnerLines({ openStorage, metDays, places, content }).read().taught,
+      memory: dailyTalk.lineMemory.read(),
+      conversation: conversationStore,
+    }),
   );
-  const [before] = useState(() => ({
-    hasLearned: known.size > 0,
-    knows: knownBefore(known, dailyTalk.lineMemory.read()),
-  }));
   const learner = useMemo<LearnerNow>(
     () => ({
       ...dailyTalk,

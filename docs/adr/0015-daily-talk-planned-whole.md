@@ -75,5 +75,5 @@ The **First Visit** (`/new/start`) is Evening 1, and it does not run through `st
 
 - **One pure machine decides every screen** ([`visit-run.ts`](../../apps/web/src/features/first-visit/visit-run.ts)): it takes where somebody is and what they tapped, and says where they are next and what must be written elsewhere. The page writes that first and the place last, so a stop in between repeats a write that changes nothing.
 - **At its end `afterFirstVisit` closes Evening 1 in the record of the talks,** as the Evening itself would have. So Evening 2 knows the answers, the open question and the lines, whichever way somebody came. A test compares both records.
-- **Who learned here before the talks starts at Ploy's desk.** A line that they have met in any way is neither taught nor listed as new.
+- **Who learned here before the talks starts at Ploy's desk.** A line that they have met in any way is neither taught nor listed as new. That includes the lines of a **First Conversation** that they left halfway: the app notes them as met only at its end, so the visit reads the place where they stopped, and writes nothing there.
 - **Who leaves in the middle goes on after their last line,** and a talk begins again from its start. On another day the lines that are ready sound once more first.

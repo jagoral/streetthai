@@ -15,6 +15,7 @@ import {
   type Part,
   type StepKey,
 } from "./conversation-places.ts";
+import type { ConversationStore } from "./conversation-store.ts";
 
 /** How the lines of a part are said, and what stands around them. */
 export interface TalkPart {
@@ -130,11 +131,24 @@ export function ownKeys(choices: Pick<Choices, "occupation">): readonly StepKey[
  * The ids of the phrases and words that the Learner has said once the talk is over. A country without a line is
  * not among them, because the page showed another one in its place.
  */
-export function saidIds({ country, occupation }: Choices): readonly string[] {
-  const { hello, myName, askName, niceToMeetYou } = conversationPhrases;
-  const ownCountry = country === undefined || country === "another" ? [] : [country];
-  const work = occupation === undefined || occupation === "none" ? [] : [occupation];
-  return [hello, myName, askName, ...ownCountry, ...work, niceToMeetYou];
+export function saidIds(choices: Choices): readonly string[] {
+  return idsAt(keysOf("learn", choices), choices);
+}
+
+/**
+ * The same for somebody who may have left the conversation halfway: the lines before the one where they stopped. It
+ * only reads, because the app notes the lines as met at the end of the conversation alone.
+ */
+export function saidSoFar(
+  store: Pick<ConversationStore, "read" | "readPlace" | "hasSaidLines">,
+): readonly string[] {
+  const choices = store.read();
+  const place = store.readPlace();
+  if (store.hasSaidLines() || (place !== undefined && place.part !== "learn"))
+    return saidIds(choices);
+  if (place === undefined) return [];
+  const keys = keysOf("learn", { occupation: undefined });
+  return idsAt(keys.slice(0, keys.indexOf(place.key)), choices);
 }
 
 /** Sound Spelling as it is written and read out, such as `sà-wàt-dii`. */
@@ -149,6 +163,19 @@ const neighbourKeys = [
   "ask-work",
   "nice-too",
 ] as const satisfies readonly StepKey[];
+
+function idsAt(keys: readonly StepKey[], { country, occupation }: Choices): readonly string[] {
+  const { hello, myName, askName, niceToMeetYou } = conversationPhrases;
+  const ids: Partial<Record<StepKey, string | undefined>> = {
+    hello,
+    "own-name": myName,
+    "ask-name": askName,
+    "own-country": country === "another" ? undefined : country,
+    "own-work": occupation === "none" ? undefined : occupation,
+    nice: niceToMeetYou,
+  };
+  return keys.flatMap((key) => ids[key] ?? []);
+}
 
 function knows(cards: readonly ConversationCard[], id: string): boolean {
   return cards.some((card) => card.id === id);

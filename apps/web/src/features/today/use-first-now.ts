@@ -13,18 +13,20 @@ export function useFirstNow(
   { firstVisit, lineMemory, switches, diary, talksDone }: DailyTalk,
   saved: number,
 ): FirstNow {
-  const { billingApi } = useRouteContext({ from: "__root__" });
+  const { billingApi, conversationStore } = useRouteContext({ from: "__root__" });
   const stored = useSyncExternalStore(firstVisit.subscribe, firstVisit.read, firstVisit.read);
   const { subscribe, read } = useLearnerLinesStore();
   const lines = useSyncExternalStore(subscribe, read, read);
   const neverSpeaks = useDeviceSwitch(switches.neverSpeak);
   const isSignedIn = useLearnerSession(billingApi.session) !== null;
   const before = useMemo(
-    () => ({
-      hasLearned: lines.taught.size > 0,
-      knows: knownBefore(lines.taught, lineMemory.read()),
-    }),
-    [lineMemory, lines],
+    () =>
+      knownBefore({
+        taught: lines.taught,
+        memory: lineMemory.read(),
+        conversation: conversationStore,
+      }),
+    [conversationStore, lineMemory, lines],
   );
   const visit = useMemo(() => stored && withWhatCameAlong(stored, before), [before, stored]);
 
