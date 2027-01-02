@@ -57,7 +57,7 @@ function Evening({ voice, onEvent }: EveningProps) {
         voice={voice}
         onEvent={(event) => {
           onEvent(event);
-          if (event.type !== "missed") return;
+          if (event.type !== "again") return;
           setMissed(event.word);
           setPhase("ready");
           setStep("turn");
@@ -137,15 +137,15 @@ test("rule 7: the first tap on Help gives the English, and the second one the vo
   expect(world.audio.speed).toBe(slowerRate);
 });
 
-test("rule 9: a missed word and the line once more are still one turn with one result", async () => {
+test("rule 9: a word and the line once more are still one turn with one result", async () => {
   const { world, events } = await openEvening();
   await sayIt(world, 1200);
   await expectStarted(world, 2);
   await finishClip(world);
 
   await page.getByRole("button", { name: /^mâak/ }).click();
-  expect(events.filter(({ type }) => type === "missed")).toEqual([]);
-  pass(world, 1000);
+  expect(events.filter(({ type }) => type === "again")).toEqual([]);
+  await page.getByRole("button", { name: "Say it once more" }).click();
   await expect.element(page.getByText("Once more, with mâak. Tell her:")).toBeVisible();
   await sayIt(world, 1200);
   await expectStarted(world, 3);
@@ -157,7 +157,7 @@ test("rule 9: a missed word and the line once more are still one turn with one r
   expect(events.filter(({ type }) => type !== "began")).toEqual([
     { type: "said", ms: 1200 },
     { type: "heard", hasFailed: false },
-    { type: "missed", word: 1 },
+    { type: "again", word: 1 },
     { type: "said", ms: 1200 },
     { type: "line", hasFailed: false },
   ]);

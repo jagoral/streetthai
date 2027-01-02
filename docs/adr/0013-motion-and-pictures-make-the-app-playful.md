@@ -17,11 +17,20 @@ A **Moving Picture** teaches only when a newcomer names the word from the drawin
 - **The first tap shows the whole meaning.** Few people find the second one, so it only adds a surprise.
 - **The one who does the work is the subject.** A duck that lifts an elephant says "strong", not "light".
 - **Each extra thing becomes the answer.** A flower turned "walk" into "pass", and a fish turned "sleep" into "dream".
+- **A picture that is not named alone may stand with a line that is already understood.** It never opens a word. So the pile of mangoes says "a lot" only on the page where the Learner has just said "I like it a lot".
 - **The voice says the word once, together with the movement.** Hearing it twice, before and with the picture, felt like a fault.
 
 ## Objects and animals, never drawn people
 
 People drawn in code get necks, hands and smiles wrong, so objects or animals tell the scene ([the drawing rules](../../tools/topic-art/README.md)). The mood is bright: a dark scene reads as frightening and not as an adventure.
+
+## The words of the Learner's line act on their own table
+
+When the app says the Learner's line, each word does what it says while it sounds: on "like" a cat hugs the mango, and on "a lot" more of them fall. A tap on a word does it again. The act of each word is written down for each line, because the same word is a joke about mangoes and none about health.
+
+What stands in the picture is always the end of a movement ([`acts.ts`](../../apps/web/src/features/acts/acts.ts)), and only the last act may still be on its way to it. So a tap or Play ends whatever moves, nobody waits for a picture, and less motion shows the same picture without the way there.
+
+**No animal stands where the Learner speaks to somebody,** because it is taken for that person. The one exception is the cat on the Learner's own table in their own room. It never stands at a place that belongs to a named person.
 
 ## A picture of the street holds both themes in one file
 

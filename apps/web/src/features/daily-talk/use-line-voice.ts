@@ -37,6 +37,8 @@ export interface LineVoice {
   readonly isPlaying: boolean;
   /** How many syllables have sounded while the line comes for the first time, and afterwards all of them. */
   readonly arrived: number;
+  /** The syllable that sounds now, each time that the line is said. */
+  readonly syllable: number | undefined;
   /** Whether the last clip stayed silent. It holds until one comes to its end. */
   readonly hasFailed: boolean;
   readonly ride: BallRide;
@@ -176,7 +178,17 @@ export function useLineVoice({
 
   const all = line.syllables.length;
   const arrived = isComing && isOwnLine && isBusy ? (syllable ?? -1) + 1 : all;
-  return { isPlaying, arrived, hasFailed, ride, clipTime, say, toggle, stop };
+  return {
+    isPlaying,
+    arrived,
+    syllable: isOwnLine ? syllable : undefined,
+    hasFailed,
+    ride,
+    clipTime,
+    say,
+    toggle,
+    stop,
+  };
 }
 
 interface Asked {

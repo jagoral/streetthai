@@ -14,6 +14,8 @@ export interface Shot {
   readonly pointsTo: number;
   readonly view: PlaceView;
   readonly direction: Direction;
+  /** The Learner's own table stands there, with the cat and what the talk is about. */
+  readonly hasTable: boolean;
   /** The page is dark in both themes: late on evening 17, until the story goes on by day. */
   readonly isNight: boolean;
 }
@@ -39,15 +41,26 @@ export function shotOf(
   const picture = pictureOf(scene, moment, story, isDone ? "sure" : undefined);
   const { ground, pointsTo } = scene;
   const hasThings = (picture.things ?? []).length > 0;
+  const hasTable = isOnTable(moment, who) && scene === wall;
   const view = isDone
     ? hasThings
       ? wholeWall
       : doneView
-    : (direction.view ?? usualView(moment, scene, last));
+    : (direction.view ?? (hasTable ? tableView : usualView(moment, scene, last)));
   const isNight = isDone
     ? last?.isNight === true
     : moment.evening === 17 && moment.beat === "stays-open" && moment.isEvening === true;
-  return { at, place, who, picture, ground, pointsTo, view, direction, isNight };
+  return { at, place, who, picture, ground, pointsTo, view, direction, hasTable, isNight };
+}
+
+/** The landlady asks about the mango of the evening before, and it lies on the Learner's table. */
+function isOnTable(
+  { evening, beat, place, things = [] }: Moment,
+  who: PersonId | undefined,
+): boolean {
+  return (
+    evening === 4 && beat === "answer" && place === "door" && things.length === 0 && who !== "golf"
+  );
 }
 
 function directionOf({ told }: Pick<Moment, "told">): Direction {
@@ -84,6 +97,9 @@ function withRoomForAnswers(view: PlaceView): PlaceView {
 }
 
 const lowered = new WeakMap<PlaceView, PlaceView>();
+
+/** The gecko and the whole table. */
+const tableView: PlaceView = { zoom: 1, x: 0.44, y: 0.64, height: 340 };
 
 const doneView: PlaceView = { zoom: 1.12, x: 0.42, y: 0.44, height: 254 };
 

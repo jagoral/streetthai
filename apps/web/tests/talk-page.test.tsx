@@ -57,19 +57,25 @@ function namesOf(talk: OpenTalk): readonly string[] {
   return waysOn(talk).map(nameOf);
 }
 
+function tableIn({ container }: OpenTalk): Element | null {
+  return container.querySelector('[data-slot="mango-table"]');
+}
+
 test("rule 10: a strong line said without help goes straight on, and after Help its page with the tones comes", async () => {
   const strong = await opened(4);
   await strong.speak();
-  expect(wordsOfScreen(strong)).not.toContain("Tap a word that you missed.");
+  expect(wordsOfScreen(strong)).not.toContain("Tap a word.");
   strong.close();
   const helped = await opened(4);
   await helped.press("Help");
   await helped.press("Help");
   await helped.speak();
-  expect(wordsOfScreen(helped)).toContain("Tap a word that you missed.");
+  expect(wordsOfScreen(helped)).toContain("Tap a word. It does what it says.");
+  expect(tableIn(helped)).toBeInstanceOf(SVGElement);
   expect(helped.results).toEqual([]);
   await helped.press("Go on");
   expect(helped.results).toEqual(["like-it-a-lot failed"]);
+  expect(tableIn(helped)).toBeNull();
 });
 
 test("rule 11: no page with tones comes in a Big Talk, also after Help", async () => {
@@ -473,7 +479,7 @@ test("the click of the tap that ended a turn does not press the button that came
   const next = talk.button("Go on");
   next?.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, detail: 1 }));
   await talk.settle();
-  expect(wordsOfScreen(talk)).toContain("Tap a word that you missed.");
+  expect(wordsOfScreen(talk)).toContain("Tap a word. It does what it says.");
   await talk.press("Go on");
-  expect(wordsOfScreen(talk)).not.toContain("Tap a word that you missed.");
+  expect(wordsOfScreen(talk)).not.toContain("Tap a word. It does what it says.");
 });

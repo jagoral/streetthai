@@ -57,6 +57,8 @@ export interface PlaceProps {
   isMovable?: boolean;
   /** Shows the picture at night in both themes. */
   isDark?: boolean;
+  /** What stands in the picture and moves with its camera, in the coordinates of the picture. */
+  inside?: ReactNode;
   /** What stands on the picture, such as a `TalkBar`. */
   children?: ReactNode;
 }
@@ -72,6 +74,7 @@ export function Place({
   tells,
   isMovable = false,
   isDark = false,
+  inside,
   children,
 }: PlaceProps) {
   const [here, setHere] = useState<Shot>({ id: 0, picture, view });
@@ -108,6 +111,7 @@ export function Place({
         walks={here.id === 0 ? undefined : "in"}
         isMovable={isMovable}
         tells={tells}
+        inside={inside}
       />
       {children}
     </div>
@@ -125,10 +129,18 @@ interface ShotViewProps {
   walks: "in" | "out" | undefined;
   isMovable: boolean;
   tells?: string | undefined;
+  inside?: ReactNode;
   onGone?: () => void;
 }
 
-function ShotView({ shot: { picture, view }, walks, isMovable, tells, onGone }: ShotViewProps) {
+function ShotView({
+  shot: { picture, view },
+  walks,
+  isMovable,
+  tells,
+  inside,
+  onGone,
+}: ShotViewProps) {
   return (
     <div
       data-slot="place-shot"
@@ -167,6 +179,7 @@ function ShotView({ shot: { picture, view }, walks, isMovable, tells, onGone }: 
             className="size-full rounded-none"
           />
         )}
+        {inside}
       </div>
     </div>
   );

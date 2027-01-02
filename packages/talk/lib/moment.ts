@@ -160,7 +160,7 @@ export interface LineMoment extends InVisit, Means {
   /** They took no help, missed nothing, and spoke up at once, or nodded where the other one was right. */
   readonly wentWell: boolean;
   /**
-   * Show the page with the tones, and ask for a word that they missed. Otherwise the page sends `goOn` by itself once
+   * Show the page with the tones, from which they can say the line once more with one word. Otherwise the page sends `goOn` by itself once
    * the voice has said the line, because the line counts only then.
    */
   readonly asksForMissed: boolean;

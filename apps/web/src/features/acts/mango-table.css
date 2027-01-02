@@ -1,0 +1,102 @@
+/* What stands here is always the end of a movement. `data-moves` names the one act that may still be on its way. */
+[data-slot="mango-table"] {
+  & g,
+  & .table-arm {
+    transform-box: view-box;
+  }
+
+  & .table-top {
+    fill: var(--street-day, #c9814a) var(--street-night, #8f5f45);
+  }
+
+  & .table-legs {
+    fill: var(--street-day, #a5652f) var(--street-night, #70463a);
+  }
+
+  & .table-arm {
+    fill: none;
+    stroke: #d9924a;
+    stroke-width: 6;
+    stroke-linecap: round;
+  }
+
+  & .table-arm-left {
+    transform-origin: -10px -30px;
+  }
+
+  & .table-arm-right {
+    transform-origin: 10px -30px;
+  }
+
+  & .table-cat-head {
+    transform-origin: 0 -34px;
+  }
+
+  & .table-mango {
+    transform: translate(216px, 193px) scale(0.8);
+  }
+
+  &[data-holds="true"] {
+    & .table-cat {
+      transform: translate(-4px, 0);
+    }
+
+    & .table-mango {
+      transform: translate(177px, 193px) scale(0.66);
+    }
+
+    & .table-arm-left {
+      transform: rotate(-42deg);
+    }
+
+    & .table-arm-right {
+      transform: rotate(42deg);
+    }
+  }
+
+  &:not([data-eyes="shut"]) .cat-asleep,
+  &[data-eyes="shut"] .cat-awake,
+  &:not([data-eyes="half"]) .table-lids {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &[data-moves="like"] {
+      & .table-cat,
+      & .table-mango,
+      & .table-arm {
+        transition: transform 260ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      & .table-mango-held {
+        animation: table-squeeze 320ms ease-out 200ms;
+      }
+    }
+
+    &[data-moves="nod"] .table-cat-head {
+      animation: table-nod 390ms ease-out;
+    }
+
+    &[data-moves="a-lot"] [data-falls="true"] {
+      animation: table-fall 230ms cubic-bezier(0.33, 0, 0.67, 0.33) backwards;
+    }
+  }
+}
+
+@keyframes table-squeeze {
+  40% {
+    transform: scale(0.86, 1.1);
+  }
+}
+
+@keyframes table-nod {
+  35% {
+    transform: translateY(4px) scaleY(0.94);
+  }
+}
+
+@keyframes table-fall {
+  from {
+    transform: translateY(-230px);
+  }
+}

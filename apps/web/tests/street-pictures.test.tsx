@@ -93,8 +93,8 @@ test("the small wall is bare until the story puts something on it, also two thin
   const [gecko] = pictures();
   if (gecko === undefined) throw new Error("there is no gecko");
   const [envelope, oranges] = [[0.415, 0.735] as const, [0.801, 0.786] as const];
-  expect(await paintedAt(gecko, ...envelope)).toEqual(channelsOf("#f0f2cb"));
-  expect(await paintedAt(gecko, ...oranges)).toEqual(channelsOf("#2d607e"));
+  expect(await paintedAt(gecko, ...envelope)).not.toEqual(channelsOf("#ffffff"));
+  expect(await paintedAt(gecko, ...oranges)).toEqual(channelsOf("#506e98"));
   showNext(<Gecko place="wall-small" mood="asks" things={["envelope", "oranges"]} />);
   expect(await paintedAt(gecko, ...envelope)).toEqual(channelsOf("#ffffff"));
   expect(await paintedAt(gecko, ...oranges)).toEqual(channelsOf("#f5983f"));

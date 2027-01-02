@@ -1,7 +1,8 @@
 import type { Moment } from "@streetthai/talk";
-import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
+import { useTable } from "../acts/use-acting.ts";
 import { Place } from "../daily-talk/place.tsx";
 import { SoundSheet } from "../daily-talk/sound-sheet.tsx";
 import { TalkBar } from "../daily-talk/talk-bar.tsx";
@@ -14,6 +15,7 @@ import { shotOf, type Shot } from "./camera.ts";
 import { ChoiceBody } from "./choice-body.tsx";
 import { DayBody } from "./day-body.tsx";
 import { DoneBody } from "./done-body.tsx";
+import { lineActs } from "./line-acts.ts";
 import { LineBody } from "./line-body.tsx";
 import { EnvelopeCard } from "./night.tsx";
 import {
@@ -78,6 +80,10 @@ interface OpenPageProps extends Pick<TalkPageProps, "talkAgain" | "onLeave"> {
   isVoiceHeard: boolean;
   switches: TalkSource["dailyTalk"]["switches"];
 }
+
+const MangoTable = lazy(async () => ({
+  default: (await import("../acts/mango-table.tsx")).MangoTable,
+}));
 
 interface VisitOnPage {
   readonly isOpen: boolean;
@@ -239,6 +245,7 @@ function RunningTalk({
   const [firstCardAt, setFirstCardAt] = useState<number>();
   const [wholeTalk, setWholeTalk] = useState<string>();
   const [plays, setPlays] = useState({ at, taps: 0 });
+  const table = useTable();
   const middle = useRef<HTMLDivElement>(null);
   const { onPointerDownCapture, isStray } = useOwnPress();
 
@@ -263,6 +270,10 @@ function RunningTalk({
     voice,
     story,
     shot,
+    actingOf(line) {
+      const acts = shot.hasTable ? lineActs[line] : undefined;
+      return acts && { acts, tell: table.tell };
+    },
     speaking: neverSpeaks ? "never" : visit.canTalk ? "aloud" : "quietly",
     onCanTalk: (canTalk) => onChange({ canTalk }),
     firstCardAt,
@@ -301,7 +312,19 @@ function RunningTalk({
         isDark={isNight && !hasMoreContrast}
         {...(moves !== undefined && { moves })}
       >
-        <Place picture={shot.picture} view={shot.view} tells={tells} isDark={isNight}>
+        <Place
+          picture={shot.picture}
+          view={shot.view}
+          tells={tells}
+          isDark={isNight}
+          inside={
+            shot.hasTable && (
+              <Suspense>
+                <MangoTable pose={table.pose} />
+              </Suspense>
+            )
+          }
+        >
           {shows === "envelope" && <EnvelopeCard told={moment.told} />}
           {bar(step)}
         </Place>
