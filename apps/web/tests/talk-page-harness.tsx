@@ -10,6 +10,7 @@ import {
   type TalkPageProps,
 } from "../src/features/talk-page/talk-page.tsx";
 import { useTalk, type TalkSource } from "../src/features/talk-page/use-talk.ts";
+import type { TodayButton, TodayShown } from "../src/features/today/today-state.ts";
 import { lookOf } from "../src/features/today/today-look.ts";
 import { TalkInHand } from "./talk-in-hand.ts";
 import { catalog, daysBefore, TalkPhone } from "./talk-phone.ts";
@@ -103,7 +104,7 @@ function Start({ isSoundMissing, onOpen, ...source }: StartProps) {
         {isSoundMissing && "The sounds of this talk are missing."}
       </div>
       <div data-slot="talk-foot">
-        {[shown.large, ...shown.small].map(({ words, minutes, how }) => (
+        {waysToStart(shown).map(({ words, minutes, how }) => (
           <button key={words} type="button" onClick={() => talk.begin(minutes, how, onOpen)}>
             {words}
           </button>
@@ -111,6 +112,17 @@ function Start({ isSoundMissing, onOpen, ...source }: StartProps) {
       </div>
     </main>
   );
+}
+
+/** One button for each length, where *Today* has a choice and a button. */
+function waysToStart({ is, asksLength, large, small }: TodayShown): readonly TodayButton[] {
+  const isWaiting = is === "big-talk-ready" && !asksLength;
+  if (!asksLength && !isWaiting) return [large, ...small];
+  return ([1, 3, 6] as const).map((minutes) => ({
+    words: minutes === 1 ? "1 minute" : `${minutes} minutes`,
+    minutes,
+    how: minutes === 6 ? large.how : "evening",
+  }));
 }
 
 /** The whole page of the Daily Talk, as a person uses it. */

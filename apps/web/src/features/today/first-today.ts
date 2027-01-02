@@ -4,6 +4,7 @@ import {
   type FirstVisit,
   type TaughtLine,
 } from "../first-visit/visit-run.ts";
+import { anotherTalk } from "./another-talk.ts";
 import { firstQuestion, type TodayNow, type TodayShown } from "./today-state.ts";
 
 /** What *Today* has to know until the first visit is over, and on that day. */
@@ -66,7 +67,7 @@ export function firstShown({
       next: "Who told this woman about your banana?",
       comfort: "Next time, you can ask her.",
     },
-    large: { words: "One more now", minutes: length, how: "evening" },
+    large: { words: anotherTalk, minutes: length, how: "evening" },
     between: whereItIs(first),
     small: [],
   };

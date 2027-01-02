@@ -1,4 +1,5 @@
-import { useEffect, useEffectEvent, type ReactNode, type RefObject } from "react";
+import type { Minutes } from "@streetthai/talk";
+import { useEffect, useEffectEvent, useState, type ReactNode, type RefObject } from "react";
 import { actionClassName } from "../../components/action-class.ts";
 import { useTapBeforeApp } from "../../lib/early-tap.ts";
 import { cn } from "../../lib/utils.ts";
@@ -6,6 +7,7 @@ import { answerEdge, groundClassNames, type TalkPlaceName } from "../daily-talk/
 import { SoundMissing } from "../talk-page/sound-missing.tsx";
 import { WayToSettings } from "../three-places/place-parts.tsx";
 import { anotherTalk } from "./another-talk.ts";
+import { LengthChoice, LengthsToCome } from "./length-choice.tsx";
 import type { TodayButton, TodayShown } from "./today-state.ts";
 
 export interface TodayViewProps {
@@ -30,6 +32,8 @@ export interface TodayViewProps {
   /** How many recordings the phone fetches for the next talks. A test reads it, to know when they are all stored. */
   recordingsAhead?: number | undefined;
   onStart?: (button: TodayButton) => void;
+  /** The Learner chose how long a talk takes. */
+  onLength?: (minutes: Minutes) => void;
   /** Whether Start was tapped while it could not begin yet. It lives as long as the page, and not as this view. */
   early: RefObject<boolean>;
 }
@@ -50,9 +54,19 @@ export function TodayView({
   isSoundMissing = false,
   recordingsAhead,
   onStart,
+  onLength,
   early,
 }: TodayViewProps) {
   const start = (button: TodayButton | undefined) => button !== undefined && onStart?.(button);
+  const [length, setLength] = useState<Minutes>();
+  const large = shown && {
+    ...shown.large,
+    ...(shown.asksLength && length !== undefined && { minutes: length }),
+  };
+  const choose = (minutes: Minutes) => {
+    setLength(minutes);
+    onLength?.(minutes);
+  };
   const wait = () => {
     early.current = true;
   };
@@ -61,13 +75,13 @@ export function TodayView({
   const beginWaiting = useEffectEvent(() => {
     const isWanted = early.current && !document.hidden;
     early.current = false;
-    if (isWanted && shown?.large.words !== anotherTalk) start(shown?.large);
+    if (isWanted && shown?.large.words !== anotherTalk) start(large);
   });
   useEffect(() => {
     if (isReady) beginWaiting();
   }, [isReady]);
   const press = useEffectEvent(({ key, target }: KeyboardEvent) => {
-    if (key === "Enter" && isOnPage(target)) start(shown?.large);
+    if (key === "Enter" && isOnPage(target)) start(large);
   });
   useEffect(() => {
     const listening = new AbortController();
@@ -78,7 +92,7 @@ export function TodayView({
   const isGain = shown?.gain !== undefined;
   const isDone = isGain || shown?.firstDone !== undefined;
   const isWhole = shown?.is === "done-whole-talk";
-  const isMore = shown?.large.words === anotherTalk;
+  const isMore = shown?.large.words === anotherTalk && shown.firstDone === undefined;
   const pictureHeight =
     shown?.firstDone !== undefined
       ? heights.firstDone
@@ -115,7 +129,7 @@ export function TodayView({
           tabIndex={-1}
           aria-hidden="true"
           disabled={shown === undefined}
-          onClick={() => start(shown?.large)}
+          onClick={() => start(large)}
           className="absolute inset-0 touch-control"
         />
         {shown?.pill !== undefined && (
@@ -194,12 +208,17 @@ export function TodayView({
               {kept}
             </div>
           )}
+          {large === undefined ? (
+            <LengthsToCome />
+          ) : (
+            shown?.asksLength && <LengthChoice chosen={large.minutes} onChoose={choose} />
+          )}
           <button
             ref={startButton}
             type="button"
             data-slot="today-start"
             aria-disabled={!isReady}
-            onClick={isReady ? () => start(shown.large) : wait}
+            onClick={isReady ? () => start(large) : wait}
             className={cn(
               actionClassName,
               "relative",
@@ -236,22 +255,13 @@ interface SmallButtonsProps {
 }
 
 function SmallButtons({ buttons, onPress }: SmallButtonsProps) {
-  if (buttons === undefined) {
-    return (
-      <div aria-hidden="true" className={rowOfSmall}>
-        <span className="min-h-12 rounded-full bg-muted" />
-        <span className="min-h-12 rounded-full bg-muted" />
-      </div>
-    );
-  }
-  if (buttons.length === 0) return null;
+  if (buttons === undefined || buttons.length === 0) return null;
   return (
     <div className={rowOfSmall}>
       {buttons.map((button) => (
         <button
           key={button.words}
           type="button"
-          aria-label={button.name}
           onClick={() => onPress(button)}
           className={cn(
             answerEdge,
@@ -275,17 +285,18 @@ function Waiting() {
   );
 }
 
-/** Whether Enter belongs to nobody else: no button, no link and no field has the focus. */
+/** Whether Enter belongs to nobody else: no button, no link and no field has the focus. A length may have it. */
 function isOnPage(target: EventTarget | null): boolean {
   return (
-    !(target instanceof Element) || target.closest('button, a, input, [role="dialog"]') === null
+    !(target instanceof Element) ||
+    target.closest('button, a, input:not([type="radio"]), [role="dialog"]') === null
   );
 }
 
 /** 330 px of 844, and 178 of 640. Large text makes the picture smaller first. */
 const heights = {
   usual: "h-[clamp(6rem,calc(74.5dvh-18.7rem),50dvh)]",
-  manyWords: "h-[clamp(6rem,calc(88dvh-25.8rem),50dvh)]",
+  manyWords: "h-[clamp(6rem,calc(88dvh-26.8rem),50dvh)]",
   gecko: "h-[clamp(6rem,calc(51dvh-11rem),50dvh)]",
   trouble: "h-[clamp(6rem,calc(68dvh-14rem),50dvh)]",
   gain: "h-[clamp(5rem,calc(60.8dvh-18.3rem),50dvh)]",

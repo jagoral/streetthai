@@ -29,7 +29,7 @@ function afterFirstTalk(): Map<string, string> {
 
 test("the talk opens when the server sent the page first, and after a reload in its middle it stands there", async () => {
   const first = await mountDays(where.talk, { isFromServer: true, local: afterFirstTalk() });
-  await button("Start, 3 minutes").click();
+  await button("Start the talk").click();
   await expect.element(button("Leave the talk")).toBeVisible();
   await expect.poll(() => first.local.get(talkRecordKey)).toMatch(/"visit":\{/);
   await first.close();
@@ -54,10 +54,10 @@ test("a whole talk with a line that was never said leads to the talk of today", 
   await mountDays(`${where.talk}#lunch-with-ploy`, { local: afterFirstTalk() });
   await expect.element(title("Lunch with Ploy")).toBeVisible();
   await button("To the talk of today").click();
-  await expect.element(button("Start, 3 minutes")).toBeVisible();
+  await expect.element(button("Start the talk")).toBeVisible();
 });
 
 test("an address of a talk that nobody knows opens the talk of today", async () => {
   await mountDays(`${where.talk}#lunch-with-nobody`, { local: afterFirstTalk() });
-  await expect.element(button("Start, 3 minutes")).toBeVisible();
+  await expect.element(button("Start the talk")).toBeVisible();
 });
