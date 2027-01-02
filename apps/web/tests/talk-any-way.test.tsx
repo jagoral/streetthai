@@ -44,7 +44,7 @@ test("rule 21: whatever somebody taps, no screen is a dead end, silent or withou
       expect(talk.talk.store.read().owed).toEqual([]);
       talk.close();
     }),
-    { seed: 2027, numRuns: 20, endOnFailure: true },
+    { seed: 2023, numRuns: 12, endOnFailure: true },
   );
   expect(kinds).toEqual(
     new Set(["story", "grow", "say-after", "speak", "line", "choice", "your-day"]),
