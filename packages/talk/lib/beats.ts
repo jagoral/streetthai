@@ -27,7 +27,8 @@ import {
   type Claims,
 } from "./claims.ts";
 import { namedIn } from "./planned-lines.ts";
-import { answerLists, type AnswerList, type AnswerToChoose, type LineId } from "./lines.ts";
+import { answerWith } from "./answers.ts";
+import { answerLists, type LineId } from "./lines.ts";
 import { isMet, placeOf, placeOnWalk } from "./people.ts";
 import { ownLinesIn, ownLinesOfScripts, peopleIn, readOnce } from "./script-lines.ts";
 import {
@@ -381,7 +382,7 @@ function inOrderOfDay(all: readonly ExchangeOfLine[]): readonly ExchangeOfLine[]
 
 /** Nobody in the street has a question for this line. The Learner took it from the library themselves. */
 function isOnlyChosen({ world }: Workshop, line: LineId): boolean {
-  const isAnswer = answerLists.some((list) => answerIn({ world }, list, line) !== undefined);
+  const isAnswer = answerLists.some((list) => answerWith(world.library, list, line) !== undefined);
   return !isAnswer && !ownLinesOfScripts(world.scripts).includes(line);
 }
 
@@ -395,7 +396,7 @@ function orderForOther(shop: Workshop, line: LineId, index: number): ExchangeOfL
   const { ordersFor } = shop.world.scripts.lookBack;
   const { place: where, to, reasons, reply } = ordersFor;
   const reason = reasons[index];
-  const isDish = answerIn(shop, "dishes", line) !== undefined;
+  const isDish = answerWith(shop.world.library, "dishes", line) !== undefined;
   if (reason === undefined || !isDish || !isMet(to, shop.metUpTo)) return undefined;
   const turns = attempt(shop, (tried) =>
     compile(tried, [reason, you(line), says[to](reply)], { grows: "wanted", only: line, to }),
@@ -593,8 +594,8 @@ function exchangeAnywhere(
   { place: where, who }: Here,
 ): ExchangeOfLine | undefined {
   const { anywhere, aboutPictures, kindOfMoment } = shop.world.scripts;
-  const list = answerLists.find((one) => answerIn(shop, one, line) !== undefined);
-  const means = list && answerIn(shop, list, line)?.means;
+  const list = answerLists.find((one) => answerWith(shop.world.library, one, line) !== undefined);
+  const means = list && answerWith(shop.world.library, list, line)?.means;
   const hasPlace = exchangesAround(shop, line).length > 0;
   const around =
     anywhere[line] ?? (list === undefined || hasPlace ? undefined : aboutPictures[list](line));
@@ -610,17 +611,6 @@ function exchangeAnywhere(
   return turns && { line, place: where, turns };
 }
 
-function answerIn(
-  { world }: Pick<Workshop, "world">,
-  list: AnswerList,
-  line: LineId,
-): AnswerToChoose | undefined {
-  return world.library
-    .answersIn(list)
-    .flatMap((one) => [one, ...(one.kinds ?? [])])
-    .find((one) => one.line === line);
-}
-
 function asExchange(
   { line, turns }: ExchangeOfLine,
   needs: PlannedExchange["needs"],
@@ -634,12 +624,39 @@ function hasMetAll(turns: Turns, { metUpTo }: Workshop): boolean {
 
 const ownLineIdsIn = readOnce((turns: Turns) => ownLinesIn(turns).flatMap(linesOf));
 
+/** In the order of the scripts. */
+function exchangesWith(
+  exchanges: readonly Exchange[],
+  lines: ReadonlySet<LineId>,
+): readonly Exchange[] {
+  const [only] = lines;
+  const known = exchangesByLine.get(exchanges) ?? sortedByLine(exchanges);
+  exchangesByLine.set(exchanges, known);
+  if (lines.size === 1 && only !== undefined) return known.get(only) ?? [];
+  return exchanges.filter(({ turns }) => ownLineIdsIn(turns).some((one) => lines.has(one)));
+}
+
+function sortedByLine(exchanges: readonly Exchange[]): ExchangesByLine {
+  const found = new Map<LineId, readonly Exchange[]>();
+  for (const exchange of exchanges) {
+    for (const line of new Set(ownLineIdsIn(exchange.turns))) {
+      found.set(line, [...(found.get(line) ?? []), exchange]);
+    }
+  }
+  return found;
+}
+
+type ExchangesByLine = ReadonlyMap<LineId, readonly Exchange[]>;
+
+const exchangesByLine = new WeakMap<readonly Exchange[], ExchangesByLine>();
+
 function exchangesAround(shop: Workshop, line: LineId): readonly Exchange[] {
   const { world, street } = shop;
-  const fitting = world.scripts.exchanges.filter(
-    ({ turns }) =>
-      ownLineIdsIn(turns).some((one) => (world.ownLines?.[one] ?? one) === line) &&
-      hasMetAll(turns, shop),
+  const { ownLines = {}, scripts } = world;
+  const written = Object.keys(ownLines).filter((one) => ownLines[one] === line);
+  const same = (ownLines[line] ?? line) === line ? [line] : [];
+  const fitting = exchangesWith(scripts.exchanges, new Set([...same, ...written])).filter(
+    ({ turns }) => hasMetAll(turns, shop),
   );
   const start = fitting.length === 0 ? 0 : street.visits % fitting.length;
   return [...fitting.slice(start), ...fitting.slice(0, start)];

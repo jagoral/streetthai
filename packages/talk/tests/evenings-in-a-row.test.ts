@@ -207,12 +207,14 @@ describe("every written Evening in a row", () => {
 const cannotTalkHere: Learner = (moment) =>
   "cannotTalk" in moment ? moment.cannotTalk : goodLearner(moment);
 
-const errandsOf = (how: Omit<Comes, "minutes">) =>
-  lengths.map((minutes) => everyEvening({ minutes, upTo: 7, ...how })[6]?.after.errand?.line);
+const toTheSeventh = (how: Omit<Comes, "minutes">) =>
+  lengths.map((minutes) => everyEvening({ minutes, upTo: 7, ...how }));
 
 test("Evening 7 that teaches a line ends with it, also for whoever doesn't speak", () => {
-  for (const how of [{}, { isSilent: true }, { learner: cannotTalkHere }]) {
-    expect(errandsOf(how)).toEqual([undefined, "not-spicy", "not-spicy"]);
+  const silent = [{ isSilent: true }, { learner: cannotTalkHere }].map(toTheSeventh);
+  for (const how of [walks, ...silent]) {
+    const errands = how.map((walk) => walk[6]?.after.errand?.line);
+    expect(errands).toEqual([undefined, "not-spicy", "not-spicy"]);
   }
 });
 

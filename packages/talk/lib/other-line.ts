@@ -7,6 +7,7 @@ import {
   ruledOutByAnOrder,
 } from "./data/second-lines.ts";
 import { linesAbout, topics, topicsAt, type Topic } from "./data/line-topics.ts";
+import { answerWith } from "./answers.ts";
 import { isPlayable, type Workshop } from "./compile.ts";
 import type { LineId } from "./lines.ts";
 import type { Place, Speaker } from "./people.ts";
@@ -188,20 +189,41 @@ function secondLine(choosing: Choosing, check: Check, here: Asked): LineId | und
   const right = rightLines(shop, check);
   const mixedUp = lineMixedUp(shop, check);
   if (mixedUp !== undefined && isRested(choosing, mixedUp)) return mixedUp;
-  const ruled = right.map((one) => ruledOutBeside(shop, one));
-  const isUntrue = (one: LineId) =>
-    !right.includes(one) && ruled.every((lines) => lines.includes(one));
+  const [first = [], ...others] = right.map((one) => ruledOutBeside(shop, one));
+  const untrue = new Set(
+    first.filter((one) => !right.includes(one) && others.every((lines) => lines.includes(one))),
+  );
   const ways = [known, heard].flatMap((lines) => [
-    lines.filter(isUntrue),
-    ...(check.showsMeaning ? linesThatMeanElse(choosing, right, lines, here) : []),
+    once(() => [lines.filter((one) => untrue.has(one))]),
+    ...(check.showsMeaning ? [once(() => linesThatMeanElse(choosing, right, lines, here))] : []),
   ]);
   for (const stands of [isRested, isNotTaken, isAny]) {
     for (const isAlike of [true, false]) {
-      for (const lines of ways) {
-        const found = mostRested(choosing, check.line, lines, { stands, isAlike });
+      for (const linesOfWay of ways) {
+        const found = firstFound(linesOfWay(), (lines) =>
+          mostRested(choosing, check.line, lines, { stands, isAlike }),
+        );
         if (found !== undefined) return found;
       }
     }
+  }
+  return undefined;
+}
+
+type LinesOfWay = () => readonly (readonly LineId[])[];
+
+function once(make: LinesOfWay): LinesOfWay {
+  let made: ReturnType<LinesOfWay> | undefined;
+  return () => (made ??= make());
+}
+
+function firstFound(
+  all: readonly (readonly LineId[])[],
+  find: (lines: readonly LineId[]) => LineId | undefined,
+): LineId | undefined {
+  for (const lines of all) {
+    const found = find(lines);
+    if (found !== undefined) return found;
   }
   return undefined;
 }
@@ -271,9 +293,7 @@ function visitsSince({ street }: Workshop, line: LineId): number {
 
 function isSaidHere(shop: Workshop, line: LineId, { place, to }: Asked): boolean {
   if (onlyToGuests.includes(line)) return to?.id === "guest";
-  const bound = isOrder(shop, line)
-    ? (["buying"] as const)
-    : topics.filter((topic) => onlyWhere[topic]?.includes(line) === true);
+  const bound = isOrder(shop, line) ? (["buying"] as const) : (boundByLine.get(line) ?? []);
   return bound.length === 0 || bound.some((topic) => topicsAt[place].includes(topic));
 }
 
@@ -285,23 +305,13 @@ function linesThatMeanElse(
 ): readonly (readonly LineId[])[] {
   const near = [...right, ...(here.line === undefined ? [] : [here.line])];
   const open = near.flatMap((one) => topicsIn(shop, one));
-  const apart = lines.filter(
-    (one) =>
-      !right.includes(one) &&
-      isSaidHere(shop, one, here) &&
-      ![...meanNearlyTheSame, ...answerTheSame].some(
-        (same) => same.includes(one) && right.some((line) => same.includes(line)),
-      ),
-  );
+  const same = new Set([...right, ...right.flatMap((line) => sameByLine.get(line) ?? [])]);
+  const apart = lines.filter((one) => !same.has(one) && isSaidHere(shop, one, here));
   return [apart.filter((one) => !isAboutNoneOf(shop, one, open)), apart];
 }
 
 function isDish(shop: Workshop, line: LineId): boolean {
-  const dishes = shop.world.library.answersIn("dishes");
-  return (
-    isOrder(shop, line) ||
-    dishes.some((one) => one.line === line || one.kinds?.some((kind) => kind.line === line))
-  );
+  return isOrder(shop, line) || answerWith(shop.world.library, "dishes", line) !== undefined;
 }
 
 function isOrder({ world }: Workshop, line: LineId): boolean {
@@ -334,31 +344,47 @@ function mostRested(
   const syllables = (one: LineId) => library.lengthOf({ line: one, voice })?.syllables ?? 0;
   const length = syllables(line);
   const isQuestion = library.isQuestion(line);
-  const found = lines
-    .filter(
-      (one) =>
-        one !== line &&
-        stands(choosing, one) &&
-        (!isAlike || library.isQuestion(one) === isQuestion),
-    )
-    .map((one) => ({
-      one,
-      cost:
-        Number(inVisit.has(one)) * longAgo -
-        visitsSince(shop, one) +
-        Math.abs(syllables(one) - length),
-    }))
-    .toSorted((first, next) => first.cost - next.cost)[0]?.one;
+  let found: LineId | undefined;
+  let least = Number.POSITIVE_INFINITY;
+  for (const one of lines) {
+    if (one === line || !stands(choosing, one)) continue;
+    if (isAlike && library.isQuestion(one) !== isQuestion) continue;
+    const cost =
+      Number(inVisit.has(one)) * longAgo -
+      visitsSince(shop, one) +
+      Math.abs(syllables(one) - length);
+    if (cost >= least) continue;
+    found = one;
+    least = cost;
+  }
   if (found !== undefined) isPlayable(shop, { line: found, voice });
   return found;
 }
 
-const topicsByLine: ReadonlyMap<LineId, readonly Topic[]> = topicsOfLines();
+const topicsByLine = topicsByLineIn(linesAbout);
 
-function topicsOfLines(): ReadonlyMap<LineId, readonly Topic[]> {
+/** The places where a line has to be, such as a stall for the price. */
+const boundByLine = topicsByLineIn(onlyWhere);
+
+/** With each line all lines that mean nearly the same, or that answer the same question. */
+const sameByLine = linesTogether([...meanNearlyTheSame, ...answerTheSame]);
+
+function topicsByLineIn(
+  lines: Readonly<Partial<Record<Topic, readonly LineId[]>>>,
+): ReadonlyMap<LineId, readonly Topic[]> {
   const found = new Map<LineId, readonly Topic[]>();
   for (const topic of topics) {
-    for (const line of linesAbout[topic]) found.set(line, [...(found.get(line) ?? []), topic]);
+    for (const line of lines[topic] ?? []) found.set(line, [...(found.get(line) ?? []), topic]);
+  }
+  return found;
+}
+
+function linesTogether(
+  groups: readonly (readonly LineId[])[],
+): ReadonlyMap<LineId, readonly LineId[]> {
+  const found = new Map<LineId, readonly LineId[]>();
+  for (const group of groups) {
+    for (const line of group) found.set(line, [...(found.get(line) ?? []), ...group]);
   }
   return found;
 }

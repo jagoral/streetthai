@@ -1,3 +1,4 @@
+import { answerWith } from "./answers.ts";
 import { answerLists, type AnswerList, type LineId } from "./lines.ts";
 import type { Claim, Scripts } from "./script.ts";
 import type { NamedLine } from "./script-lines.ts";
@@ -14,11 +15,7 @@ export function claimsOf({ scripts, library }: ClaimsWorld, line: LineId): reado
   const written = scripts.claims[line];
   if (written !== undefined) return written;
   return answerLists
-    .filter((list) =>
-      library
-        .answersIn(list)
-        .some((one) => one.line === line || one.kinds?.some((kind) => kind.line === line)),
-    )
+    .filter((list) => answerWith(library, list, line) !== undefined)
     .map((list): Claim => `${aboutOf[list]}: ${line}`);
 }
 
