@@ -75,6 +75,7 @@ export function CameAlong({ children }: CameAlongProps) {
       <Link to={where.talk} className={cn(talkLinkClassName, "mt-5")}>
         Go to today’s talk
       </Link>
+      <OpenCopyButton className={openCopyClassName} />
     </div>
   );
 }
@@ -89,7 +90,7 @@ export function NothingYet() {
       <Link to={where.talk} className={cn(talkLinkClassName, "mt-5.5")}>
         Go to the first talk
       </Link>
-      <OpenCopyButton className={cn(placeLinkClassName, "mt-1.5 self-center")} />
+      <OpenCopyButton className={openCopyClassName} />
     </div>
   );
 }
@@ -138,6 +139,7 @@ function FirstDay({ entry, days: { now } }: FirstDayProps) {
       <p className="pt-4.5 text-ui-note text-balance text-muted-foreground">
         {`You told ${to}. Whatever you tell stays here, and only on this phone.`}
       </p>
+      <OpenCopyButton className={openCopyClassName} />
     </>
   );
 }
@@ -215,5 +217,7 @@ function Diary({ page, days }: DiaryProps) {
     </>
   );
 }
+
+const openCopyClassName = cn(placeLinkClassName, "mt-1.5 self-center");
 
 const talkLinkClassName = cn(actionClassName, "bg-primary text-primary-foreground");

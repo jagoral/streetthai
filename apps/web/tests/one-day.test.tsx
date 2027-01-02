@@ -330,7 +330,7 @@ test("a wrong picture is changed in two taps, and the second sentence goes with 
   await button("Change this day").click();
   await button(/^Choose another answer/).click();
   await button("the gym").click();
-  await expect.element(title("go to the gym")).toBeVisible();
+  await expect.element(title("I went to the gym.")).toBeVisible();
   expect(app.address()).toBe(seaDay);
   expect(app.kept()).not.toContain("The sea is beautiful.");
   await expect.element(link("Earlier day")).toBeVisible();

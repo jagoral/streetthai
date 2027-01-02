@@ -59,8 +59,9 @@ export function useDayRun({ line, voice, isHeardAtOnce }: DayRunOptions): DayRun
   useEffect(() => {
     if (asked.times === 0) return;
     hasBegun.current = true;
+    learnerLines.note(id);
     say([{ line: spoken, speed: asked.speed }]);
-  }, [asked, say, spoken]);
+  }, [asked, id, learnerLines, say, spoken]);
 
   const open = useCallback(
     (speed: Asked["speed"] = "usual") => {
@@ -69,9 +70,8 @@ export function useDayRun({ line, voice, isHeardAtOnce }: DayRunOptions): DayRun
       setTurn("ready");
       setIsSounding(true);
       setAsked(({ times }) => ({ times: times + 1, speed }));
-      learnerLines.note(id);
     },
-    [id, learnerLines, parts],
+    [parts],
   );
 
   function count() {

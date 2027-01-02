@@ -2,7 +2,6 @@ import type { WordLine } from "@streetthai/content";
 import { useRouteContext } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "../../lib/utils.ts";
-import type { BallRide } from "../../ride/use-ball-ride.ts";
 import { LinePlay } from "../daily-talk/line-play.tsx";
 import { NoSound } from "../daily-talk/no-sound.tsx";
 import type { TalkVoice } from "../daily-talk/talk-voice.ts";
@@ -24,48 +23,24 @@ export interface SpokenRowProps {
 }
 
 /** One recorded line with its English, its sounds and Play. It is its turn when it sounds, and then the next one's. */
-export function SpokenRow(props: SpokenRowProps) {
-  const { plays, place } = props;
-  return plays.now === place ? <SoundingRow {...props} /> : <Row {...props} isPlaying={false} />;
-}
-
-function SoundingRow(props: SpokenRowProps) {
-  const { line, voice, plays, place } = props;
-  const row = useRef<HTMLDivElement>(null);
-  const [first] = useState(() => [{ line, speed: "usual" } as const]);
-  const { ride, hasFailed } = useLineVoice({
-    line,
-    voice,
-    first,
-    isHushed: false,
-    onOver: () => plays.over(place),
-  });
-  useEffect(() => void row.current?.scrollIntoView({ block: "nearest" }), []);
-  return (
-    <div ref={row} className="scroll-my-24">
-      <Row {...props} isPlaying ride={ride} hasFailed={hasFailed} />
-    </div>
-  );
-}
-
-interface RowProps extends SpokenRowProps {
-  isPlaying: boolean;
-  ride?: BallRide;
-  hasFailed?: boolean;
-}
-
-function Row({ over, english, line, side, plays, place, isPlaying, ride, hasFailed }: RowProps) {
+export function SpokenRow({ over, english, line, voice, side, plays, place }: SpokenRowProps) {
   const { audio } = useRouteContext({ from: "__root__" });
+  const row = useRef<HTMLDivElement>(null);
+  const isPlaying = plays.now === place;
   const url = line.clip?.url;
   useEffect(() => {
     if (url !== undefined) void audio.load(url);
   }, [audio, url]);
+  useEffect(() => {
+    if (isPlaying) void row.current?.scrollIntoView({ block: "nearest" });
+  }, [isPlaying]);
   return (
     <div
+      ref={row}
       role="group"
       aria-label={english}
       data-slot="spoken-row"
-      className={cn("flex min-h-14 items-center gap-3", sides[side])}
+      className={cn("flex min-h-14 scroll-my-24 items-center gap-3", sides[side])}
     >
       <LinePlay
         isPlaying={isPlaying}
@@ -78,13 +53,38 @@ function Row({ over, english, line, side, plays, place, isPlaying, ride, hasFail
           {english}
         </p>
         <div className="pt-1">
-          <TalkWords line={line} largest={21} least={16} {...(ride && { ride })} />
+          {isPlaying ? (
+            <SoundingWords line={line} voice={voice} plays={plays} place={place} />
+          ) : (
+            <TalkWords line={line} {...sizes} />
+          )}
         </div>
-        {hasFailed === true && <NoSound />}
+        {plays.silent === place && <NoSound />}
       </div>
     </div>
   );
 }
+
+/** The words of the line that sounds, with the ball over them. */
+function SoundingWords({
+  line,
+  voice,
+  plays,
+  place,
+}: Pick<SpokenRowProps, "line" | "voice" | "plays" | "place">) {
+  const [first] = useState(() => [{ line, speed: "usual" } as const]);
+  const { ride } = useLineVoice({
+    line,
+    voice,
+    first,
+    isHushed: false,
+    onOver: (end) => plays.over(place, end),
+    onInterrupted: plays.stop,
+  });
+  return <TalkWords line={line} ride={ride} {...sizes} />;
+}
+
+const sizes = { largest: 21, least: 16 } as const;
 
 const sides = {
   learner: "py-1.5 pl-10",

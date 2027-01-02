@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useOwnHash } from "../../lib/came-from.tsx";
 import { cn } from "../../lib/utils.ts";
 import { KeyHint } from "../../stage/stage-controls.tsx";
 import { StageFrame } from "../../stage/stage-frame.tsx";
@@ -7,14 +8,8 @@ import { roundClassName } from "../daily-talk/hold-to-say.tsx";
 import { PlayGlyph } from "../steps/step-player.tsx";
 import { TwoSides, useLargestWord, Words } from "./day-stage.tsx";
 import { daysLinkClassName } from "./days-classes.ts";
-import {
-  DayHeard,
-  MonthLine,
-  noSoundWords,
-  useMonth,
-  useRunOfMonth,
-  type MonthToHear,
-} from "./month-page.tsx";
+import { DayHeard, MonthLine, noSoundWords, useRunOfMonth } from "./month-page.tsx";
+import { useMonthToHear, type MonthToHear } from "./month-to-hear.ts";
 import { SlidingPicture } from "./sliding-picture.tsx";
 
 export interface MonthStageProps {
@@ -22,9 +17,9 @@ export interface MonthStageProps {
   onShow: (id: string | undefined) => void;
 }
 
-/** "Hear December" on a laptop. Space stops it, and lets it go on. */
+/** "Hear December" on a laptop. Space stops it and lets it go on. Down is the earlier day, as in the list beside it. */
 export function MonthStage({ onShow }: MonthStageProps) {
-  const month = useMonth();
+  const month = useMonthToHear(useOwnHash());
   if (month === undefined) return <StageFrame>{null}</StageFrame>;
   if (month.days.length === 0) return <SilentStage name={month.name} />;
   return <RunOnStage key={month.id} month={month} onShow={onShow} />;
@@ -52,7 +47,7 @@ function RunOnStage({ month, onShow }: RunOnStageProps) {
   const largest = useLargestWord();
   const id = shown?.day.id;
   useEffect(() => onShow(id), [id, onShow]);
-  useStageKeys({ " ": run.toggle, ArrowDown: run.later, ArrowUp: run.earlier });
+  useStageKeys({ " ": run.toggle, ArrowDown: run.earlier, ArrowUp: run.later });
   if (run.isSilent) return <SilentStage name={month.name} />;
   return (
     <StageFrame>

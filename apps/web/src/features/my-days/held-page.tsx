@@ -30,10 +30,7 @@ export function HeldOnPhone() {
     return (
       <PlacePage>
         <WayBack to={toDays} />
-        <h1 tabIndex={-1} className="pt-2 pb-4 text-ui-xl text-balance outline-none">
-          This talk is not here
-        </h1>
-        <OtherTalks held={held} />
+        <TalkIsGone held={held} heading="h1" />
       </PlacePage>
     );
   }
@@ -156,6 +153,18 @@ export function HeldTalk({ held, heading: Heading }: HeldTalkProps) {
           Have this talk again
         </Link>
       )}
+      <OtherTalks held={held} />
+    </>
+  );
+}
+
+/** Stands at an address of a talk that nobody held here, above those that are here. */
+export function TalkIsGone({ held, heading: Heading }: HeldTalkProps) {
+  return (
+    <>
+      <Heading tabIndex={-1} className="pt-2 pb-4 text-ui-xl text-balance outline-none">
+        This talk is not here
+      </Heading>
       <OtherTalks held={held} />
     </>
   );

@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { latelyKey } from "../src/features/lines/lately.ts";
 import { where } from "../src/features/three-places/where.ts";
 import { useAppPage } from "./app-harness.tsx";
 import { learner } from "./billing-harness.ts";
@@ -98,6 +99,32 @@ test("rule 10: a closed month shows three days as three pictures, and none of it
   ]);
   expect(november.element().textContent).not.toContain("Lunch");
   await expect.element(button("November")).toHaveAttribute("aria-expanded", "false");
+});
+
+test.for([
+  [where.days, "Two months ago you told Ploy:"],
+  [`${where.day}#2026-11-28`, "I went to the sea."],
+  [`${where.month}#2026-12`, "Hear December"],
+  [where.held, "At the market"],
+  [where.people, "Six real people you heard"],
+] as const)("%s opens with its days when the server sent the page first", async ([path, name]) => {
+  await mountDays(path, { told: twoMonths, isFromServer: true });
+  await expect.element(page.getByText(name, { exact: true }).first()).toBeInTheDocument();
+});
+
+test("a list that is still open on the next day shows the old day of that day", async () => {
+  const app = await mountDays(where.days, {
+    told: [
+      dayTold("2026-12-26", { english: "I was reading.", line: "word-reading" }),
+      dayTold("2026-12-27"),
+      dayTold("2026-12-31", { english: "I slept.", line: "slept-well#1" }),
+    ],
+  });
+  const onTop = page.getByRole("region", { name: "A week ago you told Ploy" });
+  await expect.element(onTop.getByRole("heading")).toHaveTextContent("I was reading.");
+  await app.clock.sleep(24 * 60 * 60 * 1000);
+  window.dispatchEvent(new Event("focus"));
+  await expect.element(onTop.getByRole("heading")).toHaveTextContent("I went to the sea.");
 });
 
 test("rule 15: a day that is taken out and brought back leaves the same diary, byte for byte", async () => {
@@ -200,6 +227,7 @@ test("somebody who learned before there was a diary sees their lines, and no emp
     .toBeVisible();
   await expect.element(link(/^42 ?lines learned$/)).toBeVisible();
   expect(main.element().textContent).not.toMatch(/whole talk|real p/);
+  await expect.element(button("Open a copy")).toBeVisible();
 });
 
 test("the first day stands alone and large", async () => {
@@ -211,6 +239,14 @@ test("the first day stands alone and large", async () => {
     .toBeVisible();
   expect(rows()).toEqual([]);
   expect(months()).toEqual(["Not yet. I'm hungry!"]);
+  await expect.element(button("Open a copy")).toBeVisible();
+});
+
+test("Hear it from the list plays the line, which then stands under Lately in Phrases", async () => {
+  const app = await mountDays(where.days, { told: firstDay, taught: ["not-yet-hungry"] });
+  await link("Hear it").click();
+  await expect.poll(() => app.audio.started).toHaveLength(1);
+  expect(app.local.get(latelyKey)).toContain("not-yet-hungry");
 });
 
 test("the newest month is whole, the one before shows seven, and older ones are closed", async () => {

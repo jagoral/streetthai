@@ -42,10 +42,10 @@ export function DaySaid({ line, run, largest, ownWord }: DaySaidProps) {
   );
 }
 
-/** What a screen reader says once the voice is over: the English, then each word with its meaning and its tones. */
-export function wordsRead({ meaning, spoken }: TalkLine): string {
+/** What a screen reader says once the voice is over: the English of the day, then each word with its meaning and tones. */
+export function wordsRead(english: string, { spoken }: TalkLine): string {
   const words = lineWords(spoken).map((word) => nameOf(word, word.meaning));
-  return `${meaning} ${words.join(". ")}`;
+  return `${english} ${words.join(". ")}`;
 }
 
 /** Whether a line is a single word without a polite word. */

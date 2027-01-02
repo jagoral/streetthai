@@ -9,15 +9,16 @@ import type { DayLines } from "./use-day-lines.ts";
 
 /**
  * Loads the recordings of the last sixty days one after another, the newest first, so that they sound without a signal.
- * They wait until the page stands, and a phone that saves data loads none of them.
+ * They wait until the page stands and the day is known, and a phone that saves data loads none of them.
  */
 export function useClipsAhead(
   entries: readonly DiaryEntry[],
-  today: LocalDay,
+  today: LocalDay | undefined,
   { lineOf }: Pick<DayLines, "lineOf">,
 ): void {
   const { audio, clock } = useRouteContext({ from: "__root__" });
   useEffect(() => {
+    if (today === undefined) return;
     const first = daysEarlier(today, daysAhead);
     const urls = new Set(
       entries

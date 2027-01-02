@@ -7,6 +7,7 @@ import { useTalkVoice, type TalkVoice } from "../daily-talk/talk-voice.ts";
 import { createTalksDone, type TalksDone } from "../daily-talk/talks-done.ts";
 import { createDiary, type Diary, type DiaryNow } from "../days/diary.ts";
 import { createOpenedDays, type OpenedDaysStore } from "../days/opened-days.ts";
+import type { LocalDay } from "../old-lines/met-days.ts";
 import { createDaysNews, type DaysNews } from "./days-news.ts";
 import { browserPhone, type DaysPhone } from "./days-phone.ts";
 
@@ -30,6 +31,19 @@ export function useMyDays(): MyDays {
 /** The diary, or `undefined` until the browser has taken the page over. */
 export function useDiary(): DiaryNow | undefined {
   const { diary } = useMyDays();
+  useSeenAgain(diary);
+  return useSyncExternalStore<DiaryNow | undefined>(diary.subscribe, diary.read, nobodys);
+}
+
+/** The day that it is for the Learner, also on a page that stayed open over night. `undefined` as `useDiary` is. */
+export function useToday(): LocalDay | undefined {
+  const { diary } = useMyDays();
+  useSeenAgain(diary);
+  return useSyncExternalStore<LocalDay | undefined>(diary.subscribe, diary.today, nobodys);
+}
+
+/** Lets the diary look again when somebody comes back to the page, or another tab has written. */
+function useSeenAgain(diary: Diary): void {
   useEffect(() => {
     const listening = new AbortController();
     const { signal } = listening;
@@ -38,7 +52,6 @@ export function useDiary(): DiaryNow | undefined {
     }
     return () => listening.abort();
   }, [diary]);
-  return useSyncExternalStore<DiaryNow | undefined>(diary.subscribe, diary.read, nobodys);
 }
 
 export function useDaysPhone(): DaysPhone {

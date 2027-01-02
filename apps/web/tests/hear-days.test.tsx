@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
-import { page } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
+import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { lineChecksKey } from "../src/features/daily-talk/kept-lines.ts";
 import { where } from "../src/features/three-places/where.ts";
 import { useAppPage } from "./app-harness.tsx";
@@ -56,6 +57,14 @@ test("Hear December plays the days in their order, rests after each one, and end
   await expect.element(title("My days")).toBeVisible();
   await expect.element(link("Hear December")).toHaveFocus();
   expect(app.audio.started).toHaveLength(5);
+});
+
+test("the tap on Hear December starts the first sound, because a phone lets none begin later", async () => {
+  const app = await mountDays(where.days, { told: twoMonths });
+  await expect.poll(() => app.audio.loaded.length).toBeGreaterThan(0);
+  await link("Hear December").click();
+  await expect.poll(() => app.audio.started).toHaveLength(1);
+  expect(app.audio.prepared).toEqual(app.audio.started);
 });
 
 test("rule 12: a month that is heard changes no strength", async () => {
@@ -125,6 +134,7 @@ test("without a signal only the days whose sound is on the phone are in the mont
     .element(page.getByText("No sound of this month is on your phone now. It plays with a signal."))
     .toBeVisible();
   await expect.element(title("December")).toBeVisible();
+  expect(app.audio.silent).toBeUndefined();
   await link("Back to My days").click();
 
   const [first] = clip.started;
@@ -152,6 +162,45 @@ test("a whole talk plays line after line, and a line of it alone", async () => {
   await soundEnds(app, lines + 1);
   await expect.element(button("Stop")).not.toBeInTheDocument();
   expect(app.audio.started).toHaveLength(lines + 1);
+});
+
+test("a call ends the whole talk, and no line of it begins by itself after that", async () => {
+  const app = await mountDays(lunch, { told: twoMonths, learned: learnedLines });
+  await button("Hear the whole talk").click();
+  await soundEnds(app, 1);
+  await expect.poll(() => app.audio.started).toHaveLength(2);
+  app.audio.fail(new DOMException("a call", "AbortError"));
+  await expect.element(button("Hear the whole talk")).toBeVisible();
+  await expect.element(button("Stop")).not.toBeInTheDocument();
+  expect(app.audio.started).toHaveLength(2);
+});
+
+test("a line whose sound is not on the phone says so until something plays, and ends the talk", async () => {
+  const app = await mountDays(lunch, { told: twoMonths, learned: learnedLines });
+  const note = page.getByText("No sound right now. Read it.");
+  await button("Hear the whole talk").click();
+  await expect.poll(() => app.audio.started).toHaveLength(1);
+  app.audio.fail(new ClipPlaybackError("first.mp3"));
+  await expect.element(note).toBeVisible();
+  await expect.element(button("Hear the whole talk")).toBeVisible();
+  expect(app.audio.started).toHaveLength(1);
+
+  await page.getByRole("group", { name: "Let's go eat!" }).getByRole("button").click();
+  await expect.element(note).not.toBeInTheDocument();
+});
+
+test("Play of a line keeps the focus while it sounds and after it", async () => {
+  const app = await mountDays(lunch, { told: twoMonths, learned: learnedLines });
+  const play = page.getByRole("group", { name: "Let's go eat!" }).getByRole("button");
+  await expect.element(play).toBeVisible();
+  const key = play.element();
+  if (key instanceof HTMLElement) key.focus();
+  await userEvent.keyboard("{Enter}");
+  await expect.element(play).toHaveAttribute("aria-pressed", "true");
+  await expect.element(play).toHaveFocus();
+  await soundEnds(app, 1);
+  await expect.element(play).toHaveAttribute("aria-pressed", "false");
+  await expect.element(play).toHaveFocus();
 });
 
 test("a whole talk leads to the same talk again, and to the other ones", async () => {

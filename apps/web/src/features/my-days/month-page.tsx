@@ -1,15 +1,12 @@
-import type { TalkLine } from "@streetthai/content";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { CloseIcon } from "../../components/close-icon.tsx";
 import { useOwnHash, useWayBack } from "../../lib/came-from.tsx";
 import { cn } from "../../lib/utils.ts";
 import { roundClassName } from "../daily-talk/hold-to-say.tsx";
 import { SideButton } from "../daily-talk/side-button.tsx";
 import { TalkWords } from "../daily-talk/talk-words.tsx";
-import { longDate, monthName, monthOf } from "../days/day-words.ts";
-import type { DiaryDay, DiaryEntry } from "../days/diary-entry.ts";
-import { daysToHear } from "../days/diary-page.ts";
+import { longDate } from "../days/day-words.ts";
 import { keepScreenOn } from "../lines/keep-screen-on.ts";
 import { PlayGlyph } from "../steps/step-player.tsx";
 import { PlacePage, WayBack } from "../three-places/place-parts.tsx";
@@ -17,54 +14,17 @@ import { ThreeKeys } from "./day-keys.tsx";
 import { shortAnswerWords, isShortAnswer } from "./day-said.tsx";
 import { answerClassName, knobClassName } from "./days-classes.ts";
 import { toDays } from "./days-words.ts";
-import { useDaysPhone, useDaysVoice, useDiary } from "./my-days.ts";
+import { useMonthToHear, type HeardDay, type MonthToHear } from "./month-to-hear.ts";
+import { useDaysPhone, useDaysVoice } from "./my-days.ts";
 import { SlidingPicture } from "./sliding-picture.tsx";
-import { useDayLines } from "./use-day-lines.ts";
 import { useMonthRun, type MonthRun } from "./use-month-run.ts";
 
 /** "Hear December" on a phone: the days of a month, one after the other, hands free. */
 export function MonthOnPhone() {
-  const month = useMonth();
+  const month = useMonthToHear(useOwnHash());
   if (month === undefined) return <PlacePage>{null}</PlacePage>;
   if (month.days.length === 0) return <NothingToHear name={month.name} />;
   return <RunOnPhone key={month.id} month={month} />;
-}
-
-export interface MonthToHear {
-  readonly id: string;
-  readonly name: string;
-  readonly days: readonly HeardDay[];
-}
-
-interface HeardDay {
-  readonly day: DiaryDay;
-  readonly line: TalkLine;
-}
-
-/** The month of the address, or `undefined` while its lines load. */
-export function useMonth(): MonthToHear | undefined {
-  const id = useOwnHash();
-  const entries = useDiary()?.entries ?? none;
-  const inMonth = useMemo(
-    () => entries.filter((entry) => monthOf(entry.day) === id),
-    [entries, id],
-  );
-  const { isWaiting, lineOf } = useDayLines(
-    inMonth.flatMap((entry) => (entry.kind === "day" ? (entry.line ?? []) : [])),
-  );
-  const hasDiary = useDiary() !== undefined;
-  return useMemo(() => {
-    if (!hasDiary || isWaiting) return undefined;
-    const days = daysToHear(inMonth, id, (line) => lineOf(line)?.spoken.clip !== undefined);
-    return {
-      id,
-      name: id === "" ? "" : monthName(id),
-      days: days.flatMap((day) => {
-        const line = lineOf(day.line);
-        return line === undefined ? [] : { day, line };
-      }),
-    };
-  }, [hasDiary, id, inMonth, isWaiting, lineOf]);
 }
 
 export interface NothingToHearProps {
@@ -218,5 +178,3 @@ export function MonthKeys({ run }: MonthKeysProps) {
     </ThreeKeys>
   );
 }
-
-const none: readonly DiaryEntry[] = [];

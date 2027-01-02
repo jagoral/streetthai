@@ -65,7 +65,7 @@ export function DayBody(props: DayBodyProps) {
         />
       )}
       <SaidAfterSound
-        text={isOpen ? wordsRead(line) : undefined}
+        text={isOpen ? wordsRead(day.english, line) : undefined}
         hasSound
         isSounding={run.isSounding}
       />

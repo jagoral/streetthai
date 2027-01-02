@@ -24,6 +24,12 @@ const openRow = () => {
   return open[0]?.getAttribute("aria-label");
 };
 
+/** The days of the list that Tab reaches. */
+const stops = () =>
+  [...document.querySelectorAll('[data-slot="diary-row"][data-kind="day"] a[tabindex="0"]')].map(
+    (row) => row.getAttribute("aria-label"),
+  );
+
 test("the old day stands on the stage beside the whole diary, and the address stays", async () => {
   const app = await mountDays(where.days, { told: twoMonths, learned: learnedLines });
   await expect.element(title("My days")).toBeVisible();
@@ -108,7 +114,7 @@ test("while a month is heard, the list marks its day, and Space stops it", async
   await link("Hear December").click();
   await expect.element(onStage("Pad thai with fresh shrimp.")).toBeVisible();
   await expect.poll(openRow).toMatch(/^Pad thai with fresh shrimp\./);
-  await userEvent.keyboard("{ArrowDown}");
+  await userEvent.keyboard("{ArrowUp}");
   await expect.element(onStage("I did Muay Thai.")).toBeVisible();
   await expect.poll(openRow).toMatch(/^I did Muay Thai\./);
   await userEvent.keyboard("[Space]");
@@ -136,6 +142,20 @@ test("the whole talks and the real people open beside the list", async () => {
   await link(/^6 ?real people you heard$/).click();
   await expect.element(onStage("Six real people you heard")).toBeVisible();
   await expect.element(title("My days")).toBeVisible();
+});
+
+test("Tab reaches one day of the list, also while the stage shows no day of it", async () => {
+  const app = await mountDays(where.people, { told: twoMonths });
+  await expect.poll(stops).toEqual(["Not yet. I'm hungry! 2 November."]);
+  await app.router.navigate({ to: where.day, hash: "2027-01-01" });
+  await expect.element(onStage("Noodles.")).toBeVisible();
+  await expect.poll(stops).toEqual(["Noodles. 1 January. It was really delicious."]);
+});
+
+test("the address of a talk that is not here says so, beside those that are", async () => {
+  await mountDays(`${where.held}#2025-01-01.lunch-with-ploy`, { told: twoMonths });
+  await expect.element(onStage("This talk is not here")).toBeVisible();
+  await expect.element(onStage("Your other whole talks")).toBeVisible();
 });
 
 test("before the first talk and on the first day the stage has the same words as a phone", async () => {

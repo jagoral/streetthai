@@ -58,14 +58,16 @@ export function useMonthRun({ lines, voice, canPlay, onEnd }: MonthRunOptions): 
       if (found !== undefined) {
         setAt(found);
         setStep({ ...step, is: "playing" });
-      } else if (at === undefined) setStep({ ...step, is: "silent" });
-      else if (step.by === -1) setStep({ ...step, is: "playing" });
+      } else if (at === undefined) {
+        audio.stop();
+        setStep({ ...step, is: "silent" });
+      } else if (step.by === -1) setStep({ ...step, is: "playing" });
       else over.current();
     });
     return () => {
       isWanted = false;
     };
-  }, [at, canPlay, lines, step]);
+  }, [at, audio, canPlay, lines, step]);
 
   const {
     status,

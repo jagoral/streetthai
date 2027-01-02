@@ -1,21 +1,22 @@
 import { Link, useRouteContext } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { Chevron } from "../../components/chevron.tsx";
-import { openerIn, useOpener } from "../../lib/focus-return.ts";
 import { useHere } from "../../lib/came-from.tsx";
 import { cn } from "../../lib/utils.ts";
 import { ListPane, listStageRowClassName } from "../../stage/list-stage.tsx";
 import { shortDate } from "../days/day-words.ts";
-import type { DiaryEntry } from "../days/diary-entry.ts";
+import { isDay, type DiaryEntry } from "../days/diary-entry.ts";
 import type { DiaryPage, InAll, MonthOnPage, RowOnPage } from "../days/diary-page.ts";
 import { asksToKeepCopy, copyWords } from "../days/diary-words.ts";
 import { PlayGlyph } from "../steps/step-player.tsx";
 import { DayPicture } from "./day-picture.tsx";
 import { daysLinkClassName } from "./days-classes.ts";
 import { daysName, fromDays, keepCopyName, onlyHere } from "./days-words.ts";
-import { wayToEntry, wayToMonth } from "./diary-links.ts";
+import { wayToEntry } from "./diary-links.ts";
 import { DayTile, entryName } from "./diary-row.tsx";
+import { useWayToHear } from "./hear-month-link.tsx";
 import { wayBehind } from "./in-all.tsx";
+import { OpenCopyButton } from "./open-copy-button.tsx";
 import type { DaysPage } from "./use-days-page.ts";
 
 export interface DaysPaneProps {
@@ -121,14 +122,17 @@ interface PaneBodyProps {
 
 function PaneBody({ page, days, openId, onKeepCopy }: PaneBodyProps) {
   const { now, today } = days;
-  const rowProps = { entries: now.entries, openId };
+  const rowProps = { entries: now.entries, openId, stopId: stopOf(page, openId) };
   if (page.state === "empty") return null;
   if (page.state === "came-along") return <InAllRows rows={page.inAll} />;
   if (page.state === "first-day") {
     return (
-      <ul>
-        <PaneRow entry={page.entry} {...rowProps} />
-      </ul>
+      <>
+        <ul>
+          <PaneRow entry={page.entry} {...rowProps} />
+        </ul>
+        <OpenCopyButton className={cn(keepClassName, "ml-3.5")} />
+      </>
     );
   }
   const { top, rows, inAll } = page;
@@ -142,7 +146,7 @@ function PaneBody({ page, days, openId, onKeepCopy }: PaneBodyProps) {
         </PaneGroup>
       )}
       {rows.map((row) => (
-        <PaneMonth key={row.id} row={row} days={days} openId={openId} />
+        <PaneMonth key={row.id} row={row} days={days} {...rowProps} />
       ))}
       <InAllRows rows={inAll} />
       <div className="px-3.5 pt-4 text-ui-sm">
@@ -164,14 +168,13 @@ function PaneBody({ page, days, openId, onKeepCopy }: PaneBodyProps) {
   );
 }
 
-interface PaneMonthProps {
+interface PaneMonthProps extends Omit<PaneRowProps, "entry"> {
   row: RowOnPage;
   days: DaysPage;
-  openId: string | undefined;
 }
 
-function PaneMonth({ row, days, openId }: PaneMonthProps) {
-  const { now, opened, toggle } = days;
+function PaneMonth({ row, days, ...rowProps }: PaneMonthProps) {
+  const { opened, toggle } = days;
   const { id, name } = row;
   const isShut = isClosed(row);
   const canClose = opened.has(id);
@@ -185,20 +188,20 @@ function PaneMonth({ row, days, openId }: PaneMonthProps) {
       {isShut && (
         <ul className="grid grid-cols-4 gap-2 px-3.5 pb-1">
           {row.pictures.map((day) => (
-            <DayTile key={day.id} day={day} entries={now.entries} />
+            <DayTile key={day.id} day={day} entries={rowProps.entries} />
           ))}
         </ul>
       )}
       {row.kind === "month" && !isShut && (
         <ul>
           {row.entries.map((entry) => (
-            <PaneRow key={entry.id} entry={entry} entries={now.entries} openId={openId} />
+            <PaneRow key={entry.id} entry={entry} {...rowProps} />
           ))}
         </ul>
       )}
       {row.kind === "year" &&
         row.months.map((month) => (
-          <PaneMonth key={month.id} row={month} days={days} openId={openId} />
+          <PaneMonth key={month.id} row={month} days={days} {...rowProps} />
         ))}
       {!isShut && row.hidden > 0 && (
         <button type="button" onClick={() => toggle(id)} className={cn(keepClassName, "ml-3.5")}>
@@ -249,12 +252,9 @@ interface HearInPaneProps {
 }
 
 function HearInPane({ month: { id, name } }: HearInPaneProps) {
-  const { focusReturn } = useRouteContext({ from: "__root__" });
   return (
     <Link
-      {...wayToMonth(id)}
-      state={fromDays}
-      {...useOpener(focusReturn, openerIn("days", id))}
+      {...useWayToHear(id)}
       resetScroll={false}
       className={cn(
         daysLinkClassName,
@@ -271,9 +271,11 @@ interface PaneRowProps {
   entry: DiaryEntry;
   entries: readonly DiaryEntry[];
   openId: string | undefined;
+  /** The one day that Tab reaches. From there the arrows go on. */
+  stopId: string | undefined;
 }
 
-function PaneRow({ entry, entries, openId }: PaneRowProps) {
+function PaneRow({ entry, entries, openId, stopId }: PaneRowProps) {
   const isOpen = entry.id === openId;
   const { title, below } = paneWords(entry);
   const isPerson = entry.kind === "real";
@@ -286,7 +288,7 @@ function PaneRow({ entry, entries, openId }: PaneRowProps) {
         activeProps={{}}
         aria-current={isOpen ? "true" : undefined}
         aria-label={entryName(entry)}
-        tabIndex={isOpen || entry.kind !== "day" ? 0 : -1}
+        tabIndex={entry.id === stopId || entry.kind !== "day" ? 0 : -1}
         data-open={isOpen ? "" : undefined}
         data-stage-keys={isOpen ? "" : undefined}
         className={cn(
@@ -380,6 +382,17 @@ function paneWords(entry: DiaryEntry): PaneWords {
     default:
       return entry satisfies never;
   }
+}
+
+/** The day on the stage, or the first one in the list while that one is not in it. */
+function stopOf(page: DiaryPage, openId: string | undefined): string | undefined {
+  if (page.state === "first-day") return page.entry.id;
+  if (page.state !== "days") return undefined;
+  const inRows = page.rows
+    .flatMap((row) => (row.kind === "year" ? row.months : row))
+    .flatMap(({ entries }) => entries);
+  const days = [...(page.top === undefined ? [] : [page.top.entry]), ...inRows].filter(isDay);
+  return (days.find(({ id }) => id === openId) ?? days[0])?.id;
 }
 
 function isClosed(row: RowOnPage): boolean {

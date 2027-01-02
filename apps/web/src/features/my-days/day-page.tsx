@@ -28,7 +28,8 @@ import { useDaySwipe, useGoToDay } from "./use-day-swipe.ts";
 /** One day on a phone. Its address says which one. */
 export function DayOnPhone() {
   const entries = useDiary()?.entries;
-  const day = entries && dayAt(entries, useOwnHash());
+  const address = useOwnHash();
+  const day = entries && dayAt(entries, address);
   useDayArrival();
   const lines = useDayLines(day === undefined ? [] : linesOfEntry(day));
   if (entries === undefined) return <PlacePage>{null}</PlacePage>;

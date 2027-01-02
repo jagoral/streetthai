@@ -8,7 +8,8 @@ import {
   type AnyRouter,
 } from "@tanstack/react-router";
 import { flushSync } from "react-dom";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
 import { afterEach, beforeAll, beforeEach, expect, onTestFinished } from "vitest";
 import { page } from "vitest/browser";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
@@ -150,6 +151,8 @@ export interface AppSetup {
   now?: Date;
   /** What *My days* asks of the phone. */
   daysPhone?: DaysPhone;
+  /** The page comes from the server first, as after a reload. */
+  isFromServer?: boolean;
 }
 
 export interface MountedApp {
@@ -261,18 +264,30 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     movingPictures: setup.movingPictures ?? movingPictures,
     ...(setup.daysPhone !== undefined && { daysPhone: setup.daysPhone }),
   };
-  const router = createRouter({
-    routeTree,
-    context,
-    history: createMemoryHistory({ initialEntries: [...before, path] }),
-    scrollRestoration: true,
-  });
-  focusNewTitles(router);
+  const routerAt = (...entries: readonly string[]) =>
+    createRouter({
+      routeTree,
+      context,
+      history: createMemoryHistory({ initialEntries: [...entries] }),
+      scrollRestoration: true,
+    });
   const container = document.createElement("div");
   document.body.append(container);
-  const root = createRoot(container);
-  const draw = () => root.render(<RouterProvider router={router} />);
-  draw();
+  if (setup.isFromServer === true) {
+    const onServer = routerAt(path.replace(/#.*$/, ""));
+    await onServer.load();
+    container.innerHTML = renderToString(<RouterProvider router={onServer} />);
+  }
+  const router = routerAt(...before, path);
+  focusNewTitles(router);
+  const app = () => <RouterProvider router={router} />;
+  const isFromServer = setup.isFromServer === true;
+  if (isFromServer) await router.load();
+  const root = isFromServer
+    ? hydrateRoot(container, app(), { onRecoverableError: reportError })
+    : createRoot(container);
+  const draw = () => root.render(app());
+  if (!isFromServer) draw();
   let closing: Promise<void> | undefined;
   const close = () => {
     closing ??= db.close();

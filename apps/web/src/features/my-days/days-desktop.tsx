@@ -11,7 +11,7 @@ import { DayStage } from "./day-stage.tsx";
 import { CameAlong, NothingYet } from "./days-page.tsx";
 import { DaysPane } from "./days-pane.tsx";
 import { linesOfEntry } from "./copy-of-days.ts";
-import { HeldTalk, useHeldTalk } from "./held-page.tsx";
+import { HeldTalk, TalkIsGone, useHeldTalk } from "./held-page.tsx";
 import { KeepCopySheet } from "./keep-copy-sheet.tsx";
 import { MonthStage } from "./month-stage.tsx";
 import { NewsBar } from "./news-bar.tsx";
@@ -63,21 +63,23 @@ export function MonthOnDesktop() {
 export function HeldOnDesktop() {
   const days = useDaysPage();
   const held = useHeldTalk();
+  const shown = held?.shown;
   return (
     <Frame days={days} openId={held?.entry?.id}>
-      {held?.shown === undefined ? (
-        <StageFrame>{null}</StageFrame>
-      ) : (
-        <StageFrame key={held.shown.talk}>
+      <StageFrame key={shown?.talk}>
+        {held !== undefined && (
           <div className="w-full max-w-190 pb-10 wrap-anywhere">
-            <DayPicture
-              name={held.shown.picture}
-              className="mt-2 mb-5 h-70 w-full rounded-[28px]"
-            />
-            <HeldTalk held={held} heading="h2" />
+            {shown === undefined ? (
+              <TalkIsGone held={held} heading="h2" />
+            ) : (
+              <>
+                <DayPicture name={shown.picture} className="mt-2 mb-5 h-70 w-full rounded-[28px]" />
+                <HeldTalk held={held} heading="h2" />
+              </>
+            )}
           </div>
-        </StageFrame>
-      )}
+        )}
+      </StageFrame>
     </Frame>
   );
 }
@@ -113,7 +115,7 @@ function Frame({ days, open, openId = open?.id, children }: FrameProps) {
   const go = useGoToDay(entries);
   const [isKeeping, setIsKeeping] = useState(false);
   const { earlier, later } = open === undefined ? {} : daysNextTo(entries, open.id);
-  useClipsAhead(entries, days?.today ?? "", useDayLines(entries.flatMap(linesOfEntry)));
+  useClipsAhead(entries, days?.today, useDayLines(entries.flatMap(linesOfEntry)));
   useStageKeys({
     ArrowDown: earlier && (() => go(earlier)),
     ArrowUp: later && (() => go(later)),

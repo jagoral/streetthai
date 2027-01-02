@@ -3,7 +3,7 @@ import { diaryPage, type DiaryPage } from "../days/diary-page.ts";
 import type { DiaryNow } from "../days/diary.ts";
 import { useLearnerLines } from "../lines/use-learner-lines.tsx";
 import type { LocalDay } from "../old-lines/met-days.ts";
-import { useDiary, useMyDays } from "./my-days.ts";
+import { useDiary, useMyDays, useToday } from "./my-days.ts";
 
 /** What stands on *My days* now, for the phone and for the list of a laptop. */
 export interface DaysPage {
@@ -20,11 +20,11 @@ export function useDaysPage(): DaysPage | undefined {
   const days = useMyDays();
   const { diary, talksDone } = days;
   const now = useDiary();
+  const today = useToday();
   const learned = useLearnerLines()?.learned.length;
   const { opened, toggle } = useOpened();
   const all = useMemo(() => {
-    if (now === undefined || learned === undefined) return undefined;
-    const today = diary.today();
+    if (now === undefined || today === undefined || learned === undefined) return undefined;
     const talksHeld = talksDone.talksHeld();
     return {
       now,
@@ -33,11 +33,11 @@ export function useDaysPage(): DaysPage | undefined {
       toggle,
       page: diaryPage(now, { today, linesLearned: learned, talksHeld, opened }),
     };
-  }, [diary, learned, now, opened, talksDone, toggle]);
+  }, [learned, now, opened, talksDone, today, toggle]);
   const onTop = all?.page.state === "days" ? all.page.top?.entry.day : undefined;
   useEffect(() => {
     if (onTop !== undefined) diary.showedOnTop(onTop);
-  }, [diary, onTop]);
+  }, [diary, onTop, today]);
   return all;
 }
 
