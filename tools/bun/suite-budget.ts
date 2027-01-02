@@ -40,6 +40,15 @@ export function bunTestArgs(args: readonly string[]): readonly string[] {
   return ["test", "--parallel=4", "--no-isolate", ...args];
 }
 
+/**
+ * The environment of `bun test`, without the last of the compilers of JavaScriptCore. That one pays off in code that
+ * runs for long, and in a suite of a few seconds it takes more processor time than it saves. Only this command leaves
+ * it out: the server and the builds keep it.
+ */
+export function bunTestEnv(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+  return { BUN_JSC_useFTLJIT: "0", ...env };
+}
+
 const suiteBudgetMs = 30_000;
 const totalLine = /^Ran \d+ tests? across \d+ files?\. \[([\d.]+)(ms|s)\]$/m;
 
@@ -61,7 +70,7 @@ function reportedTotalMs(output: string): number | undefined {
 function runBunTest(args: readonly string[]): Promise<Omit<FinishedRun, "budgetMs">> {
   const child = spawn(process.execPath, bunTestArgs(args), {
     stdio: ["inherit", "inherit", "pipe"],
-    env: process.stderr.isTTY ? { FORCE_COLOR: "1", ...process.env } : process.env,
+    env: bunTestEnv(process.stderr.isTTY ? { FORCE_COLOR: "1", ...process.env } : process.env),
   });
   let output = "";
   child.stderr.setEncoding("utf8").on("data", (chunk: string) => {

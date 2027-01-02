@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { bunTestArgs, judgeRun } from "../suite-budget.ts";
+import { bunTestArgs, bunTestEnv, judgeRun } from "../suite-budget.ts";
 
 const budgetMs = 7_000;
 
@@ -48,6 +48,11 @@ test("the suite runs on all four cores of a CI machine, loads a module once in e
     "--test-name-pattern",
     "^a",
   ]);
+});
+
+test("the suite runs without the last compiler, unless somebody asks for it", () => {
+  expect(bunTestEnv({ CI: "true" })).toEqual({ CI: "true", BUN_JSC_useFTLJIT: "0" });
+  expect(bunTestEnv({ BUN_JSC_useFTLJIT: "1" })).toEqual({ BUN_JSC_useFTLJIT: "1" });
 });
 
 function summary(total: string): string {
