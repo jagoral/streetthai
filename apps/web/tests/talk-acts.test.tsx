@@ -43,7 +43,7 @@ function TableAndLine({ voice, onEvent }: TableAndLineProps) {
       <Place
         picture={{ gecko: "asks" }}
         view={{ zoom: 1, x: 0.44, y: 0.64, height: 340 }}
-        inside={<MangoTable pose={pose} />}
+        inside={<MangoTable pose={pose} motion={voice.clock} />}
       />
       <SaidPage
         line={like.spoken}
@@ -105,22 +105,36 @@ test("a tap acts once more and counts nothing, and only “Say it once more” t
   expect(events.at(-1)).toEqual({ type: "again", word: 1 });
 });
 
-test("a tap while things fall brings them to their end at once, and so does Play", async () => {
+test("two fast taps: what the first let fall still lands, and Play clears the table at once", async () => {
   const { world } = await openMoving();
   await expectStarted(world, 1);
   await finishClip(world);
   await expect.poll(fallen, { interval: 4 }).toBe(5);
 
   await word("mâak").click();
-  expect(falling()).toHaveLength(5);
+  pass(world, 120);
   await word("kâ").click();
-  expect([fallen(), falling().length, moving()]).toEqual([10, 0, "nod"]);
+  expect([fallen(), moving()]).toEqual([10, "nod"]);
+  expect(inSight()).toBeLessThan(10);
+  pass(world, 1500);
+  expect(inSight()).toBe(10);
 
   await word("mâak").click();
-  expect(falling()).toHaveLength(6);
   await page.getByRole("button", { name: "Play" }).click();
   expect([fallen(), holds()]).toEqual([0, "false"]);
   await expectStarted(world, 2);
+});
+
+test("the first tap may come as soon as the voice is over, while the line still acts", async () => {
+  const { world } = await openMoving();
+  await expectStarted(world, 1);
+  soundTo(world, like.spoken, (starts[2] ?? 0) + 0.05);
+  expect(moving()).toBe("nod");
+  await finishClip(world);
+  await word("chɔ̂ɔp").click();
+  expect([holds(), fallen(), moving()]).toEqual(["true", 5, "like"]);
+  pass(world, 1500);
+  expect(inSight()).toBe(5);
 });
 
 test("with less motion the whole line stands there as one picture from the start, and nothing moves", async () => {
@@ -130,7 +144,7 @@ test("with less motion the whole line stands there as one picture from the start
   await finishClip(world);
   await word("mâak").click();
   expect(fallen()).toBe(10);
-  expect(table().getAnimations({ subtree: true })).toEqual([]);
+  expect(inSight()).toBe(10);
 });
 
 test("without the sound the line has acted, and a tap still acts", async () => {
@@ -148,8 +162,13 @@ test("on 360 x 640 the cat and the largest pile stand in sight, over the words",
   await finishClip(world);
   await word("mâak").click();
   await word("mâak").click();
+  pass(world, 2000);
   const frame = boxOf(part("place"));
-  for (const one of [".table-cat", ".table-top", '[data-slot="fallen-mango"]:last-of-type']) {
+  for (const one of [
+    '[data-part="head"]',
+    ".table-top",
+    '[data-slot="fallen-mango"]:last-of-type',
+  ]) {
     const box = boxOf(part("mango-table").querySelector(one) ?? document.body);
     expect(box.top).toBeGreaterThanOrEqual(frame.top);
     expect(box.bottom).toBeLessThanOrEqual(frame.bottom);
@@ -180,8 +199,6 @@ function fallen(): number {
   return table().querySelectorAll('[data-slot="fallen-mango"]').length;
 }
 
-function falling(): readonly Animation[] {
-  return table()
-    .getAnimations({ subtree: true })
-    .filter((one) => one instanceof CSSAnimation && one.animationName === "table-fall");
+function inSight(): number {
+  return table().querySelectorAll('[data-slot="fallen-mango"][opacity="1"]').length;
 }

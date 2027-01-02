@@ -58,18 +58,19 @@ const thingsThatAct: Readonly<Record<string, ThingAct>> = {
 
 /** What stands on the Learner's table. It is always the end of what moves, so to stop a movement is to show this. */
 export interface TablePose {
+  /** The cat is behind the table until somebody has spoken, or until it has something to do. */
+  readonly isThere: boolean;
   /** How often the cat was told to like it. Once it does, it holds the thing. */
   readonly likes: number;
   readonly nods: number;
   /** How often the cat has sent it back. It then lies at the far end of the table, until the cat is told to like it. */
   readonly refusals: number;
-  /** How many things lie in the pile, and how many of them lay there before the last ones fell. */
+  /** How many things lie in the pile. */
   readonly pile: number;
-  readonly before: number;
   /** Counts the piles, because after the largest one the next begins with an empty table. */
   readonly piles: number;
-  /** The last act, which is the only one that may still move. */
-  readonly moving: Act | undefined;
+  /** The last act. */
+  readonly moving: Act | "arrive" | undefined;
   /** How many words of the line have acted since it began. */
   readonly acted: number;
 }
@@ -83,15 +84,17 @@ export type TableEvent =
   | { readonly type: "tap"; readonly acts: LineActs; readonly word: number }
   /** Somebody else has said a line, and now its one word is acted. */
   | { readonly type: "answer"; readonly act: Act }
+  /** Somebody else has said a line that no word acts, so the cat only comes to see. */
+  | { readonly type: "arrive" }
   /** Whatever still moves comes to its end at once. */
   | { readonly type: "rest" };
 
 export const emptyTable: TablePose = {
+  isThere: false,
   likes: 0,
   nods: 0,
   refusals: 0,
   pile: 0,
-  before: 0,
   piles: 0,
   moving: undefined,
   acted: 0,
@@ -103,7 +106,7 @@ export const pileSizes = [5, 10, 16] as const;
 export function afterTableEvent(pose: TablePose, event: TableEvent): TablePose {
   switch (event.type) {
     case "begin":
-      return { ...emptyTable, piles: pose.piles + 1, refusals: pose.refusals };
+      return { ...emptyTable, isThere: true, piles: pose.piles + 1, refusals: pose.refusals };
     case "reach":
       return actedUpTo(pose, event.acts, event.word + 1);
     case "tap": {
@@ -112,6 +115,8 @@ export function afterTableEvent(pose: TablePose, event: TableEvent): TablePose {
     }
     case "answer":
       return withAct(pose, event.act);
+    case "arrive":
+      return pose.isThere ? pose : { ...pose, isThere: true, moving: "arrive" };
     case "rest":
       return withAct(pose, undefined);
   }
@@ -123,21 +128,21 @@ function actedUpTo(pose: TablePose, acts: LineActs, end: number): TablePose {
   return { ...next.reduce(withAct, pose), acted: end };
 }
 
-function withAct(pose: TablePose, act: Act | undefined): TablePose {
+function withAct(last: TablePose, act: Act | undefined): TablePose {
+  if (act === undefined) return { ...last, moving: undefined };
+  const pose = { ...last, isThere: true };
   switch (act) {
-    case undefined:
-      return { ...pose, moving: undefined };
     case "like":
       return { ...pose, likes: pose.likes + 1, moving: act };
     case "not":
-      return { ...pose, refusals: pose.refusals + 1, moving: act };
+      return { ...pose, likes: 0, refusals: pose.refusals + 1, moving: act };
     case "nod":
       return { ...pose, nods: pose.nods + 1, moving: act };
     case "a-lot": {
       const larger = pileSizes.find((size) => size > pose.pile);
       return larger === undefined
-        ? { ...pose, pile: pileSizes[0], before: 0, piles: pose.piles + 1, moving: act }
-        : { ...pose, pile: larger, before: pose.pile, moving: act };
+        ? { ...pose, pile: pileSizes[0], piles: pose.piles + 1, moving: act }
+        : { ...pose, pile: larger, moving: act };
     }
   }
 }
