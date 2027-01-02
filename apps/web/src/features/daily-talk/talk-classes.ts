@@ -10,6 +10,10 @@ export const groundClassNames = {
   door: "[--background:var(--talk-door)]",
 } as const satisfies Readonly<Record<TalkPlaceName, string>>;
 
+/** A deep blue night for a page or a picture, also in the dark theme, whose own black would look frightening here. */
+export const nightClassName =
+  "dark [--background:var(--talk-night)]! [--card:var(--talk-night-card)]! [--muted:var(--talk-night-raised)]!";
+
 /** Large words grow half as much as the text of the phone, as the phone does it itself. */
 export const questionType =
   "text-[calc(14px+0.875rem)]/[calc(17px+1.0625rem)] font-medium tracking-[-0.02em] compact:text-[calc(12.5px+0.78125rem)]/[calc(15.5px+0.96875rem)]";
