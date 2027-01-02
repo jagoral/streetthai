@@ -27,6 +27,9 @@ export const directions: Readonly<Record<string, Direction>> = {
   "It is her again.": { speaker: "A woman with keys" },
   "She means your last meal.": { view: view(2, 0.86, 0.5, 300) },
   "She holds out a banana.": { view: { ...view(1, 0.5, 0.72), clearTo: 0.83 } },
+  "“Have you eaten yet?” is a friendly hello in Thailand, with care in it.": {
+    view: view(1.5, 0.5, 0.5),
+  },
   "You cooked far too much, and some of it was still at home. Now Ploy has it in her lunch box, and she takes a big spoon. Between friends no polite word is needed.":
     { view: view(1.6, 0.46, 0.5) },
   "You cooked far too much. Now Ploy has some in her lunch box, and she takes a big spoon.": {
