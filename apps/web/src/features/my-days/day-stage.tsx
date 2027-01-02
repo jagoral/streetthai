@@ -69,7 +69,9 @@ export function DayStage({ day, entries }: DayStageProps) {
         </>
       }
     >
-      <TwoSides picture={<DayPicture name={day.picture} className="size-full rounded-[28px]" />}>
+      <TwoSides
+        picture={<DayPicture name={day.picture} isTall className="size-full rounded-[28px]" />}
+      >
         {line === undefined ? (
           <Words>
             <DayWordsOver day={day} heading="h2" className={bigWordsClassName} />

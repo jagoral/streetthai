@@ -64,6 +64,15 @@ test("every drawing keeps the rules", () => {
   expect(drawings.flatMap(faultsOf)).toEqual([]);
 });
 
+test("no cat has open and sleeping eyes over each other, which looks like a heavy lid", () => {
+  const svgs = drawings.map(({ file, draw }) => ({ file, svg: draw("light") }));
+  const awake = svgs.filter(({ svg }) => /<circle[^>]* r="2\.9"/.test(svg));
+  const asleep = svgs.filter(({ svg }) => /M-12 ?-2C-10 1/.test(svg));
+  expect(awake).not.toEqual([]);
+  expect(asleep).not.toEqual([]);
+  expect(awake.filter((one) => asleep.includes(one)).map(({ file }) => file)).toEqual([]);
+});
+
 test.each([
   ["a colour near a tone", `<rect fill="#2a7540"/>`, "#2a7540 looks like the high tone"],
   ["a clear colour near a tone", `<rect fill="#2a754080"/>`, "looks like the high tone"],
@@ -110,10 +119,10 @@ test("shapes of both themes stand once, a colour that changes is a pair, and the
   );
 });
 
-test("a drawing that goes on outside of its box still does so in its file, as every scene and dish does", async () => {
+test("a drawing that goes on outside of its box still does so in its file, as every day, scene and dish does", async () => {
   const files = await appFiles();
   const closed = drawings
-    .filter(({ name }) => /^(?:food|ploy|stall|ride|home|visits|trips)\//.test(name))
+    .filter(({ name }) => /^(?:days|food|ploy|stall|ride|home|visits|trips)\//.test(name))
     .filter(({ file }) => files.get(`${file}.svg`)?.includes(' overflow="visible">') !== true);
   expect(closed.map(({ file }) => file)).toEqual([]);
 });
