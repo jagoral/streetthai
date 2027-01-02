@@ -18,6 +18,8 @@ export interface Direction {
   readonly speaker?: string;
   /** Another rule than a card: a few pieces of a voice in the dark, or what the card in the envelope says. */
   readonly shows?: "pieces" | "one-piece" | "envelope";
+  /** A bag of mango stands on Ploy's desk: on the Learner's side, or beside her coffee. */
+  readonly bag?: "yours" | "hers";
 }
 
 /**
@@ -50,8 +52,14 @@ export const directions: Readonly<Record<string, Direction>> = {
   },
   "It is a fourth bag, and she holds it out to you.": { view: view(1.2, 0.58, 0.44) },
   "Her own lunch is still closed.": { view: view(1.7, 0.49, 0.52) },
-  "Ploy is hungry. Say it as your landlady did.": { view: view(1, 0.5, 0.5, 300) },
-  "She has eaten half of it already.": { view: view(2, 0.86, 0.5) },
+  "Ploy is hungry. Say it as your landlady did.": {
+    view: view(1, 0.446, 0.72, 320),
+    bag: "yours",
+  },
+  "She has eaten half of it already.": {
+    view: { ...view(1.6, 0.74, 0.72), clearTo: 0.87 },
+    bag: "hers",
+  },
   "Golf opens his door, but only a little.": { view: view(2.1, 0.95, 0.6) },
   "Thump. Thump.": { who: "golf", moves: "thump", view: view(2.1, 0.95, 0.6) },
 

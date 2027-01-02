@@ -112,7 +112,10 @@ const phrasePages = new RegExp(
  */
 const pagesBehindPhrases = new RegExp(
   `^(?:${where.dishes}|${[
-    [where.phrase, phrases.map(({ id }) => id)] as const,
+    [
+      where.phrase,
+      phrases.flatMap(({ id, replies }) => (replies > 0 ? [id, `${id}/replies`] : [id])),
+    ] as const,
     [where.dish, dishes.map(({ slug }) => slug)] as const,
     [where.topic, topics.map(({ id }) => id)] as const,
   ]

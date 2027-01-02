@@ -14,7 +14,8 @@ import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
 import { pictureBeside } from "@streetthai/talk/acts";
 import { actsWithMango, answerWithMango, thingAfter, type ThingAct } from "../acts/acts.ts";
-import { useTable } from "../acts/use-acting.ts";
+import { useBag } from "../acts/bag.ts";
+import { actingOnTable, useTable } from "../acts/use-acting.ts";
 import type { WalkingGeckoProps } from "../acts/walking-gecko.tsx";
 import { Place } from "../daily-talk/place.tsx";
 import type { LettersTold } from "../daily-talk/letters-told.ts";
@@ -102,6 +103,10 @@ interface OpenPageProps extends Pick<TalkPageProps, "talkAgain" | "onLeave"> {
 
 const MangoTable = lazy(async () => ({
   default: (await import("../acts/mango-table.tsx")).MangoTable,
+}));
+
+const BagOnDesk = lazy(async () => ({
+  default: (await import("../acts/bag-on-desk.tsx")).BagOnDesk,
 }));
 
 const loadGecko = async () => (await import("../acts/walking-gecko.tsx")).WalkingGecko;
@@ -265,6 +270,7 @@ function RunningTalk({
   const [wholeTalk, setWholeTalk] = useState<string>();
   const [plays, setPlays] = useState({ at, taps: 0 });
   const table = useTable();
+  const bag = useBag();
   const [moved] = useState(() => new Set<string>());
   const [thing, setThing] = useState<ThingInPlace>();
   const [hushedAt, setHushedAt] = useState<number>();
@@ -309,14 +315,16 @@ function RunningTalk({
     isGeckoComing: shot.isWallNew && turnOfGecko === "heard" && !voice.clock.reduced(),
     onHush: () => setHushedAt(at),
     actingOf(id, line) {
+      if (shot.bag === "yours") return bag.actingOf(id, line);
       const acts = shot.hasTable ? actsWithMango(id, line) : undefined;
-      return acts && { acts, tell: table.tell };
+      return acts && actingOnTable(acts, table);
     },
     picturedIn(id, line) {
       const isActed = shot.hasTable && actsWithMango(id, line) !== undefined;
       return isActed ? undefined : pictureBeside(id, line);
     },
     answeringTo(id) {
+      if (shot.bag === "hers") return bag.eating;
       if (shot.hasTable) {
         const act = answerWithMango(id);
         return {
@@ -390,6 +398,11 @@ function RunningTalk({
               {shot.hasTable && (
                 <Suspense>
                   <MangoTable pose={table.pose} motion={voice.clock} />
+                </Suspense>
+              )}
+              {shot.bag !== undefined && (
+                <Suspense>
+                  <BagOnDesk pose={bag.pose} opensAt={shot.bag} />
                 </Suspense>
               )}
             </>

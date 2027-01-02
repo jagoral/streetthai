@@ -51,6 +51,8 @@ What stands in the picture is always the end of a movement ([`acts.ts`](../../ap
 
 **Somebody speaks, and then one word.** Nothing moves under a voice. A moment after it one word of the line is acted, once: after "I hear you don't like mango?" the cat sends the mango back. A voice that starts again ends the movement at once, and whoever speaks before it finds it done. With less motion the picture stands there from the start.
 
+**A thing that the Learner gives acts in the picture of the place.** On Ploy's desk the bag of mango stands still while the Learner looks for the words. Once they have said "I've brought you something", each word moves it, until it stands on her side. She is heard and never seen: after her thanks half a mango lies on a plate. Where a thing acts like this, no second picture stands beside the line.
+
 **One shelf shows the words of every line in *Phrases*.** It stands under the search, and a cat sleeps on it until somebody plays a line. The line sounds first, and when its clip ends, about a quarter of a second after the voice, the shelf acts one thing, once ([`features/shelf`](../../apps/web/src/features/shelf/shelf-scene.tsx)):
 
 1. Its small word, when that is "too much", "not", "not yet" or "already". Only the thing changes: "Not spicy" sends a chilli back, "No bag" a bag. The cat is the one from the Daily Talk, and each act is a list of aims for it ([`shelf-stage.ts`](../../apps/web/src/features/shelf/shelf-stage.ts)). "Not yet" and "already" can't be named without their words, so they stand only beside a line that says them and never teach one.

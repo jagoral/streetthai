@@ -19,6 +19,8 @@ export interface Shot {
   readonly direction: Direction;
   /** The Learner's own table stands there, with the cat and what the talk is about. */
   readonly hasTable: boolean;
+  /** Where a bag of mango stands on Ploy's desk as the page opens. */
+  readonly bag: Direction["bag"];
   /** The wall of the gecko takes the place of another picture. */
   readonly isWallNew: boolean;
   /** The page is a deep blue night in both themes: the power is out in the street, until the story goes on by day. */
@@ -49,11 +51,13 @@ export function shotOf(
     picture.gecko !== undefined && last !== undefined && last.picture.gecko === undefined;
   const hasThings = (picture.things ?? []).length > 0;
   const hasTable = isOnTable(moment, who) && scene === wall;
+  const bag = direction.bag ?? (moment.kind === "line" ? last?.bag : undefined);
+  const stays = moment.kind === "line" && bag !== undefined ? last?.view : undefined;
   const view = isDone
     ? hasThings
       ? wholeWall
       : doneView
-    : (direction.view ?? (hasTable ? tableView : usualView(moment, scene, last)));
+    : (direction.view ?? stays ?? (hasTable ? tableView : usualView(moment, scene, last)));
   const isNight = isDone ? last?.isNight === true : moment.things?.includes("power-out") === true;
   return {
     at,
@@ -65,6 +69,7 @@ export function shotOf(
     view,
     direction,
     hasTable,
+    bag,
     isWallNew,
     isNight,
   };

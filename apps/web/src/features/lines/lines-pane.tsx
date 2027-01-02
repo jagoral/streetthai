@@ -2,6 +2,7 @@ import { Link, useNavigate, useRouteContext, type LinkProps } from "@tanstack/re
 import { Fragment } from "react";
 import { Chevron } from "../../components/chevron.tsx";
 import { useWayBack, type WayBack } from "../../lib/came-from.tsx";
+import { wayBackMark } from "../../lib/early-back.tsx";
 import { cn } from "../../lib/utils.ts";
 import { ListPane, ListRow, useRowSteps } from "../../stage/list-stage.tsx";
 import { KeyHint } from "../../stage/stage-controls.tsx";
@@ -61,6 +62,7 @@ export function LinesPane({ back, groups, openId, linkOf, isPlaying, onReplay }:
       back={
         <Link
           {...link}
+          {...wayBackMark}
           aria-label={`Back to ${name}`}
           aria-keyshortcuts="Escape"
           className="flex size-11 shrink-0 items-center justify-center rounded-full transition-colors duration-120 ease-settle hover:bg-muted active:bg-tab-pill"

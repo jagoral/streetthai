@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { MangoTable } from "../src/features/acts/mango-table.tsx";
-import { useTable } from "../src/features/acts/use-acting.ts";
+import { actingOnTable, useTable } from "../src/features/acts/use-acting.ts";
 import { Place } from "../src/features/daily-talk/place.tsx";
 import { SaidPage, type SaidPageEvent } from "../src/features/daily-talk/said-page.tsx";
 import { TalkScreen } from "../src/features/daily-talk/talk-screen.tsx";
@@ -49,7 +49,7 @@ function TableAndLine({ voice, onEvent }: TableAndLineProps) {
         line={like.spoken}
         meaning={like.meaning}
         voice={voice}
-        acting={{ acts, tell }}
+        acting={actingOnTable(acts, { tell })}
         onEvent={onEvent}
       />
     </TalkScreen>
