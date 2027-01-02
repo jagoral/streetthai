@@ -23,7 +23,7 @@ import type { DbConnection } from "../src/db/use-street-thai-db.ts";
 import { createFirstSave } from "../src/features/saved/first-save.ts";
 import type { SavedPlace } from "../src/features/saved/saved-words.ts";
 import { createSavedStore } from "../src/features/saved/saved-store.ts";
-import { createConversationStore } from "../src/features/conversation/conversation-store.ts";
+import { createConversationStore } from "../src/features/about-you/conversation-store.ts";
 import { createHighPoliteNote } from "../src/features/learner/high-polite-note.ts";
 import { createSoundsMark } from "../src/features/sounds/sounds-mark.ts";
 import { createMissedStore } from "../src/features/answer-drill/missed-store.ts";
@@ -33,7 +33,7 @@ import {
   createLateDailyTalk,
   type LateDailyTalk,
 } from "../src/features/talk-page/late-daily-talk.ts";
-import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
+import { createMetDaysStore } from "../src/features/met-days/met-days.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import { createMeaningsSetting } from "../src/features/phrases/meanings-setting.ts";
 import { createNumbersFirst } from "../src/features/price-drill/numbers-first.tsx";
@@ -81,6 +81,7 @@ import { Route as dayRoute } from "../src/routes/new.days.told.tsx";
 import { Route as monthRoute } from "../src/routes/new.days.hear.tsx";
 import { Route as heldRoute } from "../src/routes/new.days.held.tsx";
 import { Route as peopleRoute } from "../src/routes/new.days.people.tsx";
+import { Route as startRoute } from "../src/routes/new_.start.tsx";
 import { Route as talkRoute } from "../src/routes/new_.talk.tsx";
 import { Route as placesPhrasesRoute } from "../src/routes/new.phrases.index.tsx";
 import { Route as linesRoute } from "../src/routes/new.phrases.lines.tsx";
@@ -90,6 +91,8 @@ import { Route as settingsRoute } from "../src/routes/_tabs/settings.tsx";
 import { where } from "../src/features/three-places/where.ts";
 import { createFoodText } from "../src/features/food/food-text.ts";
 import { focusNewTitles } from "../src/lib/title-focus.ts";
+import { browserMotion, type RideMotion } from "../src/ride/ride-motion.ts";
+import { RideMotionContext } from "../src/ride/use-ball-ride.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 import globalCss from "../src/styles.css?inline";
 import {
@@ -166,6 +169,8 @@ export interface AppSetup {
   talkPhone?: TalkPhoneParts;
   /** The page comes from the server first, as after a reload. */
   isFromServer?: boolean;
+  /** What the ball rides with, unless it is the browser. */
+  rideMotion?: RideMotion;
 }
 
 type TalkPhoneParts = Pick<DailyTalk, "clips" | "signal">;
@@ -306,7 +311,11 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
   }
   const router = routerAt(...before, path);
   focusNewTitles(router);
-  const app = () => <RouterProvider router={router} />;
+  const app = () => (
+    <RideMotionContext value={setup.rideMotion ?? browserMotion}>
+      <RouterProvider router={router} />
+    </RideMotionContext>
+  );
   const isFromServer = setup.isFromServer === true;
   if (isFromServer) await router.load();
   const root = isFromServer
@@ -374,6 +383,7 @@ function joinRoutes() {
   place(placesRoute, rootRoute, { id: where.today, path: where.today });
   place(todayRoute, placesRoute, { id: "/", path: "/" });
   place(talkRoute, rootRoute, { id: "/new_/talk", path: where.talk });
+  place(startRoute, rootRoute, { id: "/new_/start", path: where.start });
   for (const [route, path] of [
     [daysRoute, where.days],
     [dayRoute, where.day],
@@ -412,6 +422,7 @@ function joinRoutes() {
       placesTopicRoute,
     ]),
     talkRoute,
+    startRoute,
     dishRoute,
     phraseRoute.addChildren([repliesRoute]),
     buildUpRoute.addChildren([buildUpRepliesRoute]),

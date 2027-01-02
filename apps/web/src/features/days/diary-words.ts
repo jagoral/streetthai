@@ -1,4 +1,4 @@
-import type { LocalDay } from "../old-lines/met-days.ts";
+import type { LocalDay } from "../met-days/met-days.ts";
 import { dateAndMonth, monthsEarlier, shortDate } from "./day-words.ts";
 import type { Told } from "./diary-entry.ts";
 import type { DiaryNow } from "./diary.ts";
@@ -27,7 +27,7 @@ export function rowWords(entry: Told): RowWords {
     case "talk":
       return {
         title: entry.name,
-        below: `A whole talk${entry.isFromMemory ? " from memory" : ""}, ${date}`,
+        below: `A whole talk${entry.isFromMemory ? " without help" : ""}, ${date}`,
       };
     default:
       return entry satisfies never;

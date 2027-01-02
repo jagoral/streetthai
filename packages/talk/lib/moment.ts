@@ -410,14 +410,14 @@ interface Means {
 interface Speaks extends InVisit {
   readonly said: Blank<"ms">;
   /**
-   * "I can't talk here": they move their lips, or only think it, and the line stays due. In a visit with `isSilent` this
-   * is the only way on, and then the turn counts as if they had said it.
+   * "I can't talk here": they move their lips, or only think it, and the line stays due, unless they choose it from
+   * `toChoose`. In a visit with `isSilent` the turn counts as if they had said it.
    */
   readonly cannotTalk: Press;
   readonly isSilent: boolean;
   /** The first try was too short to be the line. There is no third. */
   readonly isSecondTry: boolean;
-  /** Show "hold or tap" on the button: on the first three Evenings, and on the first turn after a week away. */
+  /** Say how a turn goes: on the first three Evenings, and on the first turn after a week away. */
   readonly explainsButton: boolean;
   /** Whom they say it to: "Tell her:". Missing when the story doesn't say. */
   readonly to?: Speaker;

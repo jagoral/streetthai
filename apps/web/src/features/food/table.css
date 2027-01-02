@@ -595,6 +595,25 @@ html:active-view-transition-type(dish) {
   }
 }
 
+/* A low phone: the whole order stands over the keys, also the longest one, and what the dish is comes after it. */
+@media (28rem <= height < 43.75rem) and (width < 30rem) {
+  .says-order-first {
+    .dish-plate-phone {
+      width: 14dvh;
+    }
+
+    .dish-body > :first-child,
+    .dish-body > .order-slip {
+      order: -1;
+    }
+
+    [data-slot="dish-description"] {
+      padding-top: 0.75rem;
+      padding-bottom: 0;
+    }
+  }
+}
+
 /* A very short phone, on which the warning needs the room of the plate. */
 @media (height < 37rem) and (width < 30rem) {
   .dish-plate-phone {

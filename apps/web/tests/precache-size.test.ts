@@ -96,6 +96,9 @@ const mostCodeBeforeUse = {
   answers: 349_500,
 } as const;
 
+/** The most code that somebody new loads on top of that for the landing page, compressed, in bytes. */
+const mostLandingCode = 12_500;
+
 /** What a red run says. The list of all phrases is part of this code, so a content PR can be the one. */
 const codeCeilingHelp =
   "Raise the number in mostCodeBeforeUse in this PR and give the reason in its text, as for new phrases, or let the page load less code.";
@@ -246,12 +249,24 @@ test("no page asks for more code than its ceiling before it can be used", () => 
   const tooLarge = Object.entries(mostCodeBeforeUse).flatMap(([route, most]) => {
     const html = builtFile(route).toString("utf8");
     const scripts = new Set([...html.matchAll(scriptInPage)].flatMap(([, url]) => url ?? []));
-    const bytes = total([...scripts].map((url) => gzipSync(builtFile(url)).length));
+    const bytes = total([...scripts].map((url) => compressedSize(url)));
     expect(scripts.size).toBeGreaterThan(1);
     noteLargest(`Code before ${route} can be used`, [{ route, bytes }], most);
     return bytes <= most ? [] : [`${route}: ${bytes} bytes of ${most}. ${codeCeilingHelp}`];
   });
   expect(tooLarge).toEqual([]);
+});
+
+test("only the landing page asks for its own code, which stays under its ceiling", () => {
+  const html = builtFile("/").toString("utf8");
+  const named = [...html.matchAll(scriptInPage)].flatMap(([, url]) => url ?? []);
+  const [, list = ""] = html.match(/<script>if\("landing" in [^[]*\[([^\]]*)\]/) ?? [];
+  const asked = [...list.matchAll(/"([^"]+)"/g)].map(([, file]) => `assets/${file}`);
+  expect(asked[0]).toMatch(/^assets\/landing-here-/);
+  expect(named.filter((url) => asked.includes(url))).toEqual([]);
+  const bytes = total(asked.map((url) => compressedSize(url)));
+  noteLargest("Code that only the landing page needs", [{ route: "/", bytes }], mostLandingCode);
+  expect(bytes).toBeLessThanOrEqual(mostLandingCode);
 });
 
 test("Home loads the small edition of Zod, because the other one is 17 kB larger", () => {
@@ -347,7 +362,7 @@ test("the app a Learner installs stays under its ceiling", () => {
     total(wordSets.map(({ access }) => wordSet[access]));
   const size = {
     raw: total(files.map((file) => file.length)),
-    compressed: total(files.map((file) => gzipSync(file).length)),
+    compressed: total(urls.map(compressedSize)),
   };
   console.log(
     `Precache of ${phrases.length} phrases: ${files.length} files, ${size.raw} bytes of ${allowed(ceiling.raw)}, compressed ${size.compressed} of ${allowed(ceiling.compressed)}.`,
@@ -454,7 +469,7 @@ interface FileSize {
 function largerThan(largest: FileSize): (url: string) => boolean {
   return (url) => {
     const file = builtFile(url);
-    return file.length > largest.raw || gzipSync(file).length > largest.compressed;
+    return file.length > largest.raw || compressedSize(url) > largest.compressed;
   };
 }
 
@@ -494,6 +509,15 @@ function builtFile(url: string): Buffer {
     );
   }
   return readFileSync(path);
+}
+
+const compressedSizes = new Map<string, number>();
+
+/** The size of a built file as it is sent. Several tests ask for the same files. */
+function compressedSize(url: string): number {
+  const size = compressedSizes.get(url) ?? gzipSync(builtFile(url)).length;
+  compressedSizes.set(url, size);
+  return size;
 }
 
 function total(sizes: readonly number[]): number {

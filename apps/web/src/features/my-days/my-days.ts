@@ -9,7 +9,7 @@ import type { TalksDone } from "../daily-talk/talks-done.ts";
 import type { Diary, DiaryNow } from "../days/diary.ts";
 import { useDiaryNow, useLearnerDay } from "../days/use-diary.ts";
 import { createOpenedDays, type OpenedDaysStore } from "../days/opened-days.ts";
-import type { LocalDay } from "../old-lines/met-days.ts";
+import type { LocalDay } from "../met-days/met-days.ts";
 import { createDaysNews, type DaysNews } from "./days-news.ts";
 import { browserPhone, type DaysPhone } from "./days-phone.ts";
 

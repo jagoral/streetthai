@@ -5,18 +5,16 @@ import {
   expectNear,
   expectPhase,
   isShown,
-  mountCard,
-  play,
   shortCard,
   slot,
   strokePoint,
   timingOf,
-  useRidePage,
   type Place,
 } from "./ball-ride-harness.tsx";
+import { mountCard, play, useRideOnPage } from "./ride-on-page.ts";
 import { FakeRideMotion } from "./fake-ride-motion.ts";
 
-useRidePage();
+useRideOnPage("carry-ball-test");
 
 test("a finger carries the ball along the strokes, and each syllable sounds as the ball enters it", async () => {
   const { audio, motion, line } = await mountCard(shortCard());
@@ -79,6 +77,25 @@ test("Play wins over a ball that was just let go, and starts the clip from its b
   await expectPhase("waiting");
   expect(audio.started).toEqual([line.clip?.url]);
   expect(slot("ball").style.opacity).toBe("");
+});
+
+test("a ball that is let go plays no word, and the phrase stays open, although it stands in a button and a page to swipe", async () => {
+  const { app, audio, motion } = await mountCard(shortCard());
+  const address = app.address();
+  const ring = strokePoint(0, 0);
+  const away = { x: ring.x - 200, y: ring.y };
+  finger("pointerdown", ring);
+  await expectPhase("riding");
+  motion.advance();
+  const heard = audio.parts.length;
+  finger("pointermove", away);
+  finger("pointerup", away);
+  slot("ball-handle").click();
+  motion.advance();
+  motion.advance(700);
+  await expectPhase("home");
+  expect(audio.parts).toHaveLength(heard);
+  expect(app.address()).toBe(address);
 });
 
 test("with reduced motion a carried ball follows the finger, and is gone as soon as it is let go", async () => {

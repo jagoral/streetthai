@@ -72,7 +72,7 @@ One of the parts of **Phrases** under "What do you need?", such as "Eat and drin
 _Avoid_: category, section, folder
 
 **Your Lines**:
-The **Talk Lines** that belong to one **Learner**: those a talk has asked for, those they said from memory on two days or learned in a **Topic** ("Learned"), those in the **Memory Bank** ("Saved"), and those they said, played or showed in the last two weeks ("Lately").
+The **Talk Lines** that belong to one **Learner**: those a talk has asked for, those they said or picked without help on two days or learned in a **Topic** ("Learned"), those in the **Memory Bank** ("Saved"), and those they said, played or showed in the last two weeks ("Lately").
 _Avoid_: history, recent, my phrases
 
 **My Days**:
@@ -117,6 +117,10 @@ _Avoid_: gloss, word gloss, breakdown
 The first meeting with a neighbour, Bee, made of lines the free **Topics** "First words" and "Getting to know people" already have: the **Learner** says hello, their name, their country and their work.
 _Avoid_: onboarding, tutorial, role-play, dialogue
 
+**First Visit**:
+The first talk of somebody who has held none: two soups teach them the first words by ear, they get three lines ready at their desk, and hold a whole talk in Thai with a colleague, Ploy. At home a woman on the stairs asks them two questions. It is their **Evening** 1, and somebody who learned here before the talks gets only what is new to them.
+_Avoid_: onboarding, tutorial, intro
+
 **Talk at the Drinks Stall**:
 A short talk with a seller, made of recorded **Phrase Cards** and **Reply Variants** alone: the **Learner** orders a drink, asks the price, pays and says thank you, and decides some of the lines, such as the drink, a wish for it and how to pay. The seller answers what they decided. A **visit** is one talk from the order to the end, and the next visit is another talk.
 _Avoid_: role-play, dialogue, scenario, stall lesson
@@ -126,7 +130,7 @@ The longer or more polite **Phrase Card** for the same need as a simple one, whi
 _Avoid_: longer version, polite version, alternative
 
 **Check**:
-One time that a talk asks the **Learner** for a line, which is a **Phrase Card**, a **Reply Variant** or another recorded sentence or word: whether they needed help, which word they wanted to say once more, and whether they set right what somebody had wrong. Where they cannot speak aloud, it is no mistake.
+One time that a talk asks the **Learner** for a line, which is a **Phrase Card**, a **Reply Variant** or another recorded sentence or word: whether they needed help, which word they wanted to say once more, and whether they set right what somebody had wrong. They say it to the room and tell with a tap that they did, because the app hears nobody. Where they cannot speak aloud, it is no mistake. They choose one of two lines, and the right one counts as said, the other one as not known.
 _Avoid_: review, test, repetition
 
 **Steps of a Line**:

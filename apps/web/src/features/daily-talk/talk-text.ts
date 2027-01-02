@@ -15,3 +15,6 @@ export function inSentence(name: string): string {
 export function ownLinesOf(country = "country-not-chosen"): Readonly<Record<string, string>> {
   return { "from-uk": country };
 }
+
+/** Stands where somebody speaks for the first time. The app hears nobody, so it never says anything about their voice. */
+export const toTheRoom = "Say it aloud, to the room. The app can't hear you.";

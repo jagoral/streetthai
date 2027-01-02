@@ -21,7 +21,7 @@ import {
 } from "../src/features/daily-talk/talk-screen.tsx";
 import type { TalkVoice } from "../src/features/daily-talk/talk-voice.ts";
 import type { LineEnd } from "../src/features/daily-talk/use-line-voice.ts";
-import { VoiceDots, type TurnPhase } from "../src/features/daily-talk/voice-dots.tsx";
+import { LineAfterTurn, type TurnPhase } from "../src/features/daily-talk/line-after-turn.tsx";
 import { WordPair } from "../src/features/daily-talk/word-pair.tsx";
 import { talkLine, views } from "./talk-harness.tsx";
 
@@ -74,14 +74,13 @@ export function AnswerPage({
   phase = "ready",
   help = "none",
   missed,
-  isHushed = phase === "speaking",
+  isHushed = false,
   slowerTaps = 0,
   foot,
   onEvent = ignore,
   onHeard = ignore,
 }: AnswerPageProps) {
-  const again = talkLine("say-that-again");
-  const said = phase === "tooShort" ? again : talkLine("im-good#2");
+  const said = talkLine("im-good#2");
   const hasCard = missed === undefined && help !== "whole" && phase !== "quietly";
   return (
     <Frame ground="stairs" picture={{ gecko: "asks" }} view={views.wall} step={1}>
@@ -92,10 +91,10 @@ export function AnswerPage({
             <SpeakerCard
               speaker={landlady}
               line={said.spoken}
-              meaning={said === again ? again.meaning : "I hear you don't like mango?"}
+              meaning="I hear you don't like mango?"
               voice={voice}
               isInEnglish
-              isFirstOfVisit={said !== again}
+              isFirstOfVisit
               isHushed={isHushed}
               pointsTo={0.82}
             />
@@ -113,7 +112,7 @@ export function AnswerPage({
               isHushed={isHushed}
               slowerTaps={slowerTaps}
             />
-            <VoiceDots line={like.spoken} phase={phase} voice={voice} />
+            <LineAfterTurn line={like.spoken} phase={phase} voice={voice} />
           </>
         ) : (
           <>
@@ -131,7 +130,7 @@ export function AnswerPage({
                 {like.meaning}
               </GroundText>
             )}
-            <VoiceDots
+            <LineAfterTurn
               line={like.spoken}
               phase={phase}
               voice={voice}
@@ -143,7 +142,7 @@ export function AnswerPage({
                   Just nod
                 </QuietButton>
               )}
-            </VoiceDots>
+            </LineAfterTurn>
           </>
         )}
       </TalkGround>
@@ -152,7 +151,6 @@ export function AnswerPage({
         line={like.spoken}
         speaking="aloud"
         help={help === "whole" ? "slower" : "help"}
-        wasTooShort={phase === "tooShort"}
         clock={voice.clock}
         onEvent={onEvent}
         {...foot}
@@ -199,19 +197,18 @@ export function NewLinePage({
           over="Ploy is hungry. Say it as your landlady did. Listen first, then tell her:"
           voice={voice}
           comes="grows"
-          isHushed={phase === "speaking"}
+          isHushed={false}
           rows={twoRows}
           canChange={canChange}
           onEvent={onEvent}
         />
-        <VoiceDots line={spoken} phase={phase} voice={voice} />
+        <LineAfterTurn line={spoken} phase={phase} voice={voice} />
       </TalkGround>
       <TalkFoot
         form="turn"
         line={spoken}
         speaking="aloud"
         help="slower"
-        wasTooShort={false}
         clock={voice.clock}
         onEvent={onFoot}
       />
@@ -246,16 +243,16 @@ export function PlatePage({ voice, state, onHeard = ignore }: PlatePageProps) {
           }
         >
           <GroundText
-            over="In the evening you order the same again at the stall. She puts a plate in front of you."
+            over="In the evening you order the same again at the stall. She puts a plate in front of you. Is it yours?"
             size="question"
           >
             What do you tell her?
           </GroundText>
-          <VoiceDots line={chicken.spoken} phase="ready" voice={voice}>
+          <LineAfterTurn line={chicken.spoken} phase="ready" voice={voice}>
             <QuietButton isAnswer onPress={ignore}>
               Just nod
             </QuietButton>
-          </VoiceDots>
+          </LineAfterTurn>
         </TalkGround>
       ) : (
         <TalkGround screen={state}>
@@ -266,7 +263,9 @@ export function PlatePage({ voice, state, onHeard = ignore }: PlatePageProps) {
             onHeard={onHeard}
           />
           <GroundText size="question">
-            {state === "nodded" ? "So tonight you eat shrimp." : "She laughs, and takes it back."}
+            {state === "nodded"
+              ? "So tonight you eat shrimp."
+              : "It was the wrong plate. She laughs, and takes it back."}
           </GroundText>
         </TalkGround>
       )}
@@ -276,8 +275,6 @@ export function PlatePage({ voice, state, onHeard = ignore }: PlatePageProps) {
           line={chicken.spoken}
           speaking="aloud"
           help="help"
-          wasTooShort={false}
-          hasHint
           clock={voice.clock}
           onEvent={ignore}
         />
@@ -308,17 +305,15 @@ export function HelloPage({ voice, phase = "ready", onEvent = ignore }: HelloPag
         <GroundText over="Ploy is back. Say to her:" size="line">
           {meaning}
         </GroundText>
-        <VoiceDots line={spoken} phase={phase} voice={voice}>
+        <LineAfterTurn line={spoken} phase={phase} voice={voice}>
           <p className="text-ui-lead text-muted-foreground">Help is one tap away.</p>
-        </VoiceDots>
+        </LineAfterTurn>
       </TalkGround>
       <TalkFoot
         form="turn"
         line={spoken}
         speaking="aloud"
         help="help"
-        wasTooShort={phase === "tooShort"}
-        hasHint
         clock={voice.clock}
         onEvent={onEvent}
       />

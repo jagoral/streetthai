@@ -1,20 +1,18 @@
 import type { Place } from "../people.ts";
-import { says, you, type Exchange, type LeadIn, type Turn } from "../script.ts";
-import { sayLetsGo } from "./story-parts.ts";
+import { says, you, type Exchange, type Meeting, type Turn } from "../script.ts";
+import { getOn, sayLetsGo } from "./story-parts.ts";
 
 const around = (place: Place, ...turns: Turn[]): Exchange => ({ place, turns });
+const comes = (place: Place, ...turns: Turn[]): Exchange => ({ place, turns, moves: "comes" });
+const goes = (place: Place, ...turns: Turn[]): Exchange => ({ place, turns, moves: "goes" });
 const question = (place: Place, ...turns: Turn[]): Exchange => ({ place, turns, isQuestion: true });
 
 export const exchanges: readonly Exchange[] = [
+  question("desk", "Ploy's lunch box is still closed.", you("eaten-yet"), says.ploy("there-yet#1")),
   question(
     "desk",
-    "Ploy's lunch box is still closed. Ask her.",
-    you("eaten-yet"),
-    says.ploy("eaten-yet#2"),
-  ),
-  question(
-    "desk",
-    "Ploy asks everybody, and nobody asks her.",
+    says.ploy("hows-it-going"),
+    "You are fine, and you tell her so. Now you want to know it, too.",
     you(["and-you-ploy", "and-you"]),
     says.ploy("hows-it-going#2"),
   ),
@@ -38,13 +36,13 @@ export const exchanges: readonly Exchange[] = [
   ),
   question(
     "stall",
-    "The cook sits down for the first time today.",
+    "She sits down for the first time today.",
     you("are-you-tired"),
     says.cook("are-you-tired#1"),
   ),
   question(
     "door",
-    "Early. Your landlady opens her door.",
+    "Your landlady opens her door.",
     you("slept-well"),
     says.landlady("slept-well#2"),
   ),
@@ -56,7 +54,7 @@ export const exchanges: readonly Exchange[] = [
   ),
   question(
     "motorbike",
-    "No customers. The driver looks at the sky.",
+    "Nobody needs a ride today.",
     you("at-the-weekend"),
     says.driver("at-the-weekend#1"),
   ),
@@ -86,7 +84,7 @@ export const exchanges: readonly Exchange[] = [
   ),
   question(
     "motorbike",
-    "The driver polishes a mirror.",
+    "He cleans the mirrors of his motorbike.",
     you("what-do-you-like-doing"),
     says.driver("what-do-you-like-doing#2"),
   ),
@@ -100,22 +98,22 @@ export const exchanges: readonly Exchange[] = [
     says.cook("is-this-one-spicy#1"),
   ),
 
-  around("desk", "Ploy comes in and puts down her bag.", you("hello"), says.ploy("hello#1")),
+  comes("desk", "Ploy comes in and puts down her bag.", you("hello"), says.ploy("hello#1")),
   around(
     "stall",
-    "Noon. The cook waves you over.",
+    "You ate at home an hour ago.",
     says.cook("im-good#2"),
     you(["ive-eaten", "eaten-already"]),
     says.cook("eaten-already#2"),
   ),
   around(
     "stall",
-    "The cook lifts a lid.",
+    "Your stomach is empty.",
     says.cook("im-good#2"),
     you("not-yet-hungry"),
     says.cook("eat-here#2"),
   ),
-  around(
+  goes(
     "desk",
     "Ploy is ready to go.",
     says.ploy("im-good#2"),
@@ -155,11 +153,11 @@ export const exchanges: readonly Exchange[] = [
     "A big spoon comes towards your plate.",
     says.cook(["just-a-little#2", "delicious#2"]),
     you(["core-already-full", "so-full"]),
-    says.cook(["so-funny", "no-worries"]),
+    says.cook("no-worries"),
   ),
   around(
     "stall",
-    "She holds up a glass.",
+    "You are thirsty.",
     says.cook(["too-spicy#1", "bottle-of-water#2"]),
     you("yes-please"),
     says.cook("yes-please#2"),
@@ -214,7 +212,7 @@ export const exchanges: readonly Exchange[] = [
     "Ploy looks at your tired eyes.",
     says.ploy("hows-it-going"),
     you("hows-it-going#2"),
-    says.ploy(["im-sleepy#2", "thank-you-so-much#2"]),
+    says.ploy("im-sleepy#1"),
   ),
   around(
     "door",
@@ -242,28 +240,23 @@ export const exchanges: readonly Exchange[] = [
   ),
   around(
     "stall",
-    "The cook looks at your face and not at your plate.",
+    "She looks at your face and not at your plate.",
     says.cook(["yes-i-have#1", "do-you-like-thailand"]),
     you("yes-i-like-it"),
     says.cook("yes-i-like-it#2"),
   ),
   around(
     "stall",
-    "Not a cloud. Even the cook sits in the shade.",
+    "The sun is strong, and even the cook sits in the shade.",
     you("so-hot-today"),
     says.cook("so-hot-today#1"),
   ),
-  around(
-    "rain",
-    "The first drops fall on the umbrella.",
-    you("its-raining"),
-    says.cook("its-raining#1"),
-  ),
+  around("rain", "The first drops fall on the umbrella.", you("its-raining"), says.cook("oh-no")),
   around(
     "rain",
     "Yesterday, and now again.",
     you(["core-raining-again", "its-raining"]),
-    says.driver("its-raining#2"),
+    says.driver("oh-no"),
   ),
   around(
     "rain",
@@ -272,36 +265,36 @@ export const exchanges: readonly Exchange[] = [
     you("ok-can-do"),
     says.driver("rain-has-stopped"),
   ),
-  around(
+  comes(
     "motorbike",
     "He sees you with your shoes on.",
     says.driver("where-off-to"),
     you("out-for-walk"),
     says.driver("out-for-walk#1"),
   ),
-  around(
+  comes(
     "motorbike",
     "You hold up your map.",
     says.driver("where-off-to"),
     you("to-this-place"),
-    says.driver("to-this-place#2"),
+    getOn,
   ),
-  around("motorbike", "You see your door.", you("stop-here"), says.driver("stop-here#1")),
-  around(
+  goes("motorbike", "You see your door.", you("stop-here"), says.driver("stop-here#1")),
+  comes(
     "motorbike",
     "It is a long way.",
     you("how-much-to-this-place"),
     says.driver("how-much-to-this-place#1"),
   ),
-  around("desk", "Ploy is hungry, too.", you("lets-go-eat"), says.ploy("lets-go-eat#1")),
-  around(
+  goes("desk", "Ploy is hungry, too.", you("lets-go-eat"), says.ploy("lets-go-eat#1")),
+  goes(
     "desk",
     "Ploy stands there with her bag.",
     says.ploy(["lets-go-eat", "not-yet-hungry#1"]),
     sayLetsGo,
     says.ploy(["great", "im-good#1"]),
   ),
-  around("stall", "You are thirsty.", you("bottle-of-water"), says.cook("bottle-of-water#2")),
+  around("stall", "You are thirsty.", you("bottle-of-water"), says.cook("yes-please#2")),
   around("market", "She reaches for a plastic bag.", you("no-bag"), says.seller("no-bag#1")),
   around("stall", "You have finished.", you("check-bill"), says.cook("check-bill#1")),
   around(
@@ -343,35 +336,30 @@ export const exchanges: readonly Exchange[] = [
     "The guest wants to know more.",
     says.guest("where-from"),
     you("from-uk"),
-    says.guest("on-holiday#2"),
+    says.guest("nice-to-meet-you"),
   ),
   around(
     "dinner",
     "The guest thinks that you are a tourist.",
     says.guest("on-holiday#2"),
     you("live-here"),
-    says.guest("live-here#2"),
+    says.guest("speak-a-little-thai#2"),
   ),
   around(
     "dinner",
     "A guest asks about your day.",
     says.guest("nice-to-meet-you#2"),
     you("work-at-a-company"),
-    says.guest("work-at-a-company#2"),
+    says.guest("oh-i-see"),
   ),
   around(
     "stall",
-    "You ordered in Thai, and the cook is surprised.",
+    "You ordered in Thai.",
     says.cook("learning-thai#2"),
     you("speak-a-little-thai"),
     says.cook("speak-a-little-thai#2"),
   ),
-  around(
-    "stall",
-    "The cook sees your notebook.",
-    you("learning-thai"),
-    says.cook("learning-thai#1"),
-  ),
+  around("stall", "She sees your notebook.", you("learning-thai"), says.cook("learning-thai#1")),
   around(
     "stall",
     "She wants to know the reason.",
@@ -384,7 +372,7 @@ export const exchanges: readonly Exchange[] = [
     "Ploy looks at you twice.",
     says.ploy("are-you-tired"),
     you("im-sleepy"),
-    says.ploy(["im-sleepy#2", "thank-you-so-much#2"]),
+    says.ploy("im-sleepy#1"),
   ),
   around(
     "stall",
@@ -419,13 +407,13 @@ export const exchanges: readonly Exchange[] = [
     you(["so-full#2", "core-is-it-good"]),
     says.ploy("really-really-delicious"),
   ),
-  around(
+  goes(
     "desk",
     "It is six, and your bag is packed.",
     you("im-off-see-you"),
     says.ploy("im-off-see-you#2"),
   ),
-  around(
+  comes(
     "motorbike",
     "You stand at the corner and look at your phone.",
     says.driver("where-off-to"),
@@ -433,7 +421,7 @@ export const exchanges: readonly Exchange[] = [
     says.driver("dont-know#1"),
   ),
   around("desk", "Ploy asks where the stapler is.", you("dont-know"), says.ploy("dont-know#2")),
-  around(
+  goes(
     "desk",
     "Ploy turns off her lamp.",
     you("see-you-tomorrow"),
@@ -506,18 +494,266 @@ export const exchanges: readonly Exchange[] = [
     you(["core-really-is-delicious", "delicious"]),
     says.ploy(["im-happy", "yes-i-like-it#2"]),
   ),
+
+  around(
+    "stall",
+    "Two of you want to sit down.",
+    says.cook("table-for-two#1"),
+    you("table-for-two"),
+    says.cook("eat-here#2"),
+  ),
+  around(
+    "stall",
+    "You order a curry.",
+    says.cook("holy-basil-and-egg#1"),
+    you("less-spicy"),
+    says.cook("no-bag#1"),
+  ),
+  around(
+    "stall",
+    "You order a soup.",
+    says.cook("holy-basil-and-egg#1"),
+    you("no-chili"),
+    says.cook("no-chili#1"),
+  ),
+  around(
+    "stall",
+    "She has a cold drink for you.",
+    says.cook("eat-here#1"),
+    you("iced-coffee"),
+    says.cook("yes-please#2"),
+  ),
+  around(
+    "stall",
+    "She makes her iced coffee very sweet.",
+    you("less-sweet"),
+    says.cook("no-bag#1"),
+  ),
+  around("stall", "You want to eat at home tonight.", you("takeaway"), says.cook("takeaway#1")),
+  around(
+    "stall",
+    "You don't know yet what to order.",
+    you("menu-please"),
+    says.cook("yes-please#2"),
+  ),
+  around("stall", "You have no cash with you.", you("pay-by-scan"), says.cook("thats-fine-too")),
+  around(
+    "stall",
+    "You have only a card with you.",
+    you("can-i-pay-by-card"),
+    says.cook("pay-by-card#1"),
+  ),
+  around("stall", "Your glass is empty.", you("one-more-please"), says.cook("yes-please#2")),
+  around("stall", "Your water is warm.", you("some-ice"), says.cook("yes-please#2")),
+  around("stall", "Your fork falls on the ground.", you("have-a-fork"), says.cook("yes-please#2")),
+  around("stall", "You have finished.", you("bill-in-a-restaurant"), says.cook("check-bill#1")),
+  around(
+    "stall",
+    "Two friends, and each pays for their own food.",
+    you("split-bill"),
+    says.cook("no-bag#1"),
+  ),
+  around("stall", "She opens the big pot.", you("smells-so-good"), says.cook("smells-so-good#1")),
+  around(
+    "stall",
+    "You have never seen this dish.",
+    you("want-to-try-this"),
+    says.cook("yes-please#2"),
+  ),
+  around(
+    "stall",
+    "You point at the green pan.",
+    you("whats-this-in-thai"),
+    says.cook("whats-this#2"),
+  ),
+  around("stall", "Your hands are full of sauce.", you("where-toilet"), says.cook("where-atm#1")),
+  around(
+    "stall",
+    "A tourist sits down beside you and asks you something.",
+    says.guest("where-from"),
+    you("from-uk"),
+    says.guest("nice-to-meet-you"),
+  ),
+  around(
+    "stall",
+    "A tourist at your table asks you something.",
+    says.guest("nice-to-meet-you#2"),
+    you("work-online"),
+    says.guest("oh-i-see"),
+  ),
+  around(
+    "stall",
+    "A tourist at your table asks you something.",
+    says.guest("nice-to-meet-you#2"),
+    you("im-a-teacher"),
+    says.guest("oh-i-see"),
+  ),
+  around(
+    "stall",
+    "A tourist at your table asks you something.",
+    says.guest("nice-to-meet-you#2"),
+    you("studying"),
+    says.guest("oh-i-see"),
+  ),
+  around(
+    "stall",
+    "A tourist at your table asks you something.",
+    says.guest("nice-to-meet-you#2"),
+    you("retired"),
+    says.guest("oh-i-see"),
+  ),
+  around(
+    "stall",
+    "A tourist at your table asks you something.",
+    says.guest("nice-to-meet-you#2"),
+    you("work-at-a-company"),
+    says.guest("oh-i-see"),
+  ),
+  around(
+    "stall",
+    "A tourist sits down beside you.",
+    you("do-you-like-thailand"),
+    says.guest("do-you-like-thailand#2"),
+  ),
+  around(
+    "stall",
+    "A tourist is looking at a map.",
+    you("how-long-here"),
+    says.guest("here-a-week"),
+  ),
+  around(
+    "stall",
+    "A tourist came a week ago. She wants to say that in Thai, and you show her how.",
+    you("here-a-week"),
+    says.guest("thank-you-so-much"),
+  ),
+  around(
+    "stall",
+    "A guest came two years ago. She wants to say that in Thai, and you show her how.",
+    you("how-long-here#1"),
+    says.guest("thank-you-so-much"),
+  ),
+  around(
+    "stall",
+    "A tourist came this morning. She wants to say that in Thai, and you show her how.",
+    you("how-long-here#2"),
+    says.guest("thank-you-so-much"),
+  ),
+  around(
+    "market",
+    "You don't want to buy anything.",
+    says.seller("how-much#2"),
+    you("just-looking"),
+    says.seller("just-looking#1"),
+  ),
+  around(
+    "market",
+    "A hundred baht for a small box of fruit?",
+    you("bit-expensive"),
+    says.seller("how-much#1"),
+  ),
+  comes(
+    "desk",
+    "You come to work at half past nine.",
+    you("sorry-im-late"),
+    says.ploy("no-worries"),
+  ),
+  comes(
+    "desk",
+    "It is ten, and Ploy isn't there. You call her.",
+    you("where-are-you-now"),
+    says.ploy("where-are-you-now#2"),
+  ),
+  around(
+    "desk",
+    "Somebody new sits down at the next desk.",
+    says.guest("hello#1"),
+    you("nice-to-meet-you"),
+    says.guest("nice-to-meet-you"),
+  ),
+  around(
+    "desk",
+    "An old colleague comes back to visit you all.",
+    says.guest("hello#1"),
+    you("long-time-no-see"),
+    says.guest("im-happy"),
+  ),
+  around(
+    "desk",
+    "You want to send the new colleague a photo.",
+    you("add-on-line"),
+    says.guest("great"),
+  ),
+  goes(
+    "desk",
+    "You go out for an hour, and Ploy stays.",
+    you("see-you-later"),
+    says.ploy("im-off-see-you#2"),
+  ),
+  goes(
+    "desk",
+    "It is six, and your bus is coming.",
+    you("have-to-go-now"),
+    says.ploy("see-you-tomorrow#1"),
+  ),
+  goes("desk", "Ploy puts on her helmet.", you("get-home-safely"), says.ploy("thank-you#1")),
+  goes(
+    "desk",
+    "Ploy's bag is packed. She is going to the sea for two days.",
+    you("take-care"),
+    says.ploy("thank-you#1"),
+  ),
+  comes(
+    "door",
+    "You are at Golf's door, and your phone rings.",
+    says.golf("where-are-you-now"),
+    you("im-here"),
+    says.golf("im-here#2"),
+  ),
+  around(
+    "door",
+    "You see your landlady's living room for the first time.",
+    you("lovely-home"),
+    says.landlady("thank-you#1"),
+  ),
+  around(
+    "door",
+    "You have a big box, and it doesn't fit on a motorbike.",
+    you("call-a-taxi"),
+    says.landlady("wait-a-moment#1"),
+  ),
+  around(
+    "motorbike",
+    "Your street is on the left.",
+    you("turn-left-here"),
+    says.driver("stop-here#1"),
+  ),
+  around(
+    "motorbike",
+    "Your street is on the right.",
+    you("turn-right-ahead"),
+    says.driver("stop-here#1"),
+  ),
+  around(
+    "motorbike",
+    "He slows down at each corner, but yours is the last one.",
+    you("go-straight"),
+    says.driver("stop-here#1"),
+  ),
+  around(
+    "motorbike",
+    "You want to see the old town.",
+    you("is-it-far"),
+    says.driver("where-bus-stop#2"),
+  ),
 ];
 
-export const leadIns: readonly [LeadIn, ...LeadIn[]] = [
-  { place: "desk", to: "ploy", words: "Ploy has a minute, and she listens." },
-  { place: "stall", to: "cook", words: "The cook turns down the fire, so that she can hear you." },
-  { place: "motorbike", to: "driver", words: "The driver turns off his engine and listens." },
-  { place: "door", to: "landlady", words: "Your landlady puts her keys away and listens." },
-  { place: "door", to: "golf", words: "Golf has a moment, and he listens." },
-  { place: "dinner", to: "guest", words: "Somebody at the long table looks at you." },
-  {
-    place: "rain",
-    to: "cook",
-    words: "Everybody stands under the umbrella and waits. You have time.",
-  },
+export const meetings: readonly [Meeting, ...Meeting[]] = [
+  { place: "desk", to: "ploy" },
+  { place: "stall", to: "cook" },
+  { place: "motorbike", to: "driver" },
+  { place: "door", to: "landlady" },
+  { place: "door", to: "golf" },
 ];
+
+export const chosenLine = "Now a line that you chose yourself.";

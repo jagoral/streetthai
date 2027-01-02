@@ -1,8 +1,11 @@
-import { talkToday, type TalkToday } from "@streetthai/talk";
+import { linesIn, talkToday, type TalkToday } from "@streetthai/talk";
+import { street } from "@streetthai/talk/street";
 import { describe, expect, test } from "vitest";
+import type { CheckedLine } from "../src/features/daily-talk/line-memory.ts";
 import { createDiary } from "../src/features/days/diary.ts";
 import { talkWorld } from "../src/features/talk-page/talk-world.ts";
 import { createTalkLength, talkLengthKey } from "../src/features/today/talk-length.ts";
+import { usesOfLines } from "../src/features/today/line-uses.ts";
 import { todayShown, type TodayNow, type TodayShown } from "../src/features/today/today-state.ts";
 import { dayTold, talkHeld } from "./diary-samples.ts";
 import { mapStorage } from "./map-storage.ts";
@@ -13,7 +16,7 @@ const day = "2027-01-02";
 const mango = {
   last: "Golf brought you mango, and you told him:",
   said: "like-it-a-lot",
-  question: "What did the street make of it?",
+  question: "What did the others hear?",
   recap: "Golf brought you a mango, and you told him that you like it a lot.",
 } as const;
 
@@ -42,11 +45,11 @@ function buttonsOf({ large, small }: TodayShown): readonly string[] {
   return [large, ...small].map(({ words }) => words);
 }
 
-const usualButtons = ["Start, 3 minutes", "1 minute", "6 minutes"];
+const usualButtons = ["Start the talk"];
 const openWords = {
   lead: "Golf brought you mango, and you told him:",
   said: "I like it a lot.",
-  question: "What did the street make of it?",
+  question: "What did the others hear?",
 };
 
 const noteOn = (nextEvening: number) => shown({}, { nextEvening }).note;
@@ -59,25 +62,18 @@ describe("every state of Today", () => {
     expect(now.note).toBeUndefined();
   });
 
-  test("on evenings 2 to 5 a line says what is coming", () => {
-    expect([2, 5].map(noteOn)).toEqual([
+  test("on evenings 2 to 4 a line says what is coming, and then the tortoise has the word", () => {
+    expect([2, 4].map(noteOn)).toEqual([
       "You will hear it. Then somebody asks about your day, and you answer in Thai.",
       "You will hear it. Then somebody asks about your day, and you answer in Thai.",
     ]);
     expect([1, 6].map(noteOn)).toEqual([undefined, undefined]);
   });
 
-  test("another length: the last one is the large button, and the others keep their order", () => {
-    expect(buttonsOf(shown({}, { length: 1 }))).toEqual([
-      "Start, 1 minute",
-      "3 minutes",
-      "6 minutes",
-    ]);
-    expect(buttonsOf(shown({}, { length: 6 }))).toEqual([
-      "Start, 6 minutes",
-      "1 minute",
-      "3 minutes",
-    ]);
+  test("one button starts, whatever the length, and the one of last time is chosen", () => {
+    const now = shown({}, { length: 6 });
+    expect(buttonsOf(now)).toEqual(usualButtons);
+    expect(now).toMatchObject({ asksLength: true, large: { minutes: 6 } });
   });
 
   test("a big talk comes near", () => {
@@ -100,13 +96,12 @@ describe("every state of Today", () => {
       is: "big-talk-ready",
       lead: "You have every line for this talk now.",
       question: "Lunch with Ploy.",
-      note: "From memory. Help is there if you get stuck.",
-      large: { words: "Start, 6 minutes", how: "one more" },
-      between: "Or go on with the story:",
+      note: "From memory, in about 6 minutes. Help is there if you get stuck.",
+      large: { words: "Start the talk", minutes: 6, how: "one more" },
     });
+    expect(waiting.asksLength).toBeUndefined();
     expect(waiting.small).toMatchObject([
-      { words: "1 minute", how: "evening" },
-      { words: "3 minutes", how: "evening" },
+      { words: "Go on with the story instead", minutes: 3, how: "evening" },
     ]);
   });
 
@@ -137,7 +132,7 @@ describe("every state of Today", () => {
       said: "“What did you have?”",
       question: "What do you tell her?",
     });
-    expect(buttonsOf(now)).toEqual(["Go on, 2 minutes", "Begin again"]);
+    expect(buttonsOf(now)).toEqual(["Go on, 2 minutes left", "Begin again"]);
     const hidden = { ...turn, told: [{ ...voice, showsMeaning: false, isAgain: false }] };
     const quiet = shown(left, { moment: hidden });
     expect(quiet.said, "the English that they are to find out").toBeUndefined();
@@ -146,7 +141,11 @@ describe("every state of Today", () => {
 
   test("one more talk was left: it goes on, also after the evening is done", () => {
     const now = shown({ state: "done", oneMoreLeft: { minutes: 1 } });
-    expect(now.large).toMatchObject({ words: "Go on, 1 minute", how: "one more", goesOn: true });
+    expect(now.large).toMatchObject({
+      words: "Go on, 1 minute left",
+      how: "one more",
+      goesOn: true,
+    });
     expect(now.small).toEqual([]);
   });
 
@@ -178,14 +177,16 @@ describe("every state of Today", () => {
   test("done after a whole talk: the talk is the headline, and there is no errand", () => {
     const errand = { line: "how-much", words: "If you buy something tomorrow:" };
     const entries = [{ ...talkHeld(day), id: "t", toldAt: 1 }];
-    const now = shown({ state: "done", errand }, { entries });
+    const nextAbility = "Tomorrow you ask a driver if he has eaten yet.";
+    const now = shown({ state: "done", errand, nextAbility }, { entries });
     expect(now).toMatchObject({
       is: "done-whole-talk",
-      question: "You held a whole talk from memory.",
+      question: "A whole talk, and you never opened Help.",
       held: { id: "t" },
-      note: `Next time: ${mango.recap} ${mango.question}`,
+      next: { question: mango.question, recap: nextAbility },
     });
-    expect(now.errand).toBeUndefined();
+    expect(shown({ state: "done" }, { entries }).next?.recap).toBe(mango.recap);
+    expect(now.gain).toBeUndefined();
     const { isFromMemory: _, ...withHelp } = talkHeld(day);
     const helped = shown({ state: "done" }, { entries: [{ ...withHelp, id: "t", toldAt: 1 }] });
     expect(helped.question).toBe("You held a whole talk.");
@@ -196,8 +197,44 @@ describe("every state of Today", () => {
     const errand = { line: "how-much", words: "If you buy something tomorrow:" };
     expect(shown({ state: "done", errand })).toMatchObject({
       is: "done-errand",
+      lead: "Next time:",
       question: mango.question,
-      errand,
+      gain: { title: undefined, line: errand.line, use: errand.words },
+    });
+  });
+
+  describe("what somebody takes with them from today", () => {
+    const old = { id: "thank-you", result: "passed", isNew: false } as const;
+    const fresh = { id: "no-bag", result: "unsure", isNew: true } as const;
+    test("the new line comes first, with its use, and the others wait behind it", () => {
+      expect(gainAfter(["thank-you", "no-bag"], [old, fresh])).toEqual({
+        title: "You said this today",
+        line: "no-bag",
+        use: "If you buy something:",
+        more: ["thank-you"],
+        moreTitle: "You said these today",
+      });
+    });
+
+    test("only a line that was spoken counts as said", () => {
+      expect(gainAfter(["thank-you"], [old, fresh])).toMatchObject({
+        title: "You said this today",
+        line: "thank-you",
+        more: [],
+      });
+      const tooShort = { ...old, result: "unsaid" } as const;
+      expect(gainAfter(["thank-you"], [tooShort])?.title).toBe("You practised this today");
+    });
+
+    test("who only tapped knows the lines, except those that went wrong", () => {
+      const wrong = { ...old, id: "hello", result: "failed" } as const;
+      expect(gainAfter([], [old, fresh, wrong])).toMatchObject({
+        title: "You practised this today",
+        line: "no-bag",
+        more: ["thank-you"],
+        moreTitle: "You practised these today",
+      });
+      expect(gainAfter([], [wrong])).toBeUndefined();
     });
   });
 
@@ -209,7 +246,7 @@ describe("every state of Today", () => {
       gecko: "You were away? I thought you were in the kitchen.",
       lead: `So far: ${mango.recap}`,
     });
-    expect(buttonsOf(now)).toEqual(["Start, 1 minute", "3 minutes", "6 minutes"]);
+    expect(now).toMatchObject({ asksLength: true, large: { words: "Start the talk", minutes: 1 } });
   });
 
   test("no signal, and the talk is there", () => {
@@ -239,15 +276,12 @@ describe("every state of Today", () => {
 
 const step = { at: 9, of: 9 };
 
-test("rule 17: a chosen length is kept, and the one minute after a long time is not", () => {
+test("rule 17: a chosen length is kept", () => {
   const local = new Map<string, string>();
   const length = createTalkLength(() => mapStorage(local));
   expect(length.read()).toBe(3);
   length.keep(6);
   expect(createTalkLength(() => mapStorage(local)).read()).toBe(6);
-  const { large, small } = shown({ away: "three-weeks" }, { length: length.read() });
-  expect(large.keepsLength).toBeUndefined();
-  expect(small.every(({ keepsLength }) => keepsLength)).toBe(true);
   local.set(talkLengthKey, "90");
   expect(createTalkLength(() => mapStorage(local)).read()).toBe(3);
 });
@@ -295,3 +329,13 @@ test("rule 19: for 1 to 20 days away Today is the same page, and no text counts 
     expect(text).not.toMatch(/\d|\b(days|weeks?|months?)\b|\bago\b|\bsince\b/i);
   }
 });
+
+test("every use belongs to a line that the street asks the Learner for", () => {
+  const own = new Set(linesIn(street).flatMap(({ line, by }) => (by === "learner" ? line : [])));
+  expect(Object.keys(usesOfLines).filter((line) => !own.has(line))).toEqual([]);
+});
+
+function gainAfter(spoken: readonly string[], checked: readonly CheckedLine[]) {
+  const wasSpoken = (id: string) => spoken.includes(id);
+  return shown({ state: "done" }, { lines: { checked, wasSpoken } }).gain;
+}

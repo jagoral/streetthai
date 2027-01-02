@@ -1,5 +1,5 @@
 import type { TakenUp } from "../features/old-lines/after-the-end.ts";
-import type { LocalDay } from "../features/old-lines/met-days.ts";
+import type { LocalDay } from "../features/met-days/met-days.ts";
 import type { Voice, WordCard } from "@streetthai/content";
 import type { TasteChoice } from "../features/food/taste-choice.ts";
 import type { HomeVisit } from "../features/home/use-next-on-home.ts";

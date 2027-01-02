@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { diaryPage, type DiaryPage } from "../days/diary-page.ts";
 import type { DiaryNow } from "../days/diary.ts";
 import { useLearnerLines } from "../lines/use-learner-lines.tsx";
-import type { LocalDay } from "../old-lines/met-days.ts";
+import type { LocalDay } from "../met-days/met-days.ts";
 import { useDiary, useMyDays, useToday } from "./my-days.ts";
 
 /** What stands on *My days* now, for the phone and for the list of a laptop. */

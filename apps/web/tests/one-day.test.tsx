@@ -3,6 +3,7 @@ import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { lineChecksKey } from "../src/features/daily-talk/kept-lines.ts";
 import { createLineMemory } from "../src/features/daily-talk/line-memory.ts";
+import { iSaidIt } from "../src/features/daily-talk/said-button.tsx";
 import { createTalkSwitches } from "../src/features/daily-talk/talk-switches.ts";
 import { where } from "../src/features/three-places/where.ts";
 import { useAppPage } from "./app-harness.tsx";
@@ -10,7 +11,7 @@ import { letPass, mountDays, soundEnds, today, type MountedDays } from "./days-d
 import { dayTold, dayWithoutLine } from "./diary-samples.ts";
 import { mapStorage } from "./map-storage.ts";
 import { boxOf, framesPassed, saidAfterSound } from "./screen-checks.ts";
-import { allowMotion, fingerOn } from "./talk-harness.tsx";
+import { allowMotion } from "./talk-harness.tsx";
 import { firstDay, twoMonths } from "./told-days.ts";
 import { touch } from "./touch.ts";
 
@@ -20,7 +21,7 @@ const title = (name: string) => page.getByRole("heading", { name, level: 1, exac
 const button = (name: string | RegExp) =>
   page.getByRole("button", { name, exact: typeof name === "string" });
 const link = (name: string) => page.getByRole("link", { name, exact: true });
-const speak = button(/^Speak/);
+const speak = button(iSaidIt);
 
 const seaDay = `${where.day}#2026-11-28`;
 const seaLine = "what-did-you-do-yesterday#2";
@@ -33,13 +34,11 @@ const openSea = async (setup: Parameters<typeof mountDays>[1] = wentToTheSea) =>
   return app;
 };
 
-/** Holds the round button as a finger does, for as long as the line lasts. */
-async function sayIt(app: MountedDays, name: string | RegExp = /^Speak/): Promise<void> {
-  await expect.element(button(name)).toBeVisible();
-  const finger = fingerOn(button(name));
-  await finger.down();
+/** Says the line, and taps afterwards. */
+async function sayIt(app: MountedDays): Promise<void> {
+  await expect.element(speak).toBeVisible();
   await letPass(app, 2000);
-  await finger.up();
+  await speak.click();
 }
 
 const pageText = () => document.body.innerHTML;
@@ -75,13 +74,11 @@ test("rule 12: opening and hearing a day change no strength, and saying it does 
 
   await button("Hear it first").click();
   await soundEnds(app, 1);
-  await button("Hear it").click();
+  await button("Hear it again").click();
   await soundEnds(app, 2);
   await button("Slower").click();
   await soundEnds(app, 3);
-  await sayIt(app, "Say it again");
-  await soundEnds(app, 4);
-  await expect.element(button("Say it again")).toBeVisible();
+  await expect.element(button("Hear it again")).toBeVisible();
   expect(strength(app)).toBe(before);
 
   await link("Later day").click();
@@ -89,8 +86,8 @@ test("rule 12: opening and hearing a day change no strength, and saying it does 
   await link("Earlier day").click();
   await expect.element(title("I went to the sea.")).toBeVisible();
   await sayIt(app);
-  await soundEnds(app, 5);
-  await expect.element(button("Say it again")).toBeVisible();
+  await soundEnds(app, 4);
+  await expect.element(button("Hear it again")).toBeVisible();
   const said = strength(app);
   expect(said).not.toBe(before);
   expect(returnOfSea(app)).toMatchObject({ last: today, passedOn: 3 });
@@ -100,8 +97,17 @@ test("rule 12: opening and hearing a day change no strength, and saying it does 
   await link("Earlier day").click();
   await expect.element(title("I went to the sea.")).toBeVisible();
   await sayIt(app);
-  await soundEnds(app, 6);
+  await soundEnds(app, 5);
   expect(strength(app)).toBe(said);
+});
+
+test("a day that is tapped before anybody could have said it is heard, and counts as not said", async () => {
+  const app = await openSea();
+  const before = strength(app);
+  await speak.click();
+  await soundEnds(app, 1);
+  await expect.element(button("Hear it again")).toBeVisible();
+  expect(strength(app)).toBe(before);
 });
 
 test("rule 12: a day that is said with its first word as help counts as unsure", async () => {
@@ -112,60 +118,44 @@ test("rule 12: a day that is said with its first word as help counts as unsure",
   expect(returnOfSea(app)).toMatchObject({ last: today, passedOn: 2 });
 });
 
-test("rule 27: the round button and Slower stand still from the first tap to the end of the voice", async () => {
+test("rule 27: the large button and Slower stand still from the first tap to the end of the voice", async () => {
   const app = await openSea();
   const middle = (name: string | RegExp) => {
     const { left, right, top, bottom } = boxOf(button(name).element());
     return { x: (left + right) / 2, y: (top + bottom) / 2 };
   };
-  const place = middle(/^Speak/);
+  const place = middle(iSaidIt);
 
-  const finger = fingerOn(speak);
-  await finger.down();
-  await expect.element(button("Done")).toBeVisible();
-  expect(middle("Done")).toEqual(place);
-  await letPass(app, 2000);
-  await finger.up();
+  await sayIt(app);
 
   await expect.element(button("Stop")).toBeVisible();
   expect(middle("Stop")).toEqual(place);
   const slower = boxOf(button("Slower").element());
   await soundEnds(app, 1);
-  await expect.element(button("Say it again")).toBeVisible();
-  expect(middle("Say it again")).toEqual(place);
+  await expect.element(button("Hear it again")).toBeVisible();
+  expect(middle("Hear it again")).toEqual(place);
   expect(boxOf(button("Slower").element())).toEqual(slower);
 });
 
 test("after the line was said, it stands there and the voice says it at once", async () => {
   const app = await openSea();
-  const finger = fingerOn(speak);
-  await finger.down();
-  await expect.element(button("Done")).toBeVisible();
-  await expect.element(button("Hear it first")).not.toBeInTheDocument();
-  await letPass(app, 2000);
-  expect(app.audio.started).toEqual([]);
-  await finger.up();
+  await sayIt(app);
   await expect.element(page.getByText("You also said: The sea is beautiful.")).toBeVisible();
   await expect.poll(() => app.audio.started).toHaveLength(1);
 });
 
-test("the tap that ends the turn does not stop the voice that it begins", async () => {
+test("the second of two fast taps does not stop the voice that the first one began", async () => {
   const app = await openSea();
-  const finger = fingerOn(speak);
-  await finger.down();
-  await finger.up();
-  await expect.element(button("Done")).toBeVisible();
-  await letPass(app, 2000);
-  await finger.down();
+  await sayIt(app);
   await expect.element(button("Stop")).toBeVisible();
-  await finger.up();
+  await button("Stop").click();
   await framesPassed();
   await expect.element(button("Stop")).toBeVisible();
   expect(app.audio.stops).toBe(0);
 
-  await fingerOn(button("Stop")).down();
-  await finger.up();
-  await expect.element(button("Say it again")).toBeVisible();
+  await letPass(app, 300);
+  await button("Stop").click();
+  await expect.element(button("Hear it again")).toBeVisible();
 });
 
 test("a tap in the very moment in which the keys appear leaves Stop there while the voice speaks", async () => {
@@ -185,7 +175,7 @@ test("a tap in the very moment in which the keys appear leaves Stop there while 
   await expect.poll(() => app.audio.started).toHaveLength(1);
   await expect.element(button("Stop")).toBeVisible();
   await soundEnds(app, 1);
-  await expect.element(button("Say it again")).toBeVisible();
+  await expect.element(button("Hear it again")).toBeVisible();
 });
 
 test("the second sentence has a Play of its own, and only one of the two sounds", async () => {
@@ -194,7 +184,7 @@ test("the second sentence has a Play of its own, and only one of the two sounds"
   await expect.element(button("Stop")).toBeVisible();
   await page.getByRole("group", { name: "The sea is beautiful." }).getByRole("button").click();
   await expect.poll(() => app.audio.started).toHaveLength(2);
-  await expect.element(button("Say it again")).toBeVisible();
+  await expect.element(button("Hear it again")).toBeVisible();
   expect(new Set(app.audio.started).size).toBe(2);
 });
 
@@ -206,32 +196,23 @@ test("a day can be said with the keyboard alone, from the list to the line", asy
   await expect.element(title("Not yet. I'm hungry!")).toBeVisible();
   await expect.element(speak).toBeVisible();
 
-  await userEvent.keyboard("[Space>]");
   await letPass(app, 2000);
-  await userEvent.keyboard("[/Space]");
+  await userEvent.keyboard("[Space]");
   await expect.element(button("Stop")).toBeVisible();
   await soundEnds(app, 1);
-  await expect.element(button("Say it again")).toBeVisible();
+  await expect.element(button("Hear it again")).toBeVisible();
 
-  while (document.activeElement !== button("Say it again").element()) await userEvent.tab();
-  await userEvent.keyboard("{Enter}");
-  await expect.element(button("Done")).toHaveFocus();
-  await letPass(app, 2000);
+  while (document.activeElement !== button("Hear it again").element()) await userEvent.tab();
   await userEvent.keyboard("{Enter}");
   await expect.element(button("Stop")).toHaveFocus();
   await soundEnds(app, 2);
-  await expect.element(button("Say it again")).toHaveFocus();
+  await expect.element(button("Hear it again")).toHaveFocus();
 });
 
-test("a screen reader taps twice, and hears the line once the voice is over", async () => {
+test("a screen reader taps once, and hears the line once the voice is over", async () => {
   const app = await openSea();
-  await expect
-    .element(speak)
-    .toHaveAccessibleDescription("Double tap, say it, and double tap again.");
-  tapOfScreenReader(speak.element());
-  await expect.element(button("Done")).toBeVisible();
   await letPass(app, 2000);
-  tapOfScreenReader(button("Done").element());
+  tapOfScreenReader(speak.element());
   await expect.element(button("Stop")).toBeVisible();
   expect(saidAfterSound()).toBe("");
   await soundEnds(app, 1);
@@ -286,16 +267,15 @@ test("without the sound the line stays, a note says why, and the keys go on", as
   await expect
     .element(page.getByText("This sound isn’t on your phone yet.", { exact: false }))
     .toBeVisible();
-  await expect.element(button("Say it again")).toBeVisible();
-  await button("Hear it").click();
+  await button("Hear it again").click();
   await soundEnds(app, 2);
   await expect
     .element(page.getByText("This sound isn’t on your phone yet.", { exact: false }))
     .not.toBeInTheDocument();
 });
 
-test("how to hold the button stands on the first three days that somebody opens", async () => {
-  const hint = page.getByText("Hold the button while you speak, or tap, speak, tap.", {
+test("what comes after the tap stands on the first three days that somebody opens", async () => {
+  const hint = page.getByText("After your tap the voice says it, and you compare.", {
     exact: false,
   });
   const local = new Map<string, string>();
@@ -326,7 +306,7 @@ test("somebody who never wants to be asked to speak hears the day instead", asyn
   await expect.element(speak).not.toBeInTheDocument();
   await button("Hear it").click();
   await soundEnds(app, 1);
-  await expect.element(button("Hear it")).toBeVisible();
+  await expect.element(button("Hear it again")).toBeVisible();
   await expect.element(button("Slower")).toBeVisible();
 });
 

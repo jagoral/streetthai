@@ -185,8 +185,8 @@ describe("the next Big Talk", () => {
     };
     expect(grown(played())).toEqual([]);
     expect(oldOnes(played()).map(({ clip }) => clip.line)).toEqual(["im-sleepy", "hello"]);
-    const three = old.slice(0, 3);
-    expect(oldOnes(played(...three)).map(({ clip }) => clip.line)).toEqual([...three, "im-sleepy"]);
+    const four = old.slice(0, 4);
+    expect(oldOnes(played(...four)).map(({ clip }) => clip.line)).toEqual([...four, "im-sleepy"]);
   });
 
   test("gets a line on an Evening with places for old ones, when that teaches at most one itself", () => {
@@ -211,12 +211,15 @@ describe("the next Big Talk", () => {
   });
 
   test("takes one place while little is due", () => {
-    expect(oldBeside(5, scriptsWith())).toBe(3);
-    expect(oldBeside(5, needsNow)).toBe(2);
+    expect(oldBeside(5, scriptsWith())).toBe(4);
+    expect(oldBeside(5, needsNow)).toBe(3);
   });
 
   test("gets its line with a reason, from whoever stands there", () => {
-    expect(reasonAfter()).toEqual({ arrives: ["The cook: yes-i-have#1"], old: [] });
+    expect(reasonAfter()).toEqual({
+      arrives: ["Your box from the stall is empty.", "The cook: yes-i-have#1"],
+      old: [],
+    });
     const askedAlready = reasonAfter(says.cook("yes-i-have#1"), go("Go on"));
     expect(askedAlready.arrives).not.toContain("The cook: yes-i-have#1");
   });

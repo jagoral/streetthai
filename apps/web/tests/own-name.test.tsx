@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
-import { conversationKey } from "../src/features/conversation/conversation-store.ts";
+import { conversationKey } from "../src/features/about-you/conversation-store.ts";
 import { mountApp } from "./app-harness.tsx";
 import { named, testOwnName } from "./own-name-checks.ts";
 import { countryLibrary as content } from "./own-country-library.ts";

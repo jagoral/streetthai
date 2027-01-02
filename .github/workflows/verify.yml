@@ -10,11 +10,11 @@ on:
       - packages/progress/**
       - packages/talk/**
       - packages/api/**
-      - apps/web/src/features/conversation/choices.parse.ts
-      - apps/web/src/features/conversation/conversation-store.ts
+      - apps/web/src/features/about-you/choices.parse.ts
+      - apps/web/src/features/about-you/conversation-store.ts
       - apps/web/src/features/daily-talk/**
       - apps/web/src/features/days/**
-      - apps/web/src/features/old-lines/met-days*.ts
+      - apps/web/src/features/met-days/**
       - apps/web/src/features/saved/**
       - apps/web/src/features/stall/stall-visits.ts
       - apps/web/src/features/talk-page/**
@@ -70,11 +70,11 @@ on:
       - packages/progress/**
       - packages/talk/**
       - packages/api/**
-      - apps/web/src/features/conversation/choices.parse.ts
-      - apps/web/src/features/conversation/conversation-store.ts
+      - apps/web/src/features/about-you/choices.parse.ts
+      - apps/web/src/features/about-you/conversation-store.ts
       - apps/web/src/features/daily-talk/**
       - apps/web/src/features/days/**
-      - apps/web/src/features/old-lines/met-days*.ts
+      - apps/web/src/features/met-days/**
       - apps/web/src/features/saved/**
       - apps/web/src/features/stall/stall-visits.ts
       - apps/web/src/features/talk-page/**
@@ -226,5 +226,24 @@ jobs:
           key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
           restore-keys: bun-${{ runner.os }}-
       - run: bun install --frozen-lockfile
+      # WebKit needs about 190 packages of Ubuntu, 139 MB. Its mirror sometimes sends 250 kB a second, and the job then
+      # ended at its limit before a test began. So they are kept, and each week the cache takes in the newer ones.
+      - id: playwright
+        run: |
+          echo "version=$(bun x playwright --version | cut -d' ' -f2)" >> "$GITHUB_OUTPUT"
+          echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/.cache/apt-archives
+          key: playwright-deps-${{ matrix.browser }}-${{ runner.os }}-${{ steps.playwright.outputs.version }}-${{ steps.playwright.outputs.week }}
+          restore-keys: playwright-deps-${{ matrix.browser }}-${{ runner.os }}-${{ steps.playwright.outputs.version }}-
+      - run: |
+          mkdir -p ~/.cache/apt-archives/partial
+          echo "Dir::Cache::archives \"$HOME/.cache/apt-archives\";" | sudo tee /etc/apt/apt.conf.d/99-archives
       - run: bun x playwright install --with-deps --only-shell ${{ matrix.browser }}
+      - run: |
+          sudo apt-get autoclean
+          sudo chown -R "$USER" ~/.cache/apt-archives
       - run: bun run verify:two-devices ${{ matrix.projects }}

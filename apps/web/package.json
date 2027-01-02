@@ -41,6 +41,7 @@
   },
   "devDependencies": {
     "@electric-sql/pglite": "catalog:",
+    "@electric-sql/pglite-prepopulatedfs": "catalog:",
     "@fontsource/noto-sans": "catalog:",
     "@fontsource/noto-sans-thai-looped": "catalog:",
     "@fontsource/schibsted-grotesk": "catalog:",

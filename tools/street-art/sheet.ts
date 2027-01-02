@@ -4,8 +4,9 @@ import { allDrawings, type Drawing } from "./drawings.ts";
 import { appFiles } from "./export.ts";
 
 const words = process.argv.slice(2);
-const files = await appFiles();
-const drawings = (await allDrawings()).filter(
+const all = await allDrawings();
+const files = await appFiles(all);
+const drawings = all.filter(
   ({ file }) => words.length === 0 || words.some((word) => file.includes(word)),
 );
 

@@ -1,7 +1,7 @@
 import { ScriptOnce } from "@tanstack/react-router";
 import { readInArea } from "../../lib/area.ts";
 import { lineChecksKey } from "../daily-talk/kept-lines.ts";
-import { metDaysKey } from "../old-lines/met-days.ts";
+import { metDaysKey } from "../met-days/met-days.ts";
 import { placesKey } from "../topics/places.ts";
 
 /**

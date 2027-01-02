@@ -17,6 +17,8 @@ export interface HeardCardProps {
   told: readonly Told[];
   /** The Learner speaks now, or has spoken. */
   isHushed?: boolean;
+  /** Lines to choose from stand under it on a low phone. */
+  isSmall?: boolean;
   /** Somebody comes back to it, so nobody speaks by themselves. */
   isSilentAtFirst?: boolean;
   onHeard?: (end: LineEnd) => void;
@@ -32,6 +34,7 @@ export function HeardCard({
   at,
   told,
   isHushed = false,
+  isSmall = false,
   isSilentAtFirst = false,
   onHeard,
 }: HeardCardProps) {
@@ -81,6 +84,7 @@ export function HeardCard({
       isInEnglish={voices.every(({ showsMeaning }) => showsMeaning)}
       isFirstOfVisit={at === firstCardAt}
       isHushed={isHushed}
+      isSmall={isSmall}
       pointsTo={shot.pointsTo}
       isSilentAtFirst={isSilentAtFirst}
       isWaiting={waits}

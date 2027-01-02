@@ -10,6 +10,7 @@ import {
 } from "./beats.ts";
 import { attempt, compile, ownLine, place, story, type Workshop } from "./compile.ts";
 import { compileEnding, openWith } from "./ending.ts";
+import { noClaims, withClaims } from "./claims.ts";
 import type { LineId } from "./lines.ts";
 import type { PersonId } from "./people.ts";
 import type { TalkRecord } from "./record.ts";
@@ -158,6 +159,7 @@ export function openShop(options: StartOptions, metUpTo: number): Workshop {
     neededForTalks: [],
     keepsQuiet: keptQuietSince(world, metUpTo),
     leastTimes: new Map(),
+    answersTo: new Map(),
     hasRoomForNew: hasRoomForNew(options, metUpTo),
     newLines: 0,
     isBack: daysAway(record.street, world) >= daysUntilComeback,
@@ -430,6 +432,10 @@ function bigTalkParts(shop: Workshop, talk: BigTalk): readonly Part[] {
     besides: new Set(linesOfTalk(shop, talk)),
     notTonight: [],
     askedInVisit: new Set(),
+    said: withClaims(shop.world, noClaims, linesOfTalk(shop, talk)),
+    saidEarlier: noClaims,
+    earlier: [],
+    tells: [],
     placesLeft: 1,
     mistakes: 0,
     missing: new Set(),

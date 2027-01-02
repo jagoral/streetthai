@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test";
 import { collectConsoleProblems } from "./console-problems.ts";
 import { expect, test } from "./network-guard.ts";
-import { waitForTalksOnPhone, say, tap } from "./talk-by-hand.ts";
+import { saidIt, say, tap, waitForTalksOnPhone } from "./talk-by-hand.ts";
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -29,7 +29,7 @@ test("a whole evening is held without a signal, from Start on Today to its pictu
   page.on("requestfailed", (request) => failed.push(new URL(request.url()).pathname));
   await page.clock.install();
   await page.goto("/new");
-  const start = page.getByRole("button", { name: "Start, 3 minutes" });
+  const start = page.getByRole("button", { name: "Start the talk" });
   await expect(start).toBeVisible();
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
   await waitForTalksOnPhone(page);
@@ -39,8 +39,8 @@ test("a whole evening is held without a signal, from Start on Today to its pictu
 
   const taps = await talkToTheEnd(page);
 
-  await expect(page.getByText("Done for now. Next time:")).toBeVisible();
-  expect(taps.filter((name) => name === "Speak").length, "turns spoken").toBeGreaterThan(3);
+  await expect(page.getByText(/^Done for now\. You said this today:/)).toBeVisible();
+  expect(taps.filter((name) => name === saidIt).length, "turns spoken").toBeGreaterThan(3);
   const done = await page.evaluate(() => localStorage.getItem("streetthai.talks-done.v1"));
   expect(JSON.parse(done ?? "[]")).toContain("evening:4");
   const told = page.getByRole("link", { name: /Now in My days$/ });
@@ -57,7 +57,7 @@ test("a whole evening is held without a signal, from Start on Today to its pictu
 async function talkToTheEnd(page: Page): Promise<readonly string[]> {
   const foot = page.locator('[data-slot="talk-foot"]:not([inert])').getByRole("button");
   const pictures = page.locator('main:not(:has([data-slot="talk-foot"])) li').getByRole("button");
-  const speak = foot.and(page.getByRole("button", { name: "Speak" }));
+  const speak = foot.and(page.getByRole("button", { name: saidIt }));
   const oneMore = page.getByRole("button", { name: "One more talk now" });
   const way = oneMore.or(speak).or(foot.first()).or(pictures.first()).first();
   const clipsHeard = () => page.evaluate<number>("clipsHeard()");
@@ -66,7 +66,7 @@ async function talkToTheEnd(page: Page): Promise<readonly string[]> {
     await expect(way).toBeVisible();
     if (await oneMore.isVisible()) return taps;
     if (await speak.isVisible()) {
-      taps.push("Speak");
+      taps.push(saidIt);
       let before = Infinity;
       await say(page, async () => {
         before = await clipsHeard();

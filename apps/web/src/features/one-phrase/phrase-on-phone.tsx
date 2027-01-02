@@ -38,7 +38,7 @@ export function PhraseOnPhone({ loaded: { card, tipLine }, search }: PhraseOnPho
   const { save } = useSavedHere();
   const { way, scrolled, search: besideSearch, previous, next } = useLineList(card, search, place);
   const open = useOnePhrase(card, voices);
-  const { holdOut, label, playback, reply, ride } = open;
+  const { holdOut, label, line, playback, reply, ride } = open;
   const isInPage = useKeysInPage();
   const beside = usePhraseCards(
     content,
@@ -57,7 +57,14 @@ export function PhraseOnPhone({ loaded: { card, tipLine }, search }: PhraseOnPho
   }, [card.id, focusReturn]);
 
   const keys = (
-    <ThreeKeys label={label} playback={playback} ride={ride} onShow={holdOut} isInPage={isInPage} />
+    <ThreeKeys
+      label={label}
+      playback={playback}
+      ride={ride}
+      hasClip={line.clip !== undefined}
+      onShow={holdOut}
+      isInPage={isInPage}
+    />
   );
   return (
     <main

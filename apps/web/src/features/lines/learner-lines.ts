@@ -2,7 +2,7 @@ import { currentPhraseId, type ContentCatalog } from "@streetthai/content";
 import { placeFinder } from "@streetthai/content/phrase-places";
 import type { SettingStorage } from "../../lib/device-switch.ts";
 import { createLineMemory, type AskedLine } from "../daily-talk/line-memory.ts";
-import type { LocalDay, MetDaysStore } from "../old-lines/met-days.ts";
+import type { LocalDay, MetDaysStore } from "../met-days/met-days.ts";
 import { doneIds } from "../topics/opened-phrases.ts";
 import type { PlaceStore } from "../topics/places.ts";
 import { createLately } from "./lately.ts";

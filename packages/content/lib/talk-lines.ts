@@ -155,6 +155,26 @@ function talkLinesFrom(
     return [{ id, meaning: meaning ?? line.meaning, voice, access: accessOf(line), spoken }];
   }
 
+  const nearByLine = new Map<string, readonly NearLine[]>();
+
+  /** The planner of a talk asks for the near lines of the same line many times, and each answer looks at all lines. */
+  function nearLinesOf(id: string, voice: Voice): readonly NearLine[] {
+    const line = find(id, voice);
+    if (line === undefined) return [];
+    const key = `${voice} ${id}`;
+    const before = nearByLine.get(key);
+    if (before !== undefined) return before;
+    const near =
+      chosenNearLines.get(id)?.flatMap((other) => spokenIn(voice, other)) ??
+      nearestTo(
+        line,
+        stored.flatMap((other) => spokenIn(voice, other.id)),
+      );
+    const now = near.map((other) => ({ ...other, differsAt: placeOfDifference(line, other) }));
+    nearByLine.set(key, now);
+    return now;
+  }
+
   function find(ids: string | readonly string[], voice: Voice): TalkLine | undefined {
     const wanted = [ids].flat();
     const unnamed = wanted.find((id) => !knownIds.has(id));
@@ -168,17 +188,7 @@ function talkLinesFrom(
   return {
     find,
     has: (id) => knownIds.has(id),
-    nearLines(id, voice) {
-      const line = find(id, voice);
-      if (line === undefined) return [];
-      const near =
-        chosenNearLines.get(id)?.flatMap((other) => spokenIn(voice, other)) ??
-        nearestTo(
-          line,
-          stored.flatMap((other) => spokenIn(voice, other.id)),
-        );
-      return near.map((other) => ({ ...other, differsAt: placeOfDifference(line, other) }));
-    },
+    nearLines: nearLinesOf,
     dayAnswers: (picture, voice) => answers(dayAnswerIds[picture], voice),
     dishAnswers: (slug, voice) =>
       answers(

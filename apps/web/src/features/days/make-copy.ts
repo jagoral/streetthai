@@ -1,5 +1,5 @@
 import type { TalkLine, Voice } from "@streetthai/content";
-import type { LocalDay } from "../old-lines/met-days.ts";
+import type { LocalDay } from "../met-days/met-days.ts";
 import { copyHtml, spokenIn, type CopyParts } from "./copy-html.ts";
 import type { DiaryEntry } from "./diary-entry.ts";
 import type { LastCopy } from "./diary.parse.ts";

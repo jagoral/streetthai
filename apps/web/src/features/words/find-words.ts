@@ -201,23 +201,34 @@ function look(
   matching: Matching,
 ): Pick<Found, "words" | "setsFirst" | "sets" | "phrases"> {
   const { fits, isNamed, isAside, rank, hasPhrases } = matching;
-  const order = (one: Ranked, other: Ranked) =>
-    Number(rank(one.meaning) !== exact) - Number(rank(other.meaning) !== exact) ||
-    Number(one.access !== "free") - Number(other.access !== "free") ||
-    rank(one.meaning) - rank(other.meaning);
-  const words = sets
-    .flatMap((set) => set.words.map((word) => ({ set, word })))
-    .filter(({ word }) => fits(word.meaning))
-    .toSorted((one, other) => order(rankedWord(one), rankedWord(other)));
+  const inOrder = <Item>(items: readonly Item[], rankedOf: (item: Item) => Ranked) =>
+    items
+      .map((item) => {
+        const { access, meaning } = rankedOf(item);
+        return { item, isPaid: Number(access !== "free"), rank: rank(meaning) };
+      })
+      .toSorted(
+        (one, other) =>
+          Number(one.rank !== exact) - Number(other.rank !== exact) ||
+          one.isPaid - other.isPaid ||
+          one.rank - other.rank,
+      )
+      .map(({ item }) => item);
+  const words = inOrder(
+    sets.flatMap((set) =>
+      set.words.filter(({ meaning }) => fits(meaning)).map((word) => ({ set, word })),
+    ),
+    rankedWord,
+  );
   return {
     words,
     setsFirst:
       sets.some(({ title }) => isNamed(title)) && words.every(({ word }) => isAside(word.meaning)),
     sets: sets.filter(({ id, title }) => fits(title, extraSetWords[id])),
-    phrases: phrases
-      .filter(({ id, meaning }) => hasPhrases && fits(meaning, extraWords[id]))
-      .toSorted(order)
-      .flatMap((phrase) => inTopic({ topics }, phrase)),
+    phrases: inOrder(
+      hasPhrases ? phrases.filter(({ id, meaning }) => fits(meaning, extraWords[id])) : [],
+      (phrase) => phrase,
+    ).flatMap((phrase) => inTopic({ topics }, phrase)),
   };
 }
 

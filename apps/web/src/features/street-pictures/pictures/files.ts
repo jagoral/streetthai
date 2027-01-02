@@ -128,6 +128,8 @@ import geckoWallWrong from "./gecko-wall-wrong.svg?url&no-inline";
 import homeAirConTile from "./home-air-con-tile.svg?url&no-inline";
 import homeBoxingTile from "./home-boxing-tile.svg?url&no-inline";
 import homeDoorTile from "./home-door-tile.svg?url&no-inline";
+import homeEmptyTableShrugTile from "./home-empty-table-shrug-tile.svg?url&no-inline";
+import homeEmptyTableTile from "./home-empty-table-tile.svg?url&no-inline";
 import homeSaturdayTile from "./home-saturday-tile.svg?url&no-inline";
 import ployDeskTile from "./ploy-desk-tile.svg?url&no-inline";
 import ployDeskTileLunchEaten from "./ploy-desk-tile-lunch-eaten.svg?url&no-inline";
@@ -187,16 +189,23 @@ import visitsFriendArrivesTile from "./visits-friend-arrives-tile.svg?url&no-inl
 import visitsPloysHomeTile from "./visits-ploys-home-tile.svg?url&no-inline";
 import wallBag from "./wall-bag.svg?url&no-inline";
 import wallBook from "./wall-book.svg?url&no-inline";
+import wallCatAsleepOnRouter from "./wall-cat-asleep-on-router.svg?url&no-inline";
+import wallCatOnRouter from "./wall-cat-on-router.svg?url&no-inline";
+import wallEmptyBag from "./wall-empty-bag.svg?url&no-inline";
 import wallEnvelope from "./wall-envelope.svg?url&no-inline";
 import wallFan from "./wall-fan.svg?url&no-inline";
 import wallFourBooks from "./wall-four-books.svg?url&no-inline";
 import wallFourFans from "./wall-four-fans.svg?url&no-inline";
 import wallFourPots from "./wall-four-pots.svg?url&no-inline";
 import wallIceBucket from "./wall-ice-bucket.svg?url&no-inline";
+import wallMothInBag from "./wall-moth-in-bag.svg?url&no-inline";
 import wallOranges from "./wall-oranges.svg?url&no-inline";
 import wallPot from "./wall-pot.svg?url&no-inline";
 import wallSuitcase from "./wall-suitcase.svg?url&no-inline";
 import wallThreeBags from "./wall-three-bags.svg?url&no-inline";
+import wallTortoiseBack from "./wall-tortoise-back.svg?url&no-inline";
+import wallTortoiseInShell from "./wall-tortoise-in-shell.svg?url&no-inline";
+import wallTortoiseOnItsWay from "./wall-tortoise-on-its-way.svg?url&no-inline";
 import wallTwoBags from "./wall-two-bags.svg?url&no-inline";
 import wallTwoPlates from "./wall-two-plates.svg?url&no-inline";
 
@@ -242,6 +251,12 @@ export const streetPictureFiles = {
   },
   "ride/broken": {
     tile: rideBrokenTile,
+  },
+  "home/empty-table": {
+    tile: homeEmptyTableTile,
+  },
+  "home/empty-table-shrug": {
+    tile: homeEmptyTableShrugTile,
   },
   "home/door": {
     tile: homeDoorTile,
@@ -656,4 +671,11 @@ export const wallThingFiles = {
   "four-pots": wallFourPots,
   "ice-bucket": wallIceBucket,
   "two-plates": wallTwoPlates,
+  "empty-bag": wallEmptyBag,
+  "moth-in-bag": wallMothInBag,
+  "tortoise-in-shell": wallTortoiseInShell,
+  "tortoise-on-its-way": wallTortoiseOnItsWay,
+  "tortoise-back": wallTortoiseBack,
+  "cat-on-router": wallCatOnRouter,
+  "cat-asleep-on-router": wallCatAsleepOnRouter,
 } as const;

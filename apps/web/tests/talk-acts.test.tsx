@@ -26,7 +26,7 @@ useTalkPage();
 
 const like = talkLine("like-it-a-lot");
 const starts = like.spoken.clip?.timing?.starts ?? [];
-const tip = page.getByText("Tap a word. It does what it says.");
+const tip = page.getByText("Missed a word? Tap it and see it.");
 const onceMore = page.getByRole("button", { name: "Say it once more" });
 const word = (name: string) => page.getByRole("button", { name: new RegExp(`^${name}`) });
 
@@ -49,7 +49,7 @@ function TableAndLine({ voice, onEvent }: TableAndLineProps) {
         line={like.spoken}
         meaning={like.meaning}
         voice={voice}
-        acting={actingOnTable(acts, { tell })}
+        acting={actingOnTable(acts, { tell }, true)}
         onEvent={onEvent}
       />
     </TalkScreen>

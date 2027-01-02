@@ -1,5 +1,6 @@
 export { linesAbout } from "./lib/data/line-topics.ts";
 export {
+  answerTheSame,
   meanNearlyTheSame,
   onlyToGuests,
   onlyWhere,

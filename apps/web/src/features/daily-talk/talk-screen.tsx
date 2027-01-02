@@ -1,5 +1,5 @@
 import type { LineWord } from "@streetthai/content";
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { SpelledLine } from "../../components/spelled-line.tsx";
 import { cn } from "../../lib/utils.ts";
 import {
@@ -16,8 +16,8 @@ export interface TalkScreenProps {
   ground?: TalkPlaceName | undefined;
   /** The page is a deep blue night in both themes, because the power is out in the street. */
   isNight?: boolean;
-  /** What the whole page does as it opens: two small jumps, the way into the dark, or the picture that comes out of it. */
-  moves?: "thump" | "goes-dark" | "comes-up";
+  /** What the whole page does as it opens: two small jumps, a knock at the door, the way into the dark, or the picture that comes out of it. */
+  moves?: "thump" | "knock" | "goes-dark" | "comes-up";
   /** From top to bottom a `Place`, a `TalkGround` and a `TalkFoot`, or a `SaidPage` instead of the last two. */
   children: ReactNode;
 }
@@ -59,14 +59,13 @@ export interface TalkGroundProps {
 export function TalkGround({ card, screen, children }: TalkGroundProps) {
   const hasCard = Boolean(card);
   return (
-    <div
-      data-slot="talk-middle"
-      data-ride-scroller=""
+    <ScrollingMiddle
+      screen={screen}
       className={cn(
-        "relative z-10 flex min-h-0 flex-1 basis-auto flex-col overflow-x-hidden overflow-y-auto overscroll-contain [mask-image:linear-gradient(to_top,transparent,black_12px)]",
-        "lg:mx-auto lg:w-full lg:max-w-125",
-        hasCard && "-mt-11.5 pt-4 compact:-mt-9.5 lg:mt-0 lg:pt-16",
+        "z-10 lg:mx-auto lg:w-full lg:max-w-125",
+        hasCard && "-mt-11.5 compact:-mt-9.5 lg:mt-0",
       )}
+      scrollerClassName={cn(hasCard && "pt-4 lg:pt-16")}
     >
       {hasCard && <div className="shrink-0 lg:mt-auto">{card}</div>}
       <div
@@ -79,9 +78,99 @@ export function TalkGround({ card, screen, children }: TalkGroundProps) {
       >
         {children}
       </div>
+    </ScrollingMiddle>
+  );
+}
+
+export interface ScrollingMiddleProps {
+  /** The name of what stands here. Another one looks anew whether words are hidden. */
+  screen?: string | undefined;
+  className?: string;
+  scrollerClassName?: string;
+  children: ReactNode;
+}
+
+/** The part of a screen that scrolls when it has to. While words are out of sight below, an arrow says so and brings them. */
+export function ScrollingMiddle({
+  screen,
+  className,
+  scrollerClassName,
+  children,
+}: ScrollingMiddleProps) {
+  const scroller = useRef<HTMLDivElement>(null);
+  const hasMore = useHasMore(scroller, screen);
+  return (
+    <div className={cn("relative flex min-h-0 flex-1 basis-auto flex-col", className)}>
+      <div
+        ref={scroller}
+        data-slot="talk-middle"
+        data-ride-scroller=""
+        className={cn(
+          "relative flex min-h-0 flex-1 basis-auto flex-col overflow-x-hidden overflow-y-auto overscroll-contain",
+          hasMore
+            ? "[mask-image:linear-gradient(to_top,transparent_12px,black_60px)]"
+            : "[mask-image:linear-gradient(to_top,transparent,black_12px)]",
+          scrollerClassName,
+        )}
+      >
+        {children}
+      </div>
+      {hasMore && (
+        <button
+          type="button"
+          data-slot="more-below"
+          aria-label="Show more"
+          onClick={() => {
+            const { current } = scroller;
+            current?.scrollBy({ top: current.clientHeight * 0.8 });
+          }}
+          className="absolute right-4 bottom-0 flex size-11 items-center justify-center rounded-full bg-primary text-primary-foreground touch-control"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6" fill="none">
+            <path
+              d="M12 5v13M6.5 12.5 12 18l5.5-5.5"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+      )}
     </div>
   );
 }
+
+/** Whether words are out of sight below, as with very large text. A place that is kept free for later doesn't count. */
+function useHasMore(scroller: RefObject<HTMLElement | null>, screen: string | undefined): boolean {
+  const [hasMore, setHasMore] = useState(false);
+  useEffect(() => {
+    const { current: middle } = scroller;
+    if (middle === null) return;
+    const look = () => setHasMore(hidesWords(middle));
+    const sizes = new ResizeObserver(look);
+    for (const one of [middle, ...middle.children]) sizes.observe(one);
+    middle.addEventListener("scroll", look, { passive: true });
+    return () => {
+      sizes.disconnect();
+      middle.removeEventListener("scroll", look);
+    };
+  }, [screen, scroller]);
+  return hasMore;
+}
+
+function hidesWords(middle: HTMLElement): boolean {
+  if (middle.scrollHeight <= middle.clientHeight) return false;
+  const edge = middle.getBoundingClientRect().bottom + edgeOfLetters;
+  return [...middle.querySelectorAll("h1, p, li, button")].some(
+    (one) =>
+      one.getBoundingClientRect().bottom > edge &&
+      one.checkVisibility({ visibilityProperty: true }),
+  );
+}
+
+/** The empty part under the letters of a last row, which may be cut. */
+const edgeOfLetters = 6;
 
 export interface GroundTextProps {
   /** A sentence before the large one, such as "Tell her:" or what happens in the street. */

@@ -78,8 +78,8 @@ describe("Evening 2: who told this woman?", () => {
       "[I'll tell only Ploy]",
     ]);
     expect(text.slice(-4)).toEqual([
-      "In the evening you order the same again at the stall. She puts a plate in front of you.",
-      "She laughs, and takes it back.",
+      "In the evening you order the same again at the stall. She puts a plate in front of you. Is it yours?",
+      "It was the wrong plate. She laughs, and takes it back.",
       "[Eat and go home]",
       "Who will know it next time?",
     ]);
@@ -112,7 +112,7 @@ describe("Evening 2: who told this woman?", () => {
     });
     const ofDish = factsOf(told).filter((fact) => fact.startsWith("order-khao-pad-chicken"));
     expect(ofDish.slice(1)).toEqual(["order-khao-pad-chicken unsure"]);
-    expect(textOf(told)).toContain("She laughs, and takes it back.");
+    expect(textOf(told)).toContain("It was the wrong plate. She laughs, and takes it back.");
   });
 
   test("one plate in three is right, and then nobody sees two words", () => {
@@ -120,7 +120,7 @@ describe("Evening 2: who told this woman?", () => {
       const right = on(2, { random: chanceOf(0.1) }, learner);
       expect(voicesOf(right).at(-1)?.clip.line).toBe("order-khao-pad-chicken");
       expect(of(right, "line").filter(({ pair }) => pair !== undefined)).toEqual([]);
-      expect(textOf(right)).not.toContain("She laughs, and takes it back.");
+      expect(textOf(right)).not.toContain("It was the wrong plate. She laughs, and takes it back.");
       expect(of(right, "done")).toHaveLength(1);
     }
   });
@@ -170,7 +170,7 @@ describe("Evening 4: mango for everybody", () => {
       "Your landlady: what-a-pity",
       "She goes upstairs again. There was a bag in her hand.",
       "[Shut the door]",
-      "Golf tells her better.",
+      "Golf tells her that you like mango.",
       "An hour later three bags hang outside your door. All mango.",
     ]);
     expect(factsOf(on(4, {}, nods))[0]).toBe("like-it-a-lot failed");
@@ -343,13 +343,13 @@ describe("Evening 17: the light goes out", () => {
     expect(textOf(on(17, { record: havingWritten("cook") }))).toEqual(
       expect.arrayContaining([
         "[Open your envelope]",
-        "Who passes everything on? Bpâa Noi.",
+        "You wrote this name: Bpâa Noi.",
         "It wasn't her.",
         "It was the one who never says a word.",
       ]),
     );
     expect(textOf(on(17, { record: havingWritten("driver") }))).toEqual(
-      expect.arrayContaining(["You knew it.", "And you told him everything all the same."]),
+      expect.arrayContaining(["You were right.", "And you told him everything all the same."]),
     );
     expect(textOf(on(17))).not.toContain("[Open your envelope]");
   });
@@ -473,23 +473,14 @@ test("lines that are due are said to the person who is there, and the story stay
   }
 });
 
-test("somebody is there for a line without a reason, too, also in one minute", () => {
-  const due = ["congratulations", "can-i-help", "lovely-home"];
-  const reasons = (evening: number, minutes: Minutes) => {
-    const world = worldOf({ evening, memory: memoryOf({ hello: 1, ...levels }, due) });
-    const played = on(evening, { minutes, world });
-    const first = of(played, "speak").find(({ line }) => due.includes(line));
-    const told = textOf(played).filter((text) => text.endsWith("listens."));
-    return [first?.place, first?.to?.id, ...told];
-  };
-  const golf = "Golf has a moment, and he listens.";
-  expect([reasons(4, 3), reasons(4, 6), reasons(4, 1), reasons(5, 6), reasons(17, 3)]).toEqual([
-    ["door", "golf", golf],
-    ["door", "golf", golf],
-    ["desk", "ploy", "Ploy has a minute, and she listens."],
-    ["boxing", "golf", golf],
-    ["traffic", "driver", "The driver turns off his engine and listens."],
-  ]);
+test("no line is an answer to what the Learner is learning", () => {
+  const due = ["congratulations", "can-i-help", "lovely-home", "is-this-one-spicy#1"];
+  for (const evening of [4, 5, 17]) {
+    for (const minutes of [1, 3, 6] as const) {
+      const world = worldOf({ evening, memory: memoryOf({ hello: 1, ...levels }, due) });
+      expect(textOf(on(evening, { minutes, world })).join(" ")).not.toContain("learning.");
+    }
+  }
 });
 
 test("a week away: a voice says each question of the Learner first, and the line counts as unsure", () => {

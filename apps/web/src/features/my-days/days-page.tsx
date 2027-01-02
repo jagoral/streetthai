@@ -22,7 +22,8 @@ import { TalksBefore } from "./talk-rows.tsx";
 import { useDayLines } from "./use-day-lines.ts";
 import { useDaysPage, type DaysPage } from "./use-days-page.ts";
 import { useClipsAhead } from "./use-clips-ahead.ts";
-import { useMyDays } from "./my-days.ts";
+import { EmptyTable } from "./empty-table.tsx";
+import { useDaysPhone, useMyDays } from "./my-days.ts";
 
 /** *My days* on a phone: an old day, then everything that was told, the newest first. */
 export function DaysOnPhone() {
@@ -68,6 +69,7 @@ export interface CameAlongProps {
 export function CameAlong({ children }: CameAlongProps) {
   return (
     <div className="flex flex-col">
+      <DayPicture name="days/market" className={largePictureClassName} />
       <WordsUnderPicture title="Your days begin with your next talk">
         What you learned before came along. Nothing is lost.
       </WordsUnderPicture>
@@ -82,10 +84,12 @@ export function CameAlong({ children }: CameAlongProps) {
 
 /** Before the first talk. */
 export function NothingYet() {
+  const { clock } = useDaysPhone();
   return (
-    <div className="my-auto flex flex-col pb-6">
-      <WordsUnderPicture title="What did you do today?">
-        You tell somebody in your first talk, in Thai. From then on your days stand here.
+    <div className="my-auto flex flex-col pb-6 compact:pb-3">
+      <EmptyTable clock={clock} className={largePictureClassName} />
+      <WordsUnderPicture title="No days here yet." aside="For once, it wasn’t the cat.">
+        Tell somebody in your first talk what you did today. You’ll find it here afterwards.
       </WordsUnderPicture>
       <Link to={where.talk} className={cn(talkLinkClassName, "mt-5.5")}>
         Go to the first talk
@@ -97,17 +101,16 @@ export function NothingYet() {
 
 interface WordsUnderPictureProps {
   title: string;
+  /** What the picture says, right under the title. */
+  aside?: string;
   children: string;
 }
 
-function WordsUnderPicture({ title, children }: WordsUnderPictureProps) {
+function WordsUnderPicture({ title, aside, children }: WordsUnderPictureProps) {
   return (
     <>
-      <DayPicture
-        name="days/market"
-        className="h-60 w-full rounded-[26px] compact:h-45 @max-[17.5rem]:h-42"
-      />
       <h2 className="pt-5 text-ui-xl text-balance">{title}</h2>
+      {aside !== undefined && <p className="pt-1 text-ui-lead text-balance">{aside}</p>}
       <p className="pt-2 text-ui-lead text-balance text-muted-foreground">{children}</p>
     </>
   );
@@ -217,6 +220,8 @@ function Diary({ page, days }: DiaryProps) {
     </>
   );
 }
+
+const largePictureClassName = "h-60 w-full rounded-[26px] compact:h-45 @max-[17.5rem]:h-42";
 
 const openCopyClassName = cn(placeLinkClassName, "mt-1.5 self-center");
 

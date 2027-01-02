@@ -22,7 +22,7 @@ import {
   type Telling,
 } from "./world.ts";
 import { walkCourse } from "./learners.ts";
-import { publishedLibrary, withCoreLines } from "./real-library.ts";
+import { publishedLibrary, remembering, withCoreLines } from "./real-library.ts";
 
 const atTheStall: WholeStory["whole"] = [
   at("stall"),
@@ -85,23 +85,31 @@ describe("two lines to choose from", () => {
     ]);
   });
 
-  test("are not there when the story rules out none of the lines that the Learner knows", () => {
-    const memory = memoryOf({ delicious: 2, "stop-here": 2, "from-uk": 2 }, ["delicious"]);
+  test("are not there when the story rules out none of the lines that the Learner has met", () => {
+    const memory = memoryOf({ delicious: 2, "from-uk": 2 }, ["delicious"]);
     expect(linesOf(firstTurn(tells(picks("own"), { memory })))).toBeUndefined();
   });
 
-  test("are not there for an answer that the Learner picked a moment ago", () => {
+  test("can be one that the Learner has only heard, after those that they know", () => {
+    const before = { met: ["stop-here"] };
+    const heard = memoryOf({ delicious: 2 }, ["delicious"]);
+    expect(linesOf(firstTurn(tells(picks("own"), { memory: heard, street: before })))).toEqual([
+      "delicious",
+      "stop-here",
+    ]);
+    expect(linesOf(firstTurn(tells(picks("own"), { street: before })))).toEqual([
+      "delicious",
+      "not-yet-hungry",
+    ]);
+  });
+
+  test("have one beside an answer that the Learner picked a moment ago, which fits none of the answers", () => {
     const aboutToday = chooseLine("about-today", "What do you say?", {
       food: "delicious",
-      heat: "not-yet-hungry",
+      heat: "so-full",
     });
     const played = tell(
-      [
-        at("stall"),
-        aboutToday,
-        says.cook("sorry-what"),
-        answer(lineOf(aboutToday, "not-yet-hungry")),
-      ],
+      [at("stall"), aboutToday, says.cook("sorry-what"), answer(lineOf(aboutToday, "so-full"))],
       {
         memory: memoryOf(
           { delicious: 2, "not-yet-hungry": 2, "eaten-already": 2, "so-full": 2 },
@@ -112,7 +120,7 @@ describe("two lines to choose from", () => {
     );
     const turns = of(played, "speak");
     expect(turns.map(({ line }) => line)).toEqual(["delicious", "delicious"]);
-    expect(linesOf(turns[1])).toBeUndefined();
+    expect(linesOf(turns[1])).toEqual(["delicious", "not-yet-hungry"]);
   });
 
   describe("where the English says which one to take", () => {
@@ -129,16 +137,17 @@ describe("two lines to choose from", () => {
     });
   });
 
-  test("never have a second line of this visit or the last one again", () => {
+  test("have another second line than before in this visit and in the last one, as long as there is one", () => {
     const known = { delicious: 2, "not-yet-hungry": 2, "there-yet#1": 2, "core-hungry-already": 2 };
     const memory = memoryOf(known, ["delicious"]);
     const story = [...atTheStall, answer("delicious"), says.cook("thank-you#1")];
-    const first = tell(story, { memory }, picks("own"));
-    expect(new Set(others(first)).size).toBe(2);
-    const { stoodBeside } = first.record.street;
-    const next = tell(story, { memory, street: { stoodBeside, visits: 1 } }, picks("own"));
-    expect(others(next)).toHaveLength(1);
-    expect(others(first)).not.toContain(others(next)[0]);
+    const first = others(tell(story, { memory }, picks("own")));
+    expect(new Set(first).size).toBe(2);
+    const stoodBeside = Object.fromEntries(first.map((line) => [line, 0]));
+    const next = others(tell(story, { memory, street: { stoodBeside, visits: 1 } }, picks("own")));
+    expect(next).toHaveLength(2);
+    expect(first).not.toContain(next[0]);
+    expect(next[1]).not.toBe(next[0]);
   });
 
   test("are the line and the one that somebody mixed up with it", () => {
@@ -170,30 +179,38 @@ describe("two lines to choose from", () => {
   });
 });
 
-test("somebody who never speaks sees no second line again in a visit or on the next day", () => {
-  const days = Array.from({ length: 20 }, () => new Map<LineId, LineId>());
-  walkCourse(
-    {
-      scripts: street,
-      library: withCoreLines(publishedLibrary()),
-      minutes: 3,
-      comesOn: () => true,
-      days: days.length,
-      isSilent: true,
-      watch: (moment, day) => {
-        if (moment.kind !== "speak") return;
-        const other = moment.toChoose?.find(({ press }) => press.does === "take-other");
-        if (other === undefined) return;
-        const { line } = other.clip;
-        expect(days[day]?.get(line) ?? moment.line).toBe(moment.line);
-        expect(days[day - 1]?.has(line) ?? false).toBe(false);
-        days[day]?.set(line, moment.line);
-      },
-    },
-    7,
+describe("from the second Evening to the ninth", () => {
+  const lengths = [1, 3, 6] as const;
+  const voices = ["female", "male"] as const;
+  const ways = [{ isSilent: true }, { silence: 1 }];
+  const all = lengths.flatMap((minutes) =>
+    voices.flatMap((voice) => ways.map((way) => ({ minutes, voice, ...way }))),
   );
-  expect(days.filter(({ size }) => size > 1).length).toBeGreaterThan(10);
+
+  test.each(all)("nine in ten silent turns have two lines: %o", (way) => {
+    const turns: (readonly LineId[] | undefined)[] = [];
+    for (const seed of way.minutes === 1 ? [1, 2] : [1]) {
+      walkCourse(
+        {
+          scripts: street,
+          library: realLibrary,
+          comesOn: () => true,
+          days: 9,
+          ...way,
+          watch: (moment, _, evening) => {
+            if (moment.kind !== "speak" || moment.helped !== "none" || evening === 1) return;
+            turns.push(linesOf(moment));
+          },
+        },
+        seed,
+      );
+    }
+    expect(turns.length).toBeGreaterThan(12);
+    expect(turns.filter((lines) => lines?.length === 2).length / turns.length).toBeGreaterThan(0.9);
+  });
 });
+
+const realLibrary = remembering(withCoreLines(publishedLibrary()));
 
 describe("what comes of the choice", () => {
   test("counts as what it is for whoever never speaks", () => {
@@ -203,8 +220,9 @@ describe("what comes of the choice", () => {
     expect(resultOf(picks("other", 1), true)).toBe("failed");
   });
 
-  test("leaves the right line unsaid for whoever only can't talk here", () => {
-    expect(resultOf(picks("own"), false)).toBe("unsaid");
+  test("is the same for whoever only can't talk here", () => {
+    expect(resultOf(picks("own"), false)).toBe("passed");
+    expect(resultOf(picks("own", 1), false)).toBe("unsure");
     expect(resultOf(picks("other"), false)).toBe("failed");
   });
 
@@ -214,6 +232,7 @@ describe("what comes of the choice", () => {
       expect(wrong && of(wrong, "line")[0]).toMatchObject({
         clip: { line: "delicious" },
         wentWell: false,
+        turned: "said",
       });
       expect(wrong && textOf(wrong)).toEqual(right && textOf(right));
     }

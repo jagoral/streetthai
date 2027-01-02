@@ -2,7 +2,7 @@
 import math,re
 from cast import CAT_ASLEEP,CAT_FACE
 from parts import *
-from one_hand import about_me,dishes_set,foods_set,getting_around,introducing,muay_thai,street_food,where_set
+from one_hand import out_and_about,transport,about_me,dishes_set,foods_set,getting_around,introducing,muay_thai,street_food,where_set
 RED,RED2,RED3='#e2583e','#b83f2c','#f58a70'
 YEL,YEL2,YEL3='#ffd83d','#e0c42c','#fff0a3'
 BLU,BLU2,BLU3='#6b8bb5','#506e98','#a9c0dd'
@@ -101,38 +101,6 @@ def first_days(lo=False):
     b+=T('translate(88 32) rotate(9)',hat)
     b=T('translate(25.500 13) rotate(2 80 111) scale(.9)',b)
     return floor(128)+(T('translate(-4 -5) scale(1.050)',o+b+cup(49,83,1.050)) if lo else o+b+cup(49,84.500,1.050)),'leaf'
-def out_and_about(lo=False):
-    "the front of a temple hall: a steep gable on white columns, orange roofs that step down on both sides; a camera waits at the side"
-    TI,TI2='#d9643f','#b84c2e'
-    cx=80;o=floor(124)
-    def both(d,f,f2):
-        "a shape drawn left of the middle, and its mirror image on the right in shade"
-        return P(d,f)+T(f'translate({2*cx} 0) scale(-1 1)',P(d,f2))
-    # the side halls: white walls, then two steps of tiled roof with a green border
-    o+=both('M20 90H46V122H20Z',V('w'),V('w2'))+both('M36 74H60V122H36Z',V('w'),V('w2'))
-    o+=both('M23 66H52V94H12C17 86 20 76 23 66Z',TI,TI2)+both('M13.800 90H52V95.500H11Z',GRN,GRN2)
-    o+=both('M41 44H72V68H33C36.500 60 39.500 52 41 44Z',TI,TI2)
-    if not lo:o+=R(47.500,95.500,3.500,26,V('w2'))
-    # slim points at the ends of the ridges
-    o+=both('M22 69C23.500 63 23 58 20.500 53C25.500 56 27.500 62 26 69Z',YEL2,YEL2)+both('M40 47C41.500 41 41 36 38.500 31C43.500 34 45.500 40 44 47Z',YEL2,YEL2)
-    if not lo:o+=both('M26 122V109C26 106 29.500 103 29.500 103S33 106 33 109V122Z',YEL2,YEL2)+both('M27.700 122V110.500H31.300V122Z','#8f3a2a','#8f3a2a')
-    # the porch in shade, a door and four white columns with golden tops
-    o+=R(52,80,56,42,V('b2'))+P('M73 122V101C73 97 80 91 80 91S87 97 87 101V122Z',YEL)+R(75.500,103,9,19,'#8f3a2a')
-    for x in(51,63.500,90.500,103) if not lo else (51,102):o+=R(x,82,6 if not lo else 7,40,'#ffffff')+R(x-.8,82,7.600 if not lo else 8.600,4,YEL)
-    # two gables, one in front of the other: tiles, thin golden boards that turn up at the ends
-    edge=lambda t,w,b:both(f'M{cx} {t-4}L{cx-w} {b-5}C{cx-w-2} {b-2} {cx-w-5} {b-2} {cx-w-7} {b-6}C{cx-w-8} {b} {cx-w-4} {b+3} {cx-w+2} {b+1}L{cx} {t+3.500}Z',YEL,YEL2)
-    o+=P(f'M{cx} 20L{cx+37} 78H{cx-37}Z',TI)+edge(20,36,75)
-    o+=P(f'M{cx} 33L{cx+30} 82H{cx-30}Z',BLU2)+edge(33,30,81)+R(cx-31,80,62,4,YEL2)
-    # a golden leaf in the blue field
-    o+=P(f'M{cx} 47C{cx+7} 56 {cx+8} 64 {cx} 74C{cx-8} 64 {cx-7} 56 {cx} 47Z',YEL)
-    if not lo:o+=both(f'M{cx-4} 74C{cx-12} 75 {cx-17} 72 {cx-19} 67C{cx-12} 66 {cx-7} 68 {cx-4} 74Z',YEL,YEL)
-    o+=P(f'M{cx-1.800} 19C{cx-2.300} 14 {cx-1} 10 {cx+2.500} 7C{cx+1.500} 11 {cx+2.200} 15 {cx+1.800} 19Z',YEL2)
-    # steps
-    o+=R(14,121,132,5,V('w2'))+R(44,126,72,5,V('b'))
-    c=P('M6 12H22L27 3H47L52 12H68C72 12 75 15 75 19V50C75 54 72 57 68 57H6C2 57 -1 54 -1 50V19C-1 15 2 12 6 12Z',BLU2)+R(-1,24,76,20,'#e9836b')+P('M30 3H44L46 8H28Z',BLU)
-    c+=C(37,34,18.500,V('w2'))+C(37,34,14.500,'#1d3350')+C(37,34,8.500,BLU)+C(33,30,3.200,'#ffffff')+R(58,16,10,5,YEL,1.500)
-    o+=E(121,147,23,3,V('sh') if not lo else V('g2'))+T('translate(103 119) scale(.48)' if not lo else 'translate(93 108.500) scale(.66)',c)
-    return o,'leaf'
 def home(lo=False):
     "a delivery at the front door: food in a bag on the handle, a parcel on the mat"
     D,D1,D2='#5f9ea0','#4b8486','#7db8b8'
@@ -295,27 +263,6 @@ def weather(lo=False):
     f+=S('M-9 -9C-5 -4 5 -4 9 -9','#4f621a',2.400 if not lo else 3.200)
     o+=T('translate(106 113) scale(%s)'%(.860 if not lo else 1),f)+S('M92 119L82 113',G,6 if not lo else 7)+E(80,112,5.500,4.600,G)
     return o,'blue'
-def transport(lo=False):
-    "a city bus at a pier, a river boat beside it and a train on a high track behind"
-    o=R(0,108,160,52,'#6fb7c4')+R(0,108,160,5,'#a5d6dc')
-    o+=R(118,50,12,60,V('b2'))+R(0,46,160,9,V('b'))
-    t=P('M0 16H132C146 16 154 26 156 46H0Z','#ffffff')+P('M0 34H154.500L156 46H0Z',BLU)
-    t+=''.join(R(x,21,14,11,INK,2) for x in((4,22,40,58,76,94,112) if not lo else (4,102)))+P('M135 21C142 22 146 26 148 32H135Z',INK)
-    o+=t
-    k=P('M60 100H158C156 116 148 124 134 124H60Z','#ffffff')+P('M60 112H153.500C149 120 143 124 134 124H60Z',GRN2)+R(60,80,78,20,'#f6e8cd')+P('M56 72H140C144 72 147 75 148 80H56Z',GRN)
-    k+=''.join(R(x,84,11,12,INK,2) for x in((94,109,124) if not lo else (102,120)))
-    o+=E(112,125,46,3.500,'#4f98a8')+k
-    if not lo:o+=R(122,134,26,3,'#a5d6dc',1.500)+R(110,146,18,3,'#a5d6dc',1.500)
-    o+=P('M0 136H98V160H0Z','#c9b79c')+P('M0 136H98V142H0Z','#e3d3b8')+E(50,145,46,4,'#a8916f')
-    c='#f6e8cd'
-    b=R(18,130,16,14,V('k'),4)+R(76,130,16,14,V('k'),4)
-    b+=P('M12 34C12 22 18 16 30 16H80C92 16 98 22 98 34V126C98 132 95 135 89 135H21C15 135 12 132 12 126Z',YEL)+P('M80 16C92 16 98 22 98 34V126C98 132 95 135 89 135H81C86 131 88 126 88 120V34C88 26 85 20 80 16Z',YEL2)
-    b=b.replace(YEL2,RED2).replace(YEL,RED)
-    b+=P('M12 86H98V110H12Z',c)+P('M88 86H98V110H88Z','#e0cba2')+R(20,38,70,42,INK,7)+P('M56 38H83C87 38 90 41 90 45V73C90 77 87 80 83 80H40Z','#35506f')+R(31,22,48,10,'#f9d58a',4)
-    b+=C(25,98,7,YEL3)+C(77,98,7,YEL3)+R(33,116,38,5,RED2,2.500)+R(14,124,82,8,V('b2'),4)
-    if not lo:b+=S('M44 72L54 58M70 72L80 58','#8197b8',2.600)+R(37,94,28,8,'#ffffff',2)
-    b=S('M7 48L16 42M103 48L94 42',V('k2'),3)+b+R(3,46,8,20,V('k2'),3.500)+R(99,46,8,20,V('k2'),3.500)
-    return o+T('translate(1 24) scale(.880)',b),'leaf'
 def hotel(lo=False):
     "a made bed with two pillows and a swan folded from a towel"
     o=floor(124)

@@ -1,5 +1,5 @@
 import { Link, useRouteContext } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode, type RefObject } from "react";
 import { Chevron } from "../../components/chevron.tsx";
 import { useHere } from "../../lib/came-from.tsx";
 import { cn } from "../../lib/utils.ts";
@@ -15,7 +15,7 @@ import { daysName, fromDays, keepCopyName, onlyHere } from "./days-words.ts";
 import { wayToEntry } from "./diary-links.ts";
 import { DayTile, entryName } from "./diary-row.tsx";
 import { useWayToHear } from "./hear-month-link.tsx";
-import { wayBehind } from "./in-all.tsx";
+import { useWhatCounts, wayBehind } from "./in-all.tsx";
 import { OpenCopyButton } from "./open-copy-button.tsx";
 import type { DaysPage } from "./use-days-page.ts";
 
@@ -327,6 +327,8 @@ interface InAllRowsProps {
 
 function InAllRows({ rows }: InAllRowsProps) {
   const here = useHere(daysName);
+  const note = useWhatCounts();
+  const id = useId();
   if (rows.length === 0) return null;
   return (
     <PaneGroup title="In all">
@@ -338,12 +340,24 @@ function InAllRows({ rows }: InAllRowsProps) {
               state={here}
               resetScroll={false}
               activeProps={{}}
+              aria-labelledby={`${id}-${of}`}
+              aria-describedby={of === "lines" ? `${id}-note` : undefined}
               className={cn(listStageRowClassName, "min-h-12")}
             >
-              <span className="min-w-[1.5em] font-medium tabular-nums">{count}</span>
-              <span className="min-w-0 flex-1">{words}</span>
+              <span id={`${id}-${of}`} className="contents">
+                <span className="min-w-[1.5em] font-medium tabular-nums">{count} </span>
+                <span className="min-w-0 flex-1">{words}</span>
+              </span>
               <Chevron direction="forward" className="size-4.5 text-muted-foreground" />
             </Link>
+            {of === "lines" && (
+              <p
+                id={`${id}-note`}
+                className="px-3.5 pb-1 text-ui-sm text-pretty text-muted-foreground"
+              >
+                {note}
+              </p>
+            )}
           </li>
         ))}
       </ul>
@@ -377,7 +391,7 @@ function paneWords(entry: DiaryEntry): PaneWords {
     case "talk":
       return {
         title: entry.name,
-        below: `A whole talk${entry.isFromMemory ? " from memory" : ""}`,
+        below: `A whole talk${entry.isFromMemory ? " without help" : ""}`,
       };
     default:
       return entry satisfies never;

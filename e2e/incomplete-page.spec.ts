@@ -1,5 +1,6 @@
 import { setTimeout } from "node:timers/promises";
 import type { Page } from "@playwright/test";
+import { landingTitle } from "./first-phrase.ts";
 import { expect, test } from "./network-guard.ts";
 
 const anyScript = /\/assets\/index-[\w-]+\.js$/;
@@ -190,6 +191,57 @@ for (const [button, address, viewport] of [
   });
 }
 
+test("a tap on Start of Today before the app runs opens the first visit of somebody who has held no talk yet", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await startedBefore(page);
+  await startEarly(page, "Start");
+  await expect(page).toHaveURL("/new/start");
+  await expect(page.getByRole("button", { name: "Spicy soup" })).toBeVisible();
+});
+
+test.describe("for somebody new", () => {
+  test.use({ isNew: true });
+
+  test("the landing page without its own code stays, loads again once by itself, and then says so", async ({
+    page,
+  }) => {
+    const pages = await openWithout(page, /\/assets\/landing-here-[\w-]+\.js$/, { pages: 2 });
+    await expect(alert(page)).toContainText("StreetThai did not load completely.");
+    await expect(page.getByRole("heading", { level: 1, name: landingTitle })).toBeVisible();
+    expect(pages()).toBe(2);
+    await alert(page).getByRole("button", { name: "Reload" }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+    await expect(page.getByRole("heading", { level: 1, name: landingTitle })).toBeVisible();
+    expect(pages()).toBe(3);
+  });
+
+  test("a tap on a soup before the app runs begins the first visit with that soup, aloud", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const letGo = await holdApp(page);
+    await page.goto("/new/start", { waitUntil: "commit" });
+    const played = page.evaluate(
+      () =>
+        new Promise<string>((resolve) => {
+          const { play: start } = HTMLMediaElement.prototype;
+          HTMLMediaElement.prototype.play = function playAndTell(this: HTMLMediaElement) {
+            if (!this.src.startsWith("data:")) resolve(this.src);
+            return start.call(this);
+          };
+        }),
+    );
+    await page.getByRole("button", { name: "Soup that is not spicy" }).click();
+    await expect(page.locator("html")).not.toHaveAttribute("data-hydrated", "true");
+    await letGo();
+    expect(await played).toMatch(/^(blob|http)/);
+    await expect(page.locator('[data-slot="first-visit"] [data-soup="mild"]')).toBeVisible();
+    await expect(page.getByRole("button", { name: "Spicy soup" })).toHaveCount(0);
+  });
+});
+
 for (const [size, viewport] of [
   ["phone", { width: 390, height: 844 }],
   ["laptop", { width: 1280, height: 800 }],
@@ -199,11 +251,10 @@ for (const [size, viewport] of [
   }) => {
     await page.setViewportSize(viewport);
     await startedBefore(page);
-    const letGo = await holdApp(page);
-    await page.goto("/new", { waitUntil: "commit" });
-    await page.getByRole("button", { name: "Start", exact: true }).click({ force: true });
-    await expect(page.locator("html")).not.toHaveAttribute("data-hydrated", "true");
-    await letGo();
+    await page.addInitScript(() =>
+      localStorage.setItem("streetthai.talks-done.v1", '["evening:1"]'),
+    );
+    await startEarly(page, "Start the talk");
     await expect(page).toHaveURL("/new/talk");
     await expect(page.getByRole("button", { name: "Leave the talk" })).toBeVisible();
   });
@@ -393,6 +444,15 @@ async function startedBefore(page: Page): Promise<void> {
     localStorage.setItem("streetthai.started.v1", "1");
     localStorage.setItem("streetthai.polite-word.v1", "krap");
   });
+}
+
+/** Opens *Today* on a slow line and presses its large button while the page is only HTML. */
+async function startEarly(page: Page, name: string): Promise<void> {
+  const letGo = await holdApp(page);
+  await page.goto("/new", { waitUntil: "commit" });
+  await page.getByRole("button", { name, exact: true }).click({ force: true });
+  await expect(page.locator("html")).not.toHaveAttribute("data-hydrated", "true");
+  await letGo();
 }
 
 /** Holds the scripts of the app back, as a slow line does, until the returned function is called. */

@@ -2,14 +2,14 @@ import type { TopicPhrase } from "@streetthai/content";
 import type { ReactNode } from "react";
 import { ClipError } from "../../components/play-button.tsx";
 import { cn } from "../../lib/utils.ts";
-import { useOwnHint } from "../conversation/own-words.ts";
+import { useOwnHint } from "../about-you/own-words.ts";
 import { useHighPoliteNote } from "../learner/high-polite-note.ts";
 import { LearnItNext } from "../lines/learn-it-next.tsx";
 import type { PhraseVoices } from "../phrases/phrase-voices.tsx";
 import { warningOf } from "../phrases/phrase-warnings.ts";
 import type { PhrasesPlace } from "../phrases-place/use-phrases-place.ts";
 import { placeTitleClassName } from "../three-places/place-parts.tsx";
-import { Answers, whoAnswers } from "./answers.tsx";
+import { Answers } from "./answers.tsx";
 import { BackToPhrase } from "./back-to-phrase.tsx";
 import { LargeWords } from "./large-words.tsx";
 import type { TipLine } from "./load-phrase.ts";
@@ -17,6 +17,7 @@ import { OtherRows } from "./other-rows.tsx";
 import { Tip } from "./tip.tsx";
 import type { OnePhrase } from "./use-one-phrase.ts";
 import { useOpenAnswer } from "./use-open-answer.ts";
+import { WhoSays } from "./who-says.tsx";
 
 export interface PhraseBodyProps {
   card: TopicPhrase;
@@ -49,9 +50,12 @@ export function PhraseBody({ card, voices, place, tipLine, open, keys }: PhraseB
           <BackToPhrase card={card} onBack={(at) => choose(undefined, at)} />
         )}
         <div data-slot="card-head">
-          <p className="pt-3.5 text-ui-note text-muted-foreground compact:pt-1">
-            {answer === undefined ? "You say" : whoAnswers(card.id)}
-          </p>
+          <WhoSays
+            id={card.id}
+            line={open?.line ?? own}
+            isAnswer={answer !== undefined}
+            className="pt-3.5 text-ui-note text-muted-foreground compact:pt-1"
+          />
           <h1
             tabIndex={-1}
             className={cn(placeTitleClassName, "outline-none compact:text-[1.625rem]")}
@@ -93,7 +97,7 @@ export function PhraseBody({ card, voices, place, tipLine, open, keys }: PhraseB
       {own.clip !== undefined && (
         <LearnItNext key={card.id} id={card.id} hasPromise className="pt-4" />
       )}
-      <OtherRows card={card} place={place} className="pt-4" />
+      <OtherRows card={card} place={place} isBeside={open === undefined} className="pt-4" />
     </div>
   );
 }

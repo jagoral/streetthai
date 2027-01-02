@@ -15,7 +15,7 @@ import type { Answer, LineId } from "./lines.ts";
 import { mostLettersOfOwnWord, pick, type Does, type Move } from "./moment.ts";
 import { startingLarge } from "./letters.ts";
 import type { Look, PersonId } from "./people.ts";
-import type { Fact, TalkRecord } from "./record.ts";
+import { withFact, type NewFact, type TalkRecord } from "./record.ts";
 import type { WordOf } from "./script.ts";
 import {
   clipKey,
@@ -145,7 +145,8 @@ function afterSpeaking(
     if (!("ms" in move)) return undefined;
     if (!now.isSecondTry) return show(stage, { ...now, isSecondTry: true });
   }
-  const turned: Turned = isLongEnough || isSilent ? "said" : "unsaid";
+  const hasChosen = chosen !== undefined;
+  const turned: Turned = isLongEnough || isSilent || hasChosen ? "said" : "unsaid";
   if (now.kind === "say-after") {
     const { line, counts, means } = now;
     if (line === null) return goOn(stage);
@@ -176,7 +177,8 @@ function takeLine(
   const answer = { id, line };
   const asked = visit.told.findLast((one) => one.is === "voice");
   const said = [...visit.said.filter((one) => one !== check.line), line];
-  const state = { ...now.state, check: { ...check, line, either: null } };
+  const { other: _, ...alone } = check;
+  const state = { ...now.state, check: { ...alone, line, either: null } };
   return show(
     myDay(keep({ ...stage, visit: { ...visit, said } }, question, answer), {
       questionId: question,
@@ -419,7 +421,7 @@ function goOn(from: Stage, first: readonly Planned[] = []): Stage {
     const [part, ...later] = now.visit.rest;
     const hasTold = now.visit.told.length > 0;
     if (part === undefined) {
-      return show(now, hasTold ? plainStory : { kind: "done", done: null });
+      return hasTold ? showStory(now) : show(now, { kind: "done", done: null });
     }
     const [turn, ...turns] = part.turns;
     if (turn === undefined) {
@@ -427,7 +429,7 @@ function goOn(from: Stage, first: readonly Planned[] = []): Stage {
       continue;
     }
     if (hasTold && (part.beat !== now.visit.beat || needsNewScreen(now.visit, turn))) {
-      return show(now, plainStory);
+      return showStory(now);
     }
     const rest = [{ ...part, turns }, ...later];
     const isBegun = part.beat === "big-talk" && now.visit.beat !== "big-talk";
@@ -439,6 +441,19 @@ function goOn(from: Stage, first: readonly Planned[] = []): Stage {
     if (played.isShown) return played.stage;
     now = played.stage;
   }
+}
+
+/** Nobody answers on a page without a word of story. */
+function showStory(stage: Stage, shown: Shown = plainStory): Stage {
+  const { visit } = stage;
+  const voice = visit.told.findLast((one) => one.is === "voice");
+  const isTold = visit.told.some((one) => one.is !== "voice");
+  if (voice === undefined || isTold) return show(stage, shown);
+  const { id, name } = voice.who;
+  const isOnThePhone = visit.place === "traffic" && id !== "driver";
+  const text = `${name} ${isOnThePhone ? "hangs up" : "nods"}.`;
+  const told: readonly Told[] = [...visit.told, { is: "sentence", text, isNote: false }];
+  return show({ ...stage, visit: { ...visit, told } }, shown);
 }
 
 function needsNewScreen(visit: Visit, turn: Planned): boolean {
@@ -534,7 +549,13 @@ function play(stage: Stage, turn: Planned): Played {
     case "go":
       return visit.told.length === 0
         ? quiet(stage)
-        : shown({ kind: "story", go: startingLarge(textOf(stage, turn.words)) });
+        : {
+            stage: showStory(stage, {
+              kind: "story",
+              go: startingLarge(textOf(stage, turn.words)),
+            }),
+            isShown: true,
+          };
     case "line":
       return {
         stage: withHeading(playLine({ ...stage, visit: { ...visit, to: turn.to } }, turn), turn),
@@ -816,19 +837,8 @@ function noteLine(stage: Stage, line: LineId, result: CheckResult): Stage {
   return note(stage, { kind: "line", line, result });
 }
 
-type NewFact = Fact extends infer One
-  ? One extends Fact
-    ? Omit<One, "id" | "day">
-    : never
-  : never;
-
 function note(stage: Stage, fact: NewFact, day: Day = stage.day): Stage {
   return { ...stage, record: withFact(stage.record, fact, day) };
-}
-
-function withFact(record: TalkRecord, fact: NewFact, day: Day): TalkRecord {
-  const count = record.count + 1;
-  return { ...record, count, owed: [...record.owed, { ...fact, id: count, day }] };
 }
 
 function withNext(stage: Stage, first: readonly Planned[]): Stage {

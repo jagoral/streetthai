@@ -1,4 +1,4 @@
-import { keysOf, type Choices, type Place } from "./conversation-places.ts";
+import { keysOf, type Choices, type Place } from "../about-you/conversation-places.ts";
 
 /**
  * The button that leads back to the place where the conversation was left. It names the conversation, because

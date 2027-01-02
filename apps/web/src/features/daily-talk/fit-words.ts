@@ -4,6 +4,8 @@ export type WordRow = readonly number[];
 export interface FitWordsOptions {
   /** The width of each word, in em. */
   readonly words: readonly number[];
+  /** How much wider than that a browser may draw each word, in px. */
+  readonly spare?: readonly number[] | undefined;
   /** The width of the meaning under each word in px, or nothing for a line without meanings. */
   readonly meanings: readonly number[];
   /** The space between two words, in em. */
@@ -27,19 +29,52 @@ export interface FittedWords {
   readonly advances: readonly number[];
 }
 
+/** Sets the size and the rows of a line. */
+export type WordsFit = (options: FitWordsOptions) => FittedWords;
+
 /**
  * The size and the rows of a line in a talk. A meaning starts where its word starts, so a wide one moves the next word
- * on. One row wins as long as its words are not smaller than `least`.
+ * on. One row wins as long as its words are not smaller than `least`. The `spare` room makes the words a little smaller,
+ * but it never gives the line other rows.
  */
 export function fitWords(options: FitWordsOptions): FittedWords {
-  const { words, width, largest, largestInRows, least, rows: bySense } = options;
+  return withSpare(options, fitReckoned({ ...options, spare: undefined }));
+}
+
+/** Makes the words of a line small enough that its rows also hold them with the `spare` room. */
+export function withSpare(options: FitWordsOptions, reckoned: FittedWords): FittedWords {
+  const { rows } = reckoned;
+  const word = sizesDown(reckoned.word, smallest).find((size) => areWithin(options, rows, size));
+  return word === undefined || word === reckoned.word
+    ? reckoned
+    : { word, rows, advances: advancesAt(options, word) };
+}
+
+/** Whether each row of a line has room at a size. */
+export function areWithin(
+  options: FitWordsOptions,
+  rows: readonly WordRow[],
+  word: number,
+): boolean {
+  return rows.every((row) => rowWidth(options, row, word) <= options.width);
+}
+
+/** How far each word of a size moves the next one on, in px. Its meaning may be wider than the word. */
+export function advancesAt(
+  { words, meanings, wordGap }: FitWordsOptions,
+  word: number,
+): readonly number[] {
+  return words.map((width, index) => advanceOf((width + wordGap) * word, meanings[index]));
+}
+
+function fitReckoned(options: FitWordsOptions): FittedWords {
+  const { words, largest, largestInRows, least, rows: bySense } = options;
   const at = (word: number, rows: readonly WordRow[]): FittedWords => ({
     word,
     rows,
-    advances: words.map((_, index) => advanceOf(options, index, word)),
+    advances: advancesAt(options, word),
   });
-  const isWithin = (rows: readonly WordRow[], word: number) =>
-    rows.every((row) => rowWidth(options, row, word) <= width);
+  const isWithin = (rows: readonly WordRow[], word: number) => areWithin(options, rows, word);
 
   const oneRow = [words.map((_, index) => index)];
   const single = sizesDown(largest, least).find((word) => isWithin(oneRow, word));
@@ -90,20 +125,23 @@ function joinLoneLastWord(
   return [...rows.slice(0, -2), before.slice(0, -1), joined];
 }
 
+function roomsAt(options: FitWordsOptions, word: number): readonly number[] {
+  const { words, spare, meanings, wordGap } = options;
+  return words.map((width, index) =>
+    advanceOf((width + wordGap) * word + (spare?.[index] ?? 0), meanings[index]),
+  );
+}
+
 function rowWidth(options: FitWordsOptions, row: WordRow, word: number): number {
+  const rooms = roomsAt(options, word);
   return row.reduce((sum, index, place) => {
-    if (place < row.length - 1) return sum + advanceOf(options, index, word);
-    return sum + Math.max((options.words[index] ?? 0) * word, options.meanings[index] ?? 0);
+    if (place < row.length - 1) return sum + (rooms[index] ?? 0);
+    const spoken = (options.words[index] ?? 0) * word + (options.spare?.[index] ?? 0);
+    return sum + Math.max(spoken, options.meanings[index] ?? 0);
   }, 0);
 }
 
-function advanceOf(
-  { words, meanings, wordGap }: FitWordsOptions,
-  index: number,
-  word: number,
-): number {
-  const meaning = meanings[index] ?? 0;
-  const spoken = ((words[index] ?? 0) + wordGap) * word;
+function advanceOf(spoken: number, meaning = 0): number {
   return Math.ceil(Math.max(spoken, meaning > 0 ? meaning + meaningGap : 0));
 }
 

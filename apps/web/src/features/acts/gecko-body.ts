@@ -19,6 +19,7 @@ import {
   type Bone,
   type Foot,
   type Point,
+  type Spine,
 } from "./gecko-shapes.ts";
 import type { FootNow, GeckoPose } from "./gecko-walk.ts";
 
@@ -165,15 +166,27 @@ function reaching(
   ];
 }
 
-function trunkOf({ bend, sway, nod, feet }: GeckoPose): TrunkNow {
-  const body = spine(back.map(([x, y, thick]) => [x, y + bowOf(x, bend), thick]));
+/** A point of his tail on the wall, `along` from 0 at its root to 1 at its tip. */
+export function pointOfTail({ sway, standing }: GeckoPose, along: number): Point {
+  const [x, y] = swungTail(sway).at(along, 0);
+  const [rootX, rootY] = [-bodyEnd, 5];
+  const [a, b] = turned([(x + rootX) * standing.size, (y + rootY) * standing.size], standing.angle);
+  return [standing.x + a, standing.y + b];
+}
+
+function swungTail(sway: number): Spine {
   const bones = [...tailRoot, ...tailTip];
-  const tail = spine(
+  return spine(
     bones.map(([x, y, thick], i) => {
       const [a, b] = turned([x, y], sway * (5 + (13 * i) / (bones.length - 1)));
       return [a, b, thick];
     }),
   );
+}
+
+function trunkOf({ bend, sway, nod, feet }: GeckoPose): TrunkNow {
+  const body = spine(back.map(([x, y, thick]) => [x, y + bowOf(x, bend), thick]));
+  const tail = swungTail(sway);
   const { bones: arm } = limbs.armNear;
   const shift: Point = [leadOf.armNear * bend, bowOf(arm[0][0], bend)];
   const tilt = headTilt + nod - bend * 2.2;

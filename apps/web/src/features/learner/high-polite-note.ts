@@ -3,8 +3,8 @@ import { useRouteContext } from "@tanstack/react-router";
 import { useEffect, useSyncExternalStore } from "react";
 import type { SettingStorage } from "../../audio/click-sounds-setting.ts";
 import { highPoliteReason, whyHighPoliteWord } from "../../lib/high-polite-word.ts";
-import { keysOf } from "../conversation/conversation-places.ts";
-import type { ConversationStore } from "../conversation/conversation-store.ts";
+import { keysOf } from "../about-you/conversation-places.ts";
+import type { ConversationStore } from "../about-you/conversation-store.ts";
 import { useLearner } from "./use-learner-voice.ts";
 
 /**

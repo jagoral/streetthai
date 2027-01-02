@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { lineChecksKey } from "../src/features/daily-talk/kept-lines.ts";
 import { createLineMemory } from "../src/features/daily-talk/line-memory.ts";
-import { createMetDaysStore, metDaysKey } from "../src/features/old-lines/met-days.ts";
+import { createMetDaysStore, metDaysKey } from "../src/features/met-days/met-days.ts";
 import { mapStorage } from "./map-storage.ts";
 
 class Phone {

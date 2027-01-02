@@ -2,12 +2,15 @@ import { createContentCatalog } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
-import { metDaysKey } from "../src/features/old-lines/met-days.ts";
+import { metDaysKey } from "../src/features/met-days/met-days.ts";
 import { placesKey } from "../src/features/topics/places.ts";
 import { asTitle } from "../src/lib/as-title.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { daysAfter } from "./billing-harness.ts";
 import { courseUpTo } from "./home-source.ts";
+import { libraryIsThere } from "./library-there.ts";
+
+await libraryIsThere();
 
 useAppPage("moved-phrases", [390, 844]);
 

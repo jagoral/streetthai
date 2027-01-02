@@ -166,7 +166,7 @@ test("the first time of a new line is never passed, because the line stood there
     firstFactOfNewLine((moment) =>
       moment.kind === "grow" ? moment.cannotTalk : goodLearner(moment),
     ),
-  ).toMatchObject({ result: "unsaid" });
+  ).toMatchObject({ result: "unsure" });
 });
 
 const speaks = (steps: number, learner: Learner = goodLearner) => {

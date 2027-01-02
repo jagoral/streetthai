@@ -1,4 +1,5 @@
 import { at, choose, note, says, teach, when, you, type Turns } from "../script.ts";
+import { getOn } from "./story-parts.ts";
 
 export const firstTalkWith = choose("first-talk", "Who do you want to talk to first?", {
   ploy: "Ploy, at the desk beside yours",
@@ -55,7 +56,7 @@ const withTheDriver: Turns = [
   says.driver("hello#1"),
   says.driver("where-off-to"),
   you("to-this-place"),
-  says.driver("to-this-place#2"),
+  getOn,
   "He hands you a helmet. Soon you see your street.",
   you("stop-here"),
   says.driver("stop-here#1"),

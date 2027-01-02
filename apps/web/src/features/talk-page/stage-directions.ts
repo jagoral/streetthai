@@ -20,6 +20,8 @@ export interface Direction {
   readonly shows?: "pieces" | "one-piece" | "envelope";
   /** A bag of mango stands on Ploy's desk: on the Learner's side, or beside her coffee. */
   readonly bag?: "yours" | "hers";
+  /** What happens at the Learner's own door: three bags fall on its knob, or a fourth one comes through it. */
+  readonly door?: "bags-fall" | "fourth-comes";
 }
 
 /**
@@ -34,23 +36,37 @@ export const directions: Readonly<Record<string, Direction>> = {
   },
   "You cooked far too much, and some of it was still at home. Now Ploy has it in her lunch box, and she takes a big spoon. Between friends no polite word is needed.":
     { view: view(1.6, 0.46, 0.5) },
-  "You cooked far too much. Now Ploy has some in her lunch box, and she takes a big spoon.": {
+  "Some of it was still at home. Now Ploy has it in her lunch box, and she takes a big spoon.": {
     view: view(1.6, 0.46, 0.5),
   },
   "So she takes two bananas, and one is for you.": { view: view(1.9, 0.1, 0.72) },
-  "In the evening you order the same again at the stall. She puts a plate in front of you.": {
+  "You have ordered, and she puts a plate in front of you. Is it yours?": {
     view: view(1.2, 0.42, 0.5),
   },
+  "In the evening you order the same again at the stall. She puts a plate in front of you. Is it yours?":
+    {
+      view: view(1.2, 0.42, 0.5),
+    },
 
-  "It sounds like a delivery. But you haven't ordered anything.": {
+  "Somebody brings food. But you haven't ordered anything.": {
     view: view(2.6, 0.85, 0.62, 372),
   },
 
   "An hour later three bags hang outside your door. All mango.": {
-    view: view(1, 0.5, 0.5, 372),
+    view: { ...view(1, 0.5, 0.5, 372), isWhole: true },
     tells: "Three bags hang on the knob of your door.",
+    door: "bags-fall",
   },
-  "It is a fourth bag, and she holds it out to you.": { view: view(1.2, 0.58, 0.44) },
+  "In this street people listen to you. Now somebody is knocking.": { moves: "knock" },
+  "It is a fourth bag, and she holds it out to you.": {
+    view: {
+      ...view(1, 0.5, 0.7),
+      isWhole: true,
+      clearTo: 0.88,
+      low: { zoom: 1.5, x: 0.667, y: 0.695 },
+    },
+    door: "fourth-comes",
+  },
   "Her own lunch is still closed.": { view: view(1.7, 0.49, 0.52) },
   "Ploy is hungry. Say it as your landlady did.": {
     view: view(1, 0.446, 0.72, 320),
@@ -72,14 +88,15 @@ export const directions: Readonly<Record<string, Direction>> = {
   "She looks into her pan and tastes it herself.": { view: pan() },
   "He says it to Bpâa Noi, but he looks at you.": { view: view(1.9, 0.2, 0.5) },
 
-  "Golf is with you, and your landlady is sitting behind you. One of them has passed your story on.":
+  "Golf is with you, and your landlady is sitting behind you. One of them has told her your story.":
     { view: view(1.7, 0.82, 0.74) },
   "He says it very fast, and goes to look for a table.": { view: pan() },
-  "You sit at the last table, and the pan is loud. So the other tables pass your order on.": {
-    view: view(1.5, 0.3, 0.62),
-  },
+  "You sit at the last table, and the pan is loud. She asks again, and the other tables tell her your order.":
+    {
+      view: view(1.5, 0.3, 0.62),
+    },
   "Six chillies go into the pan. Your eyes are watering already.": { place: "stall", view: pan() },
-  "She laughs. One small word got lost on the way.": {
+  "She laughs. One small word was missing: “not”.": {
     place: "stall",
     view: view(1.35, 0.34, 0.5, 300),
   },

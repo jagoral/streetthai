@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { createContentCatalog } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
-import { mergeConfig, resolveConfig, type InlineConfig } from "vite";
+import { mergeConfig, resolveConfig, type InlineConfig, type PluginOption } from "vite";
 import { expect, test } from "vitest";
 import { where } from "../src/features/three-places/where.ts";
 import { BUILD_MODE } from "../src/build-mode.ts";
@@ -21,9 +21,22 @@ import viteConfig, {
 const webDir = new URL("../", import.meta.url);
 /**
  * What Vite makes of the config file and the options of a command. The file is loaded once, above: Vite would
- * bundle it and run it again, with the whole library, for each question.
+ * bundle it and run it again, with the whole library, for each question. The plugin that writes `routeTree.gen.ts`
+ * is left out: it only reads the finished options, and a test must not write into `src`.
  */
-const webConfig: InlineConfig = { ...viteConfig, configFile: false, root: fileURLToPath(webDir) };
+const webConfig: InlineConfig = {
+  ...viteConfig,
+  plugins: (await pluginsIn(viteConfig.plugins)).filter(
+    (plugin) => !(plugin && "name" in plugin && plugin.name === "tanstack:router-generator"),
+  ),
+  configFile: false,
+  root: fileURLToPath(webDir),
+};
+
+async function pluginsIn(option: PluginOption): Promise<PluginOption[]> {
+  const plugin = await option;
+  return Array.isArray(plugin) ? (await Promise.all(plugin.map(pluginsIn))).flat() : [plugin];
+}
 
 interface RootManifest {
   workspaces: { catalog: Record<string, string> };
@@ -176,7 +189,7 @@ test("only a live build may be listed by search engines", () => {
 test("no build lets a search engine list the three places, which nothing links to yet", () => {
   expect(placesRule).toEqual({ "/new/**": { headers: { "x-robots-tag": "noindex, nofollow" } } });
   const open = prerenderedRoutes.filter((route) => /^\/new\b/.test(route));
-  expect(open).toHaveLength(18);
+  expect(open).toHaveLength(19);
   expect(nitroOptions.routeRules).toMatchObject(placesRule);
 });
 
@@ -257,6 +270,7 @@ test("the four root tabs, the page that stands in for others, the Settings scree
     "/earlier",
     "/new",
     "/new/talk",
+    "/new/start",
     "/new/days",
     "/new/days/told",
     "/new/days/hear",

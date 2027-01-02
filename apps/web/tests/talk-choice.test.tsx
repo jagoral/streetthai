@@ -8,6 +8,7 @@ import {
   expectTargets,
   expectWordsWhole,
 } from "./screen-checks.ts";
+import { iSaidIt } from "../src/features/daily-talk/said-button.tsx";
 import { holdAnimations } from "./stepped-motion.ts";
 import { allowMotion, useTalkPage } from "./talk-harness.tsx";
 import { linesOfFirstWeeks, OpenTalk } from "./talk-page-harness.tsx";
@@ -65,7 +66,7 @@ test("who never speaks chooses between two lines by their sounds, and nothing as
     await expect.element(play ?? null).toHaveAccessibleDescription(thai);
   }
   expect(talk.button("Done")).toBeUndefined();
-  expect(talk.button(/^Speak/)).toBeUndefined();
+  expect(talk.button(iSaidIt)).toBeUndefined();
   expect(talk.button("Help")).toBeDefined();
   const { line } = turnOf(talk);
   await choose(talk, "fits");
@@ -73,29 +74,30 @@ test("who never speaks chooses between two lines by their sounds, and nothing as
   expect(talk.results).toContain(`${line} passed`);
 });
 
-test("after the line that doesn't fit, the one that does stands there, and no word says wrong", async () => {
+test("a tap on the line that doesn't fit is named in a friendly way, and the one that fits stands there", async () => {
   const talk = await neverSpeaks();
   const { line } = turnOf(talk);
   await choose(talk, "other");
+  expect(wordsOfScreen(talk)).toMatch(/Not quite\. You chose “.+” Here you say:/);
   expect(momentNow(talk.talk.store.read())).toMatchObject({ kind: "line", clip: { line } });
   expect(wordsOfScreen(talk)).not.toMatch(/wrong|mistake|sorry|no,/i);
   await walkToTheEnd(talk);
   expect(talk.results).toContain(`${line} failed`);
 });
 
-test("who can't talk here chooses, too, and their line stays unsaid", async () => {
+test("who can't talk here chooses, too, and the right line counts as for whoever never speaks", async () => {
   const talk = await cannotTalkHere();
   const { line } = turnOf(talk);
   await choose(talk, "fits");
   await walkToTheEnd(talk);
-  expect(talk.results).toContain(`${line} unsaid`);
+  expect(talk.results).toContain(`${line} passed`);
 });
 
-test("“I can talk now” brings “Speak” back in the place of the two lines", async () => {
+test("“I can talk now” brings “I said it aloud” back in the place of the two lines", async () => {
   const talk = await cannotTalkHere();
   await talk.press("I can talk now");
   expect(rows(talk)).toEqual([]);
-  expect(talk.button(/^Speak/)).toBeDefined();
+  expect(talk.button(iSaidIt)).toBeDefined();
 });
 
 test("each of the two can be heard first, as often as somebody likes", async () => {
@@ -207,26 +209,34 @@ test("on a low phone both lines stand there at once, also under somebody who has
 });
 
 test.each([
-  { width: 360, height: 640 },
-  { width: 320, height: 568 },
-  { width: 1024, height: 768 },
-])("every choice of an evening fits on $width x $height", async ({ width, height }) => {
-  await page.viewport(width, height);
-  const phone = new TalkPhone();
-  phone.open().switches.neverSpeak.set(true);
-  const talk = new OpenTalk({ phone, evening: 17 });
-  await talk.start(6);
-  let choices = 0;
-  await walkToTheEnd(talk, undefined, () => {
-    const middle = talk.container.querySelector('[data-slot="talk-middle"]');
-    if (rows(talk).length === 0 || middle === null) return;
-    choices += 1;
-    expectNoHorizontalOverflow(middle);
-    expectWordsWhole(middle);
-    expectTargets(middle);
-  });
-  expect(choices).toBeGreaterThan(1);
-});
+  { width: 360, height: 640, evening: 2 },
+  { width: 360, height: 640, evening: 7 },
+  { width: 360, height: 640, evening: 17 },
+  { width: 320, height: 568, evening: 17 },
+  { width: 1024, height: 768, evening: 17 },
+])(
+  "every choice of evening $evening fits on $width x $height",
+  async ({ width, height, evening }) => {
+    await page.viewport(width, height);
+    const phone = new TalkPhone();
+    phone.open().switches.neverSpeak.set(true);
+    const talk = new OpenTalk({ phone, evening });
+    await talk.start(6);
+    let choices = 0;
+    await walkToTheEnd(talk, undefined, () => {
+      const middle = talk.container.querySelector('[data-slot="talk-middle"]');
+      if (rows(talk).length === 0 || middle === null) return;
+      choices += 1;
+      const end = rows(talk).at(-1)?.getBoundingClientRect().bottom ?? 0;
+      const room = height < 640 ? Infinity : middle.getBoundingClientRect().bottom;
+      expect(end).toBeLessThanOrEqual(room);
+      expectNoHorizontalOverflow(middle);
+      expectWordsWhole(middle);
+      expectTargets(middle);
+    });
+    expect(choices).toBeGreaterThan(1);
+  },
+);
 
 class NoTurnError extends Error {
   override readonly name = "NoTurnError";

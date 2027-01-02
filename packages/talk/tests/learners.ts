@@ -130,7 +130,10 @@ export interface Course {
   readonly days: number;
   readonly silence?: number;
   readonly isSilent?: boolean;
+  readonly voice?: Clip["voice"];
   readonly watch?: (moment: Moment, day: number, evening: number) => void;
+  readonly plan?: (record: TalkRecord, day: number, evening: number) => void;
+  readonly after?: (owed: TalkRecord["owed"], before: LineMemory, day: number) => void;
 }
 
 export interface DayOfCourse {
@@ -164,10 +167,11 @@ export function walkCourse(course: Course, seed: number): readonly DayOfCourse[]
         evening,
         held,
         day: date,
-        voice: "female",
+        voice: course.voice ?? "female",
       } as const;
       const { minutes, isSilent = false } = course;
       record = startEvening({ record, world, minutes, random: chance, isSilent });
+      course.plan?.(record, day, evening);
       for (;;) {
         const moment = momentNow(record);
         if (moment === undefined) break;
@@ -178,6 +182,7 @@ export function walkCourse(course: Course, seed: number): readonly DayOfCourse[]
         if (move === undefined) break;
         record = afterMove(record, move, date);
       }
+      course.after?.(record.owed, world.memory, day);
       for (const fact of record.owed) {
         if (fact.kind === "line") memory.record(fact.line, fact.result, day);
         if (fact.kind === "evening") evening = Math.max(evening, fact.evening + 1);
@@ -214,14 +219,16 @@ export function walkCourse(course: Course, seed: number): readonly DayOfCourse[]
         hidden.sees(moment.clip.line, day, false);
         return { ...moment.said, ms: 2000 };
       case "speak": {
-        if (chance() < (course.silence ?? 0)) return choiceOf(moment, day);
+        const isQuiet = chance() < (course.silence ?? 0);
         if (moment.belief !== undefined && moment.letPass !== undefined) {
           const sees = hidden.now(moment.line, day).has || chance() < noticesWhetherItIsRight;
           if (sees === moment.belief.isRight) return moment.letPass;
         }
         const isAlone = hidden.now(moment.line, day).claims || moment.helped !== "none";
         if (!isAlone && moment.help !== undefined) return moment.help;
-        return course.isSilent === true ? choiceOf(moment, day) : { ...moment.said, ms: 2000 };
+        return isQuiet || course.isSilent === true
+          ? choiceOf(moment, day)
+          : { ...moment.said, ms: 2000 };
       }
       case "line": {
         const { has, claims } = hidden.now(moment.clip.line, day);

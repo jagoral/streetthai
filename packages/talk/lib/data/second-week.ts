@@ -197,8 +197,8 @@ const areYouLeaving = when(whereToday, {
     "Golf remembered one word: “Home.”",
   ),
   other: whatTheyHeard(
-    "You told only one person where you had been. This is what became of it:",
-    "Golf forgot the end: “You are going.”",
+    "You told only one person where you had been. He told the others, and they heard only this:",
+    "“You are going.”",
   ),
   unknown: [...goingAlready, ...theyAreAllSure],
 });
@@ -306,8 +306,8 @@ const alibi = dayQuestion("yesterday", {
   about: "memories",
   asks: [
     says.landlady(
-      ["core-where-go-yesterday", "what-did-you-do-yesterday"],
-      "“Where did you go yesterday?” she asks.",
+      ["what-did-you-do-yesterday", "core-where-go-yesterday"],
+      "“What did you do yesterday?” she asks.",
     ),
     "She is very polite. That is worse than angry.",
     large("You need an alibi."),
@@ -372,7 +372,7 @@ const shortLunch: Turns = [
   closing("The whole lunch waits for you."),
 ];
 
-const whoPasses = told`Who passes everything on? ${word(envelope, "Nobody")}.`;
+const whoPasses = told`You wrote this name: ${word(envelope, "Nobody")}.`;
 
 const notHer = wrongName("It wasn't her.");
 
@@ -396,9 +396,10 @@ export const secondWeek: readonly EveningScript[] = [
   {
     evening: 9,
     place: "dinner",
+    ability: { line: "eaten-yet", words: "Tomorrow you ask a driver if he has eaten yet." },
     today: {
       last: "Bpâa Noi called it a second time: The not-spicy one is ready! Nobody took the bowl. Somebody coughed.",
-      question: "Who doesn't want to be the not-spicy one?",
+      question: "Whose bowl was the second one?",
     },
     whole: [
       withEnglish(says.cook("where-off-to")),
@@ -671,6 +672,7 @@ export const secondWeek: readonly EveningScript[] = [
   {
     evening: 12,
     place: "rain",
+    ability: { line: "live-here", words: "Tomorrow you say that you live here." },
     today: {
       place: "door",
       things: ["suitcase"],
@@ -726,6 +728,11 @@ export const secondWeek: readonly EveningScript[] = [
   {
     evening: 13,
     place: "dinner",
+    ability: {
+      line: "core-delicious-but-spicy",
+      words: "Tomorrow you say that a soup is good, but spicy.",
+    },
+    tellsOf: ["dish", "meal"],
     today: {
       last: "Bpâa Noi has put a soup in front of you. She makes it only for people who live here.",
       question: "What are they all waiting for?",
@@ -776,6 +783,8 @@ export const secondWeek: readonly EveningScript[] = [
   {
     evening: 14,
     place: "dinner",
+    ability: { line: "want-to-try-some#2", words: "Tomorrow you say no, because you are full." },
+    tellsOf: ["dish", "meal"],
     today: {
       place: "closed",
       isEvening: true,
@@ -834,7 +843,7 @@ export const secondWeek: readonly EveningScript[] = [
       beat("stays-open"),
       at("door"),
       says.golf("its-easy", "“It's easy,” says Golf."),
-      "In the evening you ask Golf who passes everything on. He has small cards and a plan.",
+      "Later you ask Golf who tells everything to the others. He has small cards and a plan.",
       large("Everybody writes down one name."),
       "It is only a game, he says, and it is secret. He collects them.",
       go("Take a card"),
@@ -843,7 +852,8 @@ export const secondWeek: readonly EveningScript[] = [
     ],
     opens: {
       question: "Which name have the others written?",
-      recap: "You wrote down who passes everything on, and your card lies in an envelope.",
+      recap:
+        "You wrote down who tells everything to the others, and your card lies in an envelope.",
       done: "Your card is in the envelope. And at the corner your landlady has just whispered to you what she paid for a very small fish.",
       keepsQuiet: ["driver"],
       errand: { line: "is-this-one-spicy", words: "If you see a dish that you don't know:" },
@@ -875,7 +885,7 @@ export const secondWeek: readonly EveningScript[] = [
       beat("your-day"),
       alibi,
       says.landlady("i-understand#2", "“Good!” she says."),
-      "Golf tells her: you wrote your card, and after that he heard only your fridge.",
+      "Golf tells her: he has asked everybody, and you told nobody about the fish.",
       large("So it wasn't you."),
       "And it wasn't your landlady. She would never tell the street about that fish.",
       beat("comes-back"),
@@ -899,6 +909,7 @@ export const secondWeek: readonly EveningScript[] = [
   {
     evening: 16,
     place: "stall",
+    tellsOf: ["dish", "meal"],
     today: {
       place: "door",
       things: ["envelope"],
@@ -927,7 +938,7 @@ export const secondWeek: readonly EveningScript[] = [
       beat("stays-open"),
       at("desk"),
       says.beam("be-careful", "“Be careful!” says Beam."),
-      "On the way back you tell them about your street, where somebody passes everything on. Beam has eaten there once.",
+      "On the way back you tell them about your street, where somebody tells everything to the others. Beam has eaten there once.",
       large("You look left and right. No car is coming."),
       "But he was right about the curry.",
       go("Go back to work"),
@@ -943,6 +954,7 @@ export const secondWeek: readonly EveningScript[] = [
   {
     evening: 17,
     place: "lunch-four",
+    ability: { line: "eaten-yet", words: "Tomorrow you ask Lung Chai about his dinner." },
     today: {
       place: "door",
       things: ["envelope"],
@@ -955,7 +967,7 @@ export const secondWeek: readonly EveningScript[] = [
         short: [],
         long: [
           meaning({ "why#2": "It's nothing." }, says.beam("why#2", "“It's nothing,” says Beam.")),
-          "At lunch you ask who passes everything on. Everybody says a name. Beam only smiles, and you ask him why.",
+          "At lunch you ask who tells everything to the others. Everybody says a name. Beam only smiles, and you ask him why.",
           large("He knows something."),
           "Bpâa Noi gave the same answer when your dinner was paid.",
           go("Leave the table"),
@@ -1004,7 +1016,7 @@ export const secondWeek: readonly EveningScript[] = [
         driver: [
           go("Open your envelope"),
           whoPasses,
-          large("You knew it."),
+          large("You were right."),
           "And you told him everything all the same.",
         ],
         unsure: [],
@@ -1098,8 +1110,8 @@ function whatTheyHeard(before: string, golf: string): Turns {
       [
         ...goingAlready,
         answer("there-yet#1", {
-          asks: "And? Are you going?",
-          why: "You aren't going anywhere.",
+          asks: "And? Are you going today?",
+          why: "You aren't going today.",
         }),
       ],
       [...goingAlready],

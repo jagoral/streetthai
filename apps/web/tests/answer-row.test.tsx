@@ -9,7 +9,7 @@ import { expect, test } from "vitest";
 import { page, userEvent, type Locator } from "vitest/browser";
 import fixture from "../../../src/content/fixtures/first-conversation.json";
 import { politeWordKey } from "../src/db/learner-voice-store.ts";
-import { conversationKey } from "../src/features/conversation/conversation-store.ts";
+import { conversationKey } from "../src/features/about-you/conversation-store.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
 import { jobCatalog } from "./conversation-library.ts";
@@ -19,6 +19,9 @@ import {
   expectNoOverlap,
   pressButton,
 } from "./screen-checks.ts";
+import { libraryIsThere } from "./library-there.ts";
+
+await libraryIsThere();
 
 useAppPage("answer-row", [360, 640]);
 

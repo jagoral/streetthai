@@ -2,7 +2,7 @@ import { createContentCatalog, voices, type TopicPhrase } from "@streetthai/cont
 import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
 import { quietPartOf } from "../src/audio/quiet-part.ts";
-import { contentWithName, fitsName } from "../src/features/conversation/own-name.ts";
+import { contentWithName, fitsName } from "../src/features/about-you/own-name.ts";
 import { packCard, unpackCard } from "../src/features/topics/packed-cards.ts";
 
 const library = createContentCatalog("user-testing", committedLibrary);

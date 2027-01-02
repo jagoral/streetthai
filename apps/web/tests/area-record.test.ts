@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { createAreaRecord, recordKey } from "../src/sync/area-record.ts";
-import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
+import { createMetDaysStore } from "../src/features/met-days/met-days.ts";
 import { mapStorage } from "./map-storage.ts";
 import { clock, today, walkTwoSavedLists, withDevices } from "./saved-walks.ts";
 

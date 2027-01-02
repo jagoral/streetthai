@@ -108,7 +108,9 @@ function LearnedLines({ place }: ShownLinesProps) {
   if (lines.learned.length === 0) {
     return (
       <Note>
-        {"A line comes here when you have said it from memory in your talks on two days."}
+        {
+          "Lines appear here after you say or pick them in your talks without opening Help, on two different days."
+        }
       </Note>
     );
   }
@@ -116,7 +118,7 @@ function LearnedLines({ place }: ShownLinesProps) {
     <>
       <Note>
         {
-          "You said these from memory in your talks on two days or more, or you learned them in your Topics. The app can’t hear you, so you are the judge."
+          "You said or picked these in your talks without opening Help, on two different days, or you learned them in your Topics. The app can’t hear you, so you are the judge."
         }
       </Note>
       <button

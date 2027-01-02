@@ -1,6 +1,8 @@
 import { momentNow, type Moment } from "@streetthai/talk";
 import { expect } from "vitest";
-import { nameOf, type OpenTalk } from "./talk-page-harness.tsx";
+import { iSaidIt } from "../src/features/daily-talk/said-button.tsx";
+import { type OpenTalk } from "./talk-page-harness.tsx";
+import { nameOf } from "./talk-in-hand.ts";
 
 /** One screen that somebody saw, as they saw it. */
 export interface ScreenSeen {
@@ -71,7 +73,7 @@ async function walk(
     const { kind = "none", place = "none", beat = "none" } = moment ?? {};
     seen.push({ words, kind, place, beat, tap, moment });
     look();
-    if (!tap.startsWith("Speak")) {
+    if (tap !== iSaidIt) {
       await page.press(tap);
       continue;
     }
@@ -87,7 +89,7 @@ export function waysOn(page: OpenTalk): readonly HTMLButtonElement[] {
   const buttons = page.buttons().filter((one) => !notOn.has(nameOf(one)));
   const foot = buttons.filter(inFoot);
   const ground = buttons.filter((one) => !inFoot(one));
-  const speak = foot.filter((one) => /^(Speak|Done$)/.test(nameOf(one)));
+  const speak = foot.filter((one) => [iSaidIt, "Done"].includes(nameOf(one)));
   return [...speak, ...foot.filter((one) => !speak.includes(one)), ...ground];
 }
 

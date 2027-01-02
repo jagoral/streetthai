@@ -4,8 +4,7 @@ import * as z from "zod/mini";
 export function parseTalkMarks(kept: string | null): readonly string[] {
   if (kept === null) return [];
   try {
-    return z
-      .array(z.unknown())
+    return listSchema
       .parse(JSON.parse(kept))
       .flatMap((mark) => markSchema.safeParse(mark).data ?? []);
   } catch {
@@ -17,5 +16,6 @@ export function isTalkMark(id: string): boolean {
   return pattern.test(id);
 }
 
+const listSchema = z.array(z.unknown());
 const pattern = /^(?:evening:[1-9]\d*|talk:.+)$/;
 const markSchema = z.string().check(z.regex(pattern));

@@ -123,7 +123,7 @@ function spokenBelow(entry: DiaryEntry): string {
     case "real":
       return `${entry.who}, for real${entry.caught === "word" ? ", one word you caught" : ""}, ${date}.`;
     case "talk":
-      return `A whole talk${entry.isFromMemory ? " from memory" : ""}, ${date}.`;
+      return `A whole talk${entry.isFromMemory ? " without help" : ""}, ${date}.`;
     default:
       return entry satisfies never;
   }

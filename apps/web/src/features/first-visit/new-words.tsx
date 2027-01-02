@@ -1,0 +1,144 @@
+import { lineWords } from "@streetthai/content";
+import { useState, type ReactNode } from "react";
+import { LetterNote } from "../daily-talk/letter-note.tsx";
+import { NewLine } from "../daily-talk/new-line.tsx";
+import { TalkFoot, type TurnFootEvent } from "../daily-talk/talk-foot.tsx";
+import { TalkGround } from "../daily-talk/talk-screen.tsx";
+import { LineAfterTurn } from "../daily-talk/line-after-turn.tsx";
+import { useAfter } from "../daily-talk/use-after.ts";
+import { WordLink } from "./plain-screen.tsx";
+import type { VisitLine } from "./visit-lines.ts";
+import { useVisitNow } from "./visit-now.ts";
+import type { VisitEvent } from "./visit-run.ts";
+
+export interface NewWordsProps {
+  said: VisitLine;
+  over: ReactNode;
+  /** What is new in the line, under it. */
+  note: ReactNode;
+  /** Waits for "Once more" or "Go on" after the turn. In a talk it goes on by itself. */
+  waits: boolean;
+  /** "Not kâ? Change it" */
+  change?: { readonly words: string; readonly onPress: () => void };
+}
+
+/** A line that the Learner says for the first time: it grows, they say it, and the voice says it after them. */
+export function NewWords({ said, over, note, waits, change }: NewWordsProps) {
+  const { voice, speaking, lettersTold, send, onCanTalk, onHeard } = useVisitNow();
+  const { line, meaning } = said;
+  const [phase, setPhase] = useState<"ready" | "heard" | "over">("ready");
+  const [slowerTaps, setSlowerTaps] = useState(0);
+  const [turn, setTurn] = useState<VisitEvent>();
+  const isOver = phase === "heard" || phase === "over";
+
+  useAfter(voice.clock, phase === "over" && !waits ? pauseAfterVoice : undefined, () => {
+    if (turn !== undefined) send(turn);
+  });
+
+  function finish(how: "said" | "unsaid" | "right"): void {
+    const done: VisitEvent = { type: "turn", how, help: "none" };
+    setTurn(done);
+    setPhase("heard");
+    if (waits) send(done);
+  }
+
+  function act(event: TurnFootEvent): void {
+    switch (event.type) {
+      case "help":
+        return;
+      case "slower":
+        setSlowerTaps((taps) => taps + 1);
+        return;
+      case "done":
+        finish(speaking === "never" ? "right" : "unsaid");
+        return;
+      case "canTalk":
+        onCanTalk(event.canTalk);
+        return;
+      default:
+        finish(event.type);
+    }
+  }
+
+  return (
+    <>
+      <TalkGround>
+        <NewLine
+          line={line}
+          meaning={meaning}
+          over={over}
+          voice={voice}
+          comes="grows"
+          isHushed={isOver}
+          slowerTaps={slowerTaps}
+          onEvent={(event) => event.type === "heard" && onHeard()}
+        />
+        <div role={phase === "over" ? "status" : undefined} className="text-ui-lead text-balance">
+          {phase === "over" && waits
+            ? "That was the voice again. Say it once more with it, or go on."
+            : note}
+        </div>
+        <LineAfterTurn
+          line={line}
+          phase={isOver ? "heard" : speaking === "quietly" ? "quietly" : "ready"}
+          voice={voice}
+          onHeard={() => setPhase("over")}
+        >
+          {change !== undefined && (
+            <WordLink onPress={change.onPress} className="-ml-2">
+              {change.words}
+            </WordLink>
+          )}
+        </LineAfterTurn>
+        <LetterNote line={line} told={lettersTold} />
+      </TalkGround>
+      {isOver && waits ? (
+        <TalkFoot
+          form="step"
+          go="Go on"
+          other="Once more"
+          onEvent={({ type }) => (type === "go" ? send({ type: "go" }) : setPhase("ready"))}
+        />
+      ) : (
+        <TalkFoot
+          form="turn"
+          line={line}
+          speaking={speaking}
+          help="slower"
+          isOver={isOver}
+          clock={voice.clock}
+          onEvent={act}
+        />
+      )}
+    </>
+  );
+}
+
+/**
+ * What the first turn needs: one thing to do, what comes after it, and that nobody hears it.
+ */
+export function HowToSpeak() {
+  const { speaking } = useVisitNow();
+  if (speaking !== "aloud") return <>Now you.</>;
+  return (
+    <>
+      <span className="block font-medium">Now say it aloud, to the room.</span>
+      <span className="block text-ui-note text-muted-foreground">
+        After your tap the voice says it, and you compare. The app can't hear you.
+      </span>
+    </>
+  );
+}
+
+/** The last word of a line, which is the polite one. */
+export function politeWordOf({ line }: VisitLine) {
+  return lineWords(line).find(({ isParticle }) => isParticle);
+}
+
+/** Waits until somebody has read what came of their answer. */
+export function useGoOnAfter(ms: number | undefined): void {
+  const { voice, send } = useVisitNow();
+  useAfter(voice.clock, ms, () => send({ type: "go" }));
+}
+
+const pauseAfterVoice = 350;

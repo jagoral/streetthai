@@ -189,13 +189,14 @@ test("taking help keeps the turn, and a second tap on it changes nothing", () =>
   );
   const moment = moments.at(-1);
   if (moment?.kind !== "speak" || moment.help === undefined) throw new Error("Nobody spoke.");
-  const { help: first, cannotHear: _, ...rest } = moment;
+  const { help: first, cannotHear: _, toChoose, ...rest } = moment;
   const helped = afterMove(record, first, world.day);
   const second = { ...first, does: "help-whole" } as const;
   const asks = "Tell him:";
   expect(momentNow(helped)).toEqual({ ...moment, asks, helped: "meaning", help: second });
   expect(afterMove(helped, first, world.day)).toBe(helped);
   const told = afterMove(helped, second, world.day);
+  expect(toChoose).toHaveLength(2);
   expect(momentNow(told)).toEqual({ ...rest, asks, helped: "whole" });
   expect(afterMove(told, second, world.day)).toBe(told);
 });

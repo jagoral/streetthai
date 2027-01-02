@@ -44,6 +44,13 @@ export interface SpeakerCardProps {
   isWaiting?: boolean;
   /** "Slower, please." in the Learner's voice. Without it the line is only said slower. */
   slowerPlease?: WordLine | undefined;
+  /**
+   * What the small button brings: the English, or only the words by sound, where the English would give an answer away.
+   * A voice that did not come leaves the same behind.
+   */
+  reveals?: "english" | "writing";
+  /** On a low phone with answers under it: no picture, and the small buttons stand in the row of the voice. */
+  isSmall?: boolean;
   /** Called each time the voice is over, also when it did not load, so that the talk never waits for it. */
   onHeard?: (end: LineEnd) => void;
 }
@@ -72,6 +79,8 @@ function OpenCard({
   isSilentAtFirst = false,
   isWaiting = false,
   slowerPlease,
+  reveals = "english",
+  isSmall = false,
   onHeard = ignore,
 }: SpeakerCardProps) {
   const all = [...before.map((one) => one.line), line];
@@ -88,7 +97,11 @@ function OpenCard({
   const [hasAsked, setHasAsked] = useState(false);
   const [hasSlowed, setHasSlowed] = useState(false);
   const english = useRef<HTMLParagraphElement>(null);
-  const isOpen = isInEnglish || hasAsked || said.hasFailed;
+  const onlyWrites = reveals === "writing";
+  const isLeft = hasAsked || said.hasFailed;
+  const isOpen = isInEnglish || (isLeft && !onlyWrites);
+  const isWritten = voice.isWritten || (isLeft && onlyWrites);
+  const hasMore = onlyWrites ? !isWritten : !isOpen;
   const canSlow = !voice.isOff && (!said.hasFailed || hasSlowed);
 
   useEffect(() => {
@@ -110,12 +123,29 @@ function OpenCard({
 
   useStageKeys({ p: voice.isOff ? undefined : play });
 
+  const revealButton = hasMore && (
+    <button type="button" onClick={() => setHasAsked(true)} className={chipClassName}>
+      {!onlyWrites ? "In English" : isOpen ? "In Thai" : "Show it"}
+    </button>
+  );
+  const name = (
+    <p className="flex flex-wrap gap-x-2 text-ui-note">
+      <span className="min-w-0 font-medium wrap-anywhere">{speaker.name}</span>
+      <span className="text-muted-foreground">
+        {isFirstOfVisit && line.clip?.source === "preview" ? "AI voice" : speaker.role}
+      </span>
+    </p>
+  );
+
   return (
     <section
       tabIndex={-1}
       aria-label={speaker.name}
       data-slot="speaker-card"
-      className="relative mx-3 rounded-[26px] bg-card p-3.5 text-card-foreground outline-none [--background:var(--card)]"
+      className={cn(
+        "relative mx-3 rounded-[26px] bg-card p-3.5 text-card-foreground outline-none [--background:var(--card)]",
+        isSmall && "py-2",
+      )}
     >
       <svg
         aria-hidden="true"
@@ -125,19 +155,15 @@ function OpenCard({
       >
         <path d="M0 15C3 12 5 7 7 1Q9 -1 10 1C14 8 20 14 30 15Z" />
       </svg>
-      <div className="flex items-center gap-3">
-        {speaker.picture !== undefined && (
+      {isSmall && name}
+      <div className={cn("flex items-center", isSmall ? "gap-2" : "gap-3")}>
+        {!isSmall && speaker.picture !== undefined && (
           <StreetPicture name={speaker.picture} format="round-56" className="size-12" />
         )}
         <div className="min-w-0 flex-1">
-          <p className="flex flex-wrap gap-x-2 text-ui-note">
-            <span className="min-w-0 font-medium wrap-anywhere">{speaker.name}</span>
-            <span className="text-muted-foreground">
-              {isFirstOfVisit && line.clip?.source === "preview" ? "AI voice" : speaker.role}
-            </span>
-          </p>
+          {!isSmall && name}
           {said.hasFailed && <NoSound />}
-          {voice.isWritten ? (
+          {isWritten ? (
             <div className="pt-1">
               {before.map((one) => (
                 <TalkWords key={one.line.thai} line={one.line} largest={28} least={19} />
@@ -155,6 +181,17 @@ function OpenCard({
             )
           )}
         </div>
+        {isSmall && revealButton}
+        {isSmall && canSlow && (
+          <button
+            type="button"
+            aria-label="Slower, please"
+            onClick={saySlower}
+            className={cn(chipClassName, "size-11 shrink-0 px-0")}
+          >
+            <TalkIcon name="slower" className="size-5" />
+          </button>
+        )}
         {!voice.isOff && <LinePlay isPlaying={said.isPlaying} onPress={play} surface="card" />}
       </div>
       {isOpen && (
@@ -165,19 +202,15 @@ function OpenCard({
           className={cn(
             heardType,
             "px-0.5 pt-2 text-balance outline-none",
-            hasAsked && "animate-meaning-in",
+            hasAsked && !onlyWrites && "animate-meaning-in",
           )}
         >
           {[...before.map((one) => one.meaning), meaning].join(" ")}
         </p>
       )}
-      {(!isOpen || canSlow) && (
+      {!isSmall && (hasMore || canSlow) && (
         <div className="flex flex-wrap gap-2 pt-3">
-          {!isOpen && (
-            <button type="button" onClick={() => setHasAsked(true)} className={chipClassName}>
-              In English
-            </button>
-          )}
+          {revealButton}
           {canSlow && (
             <button type="button" onClick={saySlower} className={chipClassName}>
               <TalkIcon name="slower" className="size-5" />

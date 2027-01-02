@@ -3,14 +3,22 @@ import { committedLibrary } from "@streetthai/content/committed";
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { politeWordKey } from "../src/db/learner-voice-store.ts";
-import { placeKey, talkedKey } from "../src/features/conversation/conversation-store.ts";
+import { placeKey, talkedKey } from "../src/features/about-you/conversation-store.ts";
 import { highPoliteNoteKey } from "../src/features/learner/high-polite-note.ts";
-import { metDaysKey } from "../src/features/old-lines/met-days.ts";
+import { metDaysKey } from "../src/features/met-days/met-days.ts";
 import { placesKey } from "../src/features/topics/places.ts";
 import { mountApp, useAppPage, type MountedApp } from "./app-harness.tsx";
 import { daysAfter } from "./billing-harness.ts";
 import { courseUpTo } from "./home-source.ts";
 import type { PageSize } from "./screen-checks.ts";
+import { libraryIsThere } from "./library-there.ts";
+
+/** Home loads the program of today late. A test doesn't wait for that. */
+await Promise.all([
+  libraryIsThere(),
+  import("../src/features/old-lines/day-on-home.tsx"),
+  import("../src/features/old-lines/old-phrase-stage.tsx"),
+]);
 
 const phone: PageSize = [390, 844];
 const small: PageSize = [320, 568];

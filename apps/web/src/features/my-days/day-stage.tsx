@@ -17,9 +17,10 @@ import { DayPicture } from "./day-picture.tsx";
 import { DayWordsOver } from "./day-words-over.tsx";
 import { daysLinkClassName } from "./days-classes.ts";
 import { wayToDay } from "./diary-links.ts";
-import { useDaysVoice, useMyDays } from "./my-days.ts";
+import { useDaysPhone, useMyDays } from "./my-days.ts";
 import { useDayLines, type DayLines } from "./use-day-lines.ts";
-import { useDayRun } from "./use-day-run.ts";
+import { useDayRun, useTellVoice, useVoiceOfPage, type DayVoice } from "./use-day-run.ts";
+import { WaveAfterVoice } from "./wave-after-voice.tsx";
 
 export interface DayStageProps {
   day: DiaryDay;
@@ -31,6 +32,8 @@ export function DayStage({ day, entries }: DayStageProps) {
   const lines = useDayLines(linesOfEntry(day));
   const line = lines.lineOf(day.line);
   const [isChanging, setIsChanging] = useState(false);
+  const [heard, setHeard] = useState<DayVoice>("nothing");
+  const { clock } = useDaysPhone();
   const { earlier, later } = daysNextTo(entries, day.id);
   return (
     <StageFrame
@@ -70,7 +73,12 @@ export function DayStage({ day, entries }: DayStageProps) {
       }
     >
       <TwoSides
-        picture={<DayPicture name={day.picture} isTall className="size-full rounded-[28px]" />}
+        picture={
+          <div className="relative size-full rounded-[28px]">
+            <DayPicture name={day.picture} isTall className="size-full rounded-[28px]" />
+            <WaveAfterVoice name={day.picture} isTall heard={heard} clock={clock} />
+          </div>
+        }
       >
         {line === undefined ? (
           <Words>
@@ -82,7 +90,13 @@ export function DayStage({ day, entries }: DayStageProps) {
             )}
           </Words>
         ) : (
-          <SayDayOnStage key={line.id} day={day} line={line} lineOf={lines.lineOf} />
+          <SayDayOnStage
+            key={line.id}
+            day={day}
+            line={line}
+            lineOf={lines.lineOf}
+            onVoice={setHeard}
+          />
         )}
       </TwoSides>
       <ChangeDay day={day} isOpen={isChanging} onClose={() => setIsChanging(false)} />
@@ -93,16 +107,18 @@ export function DayStage({ day, entries }: DayStageProps) {
 interface SayDayOnStageProps extends Pick<DayLines, "lineOf"> {
   day: DiaryDay;
   line: TalkLine;
+  onVoice: (heard: DayVoice) => void;
 }
 
-function SayDayOnStage({ day, line, lineOf }: SayDayOnStageProps) {
+function SayDayOnStage({ day, line, lineOf, onVoice }: SayDayOnStageProps) {
   const { stage } = useRouteContext({ from: "__root__" });
   const [isHeardAtOnce] = useState(() => stage.takePlay(day.id));
   const largest = useLargestWord();
-  const voice = useDaysVoice();
+  const { voice, isLoud } = useVoiceOfPage();
   const { switches } = useMyDays();
   const neverSpeaks = useDeviceSwitch(switches.neverSpeak);
   const run = useDayRun({ line, voice, isHeardAtOnce });
+  useTellVoice(run, isLoud, onVoice);
   return (
     <>
       <Words hasThai={run.isOpen || run.firstWord !== undefined}>
@@ -120,13 +136,7 @@ function SayDayOnStage({ day, line, lineOf }: SayDayOnStageProps) {
           />
         </div>
       </Words>
-      <DayKeysOnStage
-        line={line.spoken}
-        run={run}
-        neverSpeaks={neverSpeaks}
-        clock={voice.clock}
-        hasHint={false}
-      />
+      <DayKeysOnStage line={line.spoken} run={run} neverSpeaks={neverSpeaks} clock={voice.clock} />
     </>
   );
 }

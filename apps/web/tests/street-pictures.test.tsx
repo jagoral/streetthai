@@ -39,6 +39,7 @@ afterEach(() => {
 const streetPictures = Object.entries(streetPictureFiles).flatMap(([name, files]) =>
   Object.keys(files).map((format) => ({ name, format, size: sizeIn(streetPictureSizes, format) })),
 );
+const scenes = streetPictures.filter(({ format }) => format === "tile");
 const geckos = Object.entries(geckoFiles).flatMap(([place, files]) =>
   Object.keys(files).map((mood) => ({ place, mood, size: sizeIn(geckoSizes, place) })),
 );
@@ -178,18 +179,16 @@ test("everything that the story puts into a street can move", async () => {
 test("every scene and every gecko has parts that can move", async () => {
   mount(
     <>
-      {streetPictures
-        .filter(({ format }) => format === "tile")
-        .map(({ name, format }) => (
-          <AnyStreetPicture key={name} name={name} format={format} isMovable />
-        ))}
+      {scenes.map(({ name, format }) => (
+        <AnyStreetPicture key={name} name={name} format={format} isMovable />
+      ))}
       {geckos.map(({ place, mood }) => (
         <AnyGecko key={`${place} ${mood}`} place={place} mood={mood} isMovable />
       ))}
     </>,
   );
   const shown = pictures();
-  expect(shown).toHaveLength(25 + geckos.length);
+  expect(shown).toHaveLength(scenes.length + geckos.length);
   await Promise.all(shown.map(partsIn));
 });
 

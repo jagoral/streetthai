@@ -60,13 +60,16 @@ test("the picture is of the place where the talk is, and the camera moves with e
 });
 
 test("a line that brings a thing is seen from where the thing has room", async () => {
-  const walked = await walk(16);
-  const brings = walked.find(({ moment }) =>
-    moment.told.some((one) => one.is === "voice" && one.clip.line === "too-spicy#2"),
+  const story = { evening: 16, isRunning: true };
+  const cookSays = (await walk(13)).find(({ moment }) =>
+    moment.told.some((one) => one.is === "voice" && one.who.id === "cook"),
+  )?.moment;
+  const told = cookSays?.told.map((one) =>
+    one.is === "voice" ? { ...one, clip: { ...one.clip, line: "too-spicy#2" } } : one,
   );
-  expect(brings?.shot.view).toBe(
-    sceneAt("dinner", "cook", { evening: 16, isRunning: true }).withThing,
-  );
+  const brings = cookSays && told && { ...cookSays, place: "dinner" as const, told };
+  const shot = brings && shotOf(brings, story, undefined, false);
+  expect(shot?.view).toBe(sceneAt("dinner", "cook", story).withThing);
 });
 
 test("a line that sounds after a turn leaves the camera where it was", async () => {
@@ -116,15 +119,22 @@ test("the gecko moves beside nothing that the story has put there, and never bes
   const serious =
     /\b(hurts?|ill|sick|pain|doctor|hospital|medicine|allerg\w*|police|emergency|died|dead|pray\w*|king)\b/i;
   const moving: string[] = [];
+  const knocks: string[] = [];
   for (const { evening } of street.evenings) {
     for (const { moment, shot } of await walk(evening)) {
-      if (shot.picture.gecko === undefined || geckoTurn(moment, shot) === "waits") continue;
+      const turn = geckoTurn(moment, shot);
+      if (shot.picture.gecko === undefined || turn === "waits") continue;
       const words = JSON.stringify(moment.told);
       expect(words).not.toMatch(serious);
+      if (turn === "knocked") {
+        knocks.push(`${evening} ${shot.picture.things?.join(" ")}`);
+        continue;
+      }
       expect(shot.picture.things?.filter((thing) => thing !== "envelope")).toEqual([]);
       moving.push(moment.kind);
     }
   }
+  expect(knocks).toEqual(["4 three-bags"]);
   expect(moving.length).toBeGreaterThan(10);
   expect(moving).not.toContain("line");
 });

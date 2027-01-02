@@ -21,7 +21,7 @@ import {
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
-import type { LocalDay } from "../old-lines/met-days.ts";
+import type { LocalDay } from "../met-days/met-days.ts";
 import { useLearnerDay } from "../days/use-diary.ts";
 import { changeTalk } from "./change-talk.ts";
 import type { DailyTalk } from "./daily-talk.ts";
@@ -53,6 +53,8 @@ export interface Talk {
   /** The screen of the visit that runs or that was left. */
   readonly moment: Moment | undefined;
   readonly today: TalkToday;
+  /** The same for another day, if nobody talks until then. */
+  readonly todayOn: (day: LocalDay) => TalkToday;
   /** The day that it is for the Learner. */
   readonly day: LocalDay;
   readonly hasSignal: boolean;
@@ -60,6 +62,8 @@ export interface Talk {
   readonly recordingsAhead: number | undefined;
   /** Whether the next Evening can be told with what the phone has now. It plans the Evening, so ask it once. */
   readonly canTellStory: () => boolean;
+  /** The same for a phone that has only these recordings. */
+  readonly canTellWith: (has: ReadonlySet<string>) => boolean;
   /** The Evening that comes next. */
   readonly nextEvening: number;
   readonly texts: TalkTexts;
@@ -82,7 +86,7 @@ export type HowToBegin = "evening" | "anew" | "one more";
 /** `undefined` until the words of the talks are there, which comes from the phone and takes a moment. */
 export function useTalk(source: TalkSource): Talk | undefined {
   const { dailyTalk, content, audio, voice, saved, country, random } = source;
-  const { store, lineMemory, talksDone, diary, switches, clips, learnNow } = dailyTalk;
+  const { store, lineMemory, talksDone, diary, switches, clips, learnNow, spokenToday } = dailyTalk;
   const record = useSyncExternalStore(store.subscribe, store.read, store.read);
   const isSilent = useDeviceSwitch(switches.neverSpeak);
   const onPhone = useOnPhone(dailyTalk);
@@ -154,6 +158,12 @@ export function useTalk(source: TalkSource): Talk | undefined {
   if (texts === undefined || today === undefined || onPhone === undefined || day === undefined)
     return undefined;
   const { has } = onPhone;
+  const canTellWith = (recordings: OnPhone) =>
+    canTellStory({
+      record,
+      world: talkWorld(texts, learner, recordings),
+      learnNow: learner.learnNow(),
+    });
   const again = (now: TalkTexts, before: TalkRecord, bigTalk: string) => {
     const world = talkWorld(now, learner, has);
     return startTalkAgain({ record: before, world, minutes: 3, random, isSilent, talk: bigTalk });
@@ -161,15 +171,13 @@ export function useTalk(source: TalkSource): Talk | undefined {
   return {
     moment,
     today,
+    todayOn: (other) =>
+      talkToday(record, talkWorld(texts, { ...learner, today: () => other }, has)),
     day,
     hasSignal,
     recordingsAhead,
-    canTellStory: () =>
-      canTellStory({
-        record,
-        world: talkWorld(texts, learner, has),
-        learnNow: learner.learnNow(),
-      }),
+    canTellStory: () => canTellWith(has),
+    canTellWith,
     nextEvening: talksDone.nextEvening(),
     texts,
     lines: texts.lines,
@@ -199,10 +207,19 @@ export function useTalk(source: TalkSource): Talk | undefined {
         change(texts, (before) => again(texts, before, bigTalk) ?? before);
         onBegun();
       }),
-    send: (move) => change(texts, (before) => afterMove(before, move, diary.today())),
+    send: (move) => {
+      const line = "ms" in move && moment !== undefined ? lineToSay(moment) : undefined;
+      if (line !== undefined) spokenToday.note(line);
+      change(texts, (before) => afterMove(before, move, diary.today()));
+    },
     whole: (talk) => wholeTalk(record, talkWorld(texts, learner, has), talk),
     missIn: (line) => change(texts, (before) => afterMissedInTalk(before, line, diary.today())),
   };
+}
+
+function lineToSay(moment: Moment): LineId | undefined {
+  if (moment.kind === "speak") return moment.line;
+  return moment.kind === "grow" || moment.kind === "say-after" ? moment.clip?.line : undefined;
 }
 
 interface PhoneNow {

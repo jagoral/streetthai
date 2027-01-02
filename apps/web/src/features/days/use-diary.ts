@@ -1,5 +1,5 @@
 import { useEffect, useSyncExternalStore } from "react";
-import type { LocalDay } from "../old-lines/met-days.ts";
+import type { LocalDay } from "../met-days/met-days.ts";
 import type { Diary, DiaryNow } from "./diary.ts";
 
 /** The diary, or `undefined` until the browser has taken the page over. */

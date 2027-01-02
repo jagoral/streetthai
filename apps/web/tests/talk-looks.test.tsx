@@ -1,8 +1,10 @@
 import { momentNow } from "@streetthai/talk";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { iSaidIt } from "../src/features/daily-talk/said-button.tsx";
 import { expectNoHorizontalOverflow, expectTargets, expectWordsWhole } from "./screen-checks.ts";
-import { nameOf, OpenTalk } from "./talk-page-harness.tsx";
+import { OpenTalk } from "./talk-page-harness.tsx";
+import { nameOf } from "./talk-in-hand.ts";
 import { useTalkPage } from "./talk-harness.tsx";
 import { walkToTheEnd, waysOn, wordsOfScreen } from "./talk-walker.ts";
 import { forceText } from "./zoom-text.ts";
@@ -57,18 +59,17 @@ test("on a laptop a whole evening runs with the keyboard alone, and the focus st
     if (moment?.kind === "done") break;
     expect(talk.container.contains(document.activeElement)).toBe(true);
     const [first] = waysOn(talk).map(nameOf);
-    if (first?.startsWith("Speak")) {
+    if (first === iSaidIt) {
       if (screen === 0) await press("h");
-      await userEvent.keyboard("{ >}");
-      talk.pass(4000);
-      await press("{/ }");
+      talk.letPass(4000);
+      await press("{ }");
     } else {
       await press(moment?.kind === "story" || moment?.kind === "line" ? "{Enter}" : "1");
     }
   }
   expect(wordsOfScreen(talk)).toContain("Done for now.");
   expect(talk.results[0]).toBe("like-it-a-lot unsure");
-  expect(new Set(keys)).toEqual(new Set(["{Enter}", "h", "{/ }", "1"]));
+  expect(new Set(keys)).toEqual(new Set(["{Enter}", "h", "{ }", "1"]));
   await talk.press("One more talk now");
   await press("{Escape}");
   expect(wordsOfScreen(talk)).toContain("You were at");

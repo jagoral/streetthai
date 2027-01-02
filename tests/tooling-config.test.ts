@@ -37,8 +37,8 @@ test("bun run check starts without an older web build, whose files Turbo leaves 
 test("CI runs every part of bun run check, and its required check fails unless all of them pass", () => {
   const ci = readFileSync(join(repoRoot, ".github/workflows/ci.yml"), "utf8");
   expect(ci).toContain("      - run: bun run check:no-browser\n");
-  expect(ci).toContain("        part: [1, 2, 3, 4, 5, 6, 7, 8]\n");
-  expect(ci).toContain("      - run: bun run test:browser --shard=${{ matrix.part }}/8\n");
+  expect(ci).toContain("        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\n");
+  expect(ci).toContain("      - run: bun run test:browser --shard=${{ matrix.part }}/10\n");
   expect(ci).toContain(
     [
       "    name: bun run check",
@@ -61,8 +61,8 @@ test("each merge to main has a CI run of its own, which no later merge cancels",
 
 test("the browser tests with every phrase run in four parts, and no part is left out", () => {
   const size = readFileSync(join(repoRoot, ".github/workflows/library-size.yml"), "utf8");
-  expect(size).toContain("        part: [1, 2, 3, 4]\n");
-  expect(size).toContain("      - run: bun run test:browser --shard=${{ matrix.part }}/4\n");
+  expect(size).toContain("        part: [1, 2, 3, 4, 5, 6]\n");
+  expect(size).toContain("      - run: bun run test:browser --shard=${{ matrix.part }}/6\n");
 });
 
 test("only a draft leaves out the browser tests with every phrase, and Ready for review starts them", () => {

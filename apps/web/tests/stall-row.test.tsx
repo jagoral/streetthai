@@ -6,6 +6,9 @@ import { placesKey } from "../src/features/topics/places.ts";
 import { stallVisitKey } from "../src/features/stall/stall-visits.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { boxOf, expectNoHorizontalOverflow, expectReadable, soundBegins } from "./screen-checks.ts";
+import { libraryIsThere } from "./library-there.ts";
+
+await libraryIsThere();
 
 const own = Object.values(stallPhrases);
 const lastMet = stallPhrases.toGo;

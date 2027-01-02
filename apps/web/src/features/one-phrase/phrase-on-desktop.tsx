@@ -5,7 +5,7 @@ import { ListStage } from "../../stage/list-stage.tsx";
 import { StageFrame, largestWords } from "../../stage/stage-frame.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
-import { useOwnHint } from "../conversation/own-words.ts";
+import { useOwnHint } from "../about-you/own-words.ts";
 import { useHighPoliteNote } from "../learner/high-polite-note.ts";
 import { KeysOnStage, stagePillClassName } from "../lines/keys-on-stage.tsx";
 import { LearnItNext } from "../lines/learn-it-next.tsx";
@@ -16,7 +16,7 @@ import { usePhrasesPlace, type PhrasesPlace } from "../phrases-place/use-phrases
 import { SaveMessage } from "../saved/save-button.tsx";
 import { useSavedHere } from "../saved/use-saved.tsx";
 import { where } from "../three-places/where.ts";
-import { Answers, whoAnswers } from "./answers.tsx";
+import { Answers } from "./answers.tsx";
 import { BackToPhrase } from "./back-to-phrase.tsx";
 import { explainedLine } from "./explained-line.ts";
 import { LargeWords } from "./large-words.tsx";
@@ -30,6 +30,7 @@ import { Tip } from "./tip.tsx";
 import { useLineList } from "./use-line-list.ts";
 import { useOnePhrase } from "./use-one-phrase.ts";
 import { useOpenAnswer } from "./use-open-answer.ts";
+import { WhoSays } from "./who-says.tsx";
 
 export interface PhraseOnDesktopProps {
   loaded: LoadedPhrase;
@@ -117,9 +118,12 @@ function PhraseOnStage({ loaded: { card, tipLine }, place, onSound }: PhraseOnSt
           <BackToPhrase card={card} onBack={(at) => choose(undefined, at)} />
         )}
         <div data-slot="card-head">
-          <p className="pt-3 text-ui-sm text-muted-foreground">
-            {answer === undefined ? "You say" : whoAnswers(card.id)}
-          </p>
+          <WhoSays
+            id={card.id}
+            line={line}
+            isAnswer={answer !== undefined}
+            className="pt-3 text-ui-sm text-muted-foreground"
+          />
           <h2 tabIndex={-1} className="text-ui-title text-balance outline-none wrap-anywhere">
             {(answer ?? card).meaning}
           </h2>

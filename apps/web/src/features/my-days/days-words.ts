@@ -17,9 +17,10 @@ export const openCopyName = "Open a copy";
 
 /** What is true for everybody. Somebody with an account may think that it holds their days too. */
 export const onlyHere = {
-  phone: "Your days are only on this phone, and signing in does not keep them.",
+  phone:
+    "This page keeps what you tell people in the story about your own day. It is only on this phone, and signing in does not save it.",
   laptop:
-    "Your days are only in this browser. Clearing its data deletes them, and signing in does not keep them.",
+    "This page keeps what you tell people in the story about your own day. It is only in this browser. Clearing its data deletes it, and signing in does not save it.",
 } as const;
 
 /** "Your neighbour Golf", at the start of a sentence. */

@@ -5,7 +5,7 @@ import { afterEach, beforeEach, expect, test } from "vitest";
 import { clearTestDatabases } from "../../../packages/db/tests/clear-test-databases.ts";
 import { createPaymentNotes } from "../src/billing/payment-note.ts";
 import { createBrowserSessionStore } from "../src/billing/session-store.ts";
-import { conversationKey } from "../src/features/conversation/conversation-store.ts";
+import { conversationKey } from "../src/features/about-you/conversation-store.ts";
 import { foodMemoryKey } from "../src/features/food/food-text.ts";
 import { stallVisitKey } from "../src/features/stall/stall-visits.ts";
 import { talkRecordKey } from "../src/features/talk-page/talk-record-key.ts";

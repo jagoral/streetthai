@@ -6,7 +6,7 @@ import {
   type LineChecks,
   type MetLine,
 } from "@streetthai/progress";
-import type { MetDays } from "../old-lines/met-days.ts";
+import type { MetDays } from "../met-days/met-days.ts";
 import { currentLineId } from "./line-ids.ts";
 import { parseLineChecks } from "./line-memory.parse.ts";
 

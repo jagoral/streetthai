@@ -76,6 +76,17 @@ export function settleFacts(record: TalkRecord, written: readonly Fact[]): TalkR
   return { ...record, owed: record.owed.filter(({ id }) => !ids.has(id)) };
 }
 
+export type NewFact = Fact extends infer One
+  ? One extends Fact
+    ? Omit<One, "id" | "day">
+    : never
+  : never;
+
+export function withFact(record: TalkRecord, fact: NewFact, day: Day): TalkRecord {
+  const count = record.count + 1;
+  return { ...record, count, owed: [...record.owed, { ...fact, id: count, day }] };
+}
+
 interface FactBase {
   readonly id: number;
   /** The day on which the Learner did it, also when the talk went on later. */

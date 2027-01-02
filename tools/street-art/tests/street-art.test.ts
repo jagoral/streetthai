@@ -14,7 +14,7 @@ test("there is a drawing of every picture in each of its formats", () => {
     ploy: 5,
     stall: 5,
     ride: 4,
-    home: 4,
+    home: 4 + 2,
     visits: 3,
     trips: 4,
     profiles: 10 * 2,
@@ -31,7 +31,7 @@ test("everything that the story puts somewhere lies over a picture that is there
     ride: 5 + 1,
     stall: 3 + 1,
     trips: 3,
-    wall: 6 + 8,
+    wall: 6 + 8 + 2 + 5,
   });
   const sizes = new Map(drawings.map(({ file, size }) => [file, `${size.width} x ${size.height}`]));
   const astray = things.filter(({ file, over = "" }) => sizes.get(file) !== sizes.get(over));
@@ -39,7 +39,7 @@ test("everything that the story puts somewhere lies over a picture that is there
 });
 
 test("the app has the files that `bun tools/street-art/export.ts` writes, and no others", async () => {
-  const files = await appFiles();
+  const files = await appFiles(drawings);
   const there = readdirSync(appDirectory);
   expect(there.toSorted()).toEqual([...files.keys()].toSorted());
   const isOld = (name: string) =>
@@ -65,7 +65,11 @@ test("every drawing keeps the rules", () => {
 });
 
 test("no cat has open and sleeping eyes over each other, which looks like a heavy lid", () => {
-  const svgs = drawings.map(({ file, draw }) => ({ file, svg: draw("light") }));
+  const unseen = /<g data-part="asleep"[^>]* opacity="0">.*?<\/g>/g;
+  const svgs = drawings.map(({ file, draw }) => ({
+    file,
+    svg: draw("light").replaceAll(unseen, ""),
+  }));
   const awake = svgs.filter(({ svg }) => /<circle[^>]* r="2\.9"/.test(svg));
   const asleep = svgs.filter(({ svg }) => /M-12 ?-2C-10 1/.test(svg));
   expect(awake).not.toEqual([]);
@@ -120,7 +124,7 @@ test("shapes of both themes stand once, a colour that changes is a pair, and the
 });
 
 test("a drawing that goes on outside of its box still does so in its file, as every day, scene and dish does", async () => {
-  const files = await appFiles();
+  const files = await appFiles(drawings);
   const closed = drawings
     .filter(({ name }) => /^(?:days|food|ploy|stall|ride|home|visits|trips)\//.test(name))
     .filter(({ file }) => files.get(`${file}.svg`)?.includes(' overflow="visible">') !== true);

@@ -31,7 +31,7 @@ import {
 } from "./world.ts";
 
 describe("two places for the lines that are due", () => {
-  const due = ["im-good", "are-you-tired#1", "at-the-weekend#1", "slept-well#1"];
+  const due = ["im-good", "are-you-tired#1", "at-the-weekend#1", "slept-well#1", "learning-thai"];
   const steps = Object.fromEntries(due.map((line) => [line, 4]));
   const script = [
     at("desk"),
@@ -45,22 +45,22 @@ describe("two places for the lines that are due", () => {
     of(tell(script, { minutes, memory: memoryOf(steps, due) }), "speak").map(({ place }) => place);
 
   test("share them, each line once, and one line goes to the first", () => {
-    expect(placesOf(6)).toEqual(["desk", "desk", "door", "door"]);
-    expect(placesOf(3)).toEqual(["desk", "desk", "door"]);
+    expect(placesOf(6)).toEqual(["desk", "desk", "desk", "door", "door"]);
+    expect(placesOf(3)).toEqual(["desk", "desk", "door", "door"]);
     expect(placesOf(1)).toEqual(["desk"]);
   });
 
   test("never both plan the same one, so the second has room for others, also where nobody asks", () => {
-    const memory = dueWith(4, "no-bag", "no-rice", "check-bill", "stop-here");
+    const memory = dueWith(4, "saved-1", "saved-2", "saved-3", "saved-4", "saved-5");
     const said = turnsOf(tell(script, { minutes: 3, memory, scripts: onlyThese({}) }));
-    expect(said).toHaveLength(3);
+    expect(new Set(said).size).toBe(4);
   });
 
   test("a due line that the story itself needs takes the place of another one", () => {
     const withStory = [...script, you("at-the-weekend#1")];
     const played = tell(withStory, { minutes: 3, memory: memoryOf(steps, due) });
     const said = of(played, "speak").map(({ line }) => line);
-    expect(said).toHaveLength(3);
+    expect(said).toHaveLength(4);
     expect(said.at(-1)).toBe("at-the-weekend#1");
   });
 });
@@ -110,25 +110,19 @@ test("a Big Talk leaves no place for a due line, and the short form that comes i
 describe("the reason for a line that is due", () => {
   test("is a question of whoever is there, wherever the line has its own place", () => {
     expect(dueAt("im-sleepy").turns).toEqual([
-      ["im-sleepy", "door", "golf", "Golf: are-you-tired"],
+      ["im-sleepy", "door", "golf", "It was a long day.", "Golf: are-you-tired"],
     ]);
     expect(dueAt("order-khao-pad").turns).toEqual([
-      ["order-khao-pad", "door", "golf", "Golf: eaten-already#1"],
+      ["order-khao-pad", "door", "golf", "There is sauce on your shirt.", "Golf: eaten-already#1"],
     ]);
   });
 
-  test("is at its own place when nobody here can ask for it, after all others, and then the story goes on", () => {
+  test("is at its own place when nobody here can ask for it, on another day, before the story begins", () => {
     const { turns, last } = dueAt("stop-here", "no-bag", "im-sleepy");
     expect(turns).toEqual([
-      ["im-sleepy", "door", "golf", "Golf: are-you-tired"],
-      [
-        "no-bag",
-        "market",
-        "seller",
-        "For a moment you are somewhere else on your street.",
-        "She reaches for a plastic bag.",
-      ],
-      ["stop-here", "motorbike", "driver", "You see your door."],
+      ["no-bag", "market", "seller", "One day, at the market.", "She reaches for a plastic bag."],
+      ["stop-here", "motorbike", "driver", "One day, with the driver.", "You see your door."],
+      ["im-sleepy", "door", "golf", "It was a long day.", "Golf: are-you-tired"],
     ]);
     expect(last).toMatchObject({ place: "door", things: ["suitcase"] });
   });
@@ -151,10 +145,11 @@ describe("the reason for a line that is due", () => {
     expect(turnsOf(tell(golfIsHere, { minutes: 6, memory, scripts }))).toEqual(["im-sleepy"]);
   });
 
-  test("is only that somebody listens, where no exchange has the line", () => {
-    expect(dueAt("congratulations").turns).toEqual([
-      ["congratulations", "door", "golf", "Golf has a moment, and he listens."],
-    ]);
+  test("is never made up: a line that nobody has a question for waits", () => {
+    const scripts = onlyThese({});
+    const script = [at("desk"), says.ploy("hello#1"), returnsHere];
+    expect(turnsOf(tell(script, { memory: dueWith(4, "congratulations"), scripts }))).toEqual([]);
+    expect(dueAt("congratulations").turns).toHaveLength(1);
   });
 });
 
@@ -189,10 +184,14 @@ const yawnsAt = (place: Exchange["place"], who: "golf" | "landlady"): Exchange =
   turns: ["Somebody yawns.", you("im-sleepy"), says[who]("great")],
 });
 
-const listenersIn = (...script: Written) =>
-  spokenIn(script, { memory: dueWith(4, "no-bag"), scripts: onlyThese({}) }).map(
-    ({ to }) => to?.id,
-  );
+const asksAnybody: Scripts["anywhere"] = {
+  "no-bag": (they) => [they("how-much#2"), you("no-bag")],
+};
+
+const listenersIn = (...script: Written) => {
+  const scripts = onlyThese({ anywhere: asksAnybody });
+  return spokenIn(script, { memory: dueWith(4, "no-bag"), scripts }).map(({ to }) => to?.id);
+};
 
 describe("whoever could ask for a line that is due", () => {
   const memory = dueWith(4, "im-sleepy");
@@ -255,15 +254,20 @@ describe("whoever could ask for a line that is due", () => {
 
 describe("the order of the lines that are due", () => {
   test("leaves out those without a reason here first, but never the new one of last time", () => {
-    const lines = ["no-bag", "im-sleepy", "im-good", "are-you-tired", "stop-here"];
+    const lines = ["no-bag", "im-sleepy", "im-good", "are-you-tired", "learning-thai", "stop-here"];
     const saidAfter = (newest: string) =>
       spokenIn(golfIsHere, {
         minutes: 3,
         memory: dueWith(4, ...lines),
         street: { today: { day: dayAfter(-1), lines: [{ line: newest, returns: 0 }] } },
       }).map(({ line }) => line);
-    expect(saidAfter("hello")).toEqual(["are-you-tired", "im-good", "im-sleepy"]);
-    expect(saidAfter("stop-here")).toEqual(["are-you-tired", "im-good", "stop-here"]);
+    expect(saidAfter("hello")).toEqual(["learning-thai", "are-you-tired", "im-good", "im-sleepy"]);
+    expect(saidAfter("stop-here")).toEqual([
+      "stop-here",
+      "learning-thai",
+      "are-you-tired",
+      "im-good",
+    ]);
   });
 });
 

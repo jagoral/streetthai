@@ -1,7 +1,7 @@
 import { useHydrated } from "@tanstack/react-router";
 import type { StageMemory } from "../../stage/stage-memory.ts";
 import { takenUpToday } from "./after-the-end.ts";
-import type { MetDaysStore } from "./met-days.ts";
+import type { MetDaysStore } from "../met-days/met-days.ts";
 import { dayPart, type DayPart } from "./offer.ts";
 
 /**

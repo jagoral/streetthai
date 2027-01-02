@@ -1,17 +1,21 @@
 import type {
   Clip,
-  ErrandCard,
   LeftTalk,
   Minutes,
   Moment,
+  OpenToday,
   Place,
   TalkToday,
   ToldVoice,
 } from "@streetthai/talk";
 import { anotherTalk } from "./another-talk.ts";
 import type { DiaryDay, DiaryEntry, TalkHeld } from "../days/diary-entry.ts";
-import type { LocalDay } from "../old-lines/met-days.ts";
+import type { LocalDay } from "../met-days/met-days.ts";
 import type { HowToBegin } from "../talk-page/use-talk.ts";
+import { firstQuestion } from "./new-here.ts";
+import { gainOf, type Gain, type LinesOfToday } from "./gain.ts";
+import { tortoiseVisit } from "./tortoise-visits.ts";
+import { firstShown, type FirstDone, type FirstNow } from "./first-today.ts";
 
 /** All that decides what *Today* shows. */
 export interface TodayNow {
@@ -31,9 +35,17 @@ export interface TodayNow {
   readonly meaningOf: (clip: Clip) => string | undefined;
   /** The voice of the Learner's own lines. */
   readonly voice: Clip["voice"];
+  /** What the talks asked for today, and what of it was said aloud. */
+  readonly lines?: Omit<LinesOfToday, "errand"> | undefined;
+  /** The first visit, and what somebody brought from before it. */
+  readonly first?: FirstNow | undefined;
 }
 
 export type TodayName =
+  | "new"
+  | "from-old-app"
+  | "first-visit-left"
+  | "first-visit-done"
   | "before"
   | "big-talk-soon"
   | "big-talk-ready"
@@ -61,24 +73,33 @@ export interface TodayShown {
   readonly question: string;
   readonly note?: string;
   readonly large: TodayButton;
-  /** Between the large button and the small ones. */
+  /** The Learner chooses how long it takes. The length of the large button is the one that is chosen already. */
+  readonly asksLength?: true;
+  /** Under the large button. */
   readonly between?: string;
   readonly small: readonly TodayButton[];
-  readonly errand?: ErrandCard;
+  /** What they take with them from today. It stands over the question. */
+  readonly gain?: Gain;
+  /** What stays open after a whole talk, which has the headline. */
+  readonly next?: Pick<OpenToday, "question" | "recap">;
   /** What the Learner told today. It is in *My days* now. */
   readonly told?: DiaryDay;
   /** The whole talk that they held today. */
   readonly held?: DiaryEntry & TalkHeld;
+  /** What the first visit left behind. */
+  readonly firstDone?: FirstDone;
+  /** What the tortoise does on the floor. `note` tells it. */
+  readonly tortoise?: "sets-off" | "is-back";
+  /** It tells where everything from before is now. */
+  readonly saysWhere?: true;
 }
 
 export interface TodayButton {
   readonly words: string;
-  /** What a screen reader says, where the words alone are too short. */
-  readonly name?: string;
   readonly minutes: Minutes;
   readonly how: HowToBegin;
-  /** The Learner chose this length, so the large button has it next time. */
-  readonly keepsLength?: true;
+  /** It leads to the first visit and not to a talk. */
+  readonly goesTo?: "first visit";
   /** It goes on where the Learner left. */
   readonly goesOn?: true;
 }
@@ -89,6 +110,8 @@ export function todayShown(now: TodayNow): TodayShown {
   const left = today.left ?? today.oneMoreLeft;
   if (left !== undefined) return leftInTheMiddle(now, left);
   const told = now.entries.filter(({ day }) => day === now.day);
+  const first = firstShown(now);
+  if (first !== undefined) return first;
   const held = told.find((entry): entry is DiaryEntry & TalkHeld => entry.kind === "talk");
   if (held !== undefined) return afterWholeTalk(now, held);
   if (today.state === "done") {
@@ -119,6 +142,7 @@ function beforeTalk(now: TodayNow): TodayShown {
     return {
       ...ready,
       is: "story-missing",
+      onWall: true,
       pill: "No signal",
       lead: "The story waits for the next signal. You can still talk with your street:",
       question: "Somebody wants to hear about your day.",
@@ -143,18 +167,20 @@ function beforeTalk(now: TodayNow): TodayShown {
       onWall: false,
       lead: "You have every line for this talk now.",
       question: `${bigTalk.title}.`,
-      note: "From memory. Help is there if you get stuck.",
-      large: { words: `Start, ${minutesIn(6)}`, minutes: 6, how: "one more" },
-      between: "Or go on with the story:",
-      small: lengths.filter((one) => one < 6).map(startWith),
+      note: "From memory, in about 6 minutes. Help is there if you get stuck.",
+      large: { words: startTalk, minutes: 6, how: "one more" },
+      small: [{ words: "Go on with the story instead", minutes: length, how: "evening" }],
     };
   }
+  const visit = bigTalk?.soon === undefined ? tortoiseVisit(nextEvening) : undefined;
   const note =
     bigTalk?.soon !== undefined
       ? `${bigTalk.missing.length === 1 ? "One more new line" : "Two more new lines"}, and ${bigTalk.soon}, all from memory.`
-      : nextEvening >= 2 && nextEvening <= 5
-        ? "You will hear it. Then somebody asks about your day, and you answer in Thai."
-        : undefined;
+      : visit !== undefined
+        ? visit.isBack
+        : nextEvening >= 2 && nextEvening <= 5
+          ? "You will hear it. Then somebody asks about your day, and you answer in Thai."
+          : undefined;
   const said = open?.said && now.meaningOf({ line: open.said, voice: now.voice });
   return {
     ...ready,
@@ -171,6 +197,7 @@ function beforeTalk(now: TodayNow): TodayShown {
     ...(said && { said }),
     question: open?.question ?? firstQuestion,
     ...(note !== undefined && { note }),
+    ...(visit !== undefined && { tortoise: "is-back" }),
   };
 }
 
@@ -190,7 +217,7 @@ function leftInTheMiddle(now: TodayNow, left: LeftTalk): TodayShown {
     ...(english !== undefined && { said: `“${english}”` }),
     question: asks?.endsWith("?") ? asks : "The street waits for you.",
     large: {
-      words: `Go on, ${minutesIn(left.minutes)}`,
+      words: `Go on, ${left.minutes === 1 ? "1 minute" : `${left.minutes} minutes`} left`,
       minutes: length,
       how: isEvening ? "evening" : "one more",
       goesOn: true,
@@ -203,12 +230,17 @@ function afterTalk(now: TodayNow, told: DiaryDay | undefined): TodayShown {
   const { today, moment } = now;
   const { open, errand } = today;
   const gecko = moment?.kind === "done" ? moment.gecko : undefined;
+  const gain = gainOf({ ...linesOf(now), errand });
+  const visit =
+    errand === undefined && open !== undefined ? tortoiseVisit(now.nextEvening) : undefined;
   return {
     is: errand === undefined ? "done" : "done-errand",
     onWall: errand === undefined,
-    ...(errand === undefined ? gecko !== undefined && { gecko } : { errand }),
-    ...(open !== undefined && { lead: "Done for now. Next time:" }),
+    ...(errand === undefined && gecko !== undefined && { gecko }),
+    ...(gain !== undefined && { gain }),
+    ...(open !== undefined && { lead: gain ? "Next time:" : "Done for now. Next time:" }),
     question: open?.question ?? "Done for now.",
+    ...(visit !== undefined && { note: visit.setsOff, tortoise: "sets-off" }),
     ...(told !== undefined && { told }),
     large: oneMoreTalk(now),
     small: [],
@@ -216,17 +248,25 @@ function afterTalk(now: TodayNow, told: DiaryDay | undefined): TodayShown {
 }
 
 function afterWholeTalk(now: TodayNow, held: DiaryEntry & TalkHeld): TodayShown {
-  const { open } = now.today;
+  const { open, nextAbility } = now.today;
+  const gain = gainOf({ ...linesOf(now), errand: undefined });
   return {
     is: "done-whole-talk",
     onWall: false,
     lead: "Done for now.",
-    question: held.isFromMemory ? "You held a whole talk from memory." : "You held a whole talk.",
+    question: held.isFromMemory
+      ? "A whole talk, and you never opened Help."
+      : "You held a whole talk.",
     held,
-    ...(open !== undefined && { note: `Next time: ${open.recap} ${open.question}` }),
+    ...(gain !== undefined && { gain }),
+    ...(open !== undefined && { next: { ...open, recap: nextAbility ?? open.recap } }),
     large: oneMoreTalk(now),
     small: [],
   };
+}
+
+function linesOf({ lines }: TodayNow): Omit<LinesOfToday, "errand"> {
+  return lines ?? { checked: [], wasSpoken: () => false };
 }
 
 /** After a Big Talk that waited, the Evening of this day is still to come. */
@@ -235,25 +275,15 @@ function oneMoreTalk({ today, length }: TodayNow): TodayButton {
   return { words: anotherTalk, minutes: length, how };
 }
 
-function starting(minutes: Minutes): Pick<TodayShown, "large" | "small"> {
+function starting(minutes: Minutes): Pick<TodayShown, "large" | "small" | "asksLength"> {
   return {
-    large: { words: `Start, ${minutesIn(minutes)}`, minutes, how: "evening" },
-    small: lengths.filter((one) => one !== minutes).map(startWith),
+    large: { words: startTalk, minutes, how: "evening" },
+    asksLength: true,
+    small: [],
   };
 }
 
-function startWith(minutes: Minutes): TodayButton {
-  const words = minutesIn(minutes);
-  return { words, name: `Start with ${words}`, minutes, how: "evening", keepsLength: true };
-}
-
-function minutesIn(minutes: number): string {
-  return minutes === 1 ? "1 minute" : `${minutes} minutes`;
-}
-
-const lengths: readonly Minutes[] = [1, 3, 6];
-
-const firstQuestion = "Somebody on your street would like to say hello.";
+const startTalk = "Start the talk";
 
 const placeNames: Readonly<Record<Place, string>> = {
   desk: "at Ploy’s desk",

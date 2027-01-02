@@ -16,6 +16,10 @@ import { openToday, phoneBefore, phones } from "./today-phone.ts";
 useAppPage("today-sizes-test", [390, 844]);
 
 const names: readonly TodayName[] = [
+  "new",
+  "from-old-app",
+  "first-visit-left",
+  "first-visit-done",
   "before",
   "big-talk-ready",
   "left",
@@ -32,7 +36,9 @@ async function show(name: TodayName): Promise<void> {
   await openToday(await phones[name]());
   await expect.poll(() => today()?.dataset["state"]).toBe(name);
   const isWhole = () =>
-    name !== "done-errand" || document.querySelector('[data-slot="line-row"]') !== null;
+    (name !== "first-visit-done" || document.querySelector("[data-practice]") !== null) &&
+    (document.querySelector('[data-slot="gain"]') === null ||
+      document.querySelector('[data-slot="line-row"]') !== null);
   await expect.poll(isWhole).toBe(true);
   await settle(document.body);
 }
@@ -75,6 +81,51 @@ test("the evening with the most words fits on a phone of 360 by 640, too", async
   expect(document.documentElement.scrollHeight).toBe(640);
   expectTextInside(document.body);
 });
+
+test("the moth on the gecko's tail fits on a phone of 360 by 640, too", async () => {
+  await page.viewport(360, 640);
+  await openToday(phoneBefore({ evening: 5 }));
+  await expect.poll(() => document.querySelector('[data-part="moth"]')).not.toBeNull();
+  await settle(document.body);
+  expect(document.documentElement.scrollHeight).toBe(640);
+  expectTextInside(document.body);
+  expectTargets(document.body);
+});
+
+/** What is drawn of him, his bag and the tortoise. A turned group says a larger box than the shapes in it fill. */
+const shapes = () =>
+  ["gecko", "hung-bag", "on-floor"].map((part) =>
+    [...document.querySelectorAll(`[data-part="${part}"] :is(path, circle, ellipse)`)].map(
+      (shape) => shape.getBoundingClientRect(),
+    ),
+  );
+
+test.each([
+  [390, 844],
+  [360, 640],
+])(
+  "on %i by %i the gecko is whole over the tortoise, and no card lies on them",
+  async (...size) => {
+    await page.viewport(...size);
+    await show("done");
+    await expect.poll(() => shapes().every((its) => its.length > 0)).toBe(true);
+    const card = document.querySelector('[data-slot="today"] > p')?.getBoundingClientRect();
+    expect(
+      Math.min(
+        ...shapes()
+          .flat()
+          .map(({ top }) => top),
+      ),
+    ).toBeGreaterThan(0);
+    expect(
+      Math.max(
+        ...shapes()
+          .flat()
+          .map(({ bottom }) => bottom),
+      ),
+    ).toBeLessThan((card?.top ?? 0) + 2);
+  },
+);
 
 test.each(names)("%s can be read in the dark", async (name) => {
   document.documentElement.classList.add("dark");

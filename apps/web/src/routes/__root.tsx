@@ -58,7 +58,9 @@ import type { EnglishFirst } from "../features/words/english-first.ts";
 import { hasExchange } from "../lib/area-switch.ts";
 import type { AreaStorage } from "../lib/area.ts";
 import type { ListScroll } from "../lib/list-scroll.ts";
+import { useLastPlace } from "../lib/came-from.tsx";
 import { shownPath } from "../lib/shown-path.ts";
+import { PlacesRail } from "../features/three-places/places-rail.tsx";
 import { isInPlaces } from "../features/three-places/where.ts";
 import type { OpenWords } from "../features/words/open-words.ts";
 import { phoneTextScript } from "../lib/phone-text.ts";
@@ -145,6 +147,13 @@ function useIsBeforeStart(): boolean {
   return !hasStarted && landingPaths.has(path) && landingPhrases(content).first !== undefined;
 }
 
+/** Whether the Learner came here from the three places. Learn and the tab Phrases never belong to them. */
+function useIsFromPlaces(): boolean {
+  const from = useLastPlace();
+  const path = useRouterState({ select: shownPath });
+  return from !== undefined && path !== "/" && path !== "/phrases";
+}
+
 /** Reads the marks of the device again when another tab changes them, or the browser's Back shows this page. */
 function refreshWhenBack(page: Window, refresh: () => void): () => void {
   const listening = new AbortController();
@@ -224,12 +233,14 @@ function RootComponent() {
           routeId === "/hello" ||
           routeId === "/polite-word" ||
           routeId === "/new_/talk" ||
+          routeId === "/new_/start" ||
           isInPlaces(routeId),
       ),
   });
   return (
     <AppFrame
       isWhole={isWhole}
+      rail={useIsFromPlaces() ? <PlacesRail /> : undefined}
       foot={<RailAccount connection={db} billingApi={billingApi} clock={clock} />}
     >
       <Outlet />

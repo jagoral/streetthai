@@ -63,7 +63,7 @@ export function useDaySwipe(
     onPointerDown(event: PointerEvent) {
       const { target, clientX: x, pointerType } = event;
       const isAtEdge = x < edge || x > window.innerWidth - edge;
-      const isOnKeys = target instanceof Element && target.closest('[data-slot="three-keys"]');
+      const isOnKeys = target instanceof Element && target.closest('[data-slot="day-keys"]');
       if (pointerType !== "mouse" && !isAtEdge && !isOnKeys) swipe.onPointerDown(event);
     },
   };

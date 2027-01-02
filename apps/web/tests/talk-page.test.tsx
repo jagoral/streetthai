@@ -3,12 +3,16 @@ import { momentNow, startEvening, type Minutes } from "@streetthai/talk";
 import { street } from "@streetthai/talk/street";
 import { you } from "@streetthai/talk/write";
 import { beforeEach, expect, test } from "vitest";
+import { iSaidIt } from "../src/features/daily-talk/said-button.tsx";
 import { page, userEvent } from "vitest/browser";
+import { MangoTable } from "../src/features/acts/mango-table.tsx";
 import { createLearnNext } from "../src/features/lines/learn-next.ts";
 import { pageGate } from "../src/features/lines/line-gate.ts";
+import { actingParts, type PartLoaders } from "../src/features/talk-page/acting-parts.ts";
 import { talkRecordKey } from "../src/features/talk-page/talk-record-key.ts";
 import { talkWorld } from "../src/features/talk-page/talk-world.ts";
-import { linesOfFirstWeeks, nameOf, OpenTalk } from "./talk-page-harness.tsx";
+import { linesOfFirstWeeks, OpenTalk } from "./talk-page-harness.tsx";
+import { nameOf } from "./talk-in-hand.ts";
 import { catalog, daysBefore, TalkPhone } from "./talk-phone.ts";
 import { useTalkPage } from "./talk-harness.tsx";
 import {
@@ -23,7 +27,8 @@ import {
 useTalkPage();
 beforeEach(() => page.viewport(390, 844));
 
-const isTurn = (_: string, [first = ""]: readonly string[]) => /^(Speak|Done$)/.test(first);
+const isTurn = (_: string, [first = ""]: readonly string[]) =>
+  first === iSaidIt || first === "Done";
 
 async function opened(evening: number, minutes: Minutes = 3, more = {}): Promise<OpenTalk> {
   const talk = new OpenTalk({ evening, ...more });
@@ -40,14 +45,6 @@ function cardsOfAi(seen: readonly Pick<ScreenSeen, "words">[]): number {
   return seen.filter(({ words }) => words.includes("AI voice")).length;
 }
 
-async function hints(evening: number, daysAway: number): Promise<readonly boolean[]> {
-  const talk = new OpenTalk({ evening, daysAway });
-  await talk.start(3);
-  const seen = await walkToTheEnd(talk);
-  talk.close();
-  return seen.flatMap(({ tap }) => (tap.startsWith("Speak") ? [tap.includes("hold or tap")] : []));
-}
-
 function linesToTake(talk: OpenTalk): readonly string[] {
   return [
     ...talk.container.querySelectorAll<HTMLElement>('[data-slot="talk-ground"] h1 ~ ul button'),
@@ -56,6 +53,22 @@ function linesToTake(talk: OpenTalk): readonly string[] {
 
 function namesOf(talk: OpenTalk): readonly string[] {
   return waysOn(talk).map(nameOf);
+}
+
+const lost = () => Promise.reject(new TypeError("Importing a module script failed."));
+
+const nothingLoads: PartLoaders = {
+  WalkingGecko: lost,
+  BagsAtDoor: lost,
+  PlaceThing: lost,
+  MangoTable: lost,
+  BagOnDesk: lost,
+};
+
+async function saidAfterHelp(talk: OpenTalk): Promise<void> {
+  await talk.press("Help");
+  await talk.press("Help");
+  await talk.speak();
 }
 
 function tableIn({ container }: OpenTalk): Element | null {
@@ -71,12 +84,54 @@ test("rule 10: a strong line said without help goes straight on, and after Help 
   await helped.press("Help");
   await helped.press("Help");
   await helped.speak();
-  expect(wordsOfScreen(helped)).toContain("Tap a word. It does what it says.");
+  expect(wordsOfScreen(helped)).toContain("Missed a word? Tap it and see it.");
   await expect.poll(() => tableIn(helped), { interval: 4 }).toBeInstanceOf(SVGElement);
   expect(helped.results).toEqual([]);
   await helped.press("Go on");
   expect(helped.results).toEqual(["like-it-a-lot failed"]);
   expect(tableIn(helped)).toBeNull();
+});
+
+test("while the table is still on its way nothing says that a word acts, and early taps are there when it comes", async () => {
+  const { promise, resolve } = Promise.withResolvers<typeof MangoTable>();
+  const talk = await opened(4, 3, { parts: { MangoTable: () => promise } });
+  await saidAfterHelp(talk);
+  expect(wordsOfScreen(talk)).toContain("Missed a word? Tap it to hear it.");
+  await talk.press(/^mâak/);
+  await talk.press(/^mâak/);
+  expect(tableIn(talk)).toBeNull();
+
+  resolve(MangoTable);
+  await expect.poll(() => tableIn(talk), { interval: 4 }).toBeInstanceOf(SVGElement);
+  expect(wordsOfScreen(talk)).toContain("Missed a word? Tap it and see it.");
+  expect(tableIn(talk)?.querySelectorAll('[data-slot="fallen-mango"]')).toHaveLength(16);
+});
+
+test("when nothing that moves can load, the words still sound and the talk goes on", async () => {
+  const talk = await opened(4, 3, { parts: nothingLoads });
+  await saidAfterHelp(talk);
+  expect(wordsOfScreen(talk)).toContain("Missed a word? Tap it to hear it.");
+  await talk.press(/^mâak/);
+  expect(talk.audio.parts).toHaveLength(1);
+  await talk.press("Go on");
+  expect(talk.results).toEqual(["like-it-a-lot failed"]);
+});
+
+test("the table and the bag are asked for before a page needs them, and not before the first voice or the second screen", async () => {
+  const asked: string[] = [];
+  const talk = new OpenTalk({
+    evening: 1,
+    parts: {
+      MangoTable: () => (asked.push("table"), actingParts.MangoTable()),
+      BagOnDesk: () => (asked.push("bag"), actingParts.BagOnDesk()),
+    },
+  });
+  await talk.start(3);
+  await talk.settle();
+  expect([talk.audio.started, asked]).toEqual([[], []]);
+  waysOn(talk)[0]?.click();
+  await expect.poll(() => new Set(asked), { interval: 4 }).toEqual(new Set(["table", "bag"]));
+  expect(tableIn(talk)).toBeNull();
 });
 
 test("rule 11: no page with tones comes in a Big Talk, also after Help", async () => {
@@ -88,15 +143,15 @@ test("rule 11: no page with tones comes in a Big Talk, also after Help", async (
   expect(talk.talk.talksDone.talksHeld().size).toBe(1);
 });
 
-test("rule 12: “I can't talk here” stays until the end of a visit, and the next one begins with “Speak”", async () => {
+test("rule 12: “I can't talk here” stays until the end of a visit, and the next one asks aloud again", async () => {
   const talk = await opened(4);
   await talk.press("I can't talk here");
   const seen = await walkToTheEnd(talk);
   expect(seen.filter(({ tap }) => tap === "Done").length).toBeGreaterThan(3);
-  expect(seen.filter(({ words }) => words.includes("Speak"))).toEqual([]);
+  expect(seen.filter(({ words }) => words.includes(iSaidIt))).toEqual([]);
   await talk.press("One more talk now");
   await walkTo(talk, isTurn);
-  expect(namesOf(talk)[0]).toMatch(/^Speak/);
+  expect(namesOf(talk)[0]).toBe(iSaidIt);
 });
 
 test("rule 13: who never wants to speak is never asked, also on the next day, and every line counts as said", async () => {
@@ -106,7 +161,7 @@ test("rule 13: who never wants to speak is never asked, also on the next day, an
     const talk = new OpenTalk({ phone });
     await talk.start(3);
     const seen = await walkToTheEnd(talk);
-    expect(seen.filter(({ words }) => words.includes("Speak"))).toEqual([]);
+    expect(seen.filter(({ words }) => words.includes(iSaidIt))).toEqual([]);
     expect(talk.results.length).toBeGreaterThan(2);
     expect(talk.results.filter((result) => result.endsWith("unsaid"))).toEqual([]);
     expect(talk.talk.talksDone.nextEvening()).toBe(evening + 1);
@@ -123,7 +178,7 @@ test("rule 17: who only nodded can tell them after all, and that is one result",
   await talk.press("Just nod");
   expect(wordsOfScreen(talk)).toMatch(/So tonight you eat .+\./);
   await talk.press("Tell her after all");
-  expect(wordsOfScreen(talk)).toContain("She puts a plate in front of you.");
+  expect(wordsOfScreen(talk)).toContain("She puts a plate in front of you. Is it yours?");
   await talk.speak();
   await walkToTheEnd(talk);
   const ofDish = talk.results.slice(before).filter((result) => result.startsWith("order-"));
@@ -141,7 +196,10 @@ test("rule 23: who leaves comes back to the same screen, also after a restart wi
   const words = wordsOfScreen(talk);
   await talk.press("Leave the talk");
   expect(wordsOfScreen(talk)).toMatch(/^You were at /);
-  expect(namesOf(talk)).toEqual([expect.stringMatching(/^Go on, \d minutes?$/), "Begin again"]);
+  expect(namesOf(talk)).toEqual([
+    expect.stringMatching(/^Go on, \d minutes? left$/),
+    "Begin again",
+  ]);
   await talk.press(/^Go on/);
   expect(wordsOfScreen(talk).replace(/You (told|asked) [^:]+: [^.?!]+[.?!] /, "")).toBe(words);
   talk.close();
@@ -195,14 +253,6 @@ test("rule 27: “AI voice” stands once in a visit, also when it goes on in th
   expect(cardsOfAi(await walkToTheEnd(again))).toBe(1);
   await again.press("One more talk now");
   expect(cardsOfAi(await walkToTheEnd(again))).toBe(1);
-});
-
-test("rule 29: “hold or tap” stands on every Speak until Evening 3, then on none, and once after a week away", async () => {
-  expect(new Set(await hints(3, 1))).toEqual(new Set([true]));
-  expect(new Set(await hints(4, 1))).toEqual(new Set([false]));
-  const [first, ...others] = await hints(7, 8);
-  expect(first).toBe(true);
-  expect(new Set(others)).toEqual(new Set([false]));
 });
 
 test("rule 31: coming back counts once, as the Evening that was next", async () => {
@@ -475,21 +525,18 @@ test("the second of two fast taps, and any tap in the first moment of a screen, 
   expect(at()).not.toBe(second);
 });
 
-test("the click of the tap that ended a turn does not press the button that came in its place", async () => {
-  const talk = await opened(4);
-  await talk.press("Help");
-  await talk.press("Help");
-  const speak = talk.button(/^Speak/);
-  const finger = { bubbles: true, isPrimary: true, pointerId: 1, button: 0 };
-  speak?.click();
-  talk.pass(4000);
-  speak?.dispatchEvent(new PointerEvent("pointerdown", finger));
-  speak?.dispatchEvent(new PointerEvent("pointerup", finger));
-  await talk.settle();
-  const next = talk.button("Go on");
-  next?.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, detail: 1 }));
-  await talk.settle();
-  expect(wordsOfScreen(talk)).toContain("Tap a word. It does what it says.");
-  await talk.press("Go on");
-  expect(wordsOfScreen(talk)).not.toContain("Tap a word. It does what it says.");
+test("the tip for a new letter waits until the whole line stands there", async () => {
+  const talk = new OpenTalk({ evening: 5 });
+  await talk.start(3);
+  const tips: boolean[] = [];
+  await walkToTheEnd(talk, undefined, () => {
+    for (const tip of talk.container.querySelectorAll('[data-slot="letter-note"]')) {
+      if (!tip.checkVisibility({ visibilityProperty: true })) continue;
+      const letter = tip.querySelector("[aria-hidden]")?.textContent?.trim() ?? "";
+      const line = [...talk.container.querySelectorAll('[data-slot="tone-syllable-text"]')];
+      tips.push(line.some((one) => one.textContent.normalize("NFD").includes(letter)));
+    }
+  });
+  expect(tips.length).toBeGreaterThan(0);
+  expect(tips).not.toContain(false);
 });

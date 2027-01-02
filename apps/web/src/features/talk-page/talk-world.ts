@@ -21,7 +21,7 @@ import type { LineMemory } from "../daily-talk/line-memory.ts";
 import { ownLinesOf, startingLarge, startingSmall } from "../daily-talk/talk-text.ts";
 import type { TalksDone } from "../daily-talk/talks-done.ts";
 import { dayPictureWords } from "../days/day-picture-words.ts";
-import type { LocalDay } from "../old-lines/met-days.ts";
+import type { LocalDay } from "../met-days/met-days.ts";
 
 /** What the app knows about this Learner without the library. */
 export interface LearnerNow {

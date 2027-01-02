@@ -1,4 +1,4 @@
-import type { LocalDay } from "../old-lines/met-days.ts";
+import type { LocalDay } from "../met-days/met-days.ts";
 import { monthAndYear, monthName, monthOf, monthsEarlier } from "./day-words.ts";
 import { isDay, type DiaryDay, type DiaryEntry } from "./diary-entry.ts";
 import type { DiaryNow } from "./diary.ts";
@@ -77,7 +77,7 @@ export interface YearOnPage extends ClosableRow {
 export interface InAll {
   readonly of: "talks" | "people" | "lines";
   readonly count: number;
-  /** What stands behind the number: "whole talks from memory". */
+  /** What stands behind the number: "whole talks". */
   readonly words: string;
 }
 
@@ -199,7 +199,7 @@ function numbersOf(
   const talks = new Set([...talksHeld, ...talksIn(entries)]).size;
   const people = entries.filter(({ kind }) => kind === "real").length;
   const numbers: readonly InAll[] = [
-    { of: "talks", count: talks, words: `whole talk${talks === 1 ? "" : "s"} from memory` },
+    { of: "talks", count: talks, words: `whole talk${talks === 1 ? "" : "s"}` },
     { of: "people", count: people, words: `real ${people === 1 ? "person" : "people"} you heard` },
     { of: "lines", count: linesLearned, words: `line${linesLearned === 1 ? "" : "s"} learned` },
   ];

@@ -1,7 +1,7 @@
 import type { ConversationCard } from "@streetthai/content";
 import { afterEach, describe, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import type { Choices, Place } from "../src/features/conversation/conversation-places.ts";
+import type { Choices, Place } from "../src/features/about-you/conversation-places.ts";
 import { useRidePage } from "./ball-ride-harness.tsx";
 import { act, glide } from "./build-up-harness.tsx";
 import { openConversation, title, type Opened } from "./conversation-harness.tsx";

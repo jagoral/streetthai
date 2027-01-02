@@ -1,14 +1,13 @@
-import type { SpokenLine } from "@streetthai/content";
 import { momentNow } from "@streetthai/talk";
 import { flushSync } from "react-dom";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { speechOf } from "../src/features/daily-talk/press-run.ts";
+import { iSaidIt } from "../src/features/daily-talk/said-button.tsx";
 import { loadWordPicture } from "../src/features/words/moving/word-pictures.ts";
 import { boxOf } from "./screen-checks.ts";
 import { holdAnimations } from "./stepped-motion.ts";
 import { allowMotion, useTalkPage } from "./talk-harness.tsx";
-import { linesOfFirstWeeks, OpenTalk } from "./talk-page-harness.tsx";
+import { OpenTalk } from "./talk-page-harness.tsx";
 import { catalog } from "./talk-phone.ts";
 import { walkTo } from "./talk-walker.ts";
 
@@ -16,7 +15,6 @@ useTalkPage();
 
 await Promise.all([loadWordPicture("word-do-go"), loadWordPicture("word-do-like")]);
 const found = await catalog.loadTalkLines(["lets-go-eat#1"]);
-const allLines = await catalog.loadTalkLines([...linesOfFirstWeeks]);
 const timing = found.find("lets-go-eat#1", "female")?.spoken.clip?.timing;
 const { starts = [], length = 0 } = timing ?? {};
 
@@ -36,10 +34,7 @@ async function openTurn(hasMotion: boolean, width = 390, height = 844): Promise<
 
 async function sayIt(talk: OpenTalk): Promise<void> {
   const before = talk.audio.started.length;
-  talk.button(/^Speak/)?.click();
-  await talk.until(() => talk.button("Done") !== undefined);
-  talk.pass(2000);
-  talk.button("Done")?.click();
+  await talk.sayAndTap();
   await expect.poll(() => talk.audio.started.length, { interval: 4 }).toBe(before + 1);
 }
 
@@ -104,17 +99,14 @@ test("a tap while the voice speaks does nothing, and one after it goes on at onc
   await page.elementLocator(talk.container).click(spot);
   await turnOfTheBrowser();
   expect(screen(talk)).toBe(next);
-  expect(talk.button("Done")).toBeUndefined();
+  expect(isOver(talk)).toBe(false);
 });
 
 test("without the sound the second of two fast taps doesn't take the line away, and a later one goes on", async () => {
   const talk = await openTurn(true);
   talk.talk.switches.soundOff.set(true);
   await turnOfTheBrowser();
-  talk.button(/^Speak/)?.click();
-  await talk.until(() => talk.button("Done") !== undefined);
-  talk.pass(2000);
-  talk.button("Done")?.click();
+  await talk.sayAndTap();
   await expect.poll(() => picture(talk), { interval: 4 }).toBe("1");
   const at = screen(talk);
   talk.container.click();
@@ -126,7 +118,7 @@ test("without the sound the second of two fast taps doesn't take the line away, 
   await expect.poll(() => screen(talk), { interval: 4 }).not.toBe(at);
 });
 
-/** A tap has taken a picture away, and the screen that came has "Speak" in its place. */
+/** A tap has taken a picture away, and the screen that came has "I said it aloud" in its place. */
 async function speakAfterPicture(): Promise<OpenTalk> {
   await page.viewport(390, 844);
   const talk = new OpenTalk({ evening: 3 });
@@ -146,7 +138,10 @@ async function speakAfterPicture(): Promise<OpenTalk> {
   return talk;
 }
 
-const speakOf = (talk: OpenTalk) => talk.button(/^(Speak|Done)/);
+const speakOf = (talk: OpenTalk) => talk.button(iSaidIt);
+
+const isOver = ({ container }: OpenTalk) =>
+  container.querySelector("[data-slot=talk-foot]")?.hasAttribute("inert") === true;
 
 function finger(talk: OpenTalk, ...types: readonly string[]): void {
   const button = speakOf(talk);
@@ -156,89 +151,21 @@ function finger(talk: OpenTalk, ...types: readonly string[]): void {
   }
 }
 
-/** The line that the Learner says now, and how long they have to hold "Speak" for it, in ms. */
-function speakLine(talk: OpenTalk) {
-  const now = momentNow(talk.talk.store.read());
-  if (now?.kind !== "speak") throw new Error("nobody speaks here");
-  const line = allLines.find(now.line, "female")?.spoken;
-  if (line === undefined) throw new Error("the line is missing");
-  return line;
-}
-
-const leastHold = (line: SpokenLine) => Math.ceil(speechOf(line).ms / 2);
-
-const isSpeaking = (talk: OpenTalk) => talk.button("Done") !== undefined;
-
-test.each([0, 100, 250, 350])(
-  "Speak that is held %i ms after a tap on the picture counts as speaking, and letting go ends the turn",
-  async (ms) => {
-    const talk = await speakAfterPicture();
-    const at = screen(talk);
-    talk.clock.advance(ms);
-    finger(talk, "pointerdown");
-    if (ms < 300) talk.pass(300);
-    expect(isSpeaking(talk)).toBe(true);
-    talk.pass(4000);
-    finger(talk, "pointerup", "click");
-    expect(isSpeaking(talk)).toBe(false);
-    await talk.settle();
-    expect(screen(talk)).not.toBe(at);
-  },
-);
-
 test.each([0, 100, 250])(
-  "the second of two fast taps, %i ms after the first one, doesn't begin to speak",
+  "the second of two fast taps, %i ms after the first one, doesn't say that the next line was said",
   async (ms) => {
     const talk = await speakAfterPicture();
     const at = screen(talk);
     talk.clock.advance(ms);
-    finger(talk, "pointerdown");
-    talk.clock.advance(100);
-    finger(talk, "pointerup", "click");
-    talk.clock.advance(1000);
-    await turnOfTheBrowser();
-    expect(isSpeaking(talk)).toBe(false);
-    expect(screen(talk)).toBe(at);
-
     finger(talk, "pointerdown", "pointerup", "click");
-    expect(isSpeaking(talk)).toBe(true);
+    await turnOfTheBrowser();
+    expect([isOver(talk), screen(talk)]).toEqual([false, at]);
+
+    talk.clock.advance(4000);
+    finger(talk, "pointerdown", "pointerup", "click");
+    expect(isOver(talk)).toBe(true);
   },
 );
-
-test("an early hold counts from the moment in which the finger came down", async () => {
-  const talk = await speakAfterPicture();
-  const line = speakLine(talk);
-  finger(talk, "pointerdown");
-  talk.pass(300);
-  talk.pass(Math.max(50, leastHold(line) - 250));
-  finger(talk, "pointerup", "click");
-  expect(isSpeaking(talk)).toBe(false);
-  expect(talk.container.querySelector("[data-slot=talk-foot]")?.hasAttribute("inert")).toBe(true);
-});
-
-test("a hold that the phone ends before it counts never begins, and another finger doesn't end it", async () => {
-  const talk = await speakAfterPicture();
-  finger(talk, "pointerdown");
-  window.dispatchEvent(new Event("blur"));
-  talk.clock.advance(1000);
-  await turnOfTheBrowser();
-  expect(isSpeaking(talk)).toBe(false);
-
-  const other = await speakAfterPicture();
-  finger(other, "pointerdown");
-  const second = { bubbles: true, isPrimary: false, pointerId: 2 };
-  other.container.dispatchEvent(new PointerEvent("pointerdown", second));
-  other.container.dispatchEvent(new PointerEvent("pointerup", second));
-  other.pass(300);
-  expect(isSpeaking(other)).toBe(true);
-});
-
-test("the first tap on Speak counts as soon as somebody can have seen it", async () => {
-  const talk = await speakAfterPicture();
-  talk.clock.advance(300);
-  finger(talk, "pointerdown", "pointerup", "click");
-  expect(isSpeaking(talk)).toBe(true);
-});
 
 test("Enter goes on, too", async () => {
   const talk = await openTurn(true);

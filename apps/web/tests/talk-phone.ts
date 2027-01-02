@@ -2,7 +2,7 @@ import { createContentCatalog, type Voice } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { parseTalkRecord, type ChoiceOption, type Moment, type Move } from "@streetthai/talk";
 import { street } from "@streetthai/talk/street";
-import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
+import { createMetDaysStore } from "../src/features/met-days/met-days.ts";
 import { createDailyTalk, type DailyTalk } from "../src/features/talk-page/daily-talk.ts";
 import { talkRecordKey } from "../src/features/talk-page/talk-record-key.ts";
 import {

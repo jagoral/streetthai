@@ -1,6 +1,6 @@
 import type { LineWord, WordLine } from "@streetthai/content";
 import type { PicturedWord } from "@streetthai/content/word-pictures";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { LinePictureView } from "../acts/line-picture.tsx";
 import { useActsAlong, type Acting } from "../acts/use-acting.ts";
 import { useLinePicture, type MovedPictures } from "../acts/use-line-picture.ts";
@@ -26,11 +26,15 @@ export interface SaidPageProps {
   /** The line that the Learner has just said. Another line opens the page anew. */
   line: WordLine;
   meaning: string;
+  /** What stands before the line, where "It sounds like this:" would say too little. */
+  over?: ReactNode;
   voice: TalkVoice;
   /** Where the sense breaks a long line: the places of the words of each row. */
   rows?: readonly WordRow[] | undefined;
   /** The picture in which the words of this line act. Without it they only sound. */
   acting?: Acting | undefined;
+  /** What stands under the words, such as a `LetterNote`. */
+  children?: ReactNode;
   /** The word of this line that has a Moving Picture, where no word acts. */
   pictured?: PicturedWord | undefined;
   /** What has moved by itself in this visit already. */
@@ -47,7 +51,19 @@ export function SaidPage(props: SaidPageProps) {
   return <OpenPage key={props.line.clip?.url ?? props.line.thai} {...props} />;
 }
 
-function OpenPage({ line, meaning, voice, rows, acting, pictured, moved, onEvent }: SaidPageProps) {
+function OpenPage(props: SaidPageProps) {
+  const {
+    line,
+    meaning,
+    over = "It sounds like this:",
+    voice,
+    rows,
+    acting,
+    pictured,
+    moved,
+    children,
+    onEvent,
+  } = props;
   const [first] = useState(() => [{ line, speed: "usual" } as const]);
   const said = useLineVoice({
     line,
@@ -92,7 +108,7 @@ function OpenPage({ line, meaning, voice, rows, acting, pictured, moved, onEvent
     <>
       <TalkGround>
         <GroundText
-          over="It sounds like this:"
+          over={over}
           size="line"
           beside={
             !voice.isOff && <LinePlay isPlaying={said.isPlaying} onPress={play} surface="ground" />
@@ -121,10 +137,11 @@ function OpenPage({ line, meaning, voice, rows, acting, pictured, moved, onEvent
             />
           )}
           <p className="text-ui-lead text-balance text-muted-foreground">
-            {tip(picture.status !== "none" || hasActs(acting), voice)}
+            {tip(picture.status === "there" || hasActs(acting), voice)}
           </p>
         </div>
         {said.hasFailed && <NoSound />}
+        {children}
       </TalkGround>
       <TalkFoot
         form="step"
@@ -141,12 +158,12 @@ function OpenPage({ line, meaning, voice, rows, acting, pictured, moved, onEvent
 }
 
 function hasActs(acting: Acting | undefined): boolean {
-  return acting?.acts.some((act) => act !== undefined) === true;
+  return acting?.isThere === true && acting.acts.some((act) => act !== undefined);
 }
 
 function tip(doesWhatItSays: boolean, { isOff }: TalkVoice): string {
-  if (doesWhatItSays) return "Tap a word. It does what it says.";
-  return isOff ? "Tap a word that you missed." : "Tap a word to hear it.";
+  if (doesWhatItSays) return "Missed a word? Tap it and see it.";
+  return isOff ? "Missed a word? Tap it." : "Missed a word? Tap it to hear it.";
 }
 
 const strokesMiddle = 90;

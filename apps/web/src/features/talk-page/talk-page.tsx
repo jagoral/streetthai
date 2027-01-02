@@ -1,29 +1,22 @@
-import type { Moment } from "@streetthai/talk";
-import {
-  lazy,
-  Suspense,
-  useCallback,
-  useEffect,
-  useEffectEvent,
-  useRef,
-  useState,
-  type ComponentType,
-  type MouseEvent,
-} from "react";
+import type { Clip, Moment, Move } from "@streetthai/talk";
+import { useCallback, useEffect, useEffectEvent, useRef, useState, type MouseEvent } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
 import { pictureBeside } from "@streetthai/talk/acts";
 import { actsWithMango, answerWithMango, thingAfter, type ThingAct } from "../acts/acts.ts";
+import type { FourthBagIs } from "../acts/bags-at-door.tsx";
 import { useBag } from "../acts/bag.ts";
 import { actingOnTable, useTable } from "../acts/use-acting.ts";
-import type { WalkingGeckoProps } from "../acts/walking-gecko.tsx";
 import { Place } from "../daily-talk/place.tsx";
+import type { LettersTold } from "../daily-talk/letters-told.ts";
 import { SoundSheet } from "../daily-talk/sound-sheet.tsx";
 import { TalkBar } from "../daily-talk/talk-bar.tsx";
 import type { TalkClock } from "../daily-talk/talk-clock.ts";
 import { TalkScreen } from "../daily-talk/talk-screen.tsx";
 import { useTalkVoice, type TalkVoice } from "../daily-talk/talk-voice.ts";
 import type { LineEnd } from "../daily-talk/use-line-voice.ts";
+import { actingParts, useActingParts, type PartLoaders } from "./acting-parts.ts";
+import { useKeptScenes } from "../today/use-kept-scenes.ts";
 import { AgainBody } from "./again-body.tsx";
 import { geckoTurn, shotOf, type Shot } from "./camera.ts";
 import { ChoiceBody } from "./choice-body.tsx";
@@ -45,12 +38,15 @@ import { inSentence } from "../daily-talk/talk-text.ts";
 import { inFewWords, voicesOf } from "./turn-words.ts";
 import { useLowPhone, useMoreContrast } from "./use-media.ts";
 import { useOwnPress } from "./use-own-press.ts";
+import { useScreenFocus } from "./use-screen-focus.ts";
 import { useTalk, type Talk, type TalkSource } from "./use-talk.ts";
 import { WholeTalkBody } from "./whole-talk-body.tsx";
 
 export interface TalkPageProps extends TalkSource {
   readonly audio: AudioPlayer;
   readonly clock?: TalkClock;
+  /** What moves in the pictures, for a test in which it comes late or not at all. */
+  readonly parts?: PartLoaders;
   /** A whole talk that the Learner would like to have again. Without it, or with one that nobody knows, it is today's talk. */
   readonly talkAgain?: string | undefined;
   /** Back to where they came from: by the cross, and by itself once the talk is over. What was said counts already. */
@@ -65,8 +61,15 @@ export interface LeftHow {
 }
 
 /** The Daily Talk over the whole screen, from "Start" on *Today* until it is done. */
-export function TalkPage({ onLeave, clock, talkAgain, ...source }: TalkPageProps) {
+export function TalkPage({
+  onLeave,
+  clock,
+  talkAgain,
+  parts = actingParts,
+  ...source
+}: TalkPageProps) {
   const talk = useTalk(source);
+  useKeptScenes(source.dailyTalk, talk);
   const [sounds, setSounds] = useState(0);
   const count = useCallback((isSounding: boolean) => {
     setSounds((now) => now + (isSounding ? 1 : -1));
@@ -84,7 +87,9 @@ export function TalkPage({ onLeave, clock, talkAgain, ...source }: TalkPageProps
       voice={voice}
       isVoiceHeard={sounds > 0}
       switches={source.dailyTalk.switches}
+      lettersTold={source.dailyTalk.lettersTold}
       talkAgain={talkAgain}
+      parts={parts}
       onLeave={onLeave}
     />
   );
@@ -95,23 +100,9 @@ interface OpenPageProps extends Pick<TalkPageProps, "talkAgain" | "onLeave"> {
   voice: TalkVoice;
   isVoiceHeard: boolean;
   switches: TalkSource["dailyTalk"]["switches"];
+  lettersTold: LettersTold;
+  parts: PartLoaders;
 }
-
-const MangoTable = lazy(async () => ({
-  default: (await import("../acts/mango-table.tsx")).MangoTable,
-}));
-
-const BagOnDesk = lazy(async () => ({
-  default: (await import("../acts/bag-on-desk.tsx")).BagOnDesk,
-}));
-
-const loadGecko = async () => (await import("../acts/walking-gecko.tsx")).WalkingGecko;
-
-const loadPlaceThing = async () => ({
-  default: (await import("../acts/place-thing.tsx")).PlaceThing,
-});
-
-const PlaceThing = lazy(loadPlaceThing);
 
 /** What somebody's line has brought into the picture of this moment. */
 interface ThingInPlace {
@@ -129,7 +120,16 @@ interface VisitOnPage {
 }
 
 /** A talk begins and ends on *Today*. Whoever opens this page without one goes there. */
-function OpenPage({ talk, voice, isVoiceHeard, switches, talkAgain, onLeave }: OpenPageProps) {
+function OpenPage({
+  talk,
+  voice,
+  isVoiceHeard,
+  switches,
+  lettersTold,
+  talkAgain,
+  parts,
+  onLeave,
+}: OpenPageProps) {
   const [again] = useState(() => bigTalkNamed(talkAgain));
   const [visit, setVisit] = useState<VisitOnPage>(() => ({
     isOpen: again === undefined,
@@ -177,6 +177,8 @@ function OpenPage({ talk, voice, isVoiceHeard, switches, talkAgain, onLeave }: O
             voice={voice}
             isVoiceHeard={isVoiceHeard}
             switches={switches}
+            lettersTold={lettersTold}
+            parts={parts}
             visit={visit}
             onChange={change}
             onHeard={hear}
@@ -239,6 +241,8 @@ function RunningTalk({
   voice,
   isVoiceHeard,
   switches,
+  lettersTold,
+  parts,
   visit,
   onChange,
   onHeard,
@@ -257,17 +261,16 @@ function RunningTalk({
   const [plays, setPlays] = useState({ at, taps: 0 });
   const table = useTable();
   const bag = useBag();
+  const { MangoTable, BagOnDesk, PlaceThing, WalkingGecko, BagsAtDoor } = useActingParts(parts, {
+    at,
+    isVoiceHeard,
+    isNeeded: shot.hasTable || shot.bag !== undefined,
+  });
   const [moved] = useState(() => new Set<string>());
   const [thing, setThing] = useState<ThingInPlace>();
+  const [fourth, setFourth] = useState<FourthBagIs>("away");
+  const [choseInstead, setChoseInstead] = useState<Clip>();
   const [hushedAt, setHushedAt] = useState<number>();
-  const [WalkingGecko, setWalkingGecko] = useState<ComponentType<WalkingGeckoProps>>();
-  useEffect(() => {
-    loadPlaceThing().catch(() => undefined);
-    loadGecko().then(
-      (loaded) => setWalkingGecko(() => loaded),
-      () => undefined,
-    );
-  }, []);
   const middle = useRef<HTMLDivElement>(null);
 
   if (
@@ -294,15 +297,16 @@ function RunningTalk({
   const talkNow: TalkNow = {
     talk,
     voice,
+    lettersTold,
     isVoiceHeard,
     story,
     shot,
     isGeckoComing: shot.isWallNew && turnOfGecko === "heard" && !voice.clock.reduced(),
     onHush: () => setHushedAt(at),
     actingOf(id, line) {
-      if (shot.bag === "yours") return bag.actingOf(id, line);
+      if (shot.bag === "yours") return bag.actingOf(id, line, BagOnDesk !== undefined);
       const acts = shot.hasTable ? actsWithMango(id, line) : undefined;
-      return acts && actingOnTable(acts, table);
+      return acts && actingOnTable(acts, table, MangoTable !== undefined);
     },
     picturedIn(id, line) {
       const isActed = shot.hasTable && actsWithMango(id, line) !== undefined;
@@ -310,6 +314,9 @@ function RunningTalk({
     },
     answeringTo(id) {
       if (shot.bag === "hers") return bag.eating;
+      if (shot.door === "fourth-comes") {
+        return { act: () => setFourth("comes"), rest: () => setFourth(hung) };
+      }
       if (shot.hasTable) {
         const act = answerWithMango(id);
         return {
@@ -328,7 +335,11 @@ function RunningTalk({
     onCanTalk: (canTalk) => onChange({ canTalk }),
     firstCardAt,
     moved,
-    send: talk.send,
+    send: (move) => {
+      setChoseInstead(clipThatDidNotFit(moment, move));
+      talk.send(move);
+    },
+    choseInstead,
     focusWords,
     onHeard: (end) => {
       if (end !== undefined) onHeard(end);
@@ -365,7 +376,7 @@ function RunningTalk({
         {...(moves !== undefined && { moves })}
       >
         <Place
-          picture={shot.picture}
+          picture={BagsAtDoor === undefined ? shot.picture : shot.behindBags}
           view={shot.view}
           tells={tells}
           isNight={isNight}
@@ -380,23 +391,24 @@ function RunningTalk({
                   isVoiceHeard={isVoiceHeard}
                 />
               )}
-              {shot.hasTable && (
-                <Suspense>
-                  <MangoTable pose={table.pose} motion={voice.clock} />
-                </Suspense>
+              {BagsAtDoor !== undefined && shot.door !== undefined && (
+                <BagsAtDoor
+                  fall={shot.door === "bags-fall"}
+                  fourth={shot.door === "four" ? "hangs" : fourth}
+                  clock={voice.clock}
+                />
               )}
-              {shot.bag !== undefined && (
-                <Suspense>
-                  <BagOnDesk pose={bag.pose} opensAt={shot.bag} />
-                </Suspense>
+              {MangoTable !== undefined && shot.hasTable && (
+                <MangoTable pose={table.pose} motion={voice.clock} />
+              )}
+              {BagOnDesk !== undefined && shot.bag !== undefined && (
+                <BagOnDesk pose={bag.pose} opensAt={shot.bag} />
               )}
             </>
           }
         >
-          {thing?.at === at && (
-            <Suspense>
-              <PlaceThing act={thing.act} moves={thing.moves} isOnRight={shot.pointsTo < 0.5} />
-            </Suspense>
+          {PlaceThing !== undefined && thing?.at === at && (
+            <PlaceThing act={thing.act} moves={thing.moves} isOnRight={shot.pointsTo < 0.5} />
           )}
           {shows === "envelope" && <EnvelopeCard told={moment.told} />}
           {bar(step)}
@@ -450,39 +462,19 @@ function RunningTalk({
   }
 }
 
-function useScreenFocus(
-  place: React.RefObject<HTMLDivElement | null>,
-  screen: string,
-  isAtOnce: boolean,
-): ScreenFocus {
-  const done = useRef<string>(undefined);
-  const focusWords = useCallback(() => {
-    const middle = place.current?.querySelector('[data-slot="talk-middle"]');
-    const isUsed = document.activeElement?.closest('button, input, [role="dialog"]') != null;
-    if (isUsed || middle == null) return;
-    const first =
-      middle.querySelector('[data-slot="speaker-card"]') ?? middle.querySelector('[tabindex="-1"]');
-    if (first instanceof HTMLElement) first.focus({ preventScroll: true });
-  }, [place]);
-  const focus = useCallback(() => {
-    if (done.current === screen) return;
-    done.current = screen;
-    focusWords();
-  }, [focusWords, screen]);
-  useEffect(() => {
-    if (isAtOnce) focus();
-  }, [focus, isAtOnce]);
-  return { focus, focusWords };
-}
-
-interface ScreenFocus {
-  readonly focus: () => void;
-  readonly focusWords: () => void;
+/** What comes through the door is on the peg at once when it has to end. */
+function hung(now: FourthBagIs): FourthBagIs {
+  return now === "comes" ? "hangs" : now;
 }
 
 /** The bag that the line is about stands there already. */
 function hasBag({ picture }: Shot): boolean {
   return picture.things?.some((thing) => thing === "bag") === true;
+}
+
+function clipThatDidNotFit(moment: Moment, move: Move): Clip | undefined {
+  if (moment.kind !== "speak" || !("does" in move) || move.does !== "take-other") return undefined;
+  return moment.toChoose?.find(({ press }) => press.does === move.does)?.clip;
 }
 
 function isTurn(moment: Moment): moment is Turn {

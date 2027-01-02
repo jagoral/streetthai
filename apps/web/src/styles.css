@@ -392,6 +392,19 @@
     }
   }
 
+  @keyframes talk-knock {
+    0%,
+    40%,
+    60%,
+    to {
+      transform: none;
+    }
+    16%,
+    76% {
+      transform: translateY(3px);
+    }
+  }
+
   @keyframes talk-dusk {
     from {
       filter: brightness(1.9) saturate(0.8);
@@ -1484,6 +1497,10 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
   [data-slot="talk-screen"] {
     &[data-moves="thump"] [data-slot="place-shot"] {
       animation: talk-thump 900ms 400ms ease-out;
+    }
+
+    &[data-moves="knock"] [data-slot="place-shot"] {
+      animation: talk-knock 420ms 1900ms ease-out;
     }
 
     &[data-moves="goes-dark"] {

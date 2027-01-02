@@ -210,7 +210,7 @@ test("a line that somebody has said has its tick, and one that comes back by its
     learned: ["not-spicy"],
     taught: ["no-chili"],
   });
-  await expect.element(page.getByText("You have said this from memory")).toBeVisible();
+  await expect.element(page.getByText("You have said or picked this without Help")).toBeVisible();
   await expect.element(key("Learn it next")).not.toBeInTheDocument();
   await app.router.navigate({ to: where.phrase, params: { id: "no-chili" } });
   await expect.element(page.getByText("Your talks bring it back.")).toBeVisible();
