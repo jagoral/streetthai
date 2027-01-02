@@ -72,15 +72,19 @@ export function AnswerList({ options, onChoose }: AnswerListProps) {
   );
 }
 
-interface HearAnswerProps {
+export interface HearAnswerProps {
   clip: NonNullable<ChoiceOption["hear"]>;
+  describedBy?: string;
 }
 
-function HearAnswer({ clip }: HearAnswerProps) {
+/** Play beside an answer. It is not there while the sound is off. */
+export function HearAnswer({ clip, describedBy }: HearAnswerProps) {
   const { talk, voice } = useTalkNow();
   const { line } = lineOf(talk, clip);
   const { isPlaying, toggle } = useClipOnTap(voice, line);
-  return voice.isOff ? null : <LinePlay isPlaying={isPlaying} onPress={toggle} surface="ground" />;
+  return voice.isOff ? null : (
+    <LinePlay isPlaying={isPlaying} onPress={toggle} surface="ground" describedBy={describedBy} />
+  );
 }
 
 /** What an answer is called. A line of the Learner has its English. */

@@ -62,6 +62,7 @@ function movesOf(moment: Moment): readonly Move[] {
         ...spoken([0, 5000]),
         ...(moment.letPass === undefined ? [] : [moment.letPass]),
         ...(moment.help === undefined ? [] : [moment.help]),
+        ...(moment.toChoose ?? []).map(({ press }) => press),
         ...changes,
       ];
     case "line":
@@ -239,8 +240,8 @@ describe("a random visit", () => {
         const world = worldFor(one);
         const played = walk(startOf(one, world), seeded(one.seed), world.day);
         const beliefs = of(played, "speak").filter(
-          ({ belief, isSecondTry, helped }) =>
-            belief !== undefined && !isSecondTry && helped === "none",
+          ({ belief, letPass, isSecondTry, helped }) =>
+            belief !== undefined && letPass !== undefined && !isSecondTry && helped === "none",
         );
         const grown = new Set(of({ moments: kept(played) }, "grow").map(({ clip }) => clip.line));
         const isFree = !one.more && teachesItsOwn(one.evening);
@@ -250,7 +251,9 @@ describe("a random visit", () => {
           ...moment.told.flatMap((told) => (told.is === "voice" ? [told.clip.line] : [])),
           ...("clip" in moment && moment.clip !== undefined ? [moment.clip.line] : []),
           ...("belief" in moment && moment.belief !== undefined ? [moment.belief.clip.line] : []),
-          ...(moment.kind === "speak" ? [moment.line] : []),
+          ...(moment.kind === "speak"
+            ? [moment.line, ...(moment.toChoose ?? []).map(({ clip }) => clip.line)]
+            : []),
         ]);
         expect(heard.filter((line) => one.silent.includes(old(line)))).toEqual([]);
       }),

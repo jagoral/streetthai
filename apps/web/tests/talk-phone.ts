@@ -128,7 +128,12 @@ export function movesIn(moment: Moment): readonly Move[] {
     case "speak":
       return given(
         [moment.change, moment.help, moment.cannotHear, moment.letPass],
-        [long(moment.said), short(moment.said), moment.cannotTalk],
+        [
+          long(moment.said),
+          short(moment.said),
+          moment.cannotTalk,
+          ...(moment.toChoose ?? []).map(({ press }) => press),
+        ],
       );
     case "line":
       return given([moment.tellAfterAll], [moment.goOn, { ...moment.missed, word: 0 }]);
