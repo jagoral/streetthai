@@ -226,8 +226,9 @@ test.each([
       const middle = talk.container.querySelector('[data-slot="talk-middle"]');
       if (rows(talk).length === 0 || middle === null) return;
       choices += 1;
-      const end = rows(talk).at(-1)?.getBoundingClientRect().bottom;
-      if (height === 640) expect(end).toBeLessThanOrEqual(middle.getBoundingClientRect().bottom);
+      const end = rows(talk).at(-1)?.getBoundingClientRect().bottom ?? 0;
+      const room = height < 640 ? Infinity : middle.getBoundingClientRect().bottom;
+      expect(end).toBeLessThanOrEqual(room);
       expectNoHorizontalOverflow(middle);
       expectWordsWhole(middle);
       expectTargets(middle);
