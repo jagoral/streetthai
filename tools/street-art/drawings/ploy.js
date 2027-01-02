@@ -737,7 +737,8 @@ const grains = (c, list, f) =>
     1.6,
     ' stroke-linecap="round"',
   );
-const krapao = (c, few) =>
+// few: for the small picture. mild: for somebody who asked for it not spicy, so no slice of chili lies on it
+const krapao = (c, few, mild) =>
   P(
     "M-45 6C-47.5 1 -45 -4 -42 -6C-40 -11 -35 -14 -29 -14.6C-21 -16 -13 -14 -9 -9C-6.500 -5 -8 0 -11 2C-10.500 6 -13 9 -17 11.500C-22 15 -30 15.800 -36 13.800C-41 12.500 -44 10 -45 6Z",
     c.rice,
@@ -817,11 +818,13 @@ const krapao = (c, few) =>
   holy(c, 36, 2, -30, 0.75) +
   holy(c, 13, 11.5, -6, 0.85) +
   (few ? "" : holy(c, 29, 11, -14, 0.7) + holy(c, 2, -3, -50, 0.6)) +
-  slice(c, -9, -5, -40) +
-  slice(c, 2, 4, -20) +
-  slice(c, 15, 6, 15) +
-  slice(c, 31, 4.5, -25) +
-  (few ? "" : slice(c, 22, 11, 10) + slice(c, 39, 5, 50, 0.9) + slice(c, 27, -0.5, 30, 0.9)) +
+  (mild
+    ? ""
+    : slice(c, -9, -5, -40) +
+      slice(c, 2, 4, -20) +
+      slice(c, 15, 6, 15) +
+      slice(c, 31, 4.5, -25) +
+      (few ? "" : slice(c, 22, 11, 10) + slice(c, 39, 5, 50, 0.9) + slice(c, 27, -0.5, 30, 0.9))) +
   (few ? "" : S("M-9 7.5Q-4 6.5 0 10", c.kpL, 1.3)) +
   G(15, -14, 1.06, egg(c), 3);
 const mouthful = (c) =>
@@ -978,7 +981,7 @@ const hers = (c, k) =>
   holy(c, -8, -0.6, -14, 0.5) +
   G(1, 2, 0.5, fork(c), -17) +
   G(3, 5.5, 0.5, spoon(c), -17);
-const yours = (c, k, few) => dish(c, 62, k) + G(1, -1, 1.1, krapao(c, few));
+const yours = (c, k, few, mild) => dish(c, 62, k) + G(1, -1, 1.1, krapao(c, few, mild));
 const lunchTwo = {
   wide: (c) =>
     two(c, 342, 168, {
@@ -1007,7 +1010,7 @@ const lunchTwo = {
         G(184, 158, 1, fork(c), 156) +
         G(258, 152, 1, mouthful(c), 20, "spoon"),
     }),
-  tile: (c) =>
+  tile: (c, mild) =>
     two(c, 164, 112, {
       far: 44,
       door: 88,
@@ -1027,7 +1030,7 @@ const lunchTwo = {
         G(71, 58, 0.78, hers(c, 0.33)) +
         cup(c, 117, 18, 0.88, { k: 0.31, lv: 0.5, h: 47 }) +
         water(c, 147, 54, 0.76) +
-        G(82, 90, 0.76, yours(c, 0.4, 1)) +
+        G(82, 90, 0.76, yours(c, 0.4, 1, mild)) +
         G(54, 105, 0.76, fork(c), 156) +
         G(109, 100.5, 0.76, mouthful(c), 20, "spoon"),
     }),
@@ -1620,7 +1623,7 @@ const desk = {
   },
 };
 export default {
-  names: ["desk", "lunch-two", "lunch-four"],
+  names: ["desk", "lunch-two", "lunch-two-not-spicy", "lunch-four"],
   draw: ({ name, format, theme }) =>
-    `<svg viewBox="0 0 ${format === "tile" ? "164 112" : "342 168"}">${{ desk, "lunch-two": lunchTwo, "lunch-four": lunchFour }[name]?.[format](C[theme]) ?? ""}</svg>`,
+    `<svg viewBox="0 0 ${format === "tile" ? "164 112" : "342 168"}">${{ desk, "lunch-two": lunchTwo, "lunch-two-not-spicy": { tile: (c) => lunchTwo.tile(c, true) }, "lunch-four": lunchFour }[name]?.[format](C[theme]) ?? ""}</svg>`,
 };

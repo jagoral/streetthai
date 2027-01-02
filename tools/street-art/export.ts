@@ -3,10 +3,12 @@ import { join } from "node:path";
 import { mergeThemes } from "./both-themes.ts";
 import { faultsOf } from "./check.ts";
 import {
+  allDrawings,
   formats,
   geckoDrawings,
   geckoPlaces,
   streetDrawings,
+  wallThingDrawings,
   type Drawing,
   type Size,
 } from "./drawings.ts";
@@ -19,11 +21,10 @@ export const appDirectory = join(
 
 /** Every file of that folder by its name: one for each drawing, their list, and the switch of the themes. */
 export async function appFiles(): Promise<ReadonlyMap<string, string>> {
-  const [street, gecko] = [await streetDrawings(), geckoDrawings()];
-  const drawn = [...street, ...gecko].map(
+  const drawn = (await allDrawings()).map(
     ({ file, draw }) => [`${file}.svg`, mergeThemes(draw("light"), draw("dark"))] as const,
   );
-  return new Map([...drawn, ["files.ts", listOf(street, gecko)], ["themes.css", themes]]);
+  return new Map([...drawn, ["files.ts", await listOfFiles()], ["themes.css", themes]]);
 }
 
 const themes = `/* Written by tools/street-art/export.ts. */
@@ -39,18 +40,22 @@ const themes = `/* Written by tools/street-art/export.ts. */
 }
 `;
 
-function listOf(street: readonly Drawing[], gecko: readonly Drawing[]): string {
-  const files = [...street, ...gecko].map(({ file }) => file).toSorted();
-  return `/** Written by tools/street-art/export.ts: the file of every picture and of the gecko, and their sizes. */
+async function listOfFiles(): Promise<string> {
+  const files = (await allDrawings()).map(({ file }) => file).toSorted();
+  return `/** Written by tools/street-art/export.ts: the file of every picture, of the gecko and of each thing on his wall, and their sizes. */
 ${files.map((file) => `import ${inCamelCase(file)} from "./${file}.svg?url&no-inline";`).join("\n")}
 
-export const streetPictureFiles = ${filesByName(street)};
+export const streetPictureFiles = ${filesByName(await streetDrawings())};
 
 export const streetPictureSizes = ${sizesByName(formats)};
 
-export const geckoFiles = ${filesByName(gecko)};
+export const geckoFiles = ${filesByName(geckoDrawings())};
 
 export const geckoSizes = ${sizesByName(geckoPlaces)};
+
+export const wallThingFiles = {
+${(await wallThingDrawings()).map(({ name, file }) => `  ${quoted(name)}: ${inCamelCase(file)},`).join("\n")}
+} as const;
 `;
 }
 
@@ -96,7 +101,7 @@ function inCamelCase(file: string): string {
 }
 
 if (import.meta.main) {
-  const faults = [...(await streetDrawings()), ...geckoDrawings()].flatMap(faultsOf);
+  const faults = (await allDrawings()).flatMap(faultsOf);
   if (faults.length > 0) {
     console.error(`${faults.join("\n")}\nNothing was written.`);
     process.exit(1);

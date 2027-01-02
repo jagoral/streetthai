@@ -1,11 +1,11 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { geckoDrawings, streetDrawings, type Drawing } from "./drawings.ts";
+import { allDrawings, type Drawing } from "./drawings.ts";
 import { appFiles } from "./export.ts";
 
 const words = process.argv.slice(2);
 const files = await appFiles();
-const drawings = [...(await streetDrawings()), ...geckoDrawings()].filter(
+const drawings = (await allDrawings()).filter(
   ({ file }) => words.length === 0 || words.some((word) => file.includes(word)),
 );
 
@@ -18,17 +18,24 @@ section { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; padding: 
 figure { margin: 0; }
 figcaption { font-size: 12px; }
 svg { display: block; }
+div { display: grid; }
+div > svg { grid-area: 1 / 1; }
 </style>${["light", "dark"].map((theme) => `<section class="${theme}">${drawings.map(figure).join("")}</section>`).join("")}`;
 
 const target = join(import.meta.dirname, "sheet.html");
 writeFileSync(target, sheet);
 console.log(`${drawings.length} drawings in ${target}`);
 
-function figure({ file, size: { width, height } }: Drawing): string {
-  const inPage = files
+function figure({ file, kind, size }: Drawing): string {
+  const shown = kind === "thing" ? ["gecko-wall-small-asks", file] : [file];
+  const inPage = shown.map((name) => drawn(name, size)).join("");
+  return `<figure><div>${inPage}</div><figcaption>${file}</figcaption></figure>`;
+}
+
+function drawn(file: string, { width, height }: Drawing["size"]): string | undefined {
+  return files
     .get(`${file}.svg`)
     ?.replace("<svg ", `<svg width="${width}" height="${height}" `)
     .replace("<symbol ", "<svg ")
     .replace("</symbol>", "</svg>");
-  return `<figure>${inPage}<figcaption>${file}</figcaption></figure>`;
 }
