@@ -14,6 +14,7 @@ import type { LocalDay } from "../old-lines/met-days.ts";
 import type { HowToBegin } from "../talk-page/use-talk.ts";
 import { firstQuestion } from "./new-here.ts";
 import { gainOf, type Gain, type LinesOfToday } from "./gain.ts";
+import { tortoiseVisit } from "./tortoise-visits.ts";
 import { firstShown, type FirstDone, type FirstNow } from "./first-today.ts";
 
 /** All that decides what *Today* shows. */
@@ -87,6 +88,8 @@ export interface TodayShown {
   readonly held?: DiaryEntry & TalkHeld;
   /** What the first visit left behind. */
   readonly firstDone?: FirstDone;
+  /** What the tortoise does on the floor. `note` tells it. */
+  readonly tortoise?: "sets-off" | "is-back";
   /** It tells where everything from before is now. */
   readonly saysWhere?: true;
 }
@@ -139,6 +142,7 @@ function beforeTalk(now: TodayNow): TodayShown {
     return {
       ...ready,
       is: "story-missing",
+      onWall: true,
       pill: "No signal",
       lead: "The story waits for the next signal. You can still talk with your street:",
       question: "Somebody wants to hear about your day.",
@@ -168,12 +172,15 @@ function beforeTalk(now: TodayNow): TodayShown {
       small: [{ words: "Go on with the story instead", minutes: length, how: "evening" }],
     };
   }
+  const visit = bigTalk?.soon === undefined ? tortoiseVisit(nextEvening) : undefined;
   const note =
     bigTalk?.soon !== undefined
       ? `${bigTalk.missing.length === 1 ? "One more new line" : "Two more new lines"}, and ${bigTalk.soon}, all from memory.`
-      : nextEvening >= 2 && nextEvening <= 5
-        ? "You will hear it. Then somebody asks about your day, and you answer in Thai."
-        : undefined;
+      : visit !== undefined
+        ? visit.isBack
+        : nextEvening >= 2 && nextEvening <= 5
+          ? "You will hear it. Then somebody asks about your day, and you answer in Thai."
+          : undefined;
   const said = open?.said && now.meaningOf({ line: open.said, voice: now.voice });
   return {
     ...ready,
@@ -190,6 +197,7 @@ function beforeTalk(now: TodayNow): TodayShown {
     ...(said && { said }),
     question: open?.question ?? firstQuestion,
     ...(note !== undefined && { note }),
+    ...(visit !== undefined && { tortoise: "is-back" }),
   };
 }
 
@@ -223,6 +231,8 @@ function afterTalk(now: TodayNow, told: DiaryDay | undefined): TodayShown {
   const { open, errand } = today;
   const gecko = moment?.kind === "done" ? moment.gecko : undefined;
   const gain = gainOf({ ...linesOf(now), errand });
+  const visit =
+    errand === undefined && open !== undefined ? tortoiseVisit(now.nextEvening) : undefined;
   return {
     is: errand === undefined ? "done" : "done-errand",
     onWall: errand === undefined,
@@ -230,6 +240,7 @@ function afterTalk(now: TodayNow, told: DiaryDay | undefined): TodayShown {
     ...(gain !== undefined && { gain }),
     ...(open !== undefined && { lead: gain ? "Next time:" : "Done for now. Next time:" }),
     question: open?.question ?? "Done for now.",
+    ...(visit !== undefined && { note: visit.setsOff, tortoise: "sets-off" }),
     ...(told !== undefined && { told }),
     large: oneMoreTalk(now),
     small: [],
@@ -243,7 +254,9 @@ function afterWholeTalk(now: TodayNow, held: DiaryEntry & TalkHeld): TodayShown 
     is: "done-whole-talk",
     onWall: false,
     lead: "Done for now.",
-    question: held.isFromMemory ? "You held a whole talk from memory." : "You held a whole talk.",
+    question: held.isFromMemory
+      ? "A whole talk, and you never opened Help."
+      : "You held a whole talk.",
     held,
     ...(gain !== undefined && { gain }),
     ...(open !== undefined && { next: open }),

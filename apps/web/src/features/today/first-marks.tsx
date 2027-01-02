@@ -84,6 +84,6 @@ const partsOfPage: PartsOfPage = {
 };
 
 /** Leaves the scene at the document, for the script behind the page and for the one that asks for its code. */
-export const sceneScript = `try{document.scene=(${sceneToShow})(function(k){return localStorage.getItem((localStorage.getItem(${JSON.stringify(areaKey)})||"")+k)},new Date(),${JSON.stringify(knownScenes)});if(document.scene)document.documentElement.dataset.today=""}catch(e){}`;
+export const sceneScript = `try{document.scene=(${sceneToShow})(function(k){return localStorage.getItem((localStorage.getItem(${JSON.stringify(areaKey)})||"")+k)},new Date(),${JSON.stringify(knownScenes)},!navigator.onLine);if(document.scene)document.documentElement.dataset.today=""}catch(e){}`;
 
 export const shownScript = `try{(${showScene})(document.scene,${JSON.stringify(partsOfPage)})}catch(e){}delete document.documentElement.dataset.today`;

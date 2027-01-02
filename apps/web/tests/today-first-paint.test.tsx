@@ -5,13 +5,14 @@ import {
   RouterProvider,
 } from "@tanstack/react-router";
 import { renderToString } from "react-dom/server";
-import { expect, test } from "vitest";
+import { expect, onTestFinished, test } from "vitest";
 import { page } from "vitest/browser";
 import { shownScript } from "../src/features/today/first-marks.tsx";
 import { FirstPicture } from "../src/features/today/first-picture.tsx";
 import {
   knownScenes,
   scenes,
+  scenesKey,
   sceneToShow,
   type FirstScene,
 } from "../src/features/today/first-scene.ts";
@@ -48,7 +49,11 @@ const states: readonly TodayName[] = [
   "done",
   "done-whole-talk",
   "long-away",
+  "story-missing",
 ];
+
+/** What is stored already tells the scene before the first talk. */
+const keeps = new Set(states.filter((name) => !/^new$|^from-|-left$/.test(name)));
 
 test.each(states)("the next start of %s begins with the picture that stays", async (name) => {
   const phone = await phones[name]();
@@ -56,10 +61,12 @@ test.each(states)("the next start of %s begins with the picture that stays", asy
   await expect.poll(() => find("today")?.dataset["state"]).toBe(name);
   await expect.element(page.getByRole("heading", { level: 1 })).toBeVisible();
   const last = stage();
+  await expect.poll(() => phone.local.has(scenesKey)).toBe(keeps.has(name));
   const scene = sceneToShow(
     (key) => phone.local.get(key) ?? null,
     new Date(`${phone.day}T19:00:00`),
     knownScenes,
+    !phone.hasSignal,
   );
   expect(name === "new").toBe(scene === undefined);
   await close();
@@ -98,6 +105,7 @@ async function showFromServer(scene: FirstScene | undefined) {
   });
   const router = createRouter({ routeTree: rootRoute, history: createMemoryHistory() });
   await router.load();
+  onTestFinished(() => document.body.replaceChildren());
   document.body.innerHTML = renderToString(<RouterProvider router={router} />);
   Reflect.set(document, "scene", scene);
   new Function(shownScript)();

@@ -32,7 +32,7 @@ export function LearnItNext({ id, hasPromise = false, className }: LearnItNextPr
       {standing === "said" && (
         <p className="flex min-w-0 items-center gap-2.5 text-ui-note font-medium">
           <Tick className="size-5 shrink-0" />
-          <span>You have said this from memory</span>
+          <span>You have said or picked this without Help</span>
         </p>
       )}
       {standing === "returns" && <p className={quietClassName}>Your talks bring it back.</p>}

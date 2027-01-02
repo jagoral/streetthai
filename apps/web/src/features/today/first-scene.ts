@@ -35,6 +35,8 @@ export interface Camera {
 /** The scene from this day on. */
 export interface KeptScene extends FirstScene {
   readonly from: string;
+  /** What shows without a signal, when the next story cannot be told from the phone. */
+  readonly noSignal?: FirstScene;
 }
 
 /** The scenes that the app expects for the next days. It only saves a wait, so nothing is lost without it. */
@@ -54,6 +56,7 @@ export function sceneToShow(
   read: (key: string) => string | null,
   now: Date,
   { keys: of, scenes: known }: KnownScenes,
+  isOffline: boolean,
 ): FirstScene | undefined {
   const text = (key: string) => read(key) ?? "";
   const night = now.getHours() < 4 ? 1 : 0;
@@ -87,7 +90,8 @@ export function sceneToShow(
   const isVisitOfToday = visit.includes('"step":"done"') && visit.includes(`"day":"${today}"`);
   if (isVisitOfToday && !isLeft && !done.includes('"evening:2"')) return known.bananas;
   const kept: readonly KeptScene[] = JSON.parse(read(of.scenes) ?? "[]");
-  return kept.findLast(({ from }) => from <= today) ?? known.wall;
+  const scene = kept.findLast(({ from }) => from <= today);
+  return (isOffline ? scene?.noSignal : undefined) ?? scene ?? known.wall;
 }
 
 /** The camera for a drawing of the street, or for the gecko on his wall. */

@@ -95,6 +95,7 @@ test("a length is only chosen, one button starts the talk with it, and the next 
 
 const pictureOf = (name: string) => page.getByRole("img", { name, exact: true });
 const thingsOnTail = () => document.querySelectorAll('[data-part="hung-bag"]').length;
+const thingsOnFloor = () => document.querySelectorAll('[data-part="on-floor"]').length;
 const moths = () => document.querySelectorAll('[data-part="moth"]').length;
 
 test("after Evening 4 the empty bag hangs on the gecko's tail, and his line is about it", async () => {
@@ -103,6 +104,24 @@ test("after Evening 4 the empty bag hangs on the gecko's tail, and his line is a
   expect(moths()).toBe(0);
   await expect.element(pictureOf("The gecko has an empty bag on his tail.")).toBeVisible();
   expect(today()?.textContent).toContain("I am not a hook.");
+  await expect.poll(thingsOnFloor).toBe(1);
+  expect(today()?.textContent).toContain("The tortoise is on its way to look. Don’t wait up.");
+});
+
+test("before Evening 5 the tortoise is back and tells nothing", async () => {
+  await openToday(phoneBefore({ evening: 5 }));
+  await expect.poll(thingsOnFloor).toBe(1);
+  expect(today()?.textContent).toContain("The tortoise has seen it. It isn’t saying.");
+});
+
+test("without a signal the cat sleeps on the router, also before the Evening of the tortoise", async () => {
+  const phone = phoneBefore({ evening: 5 });
+  phone.hasSignal = false;
+  await openToday(phone);
+  await expect.poll(state).toBe("story-missing");
+  await expect.element(pictureOf("The cat is asleep on the router.")).toBeVisible();
+  await expect.poll(thingsOnFloor).toBe(1);
+  expect([thingsOnTail(), today()?.textContent.includes("tortoise")]).toEqual([0, false]);
 });
 
 test.each([1, 30])(
@@ -114,11 +133,14 @@ test.each([1, 30])(
   },
 );
 
-test.each([4, 6])("before Evening %i nothing hangs on his tail", async (evening) => {
-  await openToday(phoneBefore({ evening }));
-  await expect.poll(() => today()?.ariaBusy).toBe("false");
-  expect(thingsOnTail()).toBe(0);
-});
+test.each([4, 6])(
+  "before Evening %i nothing hangs on his tail, and no tortoise comes",
+  async (evening) => {
+    await openToday(phoneBefore({ evening }));
+    await expect.poll(() => today()?.ariaBusy).toBe("false");
+    expect([thingsOnTail(), thingsOnFloor()]).toEqual([0, 0]);
+  },
+);
 
 test("the picture does the same as the large button", async () => {
   const app = await isOpen("left");
@@ -244,6 +266,8 @@ test("the button that one sees gets the tap, in the very moment in which it can 
 test("the lines behind the one of today stand in a sheet, each with its use", async () => {
   await isOpen("done-errand");
   await button(/^\d+ more lines?$/).click();
-  await expect.element(page.getByRole("dialog", { name: "You knew these today" })).toBeVisible();
+  await expect
+    .element(page.getByRole("dialog", { name: "You practised these today" }))
+    .toBeVisible();
   await expect.poll(() => page.getByRole("dialog").getByText(/^If /).elements().length).not.toBe(0);
 });

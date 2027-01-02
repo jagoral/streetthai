@@ -311,7 +311,7 @@ test("in all counts whole talks of every phone, real people and lines, and leave
   const ask = { ...nothingElse, today: "2027-01-02", talksHeld: new Set(["lunch", "market"]) };
   const page = whole(diaryPage(now, { ...ask, linesLearned: 1 }));
   expect(page.inAll).toEqual([
-    { of: "talks", count: 3, words: "whole talks from memory" },
+    { of: "talks", count: 3, words: "whole talks" },
     { of: "people", count: 1, words: "real person you heard" },
     { of: "lines", count: 1, words: "line learned" },
   ]);

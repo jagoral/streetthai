@@ -33,6 +33,8 @@ export interface TodayViewProps {
   kept?: ReactNode;
   /** Something hangs on the tail of the gecko. His picture is higher then, and he speaks only after he has looked at it. */
   hasTrouble?: boolean;
+  /** Something walks or stands on the floor under the gecko, so nothing may lie over it. */
+  hasFloor?: boolean;
   /** The recordings of the last talk did not come. */
   isSoundMissing?: boolean;
   /** How many recordings the phone fetches for the next talks. A test reads it, to know when they are all stored. */
@@ -59,6 +61,7 @@ export function TodayView({
   gain,
   kept,
   hasTrouble = false,
+  hasFloor = false,
   isSoundMissing = false,
   recordingsAhead,
   onStart,
@@ -98,6 +101,7 @@ export function TodayView({
   }, []);
   const { gecko, lead, said, note, next } = shown ?? {};
   const isGain = shown?.gain !== undefined;
+  const isGainOverFloor = isGain && hasFloor;
   const isDone = isGain || shown?.firstDone !== undefined;
   const isWhole = shown?.is === "done-whole-talk";
   const isMore = shown?.large.words === anotherTalk && shown.firstDone === undefined;
@@ -152,6 +156,7 @@ export function TodayView({
             "relative z-10 mx-3 -mt-10 animate-meaning-in rounded-3xl bg-card px-4.5 py-4 text-ui-lead text-card-foreground lg:fixed lg:bottom-8 lg:left-24 lg:mx-8 lg:mt-0 lg:max-w-[calc((100vw-6rem)*0.55-4rem)]",
             hasTrouble &&
               "motion-safe:[animation-delay:2400ms] motion-safe:[animation-fill-mode:backwards]",
+            hasFloor && "-mt-2 py-3.5 compact:py-2 lg:top-8 lg:bottom-auto",
           )}
         >
           <span className="sr-only">The gecko says: </span>
@@ -178,6 +183,7 @@ export function TodayView({
               questionClassName,
               lead !== undefined && "mt-2",
               isDone && "compact:mt-1 compact:text-[1.375rem]/[1.2]",
+              isGainOverFloor && "text-[1.5rem]/[1.2] lg:text-[1.875rem]/[1.2]",
             )}
           >
             {shown === undefined ? (
@@ -208,11 +214,23 @@ export function TodayView({
             </div>
           )}
           {note !== undefined && (
-            <p className="mt-3 text-ui-lead text-pretty text-muted-foreground">{note}</p>
+            <p
+              className={cn(
+                "text-pretty text-muted-foreground",
+                isGainOverFloor
+                  ? "mt-1 text-ui-note compact:sr-only lg:mt-3 lg:text-ui-lead"
+                  : "mt-3 text-ui-lead",
+              )}
+            >
+              {note}
+            </p>
           )}
           {isSoundMissing && <SoundMissing />}
         </div>
-        <div data-slot="today-foot" className="grid shrink-0 gap-2.5 pb-4">
+        <div
+          data-slot="today-foot"
+          className={cn("grid shrink-0 gap-2.5 pb-4", isGainOverFloor && "compact:pb-1")}
+        >
           {kept !== undefined && (
             <div className={cn("empty:hidden", isGain && gecko !== undefined && "compact:hidden")}>
               {kept}

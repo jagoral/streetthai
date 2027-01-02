@@ -162,8 +162,8 @@ function hasActs(acting: Acting | undefined): boolean {
 }
 
 function tip(doesWhatItSays: boolean, { isOff }: TalkVoice): string {
-  if (doesWhatItSays) return "Tap a word. It does what it says.";
-  return isOff ? "Tap a word that you missed." : "Tap a word to hear it.";
+  if (doesWhatItSays) return "Missed a word? Tap it and see it.";
+  return isOff ? "Missed a word? Tap it." : "Missed a word? Tap it to hear it.";
 }
 
 const strokesMiddle = 90;

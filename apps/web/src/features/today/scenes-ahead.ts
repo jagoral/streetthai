@@ -1,30 +1,44 @@
+import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
 import type { LocalDay } from "../old-lines/met-days.ts";
 import type { Talk } from "../talk-page/use-talk.ts";
 import { cameraOf, type FirstScene, type KeptScene } from "./first-scene.ts";
 import { heightOf } from "./today-heights.ts";
-import { lookOf, type LookNow } from "./today-look.ts";
+import { floorThings, lookOf, type LookNow } from "./today-look.ts";
 import { anotherTalk } from "./another-talk.ts";
 
-/** What *Today* begins with from today on, if nobody talks: it changes with the next day, and again after a long time away. */
-export function scenesAhead(talk: Talk, now: LookNow): readonly KeptScene[] {
+/**
+ * What *Today* begins with from today on, if nobody talks: it changes with the next day, and again after a long time away.
+ * `isOnPhone`: the next story can be told without a signal.
+ */
+export function scenesAhead(talk: Talk, now: LookNow, isOnPhone: boolean): readonly KeptScene[] {
   const scenes: KeptScene[] = [];
   let last = "";
   for (let days = 0; days <= daysLookedAhead; days += 1) {
     const day = dayAfter(talk.day, days);
-    const today = talk.todayOn(day);
-    const look = lookOf({ ...talk, today, day, hasSignal: true }, now);
-    const scene = sceneOf(look);
-    const text = JSON.stringify(scene);
-    if (text !== last) scenes.push({ from: day, ...scene });
+    const then = { ...talk, today: talk.todayOn(day), day, canTellStory: () => false };
+    const scene = sceneOf(lookOf({ ...then, hasSignal: true }, now));
+    const noSignal = isOnPhone ? scene : sceneOf(lookOf({ ...then, hasSignal: false }, now));
+    const isOther = JSON.stringify(noSignal) !== JSON.stringify(scene);
+    const all = { ...scene, ...(isOther && { noSignal }) };
+    const text = JSON.stringify(all);
+    if (text !== last) scenes.push({ from: day, ...all });
     last = text;
   }
   return scenes;
 }
 
-function sceneOf({ shown, picture, view, ground, trouble }: ReturnType<typeof lookOf>): FirstScene {
+function sceneOf({
+  shown,
+  picture,
+  view,
+  ground,
+  trouble,
+  floor,
+}: ReturnType<typeof lookOf>): FirstScene {
   const { between, lead, said, note, asksLength, gain, firstDone, large } = shown;
   const isWall = picture.gecko !== undefined;
-  const things = picture.things ?? [];
+  const onFloor = floor && floorThings[floor][prefersReducedMotion() ? "still" : "first"];
+  const things = [...(picture.things ?? []), ...(onFloor === undefined ? [] : [onFloor])];
   const waits = [
     (lead !== undefined || said !== undefined || gain !== undefined) && "lead",
     note !== undefined && "note",

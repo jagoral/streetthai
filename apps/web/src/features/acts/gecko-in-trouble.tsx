@@ -11,15 +11,18 @@ export interface GeckoInTroubleProps {
   clock: TalkClock;
   /** He wakes up or falls asleep, which another drawing of him shows. */
   onMood: (mood: TroubleNow["mood"]) => void;
+  /** He has had his turn, and nothing of him moves any more. */
+  onOver?: () => void;
 }
 
 /**
  * Plays his trouble once, a moment after the page opens. Put it into the `inside` of a movable `Place` whose picture has
  * the thing on his tail. Without it, and with less motion, the picture stands there and says the same.
  */
-export function GeckoInTrouble({ trouble, clock, onMood }: GeckoInTroubleProps) {
+export function GeckoInTrouble({ trouble, clock, onMood, onOver }: GeckoInTroubleProps) {
   const self = useRef<HTMLSpanElement>(null);
   const tellMood = useEffectEvent(onMood);
+  const tellOver = useEffectEvent(() => onOver?.());
   useEffect(() => {
     const wall = self.current?.parentElement?.querySelector('[data-slot="gecko"]');
     if (!wall || clock.reduced()) return;
@@ -39,7 +42,9 @@ export function GeckoInTrouble({ trouble, clock, onMood }: GeckoInTroubleProps) 
         return;
       }
       if (time > 0) draw(wall, trouble, moment);
-      if (time > lengthOf[trouble]) stop();
+      if (time <= lengthOf[trouble]) return;
+      stop();
+      tellOver();
     });
     return stop;
   }, [clock, trouble]);

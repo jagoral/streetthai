@@ -62,6 +62,8 @@ export interface Talk {
   readonly recordingsAhead: number | undefined;
   /** Whether the next Evening can be told with what the phone has now. It plans the Evening, so ask it once. */
   readonly canTellStory: () => boolean;
+  /** The same for a phone that has only these recordings. */
+  readonly canTellWith: (has: ReadonlySet<string>) => boolean;
   /** The Evening that comes next. */
   readonly nextEvening: number;
   readonly texts: TalkTexts;
@@ -156,6 +158,12 @@ export function useTalk(source: TalkSource): Talk | undefined {
   if (texts === undefined || today === undefined || onPhone === undefined || day === undefined)
     return undefined;
   const { has } = onPhone;
+  const canTellWith = (recordings: OnPhone) =>
+    canTellStory({
+      record,
+      world: talkWorld(texts, learner, recordings),
+      learnNow: learner.learnNow(),
+    });
   const again = (now: TalkTexts, before: TalkRecord, bigTalk: string) => {
     const world = talkWorld(now, learner, has);
     return startTalkAgain({ record: before, world, minutes: 3, random, isSilent, talk: bigTalk });
@@ -168,12 +176,8 @@ export function useTalk(source: TalkSource): Talk | undefined {
     day,
     hasSignal,
     recordingsAhead,
-    canTellStory: () =>
-      canTellStory({
-        record,
-        world: talkWorld(texts, learner, has),
-        learnNow: learner.learnNow(),
-      }),
+    canTellStory: () => canTellWith(has),
+    canTellWith,
     nextEvening: talksDone.nextEvening(),
     texts,
     lines: texts.lines,

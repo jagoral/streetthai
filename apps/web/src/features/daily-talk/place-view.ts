@@ -11,6 +11,8 @@ export interface PlaceView {
   readonly height: number;
   /** Shows the whole width also in a frame that is too high for it. The picture then stands at the foot of the frame. */
   readonly isWhole?: boolean;
+  /** Shows all from this point, from 0 at the top to 1, down to the foot of the picture, and steps back for it in a low frame. */
+  readonly wholeFrom?: number;
   /** What stands above this point, from 0 at the top to 1, never goes behind a card that lies over the lower edge. */
   readonly clearTo?: number;
   /** The view in a frame so low that the buttons over the picture would cover what this one shows. */
@@ -24,11 +26,16 @@ export function view(zoom: number, x: number, y: number, height = 340): PlaceVie
 /** The style of a picture with these proportions, so that its frame shows this view of it. */
 export function cameraStyle(
   ratio: number,
-  { zoom, x, y, isWhole = false, clearTo = 0 }: PlaceView,
+  { zoom, x, y, isWhole = false, wholeFrom, clearTo = 0 }: PlaceView,
   { goesOnOutside = false }: PictureOfPlace = {},
 ): CSSProperties {
   const near = goesOnOutside ? `max(${farthest}, min(${zoom}, ${zoom} * ${roomOverCard}))` : zoom;
-  const scale = isWhole ? `${zoom}` : `max(${near}, ${ratio} * tan(atan2(100cqh, 100cqw)))`;
+  const fills = `${ratio} * tan(atan2(100cqh, 100cqw))`;
+  const scale = isWhole
+    ? `${zoom}`
+    : wholeFrom === undefined
+      ? `max(${near}, ${fills})`
+      : `max(${fills}, min(${zoom}, ${fills} / ${1 - wholeFrom}))`;
   const beside = `100cqw - 100cqw * ${scale}`;
   const least = `max(100cqw - ${drawnTo}cqw * ${scale}, min(0px, ${beside}))`;
   const most = `min(${drawnFrom}cqw * ${scale}, max(0px, ${beside}))`;

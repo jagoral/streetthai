@@ -22,9 +22,15 @@ type Kept = Readonly<Record<string, string>>;
 const readIn = (kept: Kept) => (key: string) => kept[key] ?? null;
 
 /** The function as the HTML has it: its text alone, far from the file that it is written in. */
-function inPage(kept: Kept, now: Date): FirstScene | undefined {
-  const run = new Function("read", "now", "known", `return (${sceneToShow})(read,now,known)`);
-  return run(readIn(kept), now, JSON.parse(JSON.stringify(knownScenes)));
+function inPage(kept: Kept, now: Date, isOffline = false): FirstScene | undefined {
+  const run = new Function(
+    "read",
+    "now",
+    "known",
+    "isOffline",
+    `return (${sceneToShow})(read,now,known,isOffline)`,
+  );
+  return run(readIn(kept), now, JSON.parse(JSON.stringify(knownScenes)), isOffline);
 }
 
 const visitAt = (step: string, more = '"linesReady":["hello"]', day = today) => ({
@@ -48,7 +54,7 @@ const people: readonly (readonly [who: string, kept: Kept, scene: FirstScene | u
 ];
 
 test.each(people)("before the first paint: %s", (_who, kept, scene) => {
-  expect(sceneToShow(readIn(kept), evening, knownScenes)).toEqual(scene);
+  expect(sceneToShow(readIn(kept), evening, knownScenes, false)).toEqual(scene);
   expect(inPage(kept, evening)).toEqual(scene);
 });
 
@@ -66,6 +72,16 @@ test("the scene of the day it is, which begins at 4 in the morning", () => {
   expect(shownAt(new Date(2027, 0, 3, 3, 59))).toBe("today");
   expect(shownAt(new Date(2027, 0, 3, 4))).toBe("tomorrow");
   expect(shownAt(new Date(2027, 1, 20, 12))).toBe("after three weeks");
+});
+
+test("without a signal it is the scene for a story that is not on the phone", () => {
+  const noSignal = { ...scenes.wall, button: "no signal" };
+  const kept = {
+    ...done(1, 2),
+    [scenesKey]: JSON.stringify([{ ...sceneFrom("2027-01-02", "today"), noSignal }]),
+  };
+  expect(inPage(kept, evening, true)?.button).toBe("no signal");
+  expect(inPage(kept, evening)?.button).toBe("today");
 });
 
 function sceneFrom(from: string, button: string): KeptScene {

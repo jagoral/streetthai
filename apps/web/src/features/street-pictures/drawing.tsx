@@ -61,7 +61,7 @@ function Shapes({ file, isMovable }: Pick<DrawingProps, "file" | "isMovable">) {
 }
 
 function useParts(file: string | undefined): string | undefined {
-  const [lastLoaded, setLastLoaded] = useState<string>();
+  const [lastLoaded, setLastLoaded] = useState(() => ready.get(file ?? ""));
   useEffect(() => {
     if (file === undefined) return;
     let isWanted = true;
@@ -76,10 +76,15 @@ function useParts(file: string | undefined): string | undefined {
   return file === undefined ? undefined : lastLoaded;
 }
 
-async function loadParts(file: string): Promise<string | undefined> {
+/** The parts of a movable drawing. Once they are loaded, it has them from its first moment. */
+export async function loadParts(file: string): Promise<string | undefined> {
   const response = await fetch(file);
-  return partsIn(await response.text());
+  const parts = partsIn(await response.text());
+  if (parts !== undefined) ready.set(file, parts);
+  return parts;
 }
+
+const ready = new Map<string, string>();
 
 /** What a file draws, for an element that has the size of the file. */
 export function partsIn(text: string): string | undefined {

@@ -5,6 +5,14 @@ import { daysBefore, TalkPhone } from "./talk-phone.ts";
 
 useAppPage("today-loads-ahead-test", [390, 844]);
 
+/** All that *Today* itself waits for, so that the test does not wait for a cold start of it. */
+await Promise.all([
+  import("../src/features/today/today-open.tsx"),
+  import("../src/features/talk-page/daily-talk.ts"),
+  wholeLibrary.loadTalkLines([]),
+  wholeLibrary.loadLists(),
+]);
+
 /** The code files that this page asks for from now on. `today-phone.ts` loads the talk for its tests, so it is not used here. */
 function filesAskedFor(): readonly string[] {
   const names: string[] = [];

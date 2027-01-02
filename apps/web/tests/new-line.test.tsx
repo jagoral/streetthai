@@ -231,7 +231,7 @@ test("a tap on a word only sounds, and the line comes once more with the word th
   const { world, events } = await openSaid();
   await expectStarted(world, 1);
   await finishClip(world);
-  await expect.element(page.getByText("Tap a word to hear it.")).toBeVisible();
+  await expect.element(page.getByText("Missed a word? Tap it to hear it.")).toBeVisible();
   await expect.element(onceMore).not.toBeInTheDocument();
 
   await word("mâak").click();
@@ -281,7 +281,7 @@ test("with the sound off the page with tones has no Play, and a tap asks for the
   const { events } = await openSaid(world);
 
   await expect.element(page.getByRole("button", { name: "Play" })).not.toBeInTheDocument();
-  await expect.element(page.getByText("Tap a word that you missed.")).toBeVisible();
+  await expect.element(page.getByText("Missed a word? Tap it.")).toBeVisible();
   await word("mâak").click();
   await onceMore.click();
   expect(events).toEqual([

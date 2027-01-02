@@ -62,8 +62,8 @@ describe("every state of Today", () => {
     expect(now.note).toBeUndefined();
   });
 
-  test("on evenings 2 to 5 a line says what is coming", () => {
-    expect([2, 5].map(noteOn)).toEqual([
+  test("on evenings 2 to 4 a line says what is coming, and then the tortoise has the word", () => {
+    expect([2, 4].map(noteOn)).toEqual([
       "You will hear it. Then somebody asks about your day, and you answer in Thai.",
       "You will hear it. Then somebody asks about your day, and you answer in Thai.",
     ]);
@@ -180,7 +180,7 @@ describe("every state of Today", () => {
     const now = shown({ state: "done", errand }, { entries });
     expect(now).toMatchObject({
       is: "done-whole-talk",
-      question: "You held a whole talk from memory.",
+      question: "A whole talk, and you never opened Help.",
       held: { id: "t" },
       next: { question: mango.question, recap: mango.recap },
     });
@@ -221,16 +221,16 @@ describe("every state of Today", () => {
         more: [],
       });
       const tooShort = { ...old, result: "unsaid" } as const;
-      expect(gainAfter(["thank-you"], [tooShort])?.title).toBe("You knew this today");
+      expect(gainAfter(["thank-you"], [tooShort])?.title).toBe("You practised this today");
     });
 
     test("who only tapped knows the lines, except those that went wrong", () => {
       const wrong = { ...old, id: "hello", result: "failed" } as const;
       expect(gainAfter([], [old, fresh, wrong])).toMatchObject({
-        title: "You knew this today",
+        title: "You practised this today",
         line: "no-bag",
         more: ["thank-you"],
-        moreTitle: "You knew these today",
+        moreTitle: "You practised these today",
       });
       expect(gainAfter([], [wrong])).toBeUndefined();
     });

@@ -34,6 +34,15 @@ export const wayBehind = {
   lines: { to: where.lines, search: { show: "learned" } },
 } as const satisfies Readonly<Record<InAll["of"], LinkProps>>;
 
+/** What makes a line a learned one. Somebody who learned in the Topics before there were talks has others, too. */
+export function useWhatCounts(): string {
+  const lines = useLearnerLines();
+  const isAllByTalk = lines?.learned.every((id) => lines.byTalk.has(id)) ?? true;
+  return isAllByTalk
+    ? "You said or picked each one without opening Help, on two different days."
+    : "You said or picked each one without opening Help, on two different days, or learned it in a Topic.";
+}
+
 function InAllRow({ of, count, words }: InAll) {
   const { focusReturn } = useRouteContext({ from: "__root__" });
   const note = useWhatCounts();
@@ -63,13 +72,4 @@ function InAllRow({ of, count, words }: InAll) {
       </Link>
     </li>
   );
-}
-
-/** What makes a line a learned one. Somebody who learned in the Topics before there were talks has others, too. */
-function useWhatCounts(): string {
-  const lines = useLearnerLines();
-  const isAllByTalk = lines?.learned.every((id) => lines.byTalk.has(id)) ?? true;
-  return isAllByTalk
-    ? "You knew each one on two different days."
-    : "You knew each one on two different days, or learned it in a Topic.";
 }

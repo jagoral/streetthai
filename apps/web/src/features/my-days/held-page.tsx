@@ -108,7 +108,7 @@ export function HeldTalk({ held, heading: Heading }: HeldTalkProps) {
       </Heading>
       {entry !== undefined && (
         <p className="pt-1 text-ui-lead text-balance text-muted-foreground">
-          {`You and ${inSentence(entry.to)}${entry.isFromMemory ? ", from memory" : ""}.`}
+          {`You and ${inSentence(entry.to)}${entry.isFromMemory ? ", without help" : ""}.`}
         </p>
       )}
       {lines !== undefined && lines.length > 0 && (

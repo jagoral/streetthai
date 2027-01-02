@@ -1,7 +1,12 @@
 import { CatFace } from "./cat-face.tsx";
 
+export interface CatBehindProps {
+  /** Adds the back of a cat that lies down, which only the channel `lie` shows. */
+  canLie?: boolean;
+}
+
 /** Everything behind what the cat holds. It stands on the point 0, 0, and a `CatActor` moves its parts. */
-export function CatBehind() {
+export function CatBehind({ canLie = false }: CatBehindProps) {
   return (
     <>
       <g stroke={dark} strokeWidth="5" strokeLinecap="round">
@@ -9,6 +14,18 @@ export function CatBehind() {
           <path key={name} d="M0 0V-3.9" data-part={name} />
         ))}
       </g>
+      {canLie && (
+        <g data-part="loaf">
+          <path d="M-26 0C-28 -20 -6 -28 15 -27C37 -25 49 -14 48 0Z" fill={coat} />
+          <path
+            d="M12 -27C13 -22 12 -18 10 -15M24 -25.5C25 -20 24 -16 22 -13M35 -20.5C36 -16 35 -12 33 -9"
+            fill="none"
+            stroke={dark}
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
+        </g>
+      )}
       <g stroke={coat} strokeWidth="8" strokeLinecap="round">
         <path d="M0 0V-9" data-part="leg-left" />
         <path d="M0 0V-9" data-part="leg-right" />

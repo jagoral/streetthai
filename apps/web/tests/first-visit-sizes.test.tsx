@@ -5,6 +5,7 @@ import { streetPictureSizes } from "../src/features/street-pictures/pictures/fil
 import { useAppPage } from "./app-harness.tsx";
 import { OpenVisit } from "./first-visit-harness.tsx";
 import { soupButtons, walkToEnd, walkUntil, type Walker } from "./first-visit-walk.ts";
+import { TalkPhone } from "./talk-phone.ts";
 import {
   expectNoHorizontalOverflow,
   expectReadable,
@@ -81,15 +82,37 @@ test.each(Object.entries(looks))(
   },
 );
 
-test("on a low phone every answer is in full view, also after one that doesn't fit", async () => {
+test.each([red, pale])(
+  "on a low phone every answer of a silent visit is in full view, $soup",
+  async (walker) => {
+    await page.viewport(360, 640);
+    const phone = new TalkPhone();
+    phone.open().switches.neverSpeak.set(true);
+    const visit = new OpenVisit({ phone });
+    await visit.press(soupButtons[walker.soup]);
+    const withAnswers: string[] = [];
+    const cut: string[] = [];
+    await walkToEnd(visit, walker, () => {
+      const step = visit.visit?.step ?? "";
+      const answers = answersOn(visit);
+      if (answers.length > 1) withAnswers.push(step);
+      if (answers.some((one) => isCut(one, visit))) cut.push(step);
+    });
+    expect(withAnswers.length).toBeGreaterThan(8);
+    expect(cut).toEqual([]);
+  },
+);
+
+test("on a low phone every answer is still in full view after one that doesn't fit", async () => {
   await page.viewport(360, 640);
   const visit = new OpenVisit();
   await visit.press(soupButtons.mild);
-  await walkUntil(visit, pale, "hello");
+  await walkUntil(visit, pale, "answer-her");
   await visit.press("I can't talk here");
-  expect(answersInView(visit)).toBe(3);
-  await visit.press(/^kun/);
-  expect(answersInView(visit)).toBe(3);
+  await visit.press(/^sà-wàt/);
+  const answers = answersOn(visit);
+  expect(answers).toHaveLength(3);
+  expect(answers.filter((one) => isCut(one, visit))).toEqual([]);
 });
 
 test("an arrow stands over words that are out of sight, and brings them", async () => {
@@ -107,11 +130,19 @@ test("an arrow stands over words that are out of sight, and brings them", async 
   await expect.element(arrow).not.toBeInTheDocument();
 });
 
-function answersInView({ container }: OpenVisit): number {
-  const edge = container.querySelector('[data-slot="talk-middle"]')?.getBoundingClientRect().bottom;
-  return [...container.querySelectorAll('[data-slot="answer-cards"] button')].filter(
-    (answer) => answer.getBoundingClientRect().bottom <= (edge ?? 0),
-  ).length;
+/** Cards, pictures, "This one" and the two buttons at the foot. */
+function answersOn({ container }: OpenVisit): readonly Element[] {
+  return [
+    ...container.querySelectorAll(
+      '[data-slot="answer-cards"] button, ul button:has([data-slot="banana"], [data-slot="soup"]), [data-form="choice"] button, [role="group"] button:last-child:not([aria-label])',
+    ),
+  ];
+}
+
+function isCut(answer: Element, { container }: OpenVisit): boolean {
+  const middle = answer.closest('[data-slot="talk-middle"]') ?? container;
+  const { bottom } = answer.getBoundingClientRect();
+  return bottom > Math.min(window.innerHeight, middle.getBoundingClientRect().bottom);
 }
 
 /** Where the desk of Ploy has to show her bananas: while they are given, and on the answer "Your banana". */

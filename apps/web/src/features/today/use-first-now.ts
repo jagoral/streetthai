@@ -6,6 +6,7 @@ import { knownBefore } from "../first-visit/known-before.ts";
 import { linesOfPloysTalk, withWhatCameAlong } from "../first-visit/visit-run.ts";
 import { useLearnerLinesStore } from "../lines/use-learner-lines.tsx";
 import type { DailyTalk } from "../talk-page/daily-talk.ts";
+import { useLaptop } from "../talk-page/use-media.ts";
 import type { FirstNow } from "./first-today.ts";
 
 /** Where the first visit stands, and what somebody brought from before. The visit of an earlier day is forgotten once it is over. */
@@ -19,6 +20,7 @@ export function useFirstNow(
   const lines = useSyncExternalStore(subscribe, read, read);
   const neverSpeaks = useDeviceSwitch(switches.neverSpeak);
   const isSignedIn = useLearnerSession(billingApi.session) !== null;
+  const onThisDevice = useLaptop() ? "in this browser" : "on this phone";
   const before = useMemo(
     () =>
       knownBefore({
@@ -44,7 +46,7 @@ export function useFirstNow(
     };
   }, [before, lines, saved, visit]);
   return useMemo(
-    () => ({ visit, brought, neverSpeaks, isSignedIn }),
-    [brought, isSignedIn, neverSpeaks, visit],
+    () => ({ visit, brought, neverSpeaks, isSignedIn, onThisDevice }),
+    [brought, isSignedIn, neverSpeaks, onThisDevice, visit],
   );
 }

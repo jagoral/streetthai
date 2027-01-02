@@ -1,12 +1,12 @@
 import { lineWords, type LineWord, type TalkLine } from "@streetthai/content";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { SayEvent } from "../daily-talk/hold-to-say.tsx";
 import type { TalkVoice } from "../daily-talk/talk-voice.ts";
 import { useLineVoice, type LineVoice } from "../daily-talk/use-line-voice.ts";
 import { useSpokenParts } from "../daily-talk/use-spoken-parts.ts";
 import { noteReturn } from "../days/day-return.ts";
 import { useLearnerLinesStore } from "../lines/use-learner-lines.tsx";
-import { useMyDays } from "./my-days.ts";
+import { useDaysVoice, useMyDays } from "./my-days.ts";
 
 /** How far somebody is with one day. */
 export interface DayRun {
@@ -25,6 +25,34 @@ export interface DayRun {
   readonly hear: () => void;
   readonly hearSlower: () => void;
   readonly stop: () => void;
+}
+
+/** Whether somebody speaks on the page of a day, and whether its line was heard before. */
+export type DayVoice = "nothing" | "sounds" | "over";
+
+export interface VoiceOfPage {
+  /** For every line of the page. */
+  readonly voice: TalkVoice;
+  /** Whether any of them sounds. */
+  readonly isLoud: boolean;
+}
+
+export function useVoiceOfPage(): VoiceOfPage {
+  const usual = useDaysVoice();
+  const [isLoud, setIsLoud] = useState(false);
+  const voice = useMemo(() => ({ ...usual, onSound: setIsLoud }), [usual]);
+  return { voice, isLoud };
+}
+
+/** Tells the picture of the day about the voices, which belong to the words. */
+export function useTellVoice(
+  { isOpen, isSounding, turn }: Pick<DayRun, "isOpen" | "isSounding" | "turn">,
+  isLoud: boolean,
+  onVoice: (heard: DayVoice) => void,
+): void {
+  const isBusy = isLoud || isSounding || turn === "speaking";
+  const heard = isBusy ? "sounds" : isOpen ? "over" : "nothing";
+  useEffect(() => onVoice(heard), [heard, onVoice]);
 }
 
 export interface DayRunOptions {

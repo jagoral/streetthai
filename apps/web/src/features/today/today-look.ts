@@ -1,6 +1,8 @@
 import { pictureOf, sceneAt, sceneOfBigTalk, wall, type StoryNow } from "../talk-page/scenes.ts";
 import type { Talk } from "../talk-page/use-talk.ts";
+import type { FloorAct } from "../acts/floor/floor-acts.ts";
 import type { Trouble } from "../acts/gecko-trouble.ts";
+import type { WallThing } from "../street-pictures/gecko.tsx";
 import { bananaView, deskView, wallView } from "./first-views.ts";
 import { todayShown, type TodayNow, type TodayShown } from "./today-state.ts";
 import type { PlacePicture } from "../daily-talk/place.tsx";
@@ -21,7 +23,7 @@ export function lookOf(talk: Talk, now: LookNow) {
     meaningOf: (clip) => lines.find(clip.line, clip.voice)?.meaning,
   });
   const ofFirst = firstPicture(shown);
-  if (ofFirst !== undefined) return { shown, trouble: undefined, ...ofFirst };
+  if (ofFirst !== undefined) return { shown, trouble: undefined, floor: undefined, ...ofFirst };
   const story: StoryNow = { evening: nextEvening, isRunning: false };
   const talkShown =
     shown.held?.talk ??
@@ -37,17 +39,24 @@ export function lookOf(talk: Talk, now: LookNow) {
   const mood = shown.is === "long-away" ? "asks" : shown.gecko === undefined ? "asleep" : "sure";
   const usual = pictureOf(scene, isStory ? today : {}, story, mood);
   const trouble = usual.gecko === undefined ? undefined : troubleOn(shown, nextEvening);
-  const picture = trouble === undefined ? usual : withTrouble(usual, trouble);
+  const floor = usual.gecko === undefined ? undefined : floorOn(shown);
+  const all = trouble === undefined ? usual : withTrouble(usual, trouble);
+  const picture = floor === "cat-on-router" ? bareWall : all;
   return {
     shown,
     picture,
     trouble,
+    floor,
     view:
       picture.gecko === undefined
         ? { ...scene.wide, height: wallView.height }
-        : trouble === undefined
-          ? wallView
-          : viewOfTail,
+        : floor !== undefined
+          ? trouble === undefined
+            ? viewOfFloor
+            : viewOfAll
+          : trouble === undefined
+            ? wallView
+            : viewOfTail,
     ground: scene.ground,
   };
 }
@@ -55,10 +64,37 @@ export function lookOf(talk: Talk, now: LookNow) {
 /** Lower than usual, because something hangs on his tail. */
 const viewOfTail = { ...wallView, y: 0.645 };
 
+/** At the foot of the picture, where the floor is. */
+const viewOfFloor = { ...wallView, y: 1 };
+
+/** The gecko, his bag and the floor of the tortoise. In a low frame the camera steps back for them. */
+const viewOfAll = { ...viewOfFloor, wholeFrom: 70 / 262 };
+
+/** The cat is at home on the router, and nothing of the street stands in its way. */
+const bareWall: PlacePicture = { gecko: "asleep" };
+
 /** What a screen reader says of his trouble, because no word of the page does. */
 export const tellsOfTrouble: Readonly<Record<Trouble, string>> = {
   "empty-bag": "The gecko has an empty bag on his tail.",
   "moth-in-bag": "A moth lives in the bag on the gecko's tail.",
+};
+
+/** What a screen reader says of the floor, where no word of the page does. */
+export const tellsOfFloor: Readonly<Partial<Record<FloorAct, string>>> = {
+  "cat-on-router": "The cat is asleep on the router.",
+};
+
+export interface FloorThings {
+  /** Where the movement begins. */
+  readonly first: WallThing;
+  /** What says the same without moving. */
+  readonly still: WallThing;
+}
+
+export const floorThings: Readonly<Record<FloorAct, FloorThings>> = {
+  "tortoise-sets-off": { first: "tortoise-in-shell", still: "tortoise-on-its-way" },
+  "tortoise-is-back": { first: "tortoise-back", still: "tortoise-back" },
+  "cat-on-router": { first: "cat-on-router", still: "cat-asleep-on-router" },
 };
 
 /**
@@ -70,8 +106,14 @@ export function troubleOn(
   nextEvening: number,
 ): Trouble | undefined {
   const isFirstVisit = large.goesTo === "first visit" || firstDone !== undefined;
-  if (isFirstVisit || nextEvening !== 5 || is === "done-whole-talk") return undefined;
+  const isNotHis = is === "done-whole-talk" || is === "story-missing";
+  if (isFirstVisit || nextEvening !== 5 || isNotHis) return undefined;
   return is === "done" ? "empty-bag" : "moth-in-bag";
+}
+
+function floorOn({ is, tortoise }: Pick<TodayShown, "is" | "tortoise">): FloorAct | undefined {
+  if (is === "story-missing") return "cat-on-router";
+  return tortoise && `tortoise-${tortoise}`;
 }
 
 function withTrouble(picture: PlacePicture, trouble: Trouble): PlacePicture {

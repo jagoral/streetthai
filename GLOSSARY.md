@@ -72,7 +72,7 @@ One of the parts of **Phrases** under "What do you need?", such as "Eat and drin
 _Avoid_: category, section, folder
 
 **Your Lines**:
-The **Talk Lines** that belong to one **Learner**: those a talk has asked for, those they said from memory on two days or learned in a **Topic** ("Learned"), those in the **Memory Bank** ("Saved"), and those they said, played or showed in the last two weeks ("Lately").
+The **Talk Lines** that belong to one **Learner**: those a talk has asked for, those they said or picked without help on two days or learned in a **Topic** ("Learned"), those in the **Memory Bank** ("Saved"), and those they said, played or showed in the last two weeks ("Lately").
 _Avoid_: history, recent, my phrases
 
 **My Days**:
