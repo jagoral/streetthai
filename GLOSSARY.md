@@ -67,6 +67,14 @@ _Avoid_: plan, goals, tasks, streak, lesson
 The tab where the **Learner** looks something up: the **Topics**, the **Word Sets**, the prices, the answers and the phrases of the **Memory Bank**.
 _Avoid_: library, catalog, courses
 
+**Phrase Place**:
+One of the parts of **Phrases** under "What do you need?", such as "Eat and drink" or "Help". Every free **Phrase Card**, every paid **Topic** and every **Word Set** has its home in exactly one, and three phrases that help anywhere stand in others too.
+_Avoid_: category, section, folder
+
+**Your Lines**:
+The **Talk Lines** that belong to one **Learner**: those a talk has asked for, those they said from memory on two days or learned in a **Topic** ("Learned"), those in the **Memory Bank** ("Saved"), and those they said, played or showed in the last two weeks ("Lately").
+_Avoid_: history, recent, my phrases
+
 **My Days**:
 The place in the app that shows the **Diary** of the **Learner**: their own days in their own answers, the real people they heard and the **Big Talks** they held. A day without an entry is never shown or counted.
 _Avoid_: calendar, history, streak, journal, statistics

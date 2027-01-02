@@ -126,7 +126,7 @@ function ShownThai({ line: { meaning, heard } }: Pick<Shown, "line">) {
       <ClipError playback={playback} className="pb-2" />
       <div className="flex shrink-0 flex-wrap gap-2.5 lg:justify-center">
         <Dialog.Close
-          className={cn(pillClassName, "bg-secondary text-secondary-foreground lg:px-8")}
+          className={cn(pillClassName, "bg-secondary px-5 text-secondary-foreground lg:px-8")}
         >
           Close
           <kbd className="hidden rounded-md bg-card px-1.75 text-ui-xs leading-6 font-medium lg:inline">

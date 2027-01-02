@@ -38,7 +38,7 @@ export function ThaiToHoldOut({ line, largest }: ThaiToHoldOutProps) {
       ref={room}
       lang="th"
       data-slot="thai-to-hold-out"
-      className="relative flex min-h-0 flex-1 flex-col justify-safe-center overflow-y-auto font-thai font-medium lg:items-center"
+      className="relative flex min-h-0 flex-1 flex-col justify-center-safe overflow-y-auto font-thai font-medium lg:items-center"
       style={{ fontSize: fitted?.fontSize, lineHeight: thaiLineHeight }}
     >
       <span
