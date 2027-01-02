@@ -19,7 +19,7 @@ import {
 import { beliefsIn, canBeBelieved, isBelievedAgain } from "./checks.ts";
 import { answerLists, type AnswerList, type LineId } from "./lines.ts";
 import { isMet, placeOf, placeOnWalk } from "./people.ts";
-import { ownLinesIn, peopleIn } from "./script-lines.ts";
+import { ownLinesIn, peopleIn, readOnce } from "./script-lines.ts";
 import {
   linesOf,
   says,
@@ -469,14 +469,14 @@ function hasMetAll(turns: Turns, { metUpTo }: Workshop): boolean {
   return peopleIn(turns).every((who) => isMet(who, metUpTo));
 }
 
+const ownLineIdsIn = readOnce((turns: Turns) => ownLinesIn(turns).flatMap(linesOf));
+
 function exchangesAround(shop: Workshop, line: LineId): readonly Exchange[] {
   const { world, street } = shop;
   const fitting = world.scripts.exchanges.filter(
     ({ turns }) =>
-      hasMetAll(turns, shop) &&
-      ownLinesIn(turns).some((lines) =>
-        linesOf(lines).some((one) => (world.ownLines?.[one] ?? one) === line),
-      ),
+      ownLineIdsIn(turns).some((one) => (world.ownLines?.[one] ?? one) === line) &&
+      hasMetAll(turns, shop),
   );
   const start = fitting.length === 0 ? 0 : street.visits % fitting.length;
   return [...fitting.slice(start), ...fitting.slice(0, start)];

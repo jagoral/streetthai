@@ -81,7 +81,7 @@ export function openTalkLines(
   input: unknown,
   source: TalkLineSource,
 ): (ids: readonly string[]) => Promise<TalkLines> {
-  const stored = storedTalkLinesSchema.parse(input);
+  const stored = storedLines(input);
   const inFile = new Set([...stored.lines.map(({ id }) => id), ...stored.notPublished]);
   return async (ids) => {
     const others = ids.filter((id) => !inFile.has(id));
@@ -94,6 +94,17 @@ export function openTalkLines(
     );
     return talkLinesFrom(stored.lines, loaded, new Set([...inFile, ...ids]), source);
   };
+}
+
+const read = new WeakMap<object, StoredTalkLines>();
+
+/** Every catalog gets the same file, and the server makes a catalog for each request. */
+function storedLines(input: unknown): StoredTalkLines {
+  const before = typeof input === "object" && input !== null ? read.get(input) : undefined;
+  if (before !== undefined) return before;
+  const stored = storedTalkLinesSchema.parse(input);
+  if (typeof input === "object" && input !== null) read.set(input, stored);
+  return stored;
 }
 
 const storedTalkLinesSchema = z.strictObject({

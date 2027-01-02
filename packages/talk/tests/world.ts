@@ -32,15 +32,19 @@ export function memoryOf(
   known: Readonly<Record<LineId, number>> = {},
   due: readonly LineId[] = [],
 ): LineMemory {
+  const met = new Map<LineId, KnownLine>();
+  for (const line of due) met.set(line, { steps: 0, isDue: true, isNew: false, isChecked: true });
+  for (const [line, steps] of Object.entries(known)) {
+    const isDue = met.has(line);
+    met.set(line, { steps: stepsOf(steps), isDue, isNew: false, isChecked: true });
+  }
   return {
-    knownLine(line): KnownLine {
-      const steps = known[line] ?? (due.includes(line) ? 0 : undefined);
-      if (steps === undefined) return { steps: 0, isDue: false, isNew: true, isChecked: false };
-      return { steps: stepsOf(steps), isDue: due.includes(line), isNew: false, isChecked: true };
-    },
+    knownLine: (line) => met.get(line) ?? neverMet,
     due: () => due,
   };
 }
+
+const neverMet: KnownLine = { steps: 0, isDue: false, isNew: true, isChecked: false };
 
 function stepsOf(steps: number): KnownLine["steps"] {
   const found = ([0, 1, 2, 3, 4, 5] as const).find((one) => one === steps);

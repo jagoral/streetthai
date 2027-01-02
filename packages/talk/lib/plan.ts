@@ -134,7 +134,7 @@ export function bigTalksAhead({ scripts, held }: TalkWorld): readonly BigTalk[] 
 }
 
 export function linesOfTalk(shop: Workshop, talk: BigTalk): readonly LineId[] {
-  const planned = linesPlanned({ ...shop, leastTimes: new Map() }, talk);
+  const planned = linesPlanned({ ...shop, isTrial: true, leastTimes: new Map() }, talk);
   return planned ?? ownLinesOf(shop, talk.turns);
 }
 
@@ -165,7 +165,7 @@ export function openShop(options: StartOptions, metUpTo: number): Workshop {
   };
   const isNew = (line: LineId) =>
     world.memory.knownLine(line).isNew && world.library.lengthOf({ line, voice }) !== undefined;
-  const trial = { ...shop, leastTimes: new Map<string, number>() };
+  const trial: Workshop = { ...shop, isTrial: true, leastTimes: new Map() };
   const course = scripts.course.flatMap((lines) => ownLine(trial, lines) ?? []);
   const soon = bigTalksAhead(world).filter(({ evening }) => evening <= metUpTo + eveningsToLearnIt);
   const tonight = scripts.evenings.find((one) => one.evening === metUpTo);
@@ -413,11 +413,12 @@ function linesNeededForTalks(shop: Workshop): readonly LineId[] {
   const missing = new Set<LineId>();
   let needed: readonly LineId[] = [];
   for (const talk of bigTalksAhead(world).filter(({ evening }) => evening > metUpTo)) {
-    const inStory = world.scripts.evenings
-      .filter(({ evening }) => evening >= metUpTo && evening < talk.evening)
-      .flatMap(ownLinesOfStory);
+    const stories = world.scripts.evenings.filter(
+      ({ evening }) => evening >= metUpTo && evening < talk.evening,
+    );
     for (const line of linesOfTalk(shop, talk)) {
-      if (world.memory.knownLine(line).isNew && !inStory.includes(line)) missing.add(line);
+      const isInStory = () => stories.some((one) => ownLinesOfStory(one).includes(line));
+      if (world.memory.knownLine(line).isNew && !isInStory()) missing.add(line);
     }
     if (missing.size >= (talk.evening - metUpTo) * newLinesADay) needed = [...missing];
   }
