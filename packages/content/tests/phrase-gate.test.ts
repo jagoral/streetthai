@@ -12,3 +12,10 @@ test.each([
   const entitlement = paid === undefined ? undefined : { hasPaidAccess: paid };
   expect(phraseGate({ access }, entitlement)).toBe(gate);
 });
+
+test("rule 4: a phrase that a talk has taught is open without the Pass, where a screen asks for that", () => {
+  const nothingPaid = { hasPaidAccess: false };
+  expect(phraseGate({ access: "pass" }, nothingPaid, true)).toBe("open");
+  expect(phraseGate({ access: "pass" }, undefined, true)).toBe("open");
+  expect(phraseGate({ access: "pass" }, nothingPaid, false)).toBe("locked");
+});

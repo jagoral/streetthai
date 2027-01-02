@@ -1,3 +1,5 @@
+import { busStation } from "./bus-station.js";
+
 let step = 10; // places a tenth of a unit apart, in the small tile half a unit, which keeps it light
 const f1 = (v) => Math.round(v * step) / step;
 const pt = (p) => `${f1(p[0])} ${f1(p[1])}`;
@@ -361,6 +363,11 @@ const pie = (C, x, y, k, rot) =>
     rot,
     k,
   );
+/** One of these pies in its bag, as large as it lies on a table. 0 0 is the middle of its foot. */
+export const pieInBag = (theme, turn) => {
+  step = 10;
+  return pie(MARKET[theme], 0, -8.2, 0.6, turn);
+};
 const basket = (C, x, y, k) =>
   put(
     x,
@@ -1623,7 +1630,12 @@ const mai = ({ format, theme }) => {
   return `<svg viewBox="0 0 ${W} ${H}">${t}</svg>`;
 };
 
-const DRAW = { market, sea, "chiang-mai": mai };
+const DRAW = {
+  market,
+  sea,
+  "chiang-mai": mai,
+  "bus-station": ({ theme }) => `<svg viewBox="0 0 164 112">${busStation(theme)}</svg>`,
+};
 export default {
   names: Object.keys(DRAW),
   draw: ({ name, format, theme }) => {

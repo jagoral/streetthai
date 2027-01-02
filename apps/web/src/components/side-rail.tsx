@@ -1,14 +1,17 @@
-import { Link } from "@tanstack/react-router";
+import { Link, type HistoryState } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { isRendered } from "../lib/is-rendered.ts";
 import { useOneShotEnd } from "../lib/one-shot.ts";
 import { prefersReducedMotion } from "../lib/reduced-motion.ts";
 import { cn } from "../lib/utils.ts";
 import { keepFocus } from "../stage/stage-keys.ts";
-import { NavGlyph, navItems, useCurrentNavIndex, type NavItem } from "./nav-items.tsx";
+import { NavGlyph, type NavItem } from "./nav-items.tsx";
 import { RailLogo } from "./rail-logo.tsx";
 
 export interface SideRailProps {
+  items: readonly NavItem[];
+  /** The index of the marked item, or -1. */
+  current: number;
   /** What stands at the bottom, such as signing in. */
   foot?: ReactNode;
 }
@@ -17,8 +20,7 @@ export interface SideRailProps {
  * The desktop rail, on every screen from 1024px: each root tab is an icon over its name with a soft pill
  * behind the current one, which swells and plays its icon once when it opens.
  */
-export function SideRail({ foot }: SideRailProps) {
-  const current = useCurrentNavIndex();
+export function SideRail({ items, current, foot }: SideRailProps) {
   return (
     <nav
       aria-label="Main"
@@ -26,7 +28,7 @@ export function SideRail({ foot }: SideRailProps) {
     >
       <RailLogo />
       <ul className="flex flex-col gap-2">
-        {navItems.map((item, index) => (
+        {items.map((item, index) => (
           <li key={item.to}>
             <RailTab item={item} active={index === current} />
           </li>
@@ -73,12 +75,14 @@ export function followPointer({ currentTarget, clientX, clientY }: PointerEvent<
   currentTarget.style.setProperty("--light-y", `${clientY - top}px`);
 }
 
-interface RailTabProps {
+export interface RailTabProps {
   item: NavItem;
   active: boolean;
+  /** What the page that it opens learns, such as the way back. */
+  state?: HistoryState;
 }
 
-function RailTab({ item: { label, to, outline, filled }, active }: RailTabProps) {
+export function RailTab({ item: { label, to, outline, filled }, active, ...link }: RailTabProps) {
   const [opened, setOpened] = useState(false);
   const wasActive = useRef(active);
   const tab = useRef<HTMLAnchorElement>(null);
@@ -98,6 +102,7 @@ function RailTab({ item: { label, to, outline, filled }, active }: RailTabProps)
     <Link
       ref={tab}
       to={to}
+      {...link}
       activeOptions={{ exact: true }}
       aria-current={active ? "page" : undefined}
       activeProps={{}}

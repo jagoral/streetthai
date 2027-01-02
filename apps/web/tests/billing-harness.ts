@@ -34,21 +34,29 @@ export function daysAfter(days: number, from: Date = day0): Date {
 
 /** A clock that moves only when the app sleeps, and that can hold a sleep until the test lets it go. */
 export class FakeClock implements Clock {
-  #now = day0.getTime();
-  #held: Promise<void> = Promise.resolve();
-
   now = (): Date => new Date(this.#now);
 
   sleep = async (ms: number): Promise<void> => {
-    await this.#held;
+    this.#current = this.#next.shift() ?? this.#current;
+    await this.#current;
     this.#now += ms;
   };
 
+  /**
+   * Holds the next sleep and all after it, up to the next hold, and returns what lets them go. Sleeps meet holds in
+   * their order, because the app goes to sleep a moment after the page shows why: a test that lets go in that moment
+   * and holds again still means the sleep that is about to come.
+   */
   hold(): () => void {
     const { promise, resolve } = Promise.withResolvers<void>();
-    this.#held = promise;
+    this.#next.push(promise);
     return resolve;
   }
+
+  #now = day0.getTime();
+  #current: Promise<void> = Promise.resolve();
+  /** The holds that no sleep has met yet. */
+  readonly #next: Promise<void>[] = [];
 }
 
 /** The server as the app sees it: what it answers about the Learner's access, and whether it can. */

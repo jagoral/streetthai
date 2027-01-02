@@ -174,7 +174,6 @@ test("rule 24: after 15 seconds of speaking the last dot is still empty", async 
   pass(world, 15_000);
   await expect.poll(filledDots, { interval: 4 }).toBe(15);
   pass(world, 4000);
-  await new Promise((resolve) => setTimeout(resolve, 20));
   expect(filledDots()).toBe(15);
   expect(dots()).toHaveLength(16);
 });

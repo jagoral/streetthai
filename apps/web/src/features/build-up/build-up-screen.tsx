@@ -1,5 +1,5 @@
 import type { LoadedBuildUp, TopicSummary } from "@streetthai/content";
-import { Link, linkOptions } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { SlowerStore } from "../../audio/slower-store.ts";
@@ -12,6 +12,7 @@ import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { TextRuler } from "../../components/text-ruler.tsx";
 import { slowerThatPlays } from "../../components/slower-that-plays.ts";
 import { asTitle } from "../../lib/as-title.ts";
+import { useWayBack, type WayBack } from "../../lib/came-from.tsx";
 import { cn } from "../../lib/utils.ts";
 import { browserMotion, type RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
@@ -92,6 +93,7 @@ export function BuildUpScreen({
 }: BuildUpScreenProps) {
   const { card } = loaded;
   const { voice } = voices;
+  const back = useWayBack(isFromPhrase ? wayToPhrase(card) : wayToTopic(topic));
   const buildUp = useBuildUp({
     buildUp: loaded,
     voice,
@@ -158,17 +160,11 @@ export function BuildUpScreen({
         header={
           <>
             <Link
-              {...(isFromPhrase
-                ? linkOptions({ to: "/phrases/$id", params: { id: card.id } })
-                : linkOptions({
-                    to: "/topics/$id",
-                    params: { id: topic.id },
-                    resetScroll: false,
-                  }))}
+              {...back.link}
               onClick={(event) => {
                 if (isPlainClick(event)) onBack?.();
               }}
-              aria-label={`Back to ${isFromPhrase ? asTitle(card.meaning) : topic.title}`}
+              aria-label={`Back to ${back.name}`}
               className={iconButtonClassName}
             >
               <Chevron direction="back" className="size-5.5" />
@@ -177,9 +173,9 @@ export function BuildUpScreen({
               steps={trail}
               step={step}
               isHeard={isLast || run.heard.has(step)}
-              onStep={(back) => {
+              onStep={(earlier) => {
                 large.close();
-                buildUp.backTo(back);
+                buildUp.backTo(earlier);
               }}
               isSettled={isSettled}
               isAway={isLast && save.message !== undefined}
@@ -349,4 +345,12 @@ export function BuildUpScreen({
       </ScreenFrame>
     </div>
   );
+}
+
+function wayToPhrase({ id, meaning }: LoadedBuildUp["card"]): WayBack {
+  return { name: asTitle(meaning), link: { to: "/phrases/$id", params: { id } } };
+}
+
+function wayToTopic({ id, title }: BuildUpScreenProps["topic"]): WayBack {
+  return { name: title, link: { to: "/topics/$id", params: { id }, resetScroll: false } };
 }

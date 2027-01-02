@@ -22,6 +22,12 @@ export interface ModuleLinks {
  * - `routes` has the routes that their own pages name. It changes when any of these pages does.
  * - `content` is the list of all phrases, which changes with every content release.
  * - The rest stays in the start file, which no other file names.
+ *
+ * Two files hold code that comes later, because the bundler cuts it into more files with each page that needs a part
+ * of it, and every page that needs all of it gets heavier:
+ *
+ * - `sound` has the sound of a line and the ball that rides on it, which nearly every page with a phrase has.
+ * - `phrases` has the pages of the new *Phrases*, which are small and lead to each other.
  */
 export function startFiles(): Rolldown.CodeSplittingGroup[] {
   let shared: ReadonlySet<string> | undefined;
@@ -34,6 +40,8 @@ export function startFiles(): Rolldown.CodeSplittingGroup[] {
     { name: "content", test: /\/src\/content\/index\.json$/ },
     { name: "libraries", test: isLibrary, ...ofTheStart },
     { name: nameOf, debugName: "shared and routes", ...ofTheStart },
+    { name: "sound", test: soundAndBall, includeDependenciesRecursively: false },
+    { name: "phrases", test: pagesOfPhrases, includeDependenciesRecursively: false },
   ];
 }
 
@@ -66,6 +74,10 @@ export function neededLater(some: string, read: ReadModule): ReadonlySet<string>
   );
   return new Set([...start].filter((id) => needed.has(id)));
 }
+
+const soundAndBall =
+  /\/src\/(?:ride\/(?:ball-|ride-view|use-|voice-)|audio\/use-clip-playback|components\/(?:tone-syllables|play-button))/;
+const pagesOfPhrases = /\/src\/(?:features\/phrases-place\/|routes\/new\.phrases\.[^?]*\?)/;
 
 const ofTheStart = {
   tags: ["$initial"],

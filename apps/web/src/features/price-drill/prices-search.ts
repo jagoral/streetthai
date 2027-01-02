@@ -1,3 +1,4 @@
+import type { LinkProps } from "@tanstack/react-router";
 import type { LeftList } from "../../stage/stage-memory.ts";
 import { originSearch, wayToFound, type FoundIn, type SetSearch } from "../saved/list-search.ts";
 
@@ -30,7 +31,7 @@ export function pricesBack({ set, topic, list, from }: PricesSearch) {
 
 /** How the Learner leaves Listen to prices. */
 export interface PricesExit {
-  readonly link: ReturnType<typeof pricesBack>;
+  readonly link: LinkProps;
   /** Hears that the Learner leaves, before the screen changes. */
   readonly onLeave: (by: LeftList["by"]) => void;
 }

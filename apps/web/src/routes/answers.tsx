@@ -7,6 +7,7 @@ import { useLearnerVoice } from "../features/learner/use-learner-voice.ts";
 import { pricesBack } from "../features/price-drill/prices-search.ts";
 import { ByWidth } from "../stage/by-width.tsx";
 import { answersTitle } from "../features/answer-drill/answers-words.ts";
+import { useWayBack } from "../lib/came-from.tsx";
 import { learnPlace } from "../lib/list-scroll.ts";
 import { pageTitle } from "../lib/page-title.ts";
 
@@ -19,7 +20,7 @@ function AnswersPage() {
   const { access, audio, content, db, listScroll, missedAnswers, places, stage } =
     Route.useRouteContext();
   const source = useAnswerSource({ content, places, access: useAccess(access) });
-  const link = pricesBack({});
+  const { link } = useWayBack({ name: "", link: pricesBack({}) });
   const shared = {
     source,
     ownVoice: useLearnerVoice(db),

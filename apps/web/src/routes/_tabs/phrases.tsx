@@ -1,5 +1,5 @@
 import { phraseGate } from "@streetthai/content";
-import { createFileRoute, useLocation } from "@tanstack/react-router";
+import { createFileRoute, useLocation, useRouter } from "@tanstack/react-router";
 import { useEffect, useLayoutEffect } from "react";
 import { useAccess } from "../../billing/access-store.ts";
 import { useListAccess, useTopicAccess } from "../../billing/last-access.ts";
@@ -17,6 +17,7 @@ import { TopicsDesktop } from "../../features/topics/topics-desktop.tsx";
 import { TopicsTab } from "../../features/topics/topics-tab.tsx";
 import { useFoundWordsSource } from "../../features/words/use-found-words-source.ts";
 import { ByWidth } from "../../stage/by-width.tsx";
+import { forgetPlaces } from "../../lib/came-from.tsx";
 import { pageTitle } from "../../lib/page-title.ts";
 
 export const Route = createFileRoute("/_tabs/phrases")({
@@ -31,9 +32,11 @@ export const Route = createFileRoute("/_tabs/phrases")({
 
 function PhrasesPage() {
   const { stage } = Route.useRouteContext();
+  const router = useRouter();
   useEffect(() => {
     stage.findText.words = "";
-  }, [stage]);
+    forgetPlaces(router);
+  }, [router, stage]);
   return <ByWidth phone={<PhrasesOnPhone />} desktop={<PhrasesOnDesktop />} />;
 }
 

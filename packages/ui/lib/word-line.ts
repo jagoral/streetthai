@@ -1,4 +1,4 @@
-import type { Tone } from "./design-tokens.ts";
+import type { Tone } from "./start-tokens.ts";
 import { soundWidth } from "./sound-widths.ts";
 import { toneStrokePoint, toneStrokeTop, type PhraseSize } from "./tone-strokes.ts";
 

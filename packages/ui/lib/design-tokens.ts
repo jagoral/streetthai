@@ -1,10 +1,4 @@
-/**
- * The five spoken syllable tones, the single-source-of-truth enum from ch.06.
- * Tone colors always mean spoken syllable tone, never consonant class.
- */
-export const tones = ["mid", "low", "falling", "high", "rising"] as const;
-
-export type Tone = (typeof tones)[number];
+import { pageColors, tones, type Tone, type textSizeNames } from "./start-tokens.ts";
 
 export type ThemeName = keyof DesignTokens;
 
@@ -64,7 +58,7 @@ type ColorName = keyof ThemeTokens["color"];
 function lightTheme() {
   return {
     color: {
-      background: "#f9f7f7",
+      background: pageColors.light,
       foreground: "#112d4e",
       card: "#ffffff",
       cardForeground: "#112d4e",
@@ -114,7 +108,7 @@ function lightTheme() {
 function darkTheme() {
   return {
     color: {
-      background: "#060607",
+      background: pageColors.dark,
       foreground: "#f1f1f3",
       card: "#1c1c1e",
       cardForeground: "#f1f1f3",
@@ -190,7 +184,7 @@ function sharedTokens() {
       soundLg: { size: "36px", lineHeight: "44px", tracking: "-0.01em", weight: "600" },
       thaiLg: { size: "32px", lineHeight: "50px", tracking: "0em", weight: "400" },
       thaiXl: { size: "48px", lineHeight: "76px", tracking: "0em", weight: "400" },
-    },
+    } satisfies Record<(typeof textSizeNames)[number], object>,
     space: {
       "0": "0px",
       "0.5": "2px",

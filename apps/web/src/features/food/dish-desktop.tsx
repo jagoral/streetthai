@@ -1,5 +1,6 @@
 import type { Dish, OrderChange, ShortOrders, Voice } from "@streetthai/content";
 import { Link, linkOptions, useHydrated, useNavigate } from "@tanstack/react-router";
+import { useWayBack } from "../../lib/came-from.tsx";
 import { cn } from "../../lib/utils.ts";
 import { hiddenUnderHeadForFood } from "../../components/device-marks.tsx";
 import {
@@ -85,7 +86,7 @@ export function DishDesktop({
   const settled = useHydrated();
   const stays = useHowItStays(said, food, dish.slug);
   const sound = useRef<OrderSound>(null);
-  const back = dishWayBack(search);
+  const back = useWayBack(dishWayBack(search));
   const saying = useSaying();
   const isLearning = saying.isOpen && canLearn(said);
   const navigate = useNavigate();

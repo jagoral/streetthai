@@ -8,6 +8,7 @@ import { Chevron } from "../../components/chevron.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { slowerRate } from "../../components/slower-toggle.tsx";
 import { hiddenForFood, hiddenUnderHeadForFood } from "../../components/device-marks.tsx";
+import { useWayBack } from "../../lib/came-from.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
 import { isPlainClick } from "../../stage/list-stage.tsx";
@@ -65,7 +66,7 @@ export function DishScreen({
   onBack,
 }: DishScreenProps) {
   const { slug, kind, note } = dish;
-  const back = dishWayBack(search);
+  const back = useWayBack(dishWayBack(search));
   const said = useDishOrder({ dish, changes, short }, voice, food);
   const { chosen, lines } = said;
   const playbackRate = useSlower(slower) ? slowerRate : 1;

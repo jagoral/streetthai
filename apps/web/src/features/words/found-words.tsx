@@ -29,6 +29,7 @@ import { pricesDetail, pricesPicture, pricesTitle } from "../price-drill/prices-
 import { soundsTitle } from "../sounds/sounds-link.tsx";
 import { TopicPicture } from "../topics/topic-picture.tsx";
 import { countWords } from "../topics/topic-words.ts";
+import { howDishesAreFound, whatIsInDishes } from "./dish-search-words.ts";
 import { countFound, isNothing, type Found, type FoundPhrase } from "./find-words.ts";
 import { namesFood } from "./foods.ts";
 import { hasLanes } from "./set-words.ts";
@@ -424,22 +425,6 @@ function Warning() {
     </>
   );
 }
-
-/** The examples have to find dishes, because a reader takes them as the way to search. */
-const byName = "by name, such as Pad Thai, or by words such as soup and noodles";
-
-/**
- * It stands first for a food, a diet and a refusal, also over a dish that was found. It never names the food,
- * because "which dishes have shrimp", read fast, can turn into "no dishes have shrimp".
- */
-const whatIsInDishes = `This search cannot tell you what is in a dish. It finds dishes ${byName}.`;
-
-/**
- * It stands wherever a search finds no dish, whatever else it finds: "pla" is fish and finds "plane". Without
- * it, a Learner who avoids a food could think that no dish has it. Only a search that is plainly about
- * something else, such as "friend", goes without it.
- */
-const howDishesAreFound = `Dishes are found ${byName}, not by what is in them.`;
 
 const listFormat = new Intl.ListFormat("en-GB");
 

@@ -4,7 +4,15 @@ import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { HoldToSay, type SayEvent } from "../src/features/daily-talk/hold-to-say.tsx";
 import type { TalkClock } from "../src/features/daily-talk/talk-clock.ts";
-import { fingerOn, mountTalk, pass, talkLine, talkWorld, useTalkPage } from "./talk-harness.tsx";
+import {
+  expectStill,
+  fingerOn,
+  mountTalk,
+  pass,
+  talkLine,
+  talkWorld,
+  useTalkPage,
+} from "./talk-harness.tsx";
 import { mouse } from "./touch.ts";
 
 useTalkPage();
@@ -47,32 +55,38 @@ function openTurn(line: SpokenLine = like) {
     wait(ms);
     await finger.up();
   };
-  return { events, finger, hold, wait, world };
+  /** The tap that ends a turn. However long the finger then stays, nothing counts. */
+  const end = async () => {
+    await finger.down();
+    expectStill(world);
+    await finger.up();
+  };
+  return { events, finger, hold, end, wait, world };
 }
 
 test("rule 1: half of a recording of 1.70 s is too short after 0.84 s, and said after 0.86 s", async () => {
   expect(like.clip?.timing?.length).toBe(1.7);
-  const { events, hold, wait } = openTurn();
+  const { events, hold, end, wait } = openTurn();
 
   await hold(100);
   wait(740);
-  await hold(100);
+  await end();
   expect(events).toEqual([{ type: "began" }, { type: "tooShort", ms: 840 }]);
   await expect.element(speak).toBeVisible();
 
   await hold(100);
   wait(760);
-  await hold(100);
+  await end();
   expect(events.slice(2)).toEqual([{ type: "began" }, { type: "said", ms: 860 }]);
 });
 
 test("rule 2: too short is said once, and after the second time the talk goes on", async () => {
-  const { events, hold, wait } = openTurn();
+  const { events, hold, end, wait } = openTurn();
 
   for (const _ of ["the first time", "the second time"]) {
     await hold(100);
     wait(500);
-    await hold(100);
+    await end();
   }
 
   expect(events).toEqual([
@@ -91,7 +105,7 @@ test("rule 3: 1.2 s held, and 1.2 s between two taps, are the same", async () =>
   held.events.length = 0;
   await held.hold(100);
   held.wait(1100);
-  await held.hold(100);
+  await held.end();
   expect(held.events).toEqual([{ type: "began" }, { type: "said", ms: 1200 }]);
 });
 
@@ -203,5 +217,5 @@ test("a call, another app and 20 seconds end the turn, and nothing counts", asyn
 
   expect(events.map(({ type }) => type)).toEqual(["began", "readyAgain", "began", "readyAgain"]);
   await expect.element(speak).toBeVisible();
-  expect(world.clock.running).toBe(false);
+  expectStill(world);
 });

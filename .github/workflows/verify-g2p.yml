@@ -6,7 +6,7 @@ on:
       - packages/content-pipeline/**
       - packages/content/**
       - packages/ui/index.ts
-      - packages/ui/lib/design-tokens.ts
+      - packages/ui/lib/start-tokens.ts
       - src/content/**
       - tools/vitest/**
       - vitest.config.ts
@@ -19,7 +19,7 @@ on:
       - packages/content-pipeline/**
       - packages/content/**
       - packages/ui/index.ts
-      - packages/ui/lib/design-tokens.ts
+      - packages/ui/lib/start-tokens.ts
       - src/content/**
       - tools/vitest/**
       - vitest.config.ts

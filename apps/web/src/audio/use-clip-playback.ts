@@ -7,6 +7,7 @@ export interface ClipPlaybackOptions {
   url: string | undefined;
   /** Starts the clip as soon as the component mounts, and again when `url` or `turn` changes. */
   autoPlay?: boolean;
+  preload?: boolean;
   /** Another number starts the same clip again from its beginning, as long as `autoPlay` is on. */
   turn?: number;
   /** Playback speed with the pitch kept, 1 by default. A change reaches a clip that already plays. */
@@ -51,6 +52,7 @@ export function useClipPlayback({
   audio,
   url,
   autoPlay = false,
+  preload = true,
   turn = 0,
   playbackRate = 1,
   onEnd,
@@ -106,8 +108,8 @@ export function useClipPlayback({
   }, [audio, playbackRate]);
 
   useEffect(() => {
-    if (url !== undefined) void audio.load(url);
-  }, [audio, url]);
+    if (preload && url !== undefined) void audio.load(url);
+  }, [audio, preload, url]);
 
   useEffect(() => {
     if (autoPlay && url !== undefined) {

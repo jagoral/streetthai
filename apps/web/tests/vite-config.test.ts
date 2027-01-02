@@ -9,6 +9,7 @@ import { BUILD_MODE } from "../src/build-mode.ts";
 import { loadBuildContent } from "../src/build-content.ts";
 import viteConfig, {
   indexingRules,
+  placesRule,
   nitroOptions,
   picturesWithoutHash,
   prerenderedRoutes,
@@ -81,7 +82,8 @@ test("the PWA plugin generates a claiming Workbox service worker without manifes
   });
   const ignored = pwaOptions.workbox.ignoreURLParametersMatching;
   const isIgnored = (name: string) => ignored.some((pattern) => pattern.test(name));
-  expect(["list", "set", "from", "utm_source", "phrase"].map(isIgnored)).toEqual([
+  expect(["list", "set", "from", "show", "utm_source", "phrase"].map(isIgnored)).toEqual([
+    true,
     true,
     true,
     true,
@@ -144,6 +146,13 @@ test("only a live build may be listed by search engines", () => {
   expect(indexingRules("user-testing")).toEqual(hidden);
   expect(indexingRules("internal")).toEqual(hidden);
   expect(nitroOptions.routeRules).toMatchObject(indexingRules(BUILD_MODE));
+});
+
+test("no build lets a search engine list the three places, which nothing links to yet", () => {
+  expect(placesRule).toEqual({ "/new/**": { headers: { "x-robots-tag": "noindex, nofollow" } } });
+  const open = prerenderedRoutes.filter((route) => /^\/new\b/.test(route));
+  expect(open).toHaveLength(13);
+  expect(nitroOptions.routeRules).toMatchObject(placesRule);
 });
 
 test("the service worker build fails loudly when Nitro has not set its public output folder", () => {
@@ -221,6 +230,19 @@ test("the four root tabs, the page that stands in for others, the Settings scree
     "/prices",
     "/answers",
     "/earlier",
+    "/new",
+    "/new/days",
+    "/new/phrases",
+    "/new/phrases/places/eat",
+    "/new/phrases/places/around",
+    "/new/phrases/places/help",
+    "/new/phrases/places/buy",
+    "/new/phrases/places/first",
+    "/new/phrases/places/people",
+    "/new/phrases/places/room",
+    "/new/phrases/places/out",
+    "/new/phrases/practise",
+    "/new/phrases/lines",
     "/privacy",
     "/terms",
     "/refund",
@@ -238,6 +260,7 @@ test("the four root tabs, the page that stands in for others, the Settings scree
   expect(filter({ path: "/plans" })).toBe(true);
   expect(nitroOptions.routeRules).toEqual({
     ...indexingRules(BUILD_MODE),
+    ...placesRule,
     ...Object.fromEntries(routes.map((path) => [path, { prerender: true }])),
     ...Object.fromEntries(
       picturesWithoutHash.map((path) => [
