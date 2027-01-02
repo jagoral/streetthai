@@ -44,7 +44,7 @@ export function ListenPage({
     url: line?.clip?.url ?? "",
     playsByItself: true,
     replay: { autoPlay: replay.turn > 0, ...replay },
-    onBroken: (reason) => setIsCutOff(reason === "stopped"),
+    onBroken: (reason) => setIsCutOff(reason !== "failed"),
     motion,
   });
   const said = asking && helpLines[asking](talk.lines);

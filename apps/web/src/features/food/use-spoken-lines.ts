@@ -37,7 +37,7 @@ export function useSpokenLines({
       if (next >= urls.length) onHeard?.();
     },
     onBroken: (reason) => {
-      if (reason === "stopped") setAt(undefined);
+      if (reason !== "failed") setAt(undefined);
     },
   });
   const hasFailed = playback.status === "failed";
