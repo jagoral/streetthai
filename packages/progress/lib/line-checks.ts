@@ -16,9 +16,8 @@ export type LineSteps = (typeof lineSteps)[number];
 export const checkResults = ["unsaid", "passed", "unsure", "failed"] as const;
 
 /**
- * Two signs decide together: that the Learner said it without help, and that they found it
- * by ear. `passed` is both of them, `unsure` is one, and `failed` is none. `unsaid` is for a Learner who could not speak
- * where they were, whatever they found by ear. It is no mistake.
+ * How one check went: ADR-0015 says which turn gives which. `unsaid` is no mistake, because the Learner could not speak
+ * where they were, or had nothing to set right.
  */
 export type CheckResult = (typeof checkResults)[number];
 
