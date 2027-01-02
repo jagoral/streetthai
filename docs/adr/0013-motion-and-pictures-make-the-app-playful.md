@@ -53,7 +53,7 @@ What stands in the picture is always the end of a movement ([`acts.ts`](../../ap
 
 **One shelf shows the words of every line in *Phrases*.** It stands under the search, and a cat sleeps on it until somebody plays a line. The line sounds first, and when its clip ends, about a quarter of a second after the voice, the shelf acts one thing, once ([`features/shelf`](../../apps/web/src/features/shelf/shelf-scene.tsx)):
 
-1. Its small word, when that is "too much", "not", "not yet" or "already". Only the thing changes: "Not spicy" sends a chilli back, "No bag" a bag. "Not yet" and "already" can't be named without their words, so they stand only beside a line that says them and never teach one.
+1. Its small word, when that is "too much", "not", "not yet" or "already". Only the thing changes: "Not spicy" sends a chilli back, "No bag" a bag. The cat is the one from the Daily Talk, and each act is a list of aims for it ([`shelf-stage.ts`](../../apps/web/src/features/shelf/shelf-stage.ts)). "Not yet" and "already" can't be named without their words, so they stand only beside a line that says them and never teach one.
 2. Otherwise the Moving Picture that may stand beside the line, by the same list as in the talks. That list has the phrases that no talk has, too.
 3. Otherwise the cat sleeps on. That is so for every line about health, about how another person is and about family, and the place *Help* has no shelf at all.
 
