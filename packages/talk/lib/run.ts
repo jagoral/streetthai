@@ -42,6 +42,7 @@ import {
   type ShownLine,
   type ShownSayAfter,
   type ShownSpeak,
+  type StreetMemory,
   type Told,
   type ToldSentence,
   type ToldVoice,
@@ -796,7 +797,19 @@ function show(stage: Stage, now: Shown): Stage {
   const afterChoice =
     now.kind === "choice" ? stepsInAnyCase(now.choice.options.map(({ after }) => after)) : 0;
   const step = Math.max(visit.step, visit.steps - stepsIn(visit.rest) - afterChoice);
-  return { ...stage, record: { ...record, count }, visit: { ...visit, at: count, now, step } };
+  const street = withStoodBeside(record.street, now);
+  return {
+    ...stage,
+    record: { ...record, count, street },
+    visit: { ...visit, at: count, now, step },
+  };
+}
+
+function withStoodBeside(street: StreetMemory, now: Shown): StreetMemory {
+  const other = now.kind === "speak" ? now.state.check.other : undefined;
+  return other === undefined
+    ? street
+    : { ...street, stoodBeside: { ...street.stoodBeside, [other.line]: street.visits } };
 }
 
 function noteLine(stage: Stage, line: LineId, result: CheckResult): Stage {

@@ -1,14 +1,14 @@
 import {
-  fitNearlyAnywhere,
-  linesAbout,
-  smallTalk,
-  topics,
-  topicsAt,
-  type Topic,
-} from "./data/line-topics.ts";
+  meanNearlyTheSame,
+  onlyToGuests,
+  onlyWhere,
+  ruledOut,
+  ruledOutByAnOrder,
+} from "./data/second-lines.ts";
+import { linesAbout, topics, topicsAt, type Topic } from "./data/line-topics.ts";
 import { isPlayable, type Workshop } from "./compile.ts";
 import type { LineId } from "./lines.ts";
-import type { Place } from "./people.ts";
+import type { Place, Speaker } from "./people.ts";
 import { ownLinesOfScripts } from "./script-lines.ts";
 import type { Check, LineUse, OtherLine, Part, Planned, PlannedLine, ServedLine } from "./visit.ts";
 
@@ -22,7 +22,7 @@ export function withOtherLines(shop: Workshop, parts: readonly Part[]): readonly
     shop,
     known: knownLines(shop),
     inVisit: new Set(parts.flatMap(({ turns }) => ownLinesPlanned(turns))),
-    count: shop.street.visits,
+    taken: new Set(),
   };
   let here: Heard = { place: "desk", line: undefined };
   return parts.map((part) => {
@@ -36,7 +36,8 @@ interface Choosing {
   readonly shop: Workshop;
   readonly known: readonly LineId[];
   readonly inVisit: ReadonlySet<LineId>;
-  count: number;
+  /** The second lines of this visit so far. */
+  readonly taken: Set<LineId>;
 }
 
 interface Heard {
@@ -44,10 +45,14 @@ interface Heard {
   readonly line: LineId | undefined;
 }
 
+interface Asked extends Heard {
+  /** Whom the Learner tells it. */
+  readonly to: Speaker | null;
+}
+
 function knownLines({ world }: Workshop): readonly LineId[] {
   return ownLinesOfScripts(world.scripts).filter(
     (line) =>
-      (topicsByLine.has(line) || fitNearlyAnywhere.includes(line)) &&
       world.ownLines?.[line] === undefined &&
       !world.memory.knownLine(line).isNew &&
       world.library.lengthOf({ line, voice: world.voice }) !== undefined,
@@ -143,7 +148,8 @@ function throughTurn(choosing: Choosing, turn: Planned, here: Heard): Planned {
   }
 }
 
-function throughUse(choosing: Choosing, { use }: PlannedLine, here: Heard): LineUse {
+function throughUse(choosing: Choosing, { use, to }: PlannedLine, heard: Heard): LineUse {
+  const here = { ...heard, to };
   switch (use.use) {
     case "check":
       return withOther(choosing, use, here);
@@ -158,15 +164,31 @@ function throughUse(choosing: Choosing, { use }: PlannedLine, here: Heard): Line
   }
 }
 
-function withOther(choosing: Choosing, check: Check, here: Heard): Check {
+function withOther(choosing: Choosing, check: Check, here: Asked): Check {
   if (check.either !== null || check.asked !== null) return check;
-  const { shop } = choosing;
-  const heard = check.belief?.clip.line ?? here.line;
-  const unfit =
-    lineThatNeverFits(choosing, check, { ...here, line: heard }) ??
-    (check.showsMeaning ? lineThatMeansElse(choosing, check) : undefined);
-  const other = lineMixedUp(shop, check) ?? unfit;
-  return other === undefined ? check : { ...check, other: placed(shop, other) };
+  const line = check.belief?.clip.line ?? here.line;
+  const other = secondLine(choosing, check, { ...here, line });
+  return other === undefined ? check : { ...check, other: placed(choosing, other) };
+}
+
+/**
+ * What somebody mixed up with their line comes first, and then an answer that the story rules out. Under the English it
+ * can also be another line that one says to this person here. There is none rather than one that nobody would say.
+ */
+function secondLine(choosing: Choosing, check: Check, here: Asked): LineId | undefined {
+  const { shop, known } = choosing;
+  const mixedUp = lineMixedUp(shop, check);
+  if (mixedUp !== undefined && isRested(choosing, mixedUp)) return mixedUp;
+  const contrary = check.belief?.isRight === true ? [] : ruledOutBeside(shop, check.line);
+  const untrue = known.filter((one) => contrary.includes(one));
+  return (
+    mostRested(choosing, check.line, untrue) ??
+    (check.showsMeaning ? lineThatMeansElse(choosing, check, here) : undefined)
+  );
+}
+
+function ruledOutBeside(shop: Workshop, line: LineId): readonly LineId[] {
+  return ruledOut[line] ?? (isOrder(shop, line) ? ruledOutByAnOrder : []);
 }
 
 function lineMixedUp(shop: Workshop, { belief, line }: Check): LineId | undefined {
@@ -180,50 +202,66 @@ function lineMixedUp(shop: Workshop, { belief, line }: Check): LineId | undefine
 }
 
 function servedWithOthers(
-  { shop }: Choosing,
+  choosing: Choosing,
   served: Readonly<Record<LineId, ServedLine>>,
 ): Readonly<Record<LineId, ServedLine>> {
+  const { shop } = choosing;
   const { voice } = shop.world;
+  const canStand = new Map(
+    Object.values(served).map(({ line }) => [line, isRested(choosing, line)] as const),
+  );
   return Object.fromEntries(
     Object.entries(served).map(([line, one]) => [
       line,
-      isPlayable(shop, { line: one.line, voice }) ? { ...one, other: placed(shop, one.line) } : one,
+      canStand.get(one.line) === true && isPlayable(shop, { line: one.line, voice })
+        ? { ...one, other: placed(choosing, one.line) }
+        : one,
     ]),
   );
 }
 
-function placed({ random }: Workshop, line: LineId): OtherLine {
-  return { line, isFirst: random() < 0.5 };
+function placed({ shop, taken }: Choosing, line: LineId): OtherLine {
+  taken.add(line);
+  return { line, isFirst: shop.random() < 0.5 };
 }
 
-function lineThatNeverFits(choosing: Choosing, { line }: Check, here: Heard): LineId | undefined {
-  const { shop, known, inVisit } = choosing;
-  const { library } = shop.world;
-  const heard = here.line === undefined ? [] : topicsIn(shop, here.line);
-  const isAsked = heard.length > 0 && here.line !== undefined && library.isQuestion(here.line);
-  const open = [...topicsIn(shop, line), ...heard, ...(isAsked ? [] : topicsAt[here.place])];
-  const unfit = known.filter(
-    (one) =>
-      !inVisit.has(one) &&
-      !fitNearlyAnywhere.includes(one) &&
-      isAboutNoneOf(shop, one, open) &&
-      (isAsked || !library.isQuestion(one) || isAboutNoneOf(shop, one, smallTalk)),
-  );
-  return likeliest(choosing, line, unfit);
+/** It hasn't stood beside another line in this visit, or in the last one. */
+function isRested({ shop, taken }: Choosing, line: LineId): boolean {
+  return !taken.has(line) && visitsSince(shop, line) > 1;
 }
 
-function lineThatMeansElse(choosing: Choosing, { line }: Check): LineId | undefined {
+function visitsSince({ street }: Workshop, line: LineId): number {
+  const stood = street.stoodBeside[line];
+  return stood === undefined ? longAgo : Math.min(longAgo, street.visits - stood);
+}
+
+function isSaidHere(shop: Workshop, line: LineId, { place, to }: Asked): boolean {
+  if (onlyToGuests.includes(line)) return to?.id === "guest";
+  const bound = isOrder(shop, line)
+    ? (["buying"] as const)
+    : topics.filter((topic) => onlyWhere[topic]?.includes(line) === true);
+  return bound.length === 0 || bound.some((topic) => topicsAt[place].includes(topic));
+}
+
+function lineThatMeansElse(choosing: Choosing, { line }: Check, here: Asked): LineId | undefined {
   const { shop, known } = choosing;
-  const own = topicsIn(shop, line);
-  const fitsAnywhere = fitNearlyAnywhere.includes(line);
-  const others = known.filter(
-    (one) => !(fitsAnywhere && fitNearlyAnywhere.includes(one)) && isAboutNoneOf(shop, one, own),
+  const near = [line, ...(here.line === undefined ? [] : [here.line])];
+  const open = near.flatMap((one) => topicsIn(shop, one));
+  const apart = known.filter(
+    (one) =>
+      isSaidHere(shop, one, here) &&
+      !meanNearlyTheSame.some((same) => same.includes(line) && same.includes(one)),
   );
-  return likeliest(choosing, line, others);
+  const isClose = (one: LineId) => !isAboutNoneOf(shop, one, open);
+  return mostRested(choosing, line, apart.filter(isClose)) ?? mostRested(choosing, line, apart);
 }
 
-function topicsIn({ world }: Workshop, line: LineId): readonly Topic[] {
-  if (line.startsWith(world.scripts.sameOrder.orderIdPrefix)) return ["food"];
+function isOrder({ world }: Workshop, line: LineId): boolean {
+  return line.startsWith(world.scripts.sameOrder.orderIdPrefix);
+}
+
+function topicsIn(shop: Workshop, line: LineId): readonly Topic[] {
+  if (isOrder(shop, line)) return ["food"];
   return topicsByLine.get(line) ?? topicsByLine.get(line.replace(/#\d+$/, "")) ?? [];
 }
 
@@ -231,25 +269,29 @@ function isAboutNoneOf(shop: Workshop, line: LineId, open: readonly Topic[]): bo
   return !topicsIn(shop, line).some((topic) => open.includes(topic));
 }
 
-function likeliest(choosing: Choosing, line: LineId, lines: readonly LineId[]): LineId | undefined {
+/** Of the lines that are a question as this one is, or none as it is, the one that hasn't stood there for longest. */
+function mostRested(
+  choosing: Choosing,
+  line: LineId,
+  lines: readonly LineId[],
+): LineId | undefined {
   const { shop, inVisit } = choosing;
   const { library, voice } = shop.world;
   const syllables = (one: LineId) => library.lengthOf({ line: one, voice })?.syllables ?? 0;
   const length = syllables(line);
   const isQuestion = library.isQuestion(line);
-  const nearest = lines
-    .filter((one) => one !== line)
+  const found = lines
+    .filter(
+      (one) => one !== line && isRested(choosing, one) && library.isQuestion(one) === isQuestion,
+    )
     .map((one) => ({
       one,
-      distance:
-        Number(inVisit.has(one)) * 200 +
-        Number(library.isQuestion(one) !== isQuestion) * 100 +
+      cost:
+        Number(inVisit.has(one)) * longAgo -
+        visitsSince(shop, one) +
         Math.abs(syllables(one) - length),
     }))
-    .toSorted((first, next) => first.distance - next.distance)
-    .slice(0, mostToTurnAbout);
-  const found = nearest[choosing.count % nearest.length]?.one;
-  choosing.count += 1;
+    .toSorted((first, next) => first.cost - next.cost)[0]?.one;
   if (found !== undefined) isPlayable(shop, { line: found, voice });
   return found;
 }
@@ -264,4 +306,4 @@ function topicsOfLines(): ReadonlyMap<LineId, readonly Topic[]> {
   return found;
 }
 
-const mostToTurnAbout = 4;
+const longAgo = 20;

@@ -130,6 +130,7 @@ export interface Course {
   readonly days: number;
   readonly silence?: number;
   readonly isSilent?: boolean;
+  readonly watch?: (moment: Moment, day: number, evening: number) => void;
 }
 
 export interface DayOfCourse {
@@ -170,6 +171,7 @@ export function walkCourse(course: Course, seed: number): readonly DayOfCourse[]
       for (;;) {
         const moment = momentNow(record);
         if (moment === undefined) break;
+        course.watch?.(moment, day, evening);
         time.seconds += secondsOf(moment, course.library);
         time.isBigTalk ||= "beat" in moment && moment.beat === "big-talk";
         const move = moveOf(moment, day);

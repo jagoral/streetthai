@@ -452,6 +452,8 @@ export interface StreetMemory {
   readonly visits: number;
   readonly met: readonly LineId[];
   readonly shown: Readonly<Record<string, number>>;
+  /** The visit in which each line last stood beside the line of the Learner, as the second one to choose from. */
+  readonly stoodBeside: Readonly<Record<LineId, number>>;
   readonly today: NewToday;
   readonly between: DayBetween | null;
 }
@@ -480,6 +482,7 @@ export const emptyStreet: StreetMemory = {
   visits: 0,
   met: [],
   shown: {},
+  stoodBeside: {},
   today: { day: null, lines: [] },
   between: null,
 };
