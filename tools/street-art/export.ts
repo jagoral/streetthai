@@ -21,8 +21,8 @@ export const appDirectory = join(
 );
 
 /** Every file of that folder by its name: one for each drawing, their list, and the switch of the themes. */
-export async function appFiles(): Promise<ReadonlyMap<string, string>> {
-  const drawn = (await allDrawings()).map(
+export async function appFiles(drawings: readonly Drawing[]): Promise<ReadonlyMap<string, string>> {
+  const drawn = drawings.map(
     ({ file, draw }) => [`${file}.svg`, mergeThemes(draw("light"), draw("dark"))] as const,
   );
   return new Map([...drawn, ["files.ts", await listOfFiles()], ["themes.css", themes]]);
@@ -107,12 +107,13 @@ function inCamelCase(file: string): string {
 }
 
 if (import.meta.main) {
-  const faults = (await allDrawings()).flatMap(faultsOf);
+  const drawings = await allDrawings();
+  const faults = drawings.flatMap(faultsOf);
   if (faults.length > 0) {
     console.error(`${faults.join("\n")}\nNothing was written.`);
     process.exit(1);
   }
-  const files = await appFiles();
+  const files = await appFiles(drawings);
   mkdirSync(appDirectory, { recursive: true });
   for (const name of readdirSync(appDirectory)) {
     if (!files.has(name)) rmSync(join(appDirectory, name));

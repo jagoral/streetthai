@@ -92,7 +92,15 @@ export function parseGenerated<Value>(
   } catch {
     return { ok: false, problems: ["The output is not JSON."] };
   }
-  const result = z.safeParse(schema, body);
+  return parseValue(schema, body);
+}
+
+/** `parseGenerated` for a value that code made, and no text. */
+export function parseValue<Value>(
+  schema: z.core.$ZodType<Value>,
+  value: unknown,
+): ParseResult<Value> {
+  const result = z.safeParse(schema, value);
   if (result.success) return { ok: true, value: result.data };
   return {
     ok: false,

@@ -9,6 +9,7 @@ import {
   voices,
 } from "@streetthai/content";
 import { z } from "zod";
+import { repeated } from "../repeated.ts";
 import { omit } from "zod/mini";
 
 /** Every item StreetThai gives a voice, by Topic, with the brief the owner agreed to. */
@@ -125,10 +126,6 @@ function wordSetProblems(
       ? []
       : [`The Word Set ${id} holds more than words.`]),
   ];
-}
-
-function repeated(ids: readonly string[]): readonly string[] {
-  return [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
 }
 
 const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
