@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { where } from "./features/three-places/where.ts";
 import { importedFile, preloadScript } from "./preload-landing.ts";
 
 /**
@@ -7,7 +8,7 @@ import { importedFile, preloadScript } from "./preload-landing.ts";
  * after the other. Somebody quite new sees a page that needs none of them, so for them the app asks later.
  */
 export function preloadToday(publicDir: string): void {
-  const page = join(publicDir, "new/index.html");
+  const page = join(publicDir, where.today, "index.html");
   const assets = join(publicDir, "assets");
   const names = readdirSync(assets);
   const first = filesOfToday.flatMap(({ file, count }) => {
