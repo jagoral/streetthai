@@ -9,7 +9,7 @@ import {
   type PressRun,
   type SayEvent,
 } from "./press-run.ts";
-import { browserClock, type TalkClock } from "./talk-clock.ts";
+import { browserClock, eachFrame, type TalkClock } from "./talk-clock.ts";
 
 export type { SayEvent } from "./press-run.ts";
 
@@ -60,6 +60,15 @@ export function HoldToSay({
     [clock, speech, wasTooShort],
   );
 
+  useEffect(
+    () => () => {
+      if (run.current.type === "ready") return;
+      run.current = readyRun;
+      latest.current({ type: "readyAgain" });
+    },
+    [],
+  );
+
   useEffect(() => {
     if (!isSpeaking) return;
     const listening = new AbortController();
@@ -69,17 +78,10 @@ export function HoldToSay({
     document.addEventListener("visibilitychange", hide, { signal });
     window.addEventListener("pagehide", stop, { signal });
     window.addEventListener("blur", stop, { signal });
-    let cancel: (() => void) | undefined;
-    const watch = () => {
-      cancel = clock.nextFrame(() => {
-        act("frame");
-        if (!signal.aborted && run.current.type === "speaking") watch();
-      });
-    };
-    watch();
+    const endFrames = eachFrame(clock, () => act("frame"));
     return () => {
       listening.abort();
-      cancel?.();
+      endFrames();
     };
   }, [act, clock, isSpeaking]);
 

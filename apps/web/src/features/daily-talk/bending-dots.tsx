@@ -56,7 +56,7 @@ export function BendingDots({ line, ride, size, from, layout }: BendingDotsProps
       key={index}
       aria-hidden="true"
       data-slot="bending-dot"
-      className="talk-bend absolute top-0 left-0 -z-10 rounded-full bg-foreground"
+      className="absolute top-0 left-0 -z-10 rounded-full bg-foreground [translate:var(--bend-to)] motion-safe:transition-[translate] motion-safe:duration-320 motion-safe:ease-[cubic-bezier(0.77,0,0.175,1)] motion-safe:starting:[translate:var(--bend-from)]"
       style={dotStyle({ x: x - dot / 2, y: y - dot / 2 }, index, from, dot)}
     />
   ));
@@ -67,14 +67,14 @@ interface DotPlace {
   readonly y: number;
 }
 
-type DotStyle = CSSProperties & Readonly<Record<"--bend-from", string>>;
+type DotStyle = CSSProperties & Readonly<Record<"--bend-from" | "--bend-to", string>>;
 
 function dotStyle({ x, y }: DotPlace, index: number, from: number, dot: number): DotStyle {
   const start = { x: index * dotRow.step + (dotRow.dot - dot) / 2, y: from - dot / 2 };
   return {
     width: dot,
     height: dot,
-    translate: `${x}px ${y}px`,
+    "--bend-to": `${x}px ${y}px`,
     "--bend-from": `${start.x}px ${start.y}px`,
   };
 }

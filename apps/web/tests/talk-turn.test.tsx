@@ -9,7 +9,9 @@ import type { TalkVoice } from "../src/features/daily-talk/talk-voice.ts";
 import type { LineEnd } from "../src/features/daily-talk/use-line-voice.ts";
 import type { TurnPhase } from "../src/features/daily-talk/voice-dots.tsx";
 import { boxOf, expectInSightByTab } from "./screen-checks.ts";
+import { holdAnimations } from "./stepped-motion.ts";
 import {
+  allowMotion,
   expectStarted,
   fingerOn,
   finishClip,
@@ -234,6 +236,40 @@ test("the dots become the line while the voice says it, syllable by syllable", a
   await expect.poll(() => ends, { interval: 4 }).toEqual([{ hasFailed: false }]);
 });
 
+test("once more with a missed word says what to do, and a screen reader hears only that word", async () => {
+  await page.viewport(390, 844);
+  const world = talkWorld();
+  const show = mountTalk(world, (voice) => <AnswerPage voice={voice} missed={1} />);
+  const dotsOf = page.getByText("mâak, very much, falling tone");
+  await expect.element(dotsOf).toBeInTheDocument();
+  const wholeLines = [...document.querySelectorAll('[lang="th"]')];
+  expect(wholeLines.filter((whole) => whole.closest('[aria-hidden="true"]') === null)).toEqual([]);
+  const before = boxOf(document.querySelector("h1") ?? document.body);
+
+  show((voice) => <AnswerPage voice={voice} missed={1} phase="speaking" />);
+  await expect
+    .element(page.getByText("Let go, or tap once more, when you have said it.").last())
+    .toBeVisible();
+  expect(boxOf(document.querySelector("h1") ?? document.body)).toEqual(before);
+});
+
+test("the dots leave the row in which they counted, and lie down along the tone lines", async () => {
+  await allowMotion();
+  await page.viewport(390, 844);
+  const world = talkWorld();
+  const show = mountTalk(world, (voice) => <AnswerPage voice={voice} phase="speaking" />);
+  const row = dots().map((dot) => Math.round(boxOf(dot).left));
+  await holdAnimations();
+
+  show((voice) => <AnswerPage voice={voice} phase="heard" />);
+  const bending = () => [...document.querySelectorAll('[data-slot="bending-dot"]')].map(boxOf);
+  const starts = bending();
+  expect(starts.map(({ left }, at) => Math.abs(left - (row[at] ?? 0)) <= 3)).not.toContain(false);
+  expect(new Set(starts.map(({ top }) => Math.round(top))).size).toBe(1);
+  for (const animation of document.getAnimations()) animation.finish();
+  expect(new Set(bending().map(({ top }) => Math.round(top))).size).toBeGreaterThan(3);
+});
+
 test("the line ends as the tone lines of every other line in the app", async () => {
   await page.viewport(390, 844);
   const world = talkWorld();
@@ -288,9 +324,9 @@ function filledDots(): number {
 }
 
 function voices(): readonly (string | null)[] {
-  return [...document.querySelectorAll('[data-slot="talk-syllable"]')].map((syllable) =>
-    syllable.getAttribute("data-voice"),
-  );
+  return [...document.querySelectorAll('[data-slot="talk-syllable"]')]
+    .filter((syllable) => syllable.checkVisibility({ visibilityProperty: true }))
+    .map((syllable) => syllable.getAttribute("data-voice"));
 }
 
 function wordsShown(): readonly (string | null)[] {

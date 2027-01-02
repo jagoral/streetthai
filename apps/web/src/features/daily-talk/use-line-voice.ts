@@ -4,6 +4,7 @@ import type { ClipReading } from "../../audio/audio-player.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { slowerRate } from "../../components/slower-toggle.tsx";
 import { useBallRide, type BallRide } from "../../ride/use-ball-ride.ts";
+import { eachFrame } from "./talk-clock.ts";
 import type { TalkVoice } from "./talk-voice.ts";
 
 export interface Saying {
@@ -23,7 +24,7 @@ export interface LineVoiceOptions {
 }
 
 export interface LineEnd {
-  /** The clip did not load or never began. It is false when the sound is off, and when somebody stopped the voice. */
+  /** The clip did not load, or it stood still. It is false when the sound is off, and when somebody stopped the voice. */
   readonly hasFailed: boolean;
 }
 
@@ -39,7 +40,7 @@ export interface LineVoice {
   readonly say: (sayings: readonly Saying[]) => void;
   /** Play of the line: says it at its usual speed, or ends what sounds. */
   readonly toggle: () => void;
-  /** Ends what sounds and everything that should follow it. The line then stands there whole. */
+  /** Ends what sounds and everything that should follow it, at once. The line then stands there whole. */
   readonly stop: () => void;
 }
 
@@ -51,31 +52,40 @@ export function useLineVoice({
   isHushed,
   onOver,
 }: LineVoiceOptions): LineVoice {
-  const [asked, setAsked] = useState<Asked>({ turn: 0, left: isOff ? [] : first });
+  const [asked, setAsked] = useState<Asked>({
+    turn: 0,
+    left: isOff ? [] : first,
+    hasFailed: false,
+  });
   const [isComing, setIsComing] = useState(asked.left.length > 0);
   const [hasFailed, setHasFailed] = useState(false);
-  const over = useRef<() => void>(undefined);
   const [now] = asked.left;
   const said = now?.line ?? line;
   const isBusy = now !== undefined;
 
-  const end = useCallback(() => {
-    setAsked(({ turn }) => ({ turn: turn + 1, left: [] }));
+  const end = useCallback((endsFailed = false) => {
+    setAsked((last) =>
+      last.left.length === 0 ? last : { turn: last.turn + 1, left: [], hasFailed: endsFailed },
+    );
     setIsComing(false);
   }, []);
+
+  const fail = useCallback(() => {
+    setHasFailed(true);
+    end(true);
+  }, [end]);
 
   const goOn = () => {
     setHasFailed(false);
     setIsComing(false);
-    setAsked(({ turn, left }) => ({ turn: turn + 1, left: left.slice(1) }));
+    setAsked(({ turn, left }) => ({ turn: turn + 1, left: left.slice(1), hasFailed: false }));
   };
 
-  const fail = useCallback(() => {
-    setHasFailed(true);
-    end();
-  }, [end]);
-
-  const { status, clipTime } = useClipPlayback({
+  const {
+    status,
+    clipTime,
+    stop: stopClip,
+  } = useClipPlayback({
     audio,
     url: isOff ? undefined : said.clip?.url,
     autoPlay: isBusy && !isHushed,
@@ -90,62 +100,78 @@ export function useLineVoice({
     playback: { status: isOwnLine ? status : "idle", clipTime },
     line,
     motion: clock,
+    turn: asked.turn,
   });
 
   const [syllable, setSyllable] = useState<number>();
   useEffect(() => {
     if (!isPlaying) return;
-    const since = clock.now();
-    let cancel: (() => void) | undefined;
-    const look = () => {
+    let movedAt = clock.now();
+    let position: number | undefined;
+    const cancel = eachFrame(clock, () => {
       const time = clipTime();
       if (time !== undefined) setSyllable(syllableAt(said, time)?.index);
-      else if (clock.now() - since > longestSilence) {
+      if (time?.position !== position) {
+        position = time?.position;
+        movedAt = clock.now();
+      } else if (clock.now() - movedAt > longestSilence) {
         fail();
-        return;
       }
-      cancel = clock.nextFrame(look);
-    };
-    cancel = clock.nextFrame(look);
+    });
     return () => {
-      cancel?.();
+      cancel();
       setSyllable(undefined);
     };
   }, [clipTime, clock, fail, isPlaying, said, asked.turn]);
 
   useEffect(() => {
-    over.current = () => onOver({ hasFailed });
-  }, [hasFailed, onOver]);
+    if (isBusy && !isOff && said.clip === undefined) fail();
+  }, [fail, isBusy, isOff, said]);
 
   useEffect(() => {
     if (isHushed || isOff) end();
   }, [end, isHushed, isOff]);
 
+  const report = useRef(onOver);
   useEffect(() => {
-    if (!isBusy) over.current?.();
-  }, [isBusy]);
+    report.current = onOver;
+  }, [onOver]);
+
+  const reported = useRef<number>(undefined);
+  useEffect(() => {
+    if (isBusy || reported.current === asked.turn) return;
+    reported.current = asked.turn;
+    report.current({ hasFailed: asked.hasFailed });
+  }, [asked, isBusy]);
 
   const say = useCallback(
     (sayings: readonly Saying[]) => {
       setIsComing(false);
-      if (!isOff && !isHushed) setAsked(({ turn }) => ({ turn: turn + 1, left: sayings }));
+      if (isOff || isHushed) return;
+      setAsked(({ turn }) => ({ turn: turn + 1, left: sayings, hasFailed: false }));
     },
     [isHushed, isOff],
   );
 
+  const stop = useCallback(() => {
+    stopClip();
+    end();
+  }, [end, stopClip]);
+
   const toggle = useCallback(() => {
-    if (isBusy) end();
+    if (isBusy) stop();
     else say([{ line, speed: "usual" }]);
-  }, [end, isBusy, line, say]);
+  }, [isBusy, line, say, stop]);
 
   const all = line.syllables.length;
   const arrived = isComing && isOwnLine && isBusy ? (syllable ?? -1) + 1 : all;
-  return { isPlaying, arrived, hasFailed, ride, clipTime, say, toggle, stop: end };
+  return { isPlaying, arrived, hasFailed, ride, clipTime, say, toggle, stop };
 }
 
 interface Asked {
   readonly turn: number;
   readonly left: readonly Saying[];
+  readonly hasFailed: boolean;
 }
 
 const longestSilence = 3000;

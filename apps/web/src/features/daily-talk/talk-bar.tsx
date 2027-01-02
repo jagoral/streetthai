@@ -1,5 +1,6 @@
 import { CloseIcon } from "../../components/close-icon.tsx";
 import { cn } from "../../lib/utils.ts";
+import { softLift } from "./talk-classes.ts";
 import { TalkIcon } from "./talk-icon.tsx";
 
 export interface TalkBarProps {
@@ -42,7 +43,10 @@ export function TalkBar({ progress, isSoundOff, onEvent }: TalkBarProps) {
           aria-valuemax={progress.of}
           aria-valuenow={progress.step}
           aria-valuetext={`Step ${progress.step} of ${progress.of}`}
-          className="talk-lift h-2.5 w-27.5 shrink rounded-full bg-card p-0.5 forced-colors:border"
+          className={cn(
+            softLift,
+            "h-2.5 w-27.5 shrink rounded-full bg-card p-0.5 forced-colors:border",
+          )}
         >
           <div
             className="h-full min-w-1.5 rounded-full bg-foreground forced-colors:bg-[CanvasText]"
@@ -65,5 +69,7 @@ export function TalkBar({ progress, isSoundOff, onEvent }: TalkBarProps) {
   );
 }
 
-const pillClassName =
-  "talk-lift flex items-center justify-center rounded-full bg-card text-card-foreground touch-control transition-[scale] duration-120 ease-settle active:scale-96 motion-reduce:active:scale-100 forced-colors:border";
+const pillClassName = cn(
+  softLift,
+  "flex items-center justify-center rounded-full bg-card text-card-foreground touch-control transition-[scale] duration-120 ease-settle active:scale-96 motion-reduce:active:scale-100 forced-colors:border",
+);

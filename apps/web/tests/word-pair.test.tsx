@@ -1,3 +1,4 @@
+import { StrictMode } from "react";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { WordPair } from "../src/features/daily-talk/word-pair.tsx";
@@ -79,6 +80,38 @@ test("each word sounds again by a tap and by a key, and the talk hears nothing o
   pass(world, 1400);
 
   expect(world.audio.parts).toHaveLength(4);
+  expect(heard).toEqual(["both"]);
+});
+
+test("when the sound goes off in the middle, the second word stays silent and the talk goes on", async () => {
+  const { world, heard } = openPair();
+  await expect.element(theirs).toHaveAttribute("data-sounds");
+  world.switches.soundOff.set(true);
+
+  await expect.element(theirs).not.toHaveAttribute("data-sounds");
+  await expect.poll(() => heard, { interval: 4 }).toEqual(["both"]);
+  pass(world, 3000);
+  expect(world.audio.parts).toHaveLength(1);
+  expect(world.audio.part).toBeUndefined();
+  expect(heard).toEqual(["both"]);
+});
+
+test("the development server mounts everything twice, and both words still sound", async () => {
+  const world = talkWorld();
+  const heard: string[] = [];
+  const show = mountTalk(world, () => <StrictMode>{null}</StrictMode>);
+  show((voice) => (
+    <StrictMode>
+      <WordPair
+        theirs={{ label: "She brought", line: shrimp }}
+        own={{ label: "You ordered", line: chicken }}
+        voice={voice}
+        onHeard={() => heard.push("both")}
+      />
+    </StrictMode>
+  ));
+  await expect.element(theirs).toHaveAttribute("data-sounds");
+  pass(world, 4000);
   expect(heard).toEqual(["both"]);
 });
 

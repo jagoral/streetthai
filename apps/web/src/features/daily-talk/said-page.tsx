@@ -2,6 +2,7 @@ import type { LineWord, WordLine } from "@streetthai/content";
 import { useState } from "react";
 import type { WordRow } from "./fit-words.ts";
 import { LinePlay } from "./line-play.tsx";
+import { NoSound } from "./no-sound.tsx";
 import { TalkFoot } from "./talk-foot.tsx";
 import { GroundText, TalkGround } from "./talk-screen.tsx";
 import type { TalkVoice } from "./talk-voice.ts";
@@ -46,6 +47,11 @@ function OpenPage({ line, meaning, voice, rows, onEvent }: SaidPageProps) {
   });
   const parts = useSpokenParts(voice);
 
+  function play() {
+    parts.stop();
+    said.toggle();
+  }
+
   function miss({ from, syllables }: LineWord, word: number) {
     said.stop();
     parts.say([{ line, from, to: from + syllables.length }], () =>
@@ -60,9 +66,7 @@ function OpenPage({ line, meaning, voice, rows, onEvent }: SaidPageProps) {
           over="It sounds like this:"
           size="line"
           beside={
-            !voice.isOff && (
-              <LinePlay isPlaying={said.isPlaying} onPress={said.toggle} surface="ground" />
-            )
+            !voice.isOff && <LinePlay isPlaying={said.isPlaying} onPress={play} surface="ground" />
           }
         >
           {meaning}
@@ -83,14 +87,6 @@ function OpenPage({ line, meaning, voice, rows, onEvent }: SaidPageProps) {
       </TalkGround>
       <TalkFoot form="step" go="Go on" onEvent={() => onEvent({ type: "go" })} />
     </>
-  );
-}
-
-export function NoSound() {
-  return (
-    <p role="status" className="text-ui-note text-muted-foreground">
-      No sound right now. Read it.
-    </p>
   );
 }
 

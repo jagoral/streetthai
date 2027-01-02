@@ -1,12 +1,13 @@
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
+import { cn } from "../../lib/utils.ts";
 import { Gecko, type GeckoMood } from "../street-pictures/gecko.tsx";
 import {
   StreetPicture,
   type StreetPictureFormat,
   type StreetPictureName,
 } from "../street-pictures/street-picture.tsx";
-import { TalkStyles } from "./talk-styles.tsx";
+import { cameraTime } from "./talk-classes.ts";
 
 export type PlacePicture =
   | { readonly street: StreetSceneName; readonly gecko?: never }
@@ -58,10 +59,9 @@ export function Place({ picture, view, tells, isMovable = false, children }: Pla
   return (
     <div
       data-slot="place"
-      className="talk-place relative min-h-24 shrink-[1000] grow-0 overflow-hidden"
+      className="relative min-h-24 shrink-[1000] grow-0 overflow-hidden [container-type:size]"
       style={{ flexBasis: `${(view.height / phoneHeight) * 100}%` }}
     >
-      <TalkStyles />
       {left !== undefined && (
         <ShotView
           key={left.id}
@@ -100,12 +100,24 @@ interface ShotViewProps {
 function ShotView({ shot: { picture, view }, walks, isMovable, tells, onGone }: ShotViewProps) {
   return (
     <div
-      data-walks={walks}
-      className="talk-shot absolute inset-0"
+      data-slot="place-shot"
+      className={cn(
+        "absolute inset-0",
+        walks !== undefined && cn("motion-safe:transition-[translate]", cameraTime),
+        walks === "in" && "motion-safe:starting:[translate:100%_0]",
+        walks === "out" && "[translate:-100%_0]",
+      )}
       {...(tells !== undefined && { role: "img", "aria-label": tells })}
-      onAnimationEnd={onGone}
+      onTransitionEnd={({ target, currentTarget }) => target === currentTarget && onGone?.()}
     >
-      <div data-slot="place-camera" className="talk-camera" style={cameraStyle(picture, view)}>
+      <div
+        data-slot="place-camera"
+        className={cn(
+          "absolute top-0 left-0 w-full origin-top-left motion-safe:transition-[scale,translate]",
+          cameraTime,
+        )}
+        style={cameraStyle(picture, view)}
+      >
         {picture.gecko === undefined ? (
           <StreetPicture
             name={picture.street}
@@ -126,15 +138,13 @@ function ShotView({ shot: { picture, view }, walks, isMovable, tells, onGone }: 
   );
 }
 
-type CameraStyle = CSSProperties & Readonly<Record<`--place-${string}`, number>>;
-
-function cameraStyle({ gecko }: PlacePicture, { zoom, x, y }: PlaceView): CameraStyle {
-  return {
-    "--place-ratio": gecko === undefined ? 164 / 112 : 342 / 262,
-    "--place-zoom": zoom,
-    "--place-x": x,
-    "--place-y": y,
-  };
+function cameraStyle({ gecko }: PlacePicture, { zoom, x, y }: PlaceView): CSSProperties {
+  const ratio = gecko === undefined ? 164 / 112 : 342 / 262;
+  const scale = `max(${zoom}, ${ratio} * tan(atan2(100cqh, 100cqw)))`;
+  const across = `clamp(100cqw - 100cqw * ${scale}, 50cqw - ${x * 100}cqw * ${scale}, 0px)`;
+  const high = 100 / ratio;
+  const down = `clamp(100cqh - ${high}cqw * ${scale}, 58cqh - ${y * high}cqw * ${scale}, 0px)`;
+  return { aspectRatio: ratio, scale, translate: `${across} ${down}` };
 }
 
 function sceneOf({ street }: PlacePicture): string {

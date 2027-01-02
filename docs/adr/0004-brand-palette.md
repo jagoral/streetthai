@@ -36,6 +36,21 @@ The floating tab bar ([chapter 07 §1B](../../internal-docs/product-vision/07-ux
 
 Labels keep AA on the glass over the page: the inactive label reaches 6.66 (light) and 9.89 (dark), and the active `foreground` label reaches 10.69 and 8.49 on its capsule. The backdrop blur softens whatever scrolls under the glass.
 
+## The ground of a talk has a light tint
+
+Under the picture of a talk the page has a light tint of the place, so that one sees at once whose place it is. In the dark theme it stays the plain page.
+
+| Token | Light | Dark | Role |
+| :--- | :--- | :--- | :--- |
+| `talkDesk` | `#f2eefb` | `#060607` | Ploy's desk |
+| `talkStairs` | `#eef7f5` | `#060607` | In front of the Learner's own door |
+| `talkStall` | `#fdf1ee` | `#060607` | The food stall |
+| `talkRide` | `#f6fadb` | `#060607` | A ride, in the yellow-green of a taxi and not in beige |
+| `talkDoor` | `#f0f7e8` | `#060607` | The door of somebody else |
+| `answerEdge` | `#7c8aa1` | `#77777d` | The edge of an answer that one can tap. `input` reaches only 2.94 on `talkDesk` |
+
+Text and tones reach 4.5:1 on each of them, and the edge 3:1 on each of them and on a card.
+
 ## The logo is the letter ท with a red ball in its ring
 
 The logo is ท, the first consonant of ไทย ("Thai"), drawn with a large open ring head that holds a red ball. Its colors are the Thai flag's navy, red and white, but never the flag's stripes, because Thai law restricts registering the flag as a trademark. This was the owner's call over the full word ไทย: one letter stays bold at 16 px and works without a tile, although someone who can't read Thai connects the word with Thailand more easily.
@@ -65,7 +80,7 @@ The stroke shows how the voice moves, at its true height, so five shapes at five
 
 `packages/ui/tests/palette-contrast.test.ts` fails the build when a token change breaks any of these rules.
 
-- **WCAG AA in both themes:** `foreground` must reach 4.5:1 on the page and card. `mutedForeground` must reach 4.5:1 on the page, card and `muted`. Every tone must reach 4.5:1 on the page, card and `muted`. The tab labels must reach 4.5:1 on the glass over the page, and the active label also on its capsule. `input` must reach 3:1 on the page and card.
+- **WCAG AA in both themes:** `foreground` must reach 4.5:1 on the page and card. `mutedForeground` must reach 4.5:1 on the page, card and `muted`. Every tone must reach 4.5:1 on the page, card and `muted`. The tab labels must reach 4.5:1 on the glass over the page, and the active label also on its capsule. `input` must reach 3:1 on the page and card. Text and tones must reach 4.5:1 on the ground of a talk, and `answerEdge` 3:1.
 - **No beige:** no color or tone may fall in the OKLCH beige band (lightness at least 0.8, chroma 0.012 to 0.09, hue 45 to 110).
 - **Tones stay apart for colour-blind learners:** under a Machado 2009 full-severity simulation, measured as OKLab ΔE x100, every tone pair stays at least 11 apart in normal vision. Under protanopia and deuteranopia the floor is 6.5, and under tritanopia it is 4. Pairs whose tone strokes point the same way (low and falling, high and rising) stay at least 10 apart under every vision type.
 - **Tones stay clear of interface and error colors:** each marked tone stays at least 16 from ink and at least 10 from `primary`, `secondary` and `ring` (navy, ice and the focus ring). It also stays at least 12 from the error red in normal vision, and 7 under each simulation.

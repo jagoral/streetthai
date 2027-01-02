@@ -1,7 +1,7 @@
 import type { WordLine } from "@streetthai/content";
 import { useEffect, useMemo, useRef } from "react";
 import type { ClipReading } from "../../audio/audio-player.ts";
-import type { TalkClock } from "./talk-clock.ts";
+import { eachFrame, type TalkClock } from "./talk-clock.ts";
 
 export interface VoiceWaveProps {
   line: WordLine;
@@ -21,19 +21,16 @@ export function VoiceWave({ line, isPlaying, clipTime, clock }: VoiceWaveProps) 
   useEffect(() => {
     const path = filled.current;
     if (!isPlaying || path === null) return;
-    let cancel: (() => void) | undefined;
     const show = (share: number) => {
       path.style.clipPath = `inset(-1px ${(1 - share) * 100}% -1px 0)`;
     };
-    const follow = () => {
+    show(0);
+    const cancel = eachFrame(clock, () => {
       const time = clipTime();
       show(time === undefined ? 0 : Math.min(1, time.position / time.length));
-      cancel = clock.nextFrame(follow);
-    };
-    show(0);
-    cancel = clock.nextFrame(follow);
+    });
     return () => {
-      cancel?.();
+      cancel();
       path.style.clipPath = "";
     };
   }, [clipTime, clock, isPlaying]);
@@ -51,7 +48,7 @@ export function VoiceWave({ line, isPlaying, clipTime, clock }: VoiceWaveProps) 
       strokeLinecap="round"
     >
       <path d={bars} className="stroke-input" />
-      <path ref={filled} d={bars} className="talk-wave-filled stroke-foreground" />
+      <path ref={filled} d={bars} data-slot="wave-filled" className="stroke-foreground" />
     </svg>
   );
 }

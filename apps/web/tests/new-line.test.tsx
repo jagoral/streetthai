@@ -107,6 +107,40 @@ test("a tap on a word plays only that word, and the others step back while it so
   expect(world.audio.started).toHaveLength(1);
 });
 
+test("a tap on a word while the line sounds ends the line, and the word sounds to its end", async () => {
+  const { world } = await openLine({ comes: "stands" });
+  await expectStarted(world, 1);
+  soundTo(world, gift.spoken, 0.3);
+
+  await word("maa").click();
+  await expect.poll(soundingWords, { interval: 4 }).toEqual(["come"]);
+  expect(world.audio.clipTime()).toBeUndefined();
+  expect(world.audio.part).toEqual(world.audio.parts[0]);
+});
+
+test("Slower in the middle of the line begins it anew, and the ball with it", async () => {
+  const { world, change } = await openLine({ comes: "stands" });
+  await expectStarted(world, 1);
+  const { ends = [] } = gift.spoken.clip?.timing ?? {};
+  await expect.poll(ballPhase, { interval: 4 }).toBe("waiting");
+  soundTo(world, gift.spoken, (ends[2] ?? 0) - 0.05);
+  await expect.poll(wordUnderBall, { interval: 4 }).toBe("come");
+
+  change({ slowerTaps: 1 });
+  await expectStarted(world, 2);
+  soundTo(world, gift.spoken, (ends[0] ?? 0) - 0.05);
+  await expect.poll(wordUnderBall, { interval: 4 }).toBe("have");
+});
+
+test("a line that nobody recorded stands there whole, and the talk goes on", async () => {
+  const { clip: _, ...unrecorded } = gift.spoken;
+  const { world, events } = await openLine({ line: unrecorded });
+
+  await expect.poll(meaningsShown, { interval: 4 }).toEqual(giftWords);
+  await expect.poll(() => events, { interval: 4 }).toEqual([{ type: "heard", hasFailed: true }]);
+  expect(world.audio.started).toEqual([]);
+});
+
 test("the voice stops when the Learner speaks, and a line that was still growing stands there whole", async () => {
   const { world, events, change } = await openLine();
   await expectStarted(world, 1);
@@ -206,6 +240,19 @@ test("a tap on a missed word plays it to its end before the page hears of it", a
   expect(events.slice(1)).toEqual([{ type: "missed", word: 0 }]);
 });
 
+test("Play instead of the rest of a missed word says the line, and the word does not count as missed", async () => {
+  const { world, events } = await openSaid();
+  await expectStarted(world, 1);
+  await finishClip(world);
+
+  await word("mâak").click();
+  await page.getByRole("button", { name: "Play" }).click();
+  await expectStarted(world, 2);
+  pass(world, 1500);
+  expect(events.map(({ type }) => type)).toEqual(["heard"]);
+  expect(soundingWords()).toEqual([]);
+});
+
 test("the page with tones works without a sound: all words stand there, and each can be missed", async () => {
   const { world, events } = await openSaid();
   await expectStarted(world, 1);
@@ -246,6 +293,19 @@ function soundingWords(): readonly (string | null | undefined)[] {
   return [...document.querySelectorAll('[data-slot="talk-word"][data-sounds]')].map(
     (one) => one.querySelector('[data-slot="word-meaning"]')?.textContent,
   );
+}
+
+function ballPhase(): string | undefined {
+  return document.querySelector<HTMLElement>('[data-slot="talk-words"]')?.dataset["ride"];
+}
+
+function wordUnderBall(): string | null | undefined {
+  const ball = document.querySelector('[data-slot="ball"]')?.getBoundingClientRect();
+  const middle = ball === undefined ? Number.NaN : (ball.left + ball.right) / 2;
+  const under = [...document.querySelectorAll('[data-slot="talk-word"]')].findLast(
+    (one) => one.getBoundingClientRect().left <= middle + 8,
+  );
+  return under?.querySelector('[data-slot="word-meaning"]')?.textContent;
 }
 
 function placesOfWords(): readonly number[] {

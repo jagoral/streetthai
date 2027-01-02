@@ -1,6 +1,6 @@
 import type { SpokenLine } from "@streetthai/content";
 
-/** What the round button tells. Every `began` is followed by exactly one of the others, as long as the button is there. */
+/** What the round button tells. Every `began` is followed by exactly one of the others. */
 export type SayEvent =
   /** The Learner pressed and speaks now: stop every sound. */
   | { readonly type: "began" }
@@ -10,7 +10,7 @@ export type SayEvent =
   | { readonly type: "tooShort"; readonly ms: number }
   /** It was too short once more, so the talk goes on and the line counts as not said. */
   | { readonly type: "unsaid"; readonly ms: number }
-  /** Nobody ended the turn, or the phone did. The button is ready again, and nothing counts. */
+  /** Nobody ended the turn, or the phone did, or the button went away. Nothing counts, and the turn begins anew. */
   | { readonly type: "readyAgain" };
 
 /** `press` is a tap that has no finger, as of a key or a screen reader. `stop` comes from the phone. */

@@ -1,8 +1,8 @@
 import type { LineWord, WordLine } from "@streetthai/content";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { WordRow } from "./fit-words.ts";
-import { NoSound } from "./said-page.tsx";
-import { QuietButton } from "./talk-foot.tsx";
+import { NoSound } from "./no-sound.tsx";
+import { QuietButton } from "./quiet-button.tsx";
 import { GroundText } from "./talk-screen.tsx";
 import type { TalkVoice } from "./talk-voice.ts";
 import { TalkWords } from "./talk-words.tsx";
@@ -37,7 +37,10 @@ export interface NewLineProps {
   onEvent?: (event: NewLineEvent) => void;
 }
 
-/** A line of the Learner that stands there while they say it. A tap on a word plays that word. */
+/**
+ * A line of the Learner that stands there while they say it. A tap on a word plays that word. Put a `VoiceDots` under
+ * it, which counts the time and says what to do.
+ */
 export function NewLine(props: NewLineProps) {
   return <OpenLine key={props.line.clip?.url ?? props.line.thai} {...props} />;
 }

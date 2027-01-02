@@ -3,6 +3,8 @@ import { useState, type ReactNode } from "react";
 import { actionClassName } from "../../components/action-class.ts";
 import { cn } from "../../lib/utils.ts";
 import { HoldToSay, roundClassName, type SayEvent } from "./hold-to-say.tsx";
+import { QuietButton } from "./quiet-button.tsx";
+import { answerEdge, softLift } from "./talk-classes.ts";
 import type { TalkClock } from "./talk-clock.ts";
 import { TalkIcon, type TalkIconName } from "./talk-icon.tsx";
 
@@ -162,7 +164,12 @@ function SideButton({ icon, onPress, children }: SideButtonProps) {
       onClick={onPress}
       className="group mx-auto flex min-w-14 touch-control flex-col items-center gap-1.5 pt-5 text-center text-[min(0.9375rem,24px)]/[1.27]"
     >
-      <span className="talk-lift flex size-14 items-center justify-center rounded-full bg-card transition-[scale] duration-120 ease-settle group-active:scale-96 motion-reduce:group-active:scale-100 forced-colors:border">
+      <span
+        className={cn(
+          softLift,
+          "flex size-14 items-center justify-center rounded-full bg-card transition-[scale] duration-120 ease-settle group-active:scale-96 motion-reduce:group-active:scale-100 forced-colors:border",
+        )}
+      >
         <TalkIcon name={icon} className={icon === "help" ? "size-7.5" : "size-6.5"} />
       </span>
       {children}
@@ -201,37 +208,12 @@ function Choice({ answers, onEvent }: ChoiceFoot) {
           key={answer}
           type="button"
           onClick={() => onEvent({ type: "chose", which: index === 0 ? 0 : 1 })}
-          className={cn(actionClassName, "talk-edge bg-card text-card-foreground")}
+          className={cn(actionClassName, answerEdge, "bg-card text-card-foreground")}
         >
           {answer}
         </button>
       ))}
     </div>
-  );
-}
-
-export interface QuietButtonProps {
-  onPress: () => void;
-  /** An edge says that it is an answer, such as "Just nod". Without it, it is a small way beside the main one. */
-  isAnswer?: boolean;
-  className?: string;
-  children: string;
-}
-
-/** A small white button of a talk, on the ground or under the wide one. */
-export function QuietButton({ onPress, isAnswer = false, className, children }: QuietButtonProps) {
-  return (
-    <button
-      type="button"
-      onClick={onPress}
-      className={cn(
-        "flex min-h-11 items-center justify-center rounded-3xl bg-card px-4.5 py-1.5 text-center text-ui-lead text-card-foreground touch-control transition-[scale] duration-120 ease-settle active:scale-96 motion-reduce:active:scale-100 forced-colors:border",
-        isAnswer ? "talk-edge" : "talk-lift",
-        className,
-      )}
-    >
-      {children}
-    </button>
   );
 }
 

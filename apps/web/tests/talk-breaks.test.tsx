@@ -11,12 +11,12 @@ import { TalkGround, TalkScreen } from "../src/features/daily-talk/talk-screen.t
 import type { TalkVoice } from "../src/features/daily-talk/talk-voice.ts";
 import {
   boxOf,
-  edgeContrast,
   expectNoHorizontalOverflow,
   expectReadable,
   expectTargets,
   expectTextInside,
   expectWordsWhole,
+  ringContrast,
 } from "./screen-checks.ts";
 import { mountTalk, talkLine, talkWorld, useTalkPage, views } from "./talk-harness.tsx";
 import { AnswerPage, HelloPage, ignore, LikePage, NewLinePage, PlatePage } from "./talk-pages.tsx";
@@ -169,7 +169,7 @@ test.each(["light", "dark"])(
         </TalkScreen>
       ));
       const answer = page.getByRole("button", { name: "Change" }).element();
-      expect(edgeContrast(answer), ground).toBeGreaterThanOrEqual(3);
+      expect(ringContrast(answer), ground).toBeGreaterThanOrEqual(3);
       expectReadable(slot("talk-middle"), '[data-slot="tone-syllable-text"]');
     }
   },

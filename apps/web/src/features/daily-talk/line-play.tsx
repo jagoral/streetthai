@@ -1,5 +1,6 @@
 import { cn } from "../../lib/utils.ts";
 import { PlayGlyph } from "../steps/step-player.tsx";
+import { softLift } from "./talk-classes.ts";
 
 export interface LinePlayProps {
   isPlaying: boolean;
@@ -21,7 +22,7 @@ export function LinePlay({ isPlaying, onPress, surface }: LinePlayProps) {
           ? "bg-primary text-primary-foreground"
           : surface === "card"
             ? "bg-muted text-foreground"
-            : "talk-lift bg-card text-card-foreground",
+            : cn(softLift, "bg-card text-card-foreground"),
       )}
     >
       <PlayGlyph sounds={isPlaying} className="size-6" />

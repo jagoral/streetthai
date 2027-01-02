@@ -71,6 +71,7 @@ test("another view of the same picture moves the camera there, and the picture s
 test("another picture comes from the right, and the one before leaves to the left and is gone", async () => {
   await allowMotion();
   const show = await openPlace({ picture: desk, view: views.desk });
+  expect(boxOf(part("place-shot")).left).toBe(0);
   await holdAnimations();
 
   show({ picture: stall, view: views.stall });
@@ -191,6 +192,23 @@ test("who can't or never wants to speak gets Done instead, and the way back only
   ]);
 });
 
+test("who switches off speaking in the middle of a turn gets Help and the way back, and the turn has ended", async () => {
+  await page.viewport(390, 844);
+  const events: TurnFootEvent[] = [];
+  const onEvent = (event: TurnFootEvent) => events.push(event);
+  const foot = (speaking: "aloud" | "quietly") => (
+    <TalkFoot {...turn} help="help" speaking={speaking} onEvent={onEvent} />
+  );
+  const show = mountTalk(talkWorld(), () => foot("aloud"));
+  await page.getByRole("button", { name: "Speak" }).click();
+  await expect.element(page.getByRole("button", { name: "Done" })).toBeVisible();
+
+  show(() => foot("quietly"));
+  await expect.element(page.getByRole("button", { name: "I can talk now" })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: "Help" })).toBeVisible();
+  expect(events).toEqual([{ type: "began" }, { type: "readyAgain" }]);
+});
+
 test("when a turn is over its buttons stay where they are, and none of them answers", async () => {
   await page.viewport(390, 844);
   const events: TurnFootEvent[] = [];
@@ -245,7 +263,7 @@ function part(slot: string): Element {
 }
 
 function shots(): readonly Element[] {
-  return [...document.querySelectorAll(".talk-shot")];
+  return [...document.querySelectorAll('[data-slot="place-shot"]')];
 }
 
 function placeOf(button: Element): string {

@@ -25,3 +25,10 @@ export function lineOfWords(line: WordLine, words: readonly LineWord[]): WordLin
     ...(line.wordMeanings !== undefined && { wordMeanings: meanings }),
   };
 }
+
+/** A word as a screen reader says it, such as "mâak, very much, falling tone". */
+export function nameOf({ syllables }: LineWord, meaning: string | undefined): string {
+  const sounds = syllables.map(({ soundSpelling }) => soundSpelling).join("-");
+  const tones = syllables.map(({ tone }) => `${tone} tone`).join(", ");
+  return [sounds, meaning, tones].filter((part) => part !== undefined).join(", ");
+}

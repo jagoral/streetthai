@@ -13,6 +13,7 @@ import type { BallRide } from "../../ride/use-ball-ride.ts";
 import { meaningOf } from "../phrases/word-meanings.ts";
 import { BendingDots } from "./bending-dots.tsx";
 import { fitWords, type WordRow } from "./fit-words.ts";
+import { nameOf } from "./line-part.ts";
 
 export interface TalkWordsProps {
   line: WordLine;
@@ -99,7 +100,6 @@ export function TalkWords({
       ref={phrase}
       data-slot="talk-words"
       data-ride={ride?.phase}
-      data-alone={sounding === undefined ? undefined : ""}
       className="relative isolate font-sound font-semibold"
       style={toneLineStyle(size, phraseGaps)}
     >
@@ -119,7 +119,10 @@ export function TalkWords({
                 key={index}
                 data-slot="talk-word"
                 data-sounds={sounding === word.from ? "" : undefined}
-                className="shrink-0"
+                className={cn(
+                  "shrink-0 transition-opacity duration-120 ease-linear",
+                  sounding !== undefined && sounding !== word.from && "opacity-40",
+                )}
                 style={inRow < row.length - 1 ? { minWidth: fitted.advances[index] } : undefined}
               >
                 <WordFace
@@ -165,7 +168,11 @@ function WordFace({ word, meaning, isThere, onPress, children }: WordFaceProps) 
         <span
           data-slot="word-meaning"
           data-there={isThere}
-          className={cn("talk-fade block whitespace-nowrap text-muted-foreground", meaningType)}
+          className={cn(
+            "block whitespace-nowrap text-muted-foreground transition-opacity duration-120 ease-linear",
+            !isThere && "opacity-0",
+            meaningType,
+          )}
         >
           {meaning}
         </span>
@@ -197,23 +204,30 @@ interface WordStrokesProps {
 function WordStrokes({ word, arrived, isComing, ride, size }: WordStrokesProps) {
   return (
     <span className="flex">
-      {word.syllables.map((syllable, place) => (
-        <span
-          key={place}
-          data-slot="talk-syllable"
-          data-voice={voiceAt(word.from + place, arrived, isComing)}
-          className="talk-fade"
-        >
-          <ToneSyllable
-            syllable={syllable}
-            joinsPrevious={place > 0}
-            size={size}
-            gaps={phraseGaps}
-            ride={ride}
-            isFirst={false}
-          />
-        </span>
-      ))}
+      {word.syllables.map((syllable, place) => {
+        const voice = voiceAt(word.from + place, arrived, isComing);
+        return (
+          <span
+            key={place}
+            data-slot="talk-syllable"
+            data-voice={voice}
+            className={cn(
+              "transition-opacity duration-120 ease-linear",
+              voice === "ahead" && "opacity-0",
+              voice === "now" && onlyVoiceDraws,
+            )}
+          >
+            <ToneSyllable
+              syllable={syllable}
+              joinsPrevious={place > 0}
+              size={size}
+              gaps={phraseGaps}
+              ride={ride}
+              isFirst={false}
+            />
+          </span>
+        );
+      })}
     </span>
   );
 }
@@ -223,12 +237,6 @@ function voiceAt(syllable: number, arrived: number, isComing: boolean): "ahead" 
   return isComing && syllable === arrived - 1 ? "now" : "past";
 }
 
-/** A word as a screen reader says it, such as "mâak, very much, falling tone". */
-export function nameOf({ syllables }: LineWord, meaning: string | undefined): string {
-  const sounds = syllables.map(({ soundSpelling }) => soundSpelling).join("-");
-  const tones = syllables.map(({ tone }) => `${tone} tone`).join(", ");
-  return [sounds, meaning, tones].filter((part) => part !== undefined).join(", ");
-}
-
 const meaningType = "font-interface text-ui-note";
+const onlyVoiceDraws = "[&_[data-slot=tone-stroke]>path:not([data-slot=tone-fill])]:opacity-0";
 const pageUntilMeasured = { width: 342, largestInRows: 34 };

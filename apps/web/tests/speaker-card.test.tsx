@@ -157,6 +157,43 @@ test("a clip that does not load opens the English, and Play tries again", async 
   await expectEnds(ends, [{ hasFailed: true }, { hasFailed: false }]);
 });
 
+test("a clip that stops in the middle counts as missing after three seconds", async () => {
+  const { world, ends } = openCard();
+  await expect.element(play).toHaveAttribute("aria-pressed", "true");
+  soundTo(world, question.spoken, 0.4);
+  pass(world, 2900);
+  expect(ends).toEqual([]);
+  pass(world, 200);
+
+  await expectEnds(ends, [{ hasFailed: true }]);
+  await expect.element(noSound).toBeVisible();
+  expect(world.audio.clipTime()).toBeUndefined();
+});
+
+test("a voice that somebody stops has not failed, also after one that did", async () => {
+  const { world, ends } = openCard();
+  await expectStarted(world, 1);
+  world.audio.fail(new ClipPlaybackError("no signal"));
+  await expect.element(noSound).toBeVisible();
+
+  await play.click();
+  await expectStarted(world, 2);
+  await play.click();
+  await expectEnds(ends, [{ hasFailed: true }, { hasFailed: false }]);
+  await expect.element(noSound).toBeVisible();
+});
+
+test("a recording of a person is not called an AI voice", async () => {
+  const { clip } = question.spoken;
+  if (clip === undefined) throw new Error("nobody recorded it");
+  openCard({
+    isFirstOfVisit: true,
+    line: { ...question.spoken, clip: { ...clip, source: "studio" } },
+  });
+  await expect.element(page.getByText("Your landlady")).toBeVisible();
+  await expect.element(page.getByText("AI voice")).not.toBeInTheDocument();
+});
+
 test("a clip that never begins counts as missing after three seconds", async () => {
   const { world, ends } = openCard();
   await expectStarted(world, 1);
@@ -223,7 +260,8 @@ test("with the keyboard alone one reaches Play, the English and Slower, in this 
 
 test("the wave fills while the voice speaks, and is never empty or full for good", async () => {
   const { world } = openCard();
-  const filled = () => document.querySelector<SVGPathElement>(".talk-wave-filled")?.style.clipPath;
+  const filled = () =>
+    document.querySelector<SVGPathElement>('[data-slot="wave-filled"]')?.style.clipPath;
   await expectStarted(world, 1);
   await expect.poll(filled, { interval: 4 }).toBe("inset(-1px 100% -1px 0px)");
 

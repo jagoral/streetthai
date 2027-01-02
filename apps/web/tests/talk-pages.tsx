@@ -2,11 +2,11 @@ import { lineWords } from "@streetthai/content";
 import type { ReactNode } from "react";
 import { NewLine, type NewLineEvent } from "../src/features/daily-talk/new-line.tsx";
 import { Place, type PlacePicture, type PlaceView } from "../src/features/daily-talk/place.tsx";
+import { QuietButton } from "../src/features/daily-talk/quiet-button.tsx";
 import { SaidPage, type SaidPageEvent } from "../src/features/daily-talk/said-page.tsx";
 import { SpeakerCard, type Speaker } from "../src/features/daily-talk/speaker-card.tsx";
 import { TalkBar } from "../src/features/daily-talk/talk-bar.tsx";
 import {
-  QuietButton,
   TalkFoot,
   type TurnFoot,
   type TurnFootEvent,
@@ -102,15 +102,18 @@ export function AnswerPage({
         }
       >
         {help === "whole" ? (
-          <NewLine
-            line={like.spoken}
-            meaning={like.meaning}
-            over="You told Golf something else. Tell her:"
-            voice={voice}
-            comes="stands"
-            isHushed={isHushed}
-            slowerTaps={slowerTaps}
-          />
+          <>
+            <NewLine
+              line={like.spoken}
+              meaning={like.meaning}
+              over="You told Golf something else. Tell her:"
+              voice={voice}
+              comes="stands"
+              isHushed={isHushed}
+              slowerTaps={slowerTaps}
+            />
+            <VoiceDots line={like.spoken} phase={phase} voice={voice} />
+          </>
         ) : (
           <>
             {help === "none" && missed === undefined ? (
@@ -173,7 +176,7 @@ export function LikePage({ voice, onEvent = ignore }: SaidProps) {
 export interface NewLinePageProps {
   voice: TalkVoice;
   canChange?: boolean;
-  isHushed?: boolean;
+  phase?: TurnPhase;
   onEvent?: (event: NewLineEvent) => void;
   onFoot?: (event: TurnFootEvent) => void;
 }
@@ -181,7 +184,7 @@ export interface NewLinePageProps {
 export function NewLinePage({
   voice,
   canChange = false,
-  isHushed = false,
+  phase = "ready",
   onEvent = ignore,
   onFoot = ignore,
 }: NewLinePageProps) {
@@ -195,11 +198,12 @@ export function NewLinePage({
           over="Ploy is hungry. Say it as your landlady did. Listen first, then tell her:"
           voice={voice}
           comes="grows"
-          isHushed={isHushed}
+          isHushed={phase === "speaking"}
           rows={twoRows}
           canChange={canChange}
           onEvent={onEvent}
         />
+        <VoiceDots line={spoken} phase={phase} voice={voice} />
       </TalkGround>
       <TalkFoot
         form="turn"

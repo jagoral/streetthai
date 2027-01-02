@@ -1,9 +1,10 @@
 import { lineWords, type WordLine } from "@streetthai/content";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { cn } from "../../lib/utils.ts";
 import { dotCount, dotRow, dotsFilled } from "./dots-filled.ts";
-import { lineOfWords } from "./line-part.ts";
+import { lineOfWords, nameOf } from "./line-part.ts";
 import { speechOf } from "./press-run.ts";
+import { eachFrame } from "./talk-clock.ts";
 import type { TalkVoice } from "./talk-voice.ts";
 import { TalkWords } from "./talk-words.tsx";
 import { useLineVoice, type LineEnd } from "./use-line-voice.ts";
@@ -29,7 +30,8 @@ export interface VoiceDotsProps {
 
 /**
  * What stands under the Learner's line while they say it: dots that fill with the time and hear nobody, and then the
- * line itself, each word as the voice says it. It is as high in every phase, so that no word of the screen moves.
+ * line itself, each word as the voice says it. It is as high in every phase, so that no word of the screen moves. It
+ * comes into sight by itself when the page has to scroll.
  */
 export function VoiceDots({
   line,
@@ -39,20 +41,31 @@ export function VoiceDots({
   onHeard = ignore,
   children,
 }: VoiceDotsProps) {
+  const place = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (phase === "speaking" || phase === "tooShort" || phase === "heard") {
+      place.current?.scrollIntoView({ block: "nearest" });
+    }
+  }, [phase]);
+
   return (
     <div
+      ref={place}
       data-slot="voice-dots"
       data-phase={phase}
       className="grid grid-cols-[minmax(0,1fr)] items-start *:col-start-1 *:row-start-1"
     >
-      {missed === undefined ? (
-        <div aria-hidden="true" className="invisible">
+      <div aria-hidden="true" className="invisible">
+        {missed === undefined ? (
           <Dots filled={0} />
-          <Note phase="speaking" />
-        </div>
-      ) : (
-        <div className="h-42" />
-      )}
+        ) : (
+          <div className="min-h-42">
+            <MissedWord line={line} place={missed} filled={0} />
+          </div>
+        )}
+        <Note phase="speaking" />
+      </div>
       {phase === "heard" ? (
         <HeardLine
           key={line.clip?.url ?? line.thai}
@@ -106,7 +119,14 @@ function CountedTime({ line, phase, voice, missed }: CountedTimeProps) {
     return (
       <>
         <MissedWord line={line} place={missed} filled={filled} />
-        {phase !== "speaking" && <Note phase={phase} />}
+        {lineWords(line)
+          .slice(missed, missed + 1)
+          .map((word) => (
+            <p key={word.from} className="sr-only">
+              {nameOf(word, word.meaning)}
+            </p>
+          ))}
+        <Note phase={phase} />
       </>
     );
   }
@@ -176,7 +196,7 @@ function MissedWord({ line, place, filled }: MissedWordProps) {
   );
   const before = Math.round((place / words.length) * dotCount);
   const dots = (from: number, to: number) => (
-    <span aria-hidden="true" className="mt-22 flex min-w-0 items-center gap-2.25 overflow-hidden">
+    <span className="mt-22 flex min-w-0 items-center gap-2.25 overflow-hidden">
       {Array.from({ length: to - from }, (_, dot) => (
         <span
           key={dot}
@@ -191,7 +211,7 @@ function MissedWord({ line, place, filled }: MissedWordProps) {
     </span>
   );
   return (
-    <div className="flex items-start gap-3.5">
+    <div aria-hidden="true" className="flex items-start gap-3.5">
       {dots(0, before)}
       <div className="w-min shrink-0">
         <TalkWords line={word} largest={40} hasMeanings />
@@ -207,14 +227,9 @@ function useFilledDots(line: WordLine, phase: TurnPhase, { clock }: TalkVoice): 
   useEffect(() => {
     if (phase !== "speaking") return;
     const since = clock.now();
-    let cancel: (() => void) | undefined;
-    const count = () => {
-      setFilled(dotsFilled(clock.now() - since, ms));
-      cancel = clock.nextFrame(count);
-    };
-    count();
+    const cancel = eachFrame(clock, () => setFilled(dotsFilled(clock.now() - since, ms)));
     return () => {
-      cancel?.();
+      cancel();
       setFilled(0);
     };
   }, [clock, ms, phase]);

@@ -1,10 +1,10 @@
 import type { LineWord, WordLine } from "@streetthai/content";
-import { Fragment, useEffect, useMemo, useRef } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef } from "react";
 import { cn } from "../../lib/utils.ts";
-import { differingWords, lineOfWords } from "./line-part.ts";
+import { differingWords, lineOfWords, nameOf } from "./line-part.ts";
 import { TalkIcon } from "./talk-icon.tsx";
 import type { TalkVoice } from "./talk-voice.ts";
-import { nameOf, TalkWords } from "./talk-words.tsx";
+import { TalkWords } from "./talk-words.tsx";
 import { useSpokenParts, type SpokenPart } from "./use-spoken-parts.ts";
 
 export interface PairedLine {
@@ -20,7 +20,7 @@ export interface WordPairProps {
   /** What the Learner said. It stands on the ground. */
   own: PairedLine;
   voice: TalkVoice;
-  /** Called when both have sounded, or could not. */
+  /** Called once, when both have sounded, or could not, or a tap has played one of them instead. */
   onHeard?: () => void;
 }
 
@@ -30,17 +30,19 @@ export function WordPair({ theirs, own, voice, onHeard = ignore }: WordPairProps
   const { sounding, say } = useSpokenParts(voice);
   const over = useRef(onHeard);
   const first = useRef<readonly SpokenPart[] | undefined>(pair.map(({ part }) => part));
+  const finish = useCallback(() => {
+    if (first.current === undefined) return;
+    first.current = undefined;
+    over.current();
+  }, []);
 
   useEffect(() => {
     over.current = onHeard;
   }, [onHeard]);
 
   useEffect(() => {
-    const parts = first.current;
-    if (parts === undefined) return;
-    first.current = undefined;
-    say(parts, () => over.current());
-  }, [say]);
+    if (first.current !== undefined) say(first.current, finish);
+  }, [finish, say]);
 
   return (
     <div data-slot="word-pair" className="@container -mx-3">
@@ -57,7 +59,7 @@ export function WordPair({ theirs, own, voice, onHeard = ignore }: WordPairProps
               {...word}
               isHeard={place === 0}
               sounds={sounding === word.part}
-              onPress={() => say([word.part])}
+              onPress={() => say([word.part], finish)}
             />
           </Fragment>
         ))}

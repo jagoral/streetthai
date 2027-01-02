@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import { cn } from "../../lib/utils.ts";
 import { StreetPicture, type StreetPictureName } from "../street-pictures/street-picture.tsx";
 import { LinePlay } from "./line-play.tsx";
+import { NoSound } from "./no-sound.tsx";
+import { heardType } from "./talk-classes.ts";
 import { TalkIcon } from "./talk-icon.tsx";
 import type { TalkVoice } from "./talk-voice.ts";
 import { TalkWords } from "./talk-words.tsx";
@@ -24,7 +26,7 @@ export interface SpeakerCardProps {
   voice: TalkVoice;
   /** Shows the English at once, for a line that is new. Otherwise "In English" opens it. */
   isInEnglish: boolean;
-  /** Says "AI voice" beside the name, on the first card of a visit only. */
+  /** Says "AI voice" beside the name where the clip is one. Only the first card of a visit says so. */
   isFirstOfVisit: boolean;
   /** True while the Learner speaks. The voice then stops at once. */
   isHushed: boolean;
@@ -101,14 +103,10 @@ function OpenCard({
           <p className="flex flex-wrap gap-x-2 text-ui-note">
             <span className="min-w-0 font-medium wrap-anywhere">{speaker.name}</span>
             <span className="text-muted-foreground">
-              {isFirstOfVisit ? "AI voice" : speaker.role}
+              {isFirstOfVisit && line.clip?.source === "preview" ? "AI voice" : speaker.role}
             </span>
           </p>
-          {said.hasFailed && (
-            <p role="status" className="text-ui-note">
-              No sound right now. Read it.
-            </p>
-          )}
+          {said.hasFailed && <NoSound />}
           {voice.isWritten ? (
             <div className="pt-1">
               <TalkWords line={line} ride={said.ride} largest={28} least={19} />
@@ -134,7 +132,8 @@ function OpenCard({
           tabIndex={-1}
           data-slot="speaker-english"
           className={cn(
-            "talk-heard px-0.5 pt-2 text-balance outline-none",
+            heardType,
+            "px-0.5 pt-2 text-balance outline-none",
             hasAsked && "animate-meaning-in",
           )}
         >

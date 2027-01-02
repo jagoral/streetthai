@@ -1,5 +1,6 @@
 import type { SpokenLine } from "@streetthai/content";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { eachFrame } from "./talk-clock.ts";
 import type { TalkVoice } from "./talk-voice.ts";
 
 export interface SpokenPart {
@@ -11,7 +12,10 @@ export interface SpokenPart {
 
 export interface SpokenParts {
   readonly sounding: SpokenPart | undefined;
-  /** Plays the parts one after another, each whole, and calls `onOver` after the last one. */
+  /**
+   * Plays the parts one after another, each whole, and calls `onOver` after the last one. When the sound goes off in
+   * between, that is at once.
+   */
   readonly say: (parts: readonly SpokenPart[], onOver?: () => void) => void;
   /** Ends them without `onOver`. */
   readonly stop: () => void;
@@ -23,24 +27,25 @@ export interface SpokenParts {
  */
 export function useSpokenParts({ audio, clock, isOff }: TalkVoice): SpokenParts {
   const [sounding, setSounding] = useState<SpokenPart>();
-  const cancelFrame = useRef<() => void>(undefined);
+  const running = useRef<RunningParts>(undefined);
 
   const stop = useCallback(() => {
-    if (cancelFrame.current === undefined) return;
-    cancelFrame.current();
-    cancelFrame.current = undefined;
+    if (running.current === undefined) return;
+    running.current.cancel();
+    running.current = undefined;
     audio.stop();
     setSounding(undefined);
   }, [audio]);
 
   const say = useCallback(
     (parts: readonly SpokenPart[], onOver?: () => void) => {
-      cancelFrame.current?.();
+      stop();
       const sayFrom = (index: number) => {
+        running.current?.cancel();
         const next = isOff ? -1 : parts.findIndex((part, at) => at >= index && momentsOf(part));
         const moments = next === -1 ? undefined : momentsOf(parts[next]);
         if (moments === undefined) {
-          cancelFrame.current = undefined;
+          running.current = undefined;
           setSounding(undefined);
           onOver?.();
           return;
@@ -50,18 +55,22 @@ export function useSpokenParts({ audio, clock, isOff }: TalkVoice): SpokenParts 
         setSounding(parts[next]);
         const isLast = next === parts.length - 1;
         const end = clock.now() + (to - from) * 1000 + (isLast ? 0 : pauseBetweenParts);
-        const wait = () => {
-          cancelFrame.current = clock.nextFrame(() => {
-            if (clock.now() < end) wait();
-            else sayFrom(next + 1);
-          });
-        };
-        wait();
+        const cancel = eachFrame(clock, () => {
+          if (clock.now() >= end) sayFrom(next + 1);
+        });
+        running.current = { cancel, onOver };
       };
       sayFrom(0);
     },
-    [audio, clock, isOff],
+    [audio, clock, isOff, stop],
   );
+
+  useEffect(() => {
+    if (!isOff) return;
+    const onOver = running.current?.onOver;
+    stop();
+    onOver?.();
+  }, [isOff, stop]);
 
   useEffect(() => stop, [stop]);
 
@@ -69,6 +78,11 @@ export function useSpokenParts({ audio, clock, isOff }: TalkVoice): SpokenParts 
 }
 
 const pauseBetweenParts = 350;
+
+interface RunningParts {
+  readonly cancel: () => void;
+  readonly onOver: (() => void) | undefined;
+}
 
 interface ClipMoments {
   readonly url: string;

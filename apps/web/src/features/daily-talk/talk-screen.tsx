@@ -2,7 +2,7 @@ import type { LineWord } from "@streetthai/content";
 import type { ReactNode } from "react";
 import { SpelledLine } from "../../components/spelled-line.tsx";
 import { cn } from "../../lib/utils.ts";
-import { TalkStyles } from "./talk-styles.tsx";
+import { heardType, lineType, questionType } from "./talk-classes.ts";
 
 export interface TalkScreenProps {
   /** Whose place it is. It gives the page a light tint in the light theme. Without it the page is plain. */
@@ -23,9 +23,11 @@ export function TalkScreen({ ground, children }: TalkScreenProps) {
     <main
       data-slot="talk-screen"
       data-ground={ground}
-      className="talk flex h-dvh flex-col overflow-hidden bg-background text-foreground"
+      className={cn(
+        "flex h-dvh flex-col overflow-hidden bg-background text-foreground compact:[--talk-largest-in-rows:25]",
+        ground !== undefined && grounds[ground],
+      )}
     >
-      <TalkStyles />
       {children}
     </main>
   );
@@ -50,7 +52,7 @@ export function TalkGround({ card, screen, children }: TalkGroundProps) {
       data-slot="talk-middle"
       data-ride-scroller=""
       className={cn(
-        "talk-middle relative z-10 flex min-h-0 flex-1 basis-auto flex-col overflow-x-hidden overflow-y-auto overscroll-contain",
+        "relative z-10 flex min-h-0 flex-1 basis-auto flex-col overflow-x-hidden overflow-y-auto overscroll-contain [mask-image:linear-gradient(to_top,transparent,black_12px)]",
         hasCard && "-mt-11.5 pt-4 compact:-mt-9.5",
       )}
     >
@@ -58,7 +60,7 @@ export function TalkGround({ card, screen, children }: TalkGroundProps) {
       <div
         key={screen}
         data-slot="talk-ground"
-        className="my-auto flex shrink-0 animate-meaning-in flex-col gap-2.5 px-6 pt-5 pb-4 compact:gap-2 compact:pt-3 compact:pb-3"
+        className="my-auto flex shrink-0 animate-meaning-in flex-col [animation-duration:160ms] gap-2.5 px-6 pt-5 pb-4 compact:gap-2 compact:pt-3 compact:pb-3"
       >
         {children}
       </div>
@@ -94,7 +96,7 @@ export function GroundText({ over, size, beside, children }: GroundTextProps) {
           tabIndex={-1}
           className={cn(
             "min-w-0 flex-1 basis-[7.5rem] text-balance outline-none",
-            size === "question" ? "talk-question" : isLong ? "talk-heard" : "talk-line",
+            size === "question" ? questionType : isLong ? heardType : lineType,
           )}
         >
           {children}
@@ -118,4 +120,11 @@ export function ThaiWord({ word }: ThaiWordProps) {
   );
 }
 
+const grounds = {
+  desk: "[--background:var(--talk-desk)]",
+  stairs: "[--background:var(--talk-stairs)]",
+  stall: "[--background:var(--talk-stall)]",
+  ride: "[--background:var(--talk-ride)]",
+  door: "[--background:var(--talk-door)]",
+} as const satisfies Readonly<Record<TalkPlaceName, string>>;
 const mostLettersInLargeLine = 24;

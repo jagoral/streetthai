@@ -7,7 +7,7 @@ import type { ClipPart } from "../src/audio/part-player.ts";
  * the current clip playing until `finish()`, `stop()` or `fail()` ends it. No time passes: the clip
  * time is `undefined` until the test sets it with `setClipTime()`, and again once the clip is over.
  * `prepared` holds the clips that were started without sound, and `silent` the one that still runs so.
- * `speed` is the speed the current or last clip was asked to play at.
+ * `speed` is the speed the current or last clip was asked to play at. `part` is the part that sounds.
  */
 export class FakeAudioPlayer implements AudioPlayer {
   readonly loaded: string[] = [];
@@ -15,6 +15,7 @@ export class FakeAudioPlayer implements AudioPlayer {
   readonly parts: ClipPart[] = [];
   readonly prepared: string[] = [];
   silent: string | undefined;
+  part: ClipPart | undefined;
   stops = 0;
   speed = 1;
   isHeld = false;
@@ -48,6 +49,7 @@ export class FakeAudioPlayer implements AudioPlayer {
   playPart(_url: string, part: ClipPart): void {
     this.#end();
     this.parts.push(part);
+    this.part = part;
   }
 
   stop(): void {
@@ -96,6 +98,7 @@ export class FakeAudioPlayer implements AudioPlayer {
   }
 
   #clear(): void {
+    this.part = undefined;
     this.isHeld = false;
     this.#resolveCurrent = undefined;
     this.#rejectCurrent = undefined;

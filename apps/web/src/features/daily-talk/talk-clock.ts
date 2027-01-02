@@ -7,3 +7,17 @@ export interface TalkClock extends RideMotion {
 }
 
 export const browserClock: TalkClock = { ...browserMotion, now: () => performance.now() };
+
+/** Calls `draw` on every frame from the next one on, until the function that it gives back is called. */
+export function eachFrame(clock: TalkClock, draw: () => void): () => void {
+  let isOver = false;
+  let cancel = clock.nextFrame(next);
+  function next() {
+    draw();
+    if (!isOver) cancel = clock.nextFrame(next);
+  }
+  return () => {
+    isOver = true;
+    cancel();
+  };
+}

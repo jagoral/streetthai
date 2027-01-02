@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest";
 import { designTokens, tones } from "../index.ts";
 
 const themes = ["light", "dark"] as const;
+const talkGrounds = ["talkDesk", "talkStairs", "talkStall", "talkRide", "talkDoor"] as const;
 const textFloor = 4.5;
 const inputFloor = 3;
 const cssBeige = "#f5f5dc";
@@ -71,6 +72,14 @@ describe.each(themes)("%s theme WCAG contrast", (theme) => {
   test("the active tab label reaches 4.5:1 on its capsule and on the bare glass", () => {
     expect(contrastRatio(color.foreground, activeCapsule)).toBeGreaterThanOrEqual(textFloor);
     expect(contrastRatio(color.foreground, glass)).toBeGreaterThanOrEqual(textFloor);
+  });
+
+  test.each(talkGrounds)("text, tones and the edge of an answer stand out on %s", (ground) => {
+    for (const text of [color.foreground, color.mutedForeground, ...Object.values(tone)]) {
+      expect(contrastRatio(text, color[ground])).toBeGreaterThanOrEqual(textFloor);
+    }
+    expect(contrastRatio(color.answerEdge, color[ground])).toBeGreaterThanOrEqual(inputFloor);
+    expect(contrastRatio(color.answerEdge, color.card)).toBeGreaterThanOrEqual(inputFloor);
   });
 
   test.each(["background", "card"] as const)("input border reaches 3:1 on %s", (surface) => {
