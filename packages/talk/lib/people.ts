@@ -154,6 +154,7 @@ const walk = [
 ] as const;
 
 const thingsAt = {
+  desk: ["lunch-eaten", "lunch-open"],
   door: [
     "envelope",
     "suitcase",
