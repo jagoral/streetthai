@@ -29,7 +29,7 @@ export function LivingPlate({ dish, chosen, meat, className }: LivingPlateProps)
       data-slot="dish-picture"
       data-plate={dish.slug}
       viewBox="0 0 200 200"
-      className={cn("on-table aspect-square shrink-0 overflow-visible", className)}
+      className={cn("aspect-square shrink-0 overflow-visible", className)}
     >
       <EmptyPlate slug={dish.slug} />
       <use href={`${file}#always`} data-layer="always" />

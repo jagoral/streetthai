@@ -1,12 +1,12 @@
 /* Written by tools/food-art/app.py. */
 :root {
-  --dish-rim: #a3b5d0;
-  --dish-plate: #dfe7f2;
-  --dish-bowl: #8197b8;
+  --dish-rim: #ffffff;
+  --dish-plate: #e4eaf3;
+  --dish-bowl: #aebdd6;
   --dish-spoon: #a9bad3;
   --dish-white: #ffffff;
   --dish-rice: #a9bad3;
-  --dish-rice2: #e6ebf3;
+  --dish-rice2: #dfe6f0;
   --dish-herb: #9dae5e;
   --dish-sprout: #fffef2;
   --dish-sprout2: #c3c78e;
@@ -20,17 +20,17 @@
 }
 
 .dark {
-  --dish-rim: #6a6a73;
-  --dish-plate: #2f2f34;
-  --dish-bowl: #4d4d55;
-  --dish-spoon: #dcdce4;
-  --dish-white: #f6f6f9;
-  --dish-rice: #cfcfd9;
-  --dish-rice2: #f3f3f6;
+  --dish-rim: #ffffff;
+  --dish-plate: #e4eaf3;
+  --dish-bowl: #aebdd6;
+  --dish-spoon: #a9bad3;
+  --dish-white: #ffffff;
+  --dish-rice: #a9bad3;
+  --dish-rice2: #dfe6f0;
   --dish-herb: #aebd74;
   --dish-sprout: #f7f6e6;
   --dish-sprout2: #d9dcb4;
-  --dish-gap: #bdbdc9;
+  --dish-gap: #c9d5e6;
   --dish-glass: #b9b9c6;
   --dish-bag: #a3abb8;
   --dish-film: #a9b0ba;
