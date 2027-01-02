@@ -1,7 +1,10 @@
-import { lineWords } from "@streetthai/content";
 import { expect, test } from "vitest";
-import { afterTableEvent, emptyTable, type TableEvent } from "../src/features/acts/acts.ts";
-import { lineActs } from "../src/features/talk-page/line-acts.ts";
+import {
+  actsWithMango,
+  afterTableEvent,
+  emptyTable,
+  type TableEvent,
+} from "../src/features/acts/acts.ts";
 import { catalog } from "./talk-phone.ts";
 
 const acts = ["like", "a-lot", "nod"] as const;
@@ -46,16 +49,19 @@ test("the line begins with an empty table", () => {
   });
 });
 
-test("each line that acts says for every one of its words what it does", async () => {
-  const ids = Object.keys(lineActs);
+test("only a line about the mango acts on the table, the same in both voices", async () => {
+  const ids = ["like-it-a-lot", "yes-i-like-it", "like-thailand", "no-bag", "its-raining"];
   const { find } = await catalog.loadTalkLines(ids);
-  for (const id of ids) {
-    for (const voice of ["female", "male"] as const) {
-      const words = lineWords(find(id, voice)?.spoken ?? { syllables: [] });
-      expect(lineActs[id], `${id} ${voice}`).toHaveLength(words.length);
-      expect(words.map(({ isParticle }) => isParticle)).toEqual(
-        lineActs[id]?.map((act) => act === "nod"),
-      );
-    }
-  }
+  const acting = ids.map((id) =>
+    (["female", "male"] as const).map((voice) => {
+      const line = find(id, voice);
+      return line && actsWithMango(id, line.spoken);
+    }),
+  );
+  const [loved, liked] = [
+    ["like", "a-lot", "nod"],
+    ["like", "nod"],
+  ];
+  const nobody = [undefined, undefined];
+  expect(acting).toEqual([[loved, loved], [liked, liked], nobody, nobody, nobody]);
 });

@@ -11,6 +11,7 @@ import {
 } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
+import { actsWithMango } from "../acts/acts.ts";
 import { useTable } from "../acts/use-acting.ts";
 import { Place } from "../daily-talk/place.tsx";
 import { SoundSheet } from "../daily-talk/sound-sheet.tsx";
@@ -23,7 +24,6 @@ import { AgainBody } from "./again-body.tsx";
 import { shotOf, type Shot } from "./camera.ts";
 import { ChoiceBody } from "./choice-body.tsx";
 import { DayBody } from "./day-body.tsx";
-import { lineActs } from "./line-acts.ts";
 import { LineBody } from "./line-body.tsx";
 import { EnvelopeCard } from "./night.tsx";
 import {
@@ -257,8 +257,8 @@ function RunningTalk({
     voice,
     story,
     shot,
-    actingOf(line) {
-      const acts = shot.hasTable ? lineActs[line] : undefined;
+    actingOf(id, line) {
+      const acts = shot.hasTable ? actsWithMango(id, line) : undefined;
       return acts && { acts, tell: table.tell };
     },
     speaking: neverSpeaks ? "never" : visit.canTalk ? "aloud" : "quietly",

@@ -141,7 +141,7 @@ function LineTurn({ turn, after }: TurnBodyProps) {
       phase={shownPhase}
       voice={voice}
       missed={missed}
-      acting={actingOf(clip.line)}
+      acting={actingOf(clip.line, line)}
       onHeard={(heard) => {
         onHeard(heard);
         setEnd(heard);
