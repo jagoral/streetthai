@@ -57,7 +57,8 @@ export interface StartOptions {
 
 /**
  * Starts the next Evening, planned whole. One that the Learner left less than seven days ago goes on where they left it.
- * After a finished one the next Evening starts, so call it from a tap and never while a page renders.
+ * After a finished one the next Evening starts, so call it from a tap and never while a page renders. One more talk that
+ * the Learner left ends here, and what they said in it still counts.
  */
 export function startEvening(options: StartOptions): TalkRecord {
   const { record, world, isAnew = false } = options;

@@ -4,7 +4,8 @@ import { emptyStreet, type StreetMemory, type Visit } from "./visit.ts";
 
 /**
  * All that the Daily Talk keeps on this phone, as JSON. Save it whole after every change, and read the stored one again
- * before you change it, because another tab may have gone on. Read only `owed` in it.
+ * before you change it, because another tab may have gone on. Read only `owed` in it. The first one is
+ * `parseTalkRecord(null)`.
  */
 export interface TalkRecord {
   readonly version: 1;
@@ -19,7 +20,10 @@ export interface TalkRecord {
 /** Something to write outside the record. Write it for its own `day`, because writing it twice then changes nothing. */
 export type Fact = LineFact | EveningFact | BigTalkFact | MyDayFact;
 
-/** How a turn of the Learner went, once they go on from it, or a voice that they misunderstood. */
+/**
+ * How a turn of the Learner went, once they go on from it, or a voice that they misunderstood. Of several on one day the
+ * heaviest counts, as `addCheck` of `@streetthai/progress` does it.
+ */
 export interface LineFact extends FactBase {
   readonly kind: "line";
   readonly line: LineId;

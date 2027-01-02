@@ -21,7 +21,10 @@ import type { TalkWorld } from "./world.ts";
 import { compileBigTalk } from "./written.ts";
 
 export interface TalkToday {
-  /** `left`: `startEvening` goes on where the Learner left. `done`: they finished the one that began today. */
+  /**
+   * `left`: `startEvening` goes on where the Learner left. `done`: they finished the one that began today. One more talk
+   * that they left isn't here: `momentNow` still has it.
+   */
   readonly state: "ready" | "left" | "done";
   readonly place: Place;
   /** Missing before the first Evening, and when nothing stays open. */

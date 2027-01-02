@@ -8,9 +8,9 @@ export interface TalkWorld {
   readonly scripts: Scripts;
   readonly library: TalkLibrary;
   readonly memory: LineMemory;
-  /** The first Evening that isn't done on any device. It may have no script yet. */
+  /** The first Evening that isn't done on any device. It may have no script yet. What is still owed counts already. */
   readonly evening: number;
-  /** The ids of the Big Talks held, on any device. */
+  /** The ids of the Big Talks held, on any device. What is still owed counts already. */
   readonly held: ReadonlySet<string>;
   readonly day: Day;
   /** The voice of the Learner's own lines. The people of the street have fixed voices. */

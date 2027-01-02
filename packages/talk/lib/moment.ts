@@ -290,13 +290,19 @@ interface OfKind<Kind> {
 }
 
 interface InVisit {
-  /** Another one for each moment, and never used twice on this phone. Use it as the React key. */
+  /**
+   * Another one for each moment, and never used twice on this phone. Use it as the React key. Help keeps it, so play the
+   * voice of the line when `helped` becomes `whole`.
+   */
   readonly at: number;
   readonly beat: Beat;
   readonly place: Place;
   /** What one hears and reads before the Learner acts, in its order. At most one person speaks on a screen. */
   readonly told: readonly Told[];
-  /** For the line beside the cross, and "Step 5 of 10". A screen that comes only sometimes has the step before it. */
+  /**
+   * For the line beside the cross, and "Step 5 of 10". It never goes back, and leaves out a step that isn't needed any
+   * more.
+   */
   readonly step: Step;
 }
 
@@ -314,7 +320,7 @@ interface Speaks extends InVisit {
   readonly explainsButton: boolean;
   /** Whom they say it to: "Tell her:". Missing when the story doesn't say. */
   readonly to?: Speaker;
-  /** In the place of "Tell her:" and "What do you tell her?": "Ask her back:". */
+  /** "Ask her back:". Missing: "Tell her:" where the English stands there, and otherwise "What do you tell her?" */
   readonly asks?: string;
   /** Back to the question about their day, when they chose this line there. */
   readonly change?: Press;
