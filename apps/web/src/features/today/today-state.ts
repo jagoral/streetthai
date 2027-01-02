@@ -8,6 +8,7 @@ import type {
   TalkToday,
   ToldVoice,
 } from "@streetthai/talk";
+import { anotherTalk } from "./another-talk.ts";
 import type { DiaryDay, DiaryEntry, TalkHeld } from "../days/diary-entry.ts";
 import type { LocalDay } from "../old-lines/met-days.ts";
 import type { HowToBegin } from "../talk-page/use-talk.ts";
@@ -231,7 +232,7 @@ function afterWholeTalk(now: TodayNow, held: DiaryEntry & TalkHeld): TodayShown 
 /** After a Big Talk that waited, the Evening of this day is still to come. */
 function oneMoreTalk({ today, length }: TodayNow): TodayButton {
   const how = today.state === "done" ? "one more" : "evening";
-  return { words: "One more talk now", minutes: length, how };
+  return { words: anotherTalk, minutes: length, how };
 }
 
 function starting(minutes: Minutes): Pick<TodayShown, "large" | "small"> {

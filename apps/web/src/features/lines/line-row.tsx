@@ -116,6 +116,7 @@ export function LineRow({
           {heard !== undefined && (
             <button
               type="button"
+              data-practice=""
               aria-label={`Show in Thai: ${meaning}`}
               onClick={({ currentTarget }) => {
                 playback.stop();
