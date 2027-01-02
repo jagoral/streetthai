@@ -8,6 +8,7 @@ import {
   type Turns,
 } from "../script.ts";
 import type { PersonId } from "../people.ts";
+import { eatenAlready, notYet } from "./story-parts.ts";
 
 const taste = chooseLine("taste", "What is true?", {
   delicious: "delicious",
@@ -40,11 +41,9 @@ export const dinner = dayQuestion("dinner", {
   after: replyToTaste,
 });
 
-const nothingToEat = ["there-yet#1", "not-yet-hungry"] as const;
-
 export const firstDinner: DayQuestion = {
   ...dinner,
-  answers: { nothing: { words: "nothing at all", say: nothingToEat, after: [] } },
+  answers: { nothing: { words: "nothing at all", say: notYet, after: [] } },
   after: [],
 };
 
@@ -52,7 +51,7 @@ export const mealBefore = dayQuestion("meal-before", {
   about: "day",
   asks: [says.ploy("eaten-already#1"), "Now she means the meal before that."],
   list: "dishes",
-  answers: { nothing: { words: "nothing at all", say: nothingToEat, after: [] } },
+  answers: { nothing: { words: "nothing at all", say: notYet, after: [] } },
   after: [],
 });
 
@@ -65,7 +64,7 @@ export const dinnerForTheDriver: DayQuestion = {
     says.driver("eaten-already#1"),
     "He has eaten already. Now he asks you.",
   ],
-  answers: { nothing: { words: "nothing at all", say: nothingToEat, after: greenLight } },
+  answers: { nothing: { words: "nothing at all", say: notYet, after: greenLight } },
   after: greenLight,
 };
 
@@ -81,8 +80,8 @@ function eatenWith(who: PersonId, situation: string): DayQuestion {
     about: "day",
     asks: [says[who]("im-good#2"), situation],
     answers: {
-      no: { say: nothingToEat, after: [] },
-      yes: { say: ["ive-eaten", "eaten-already"], after: [] },
+      no: { say: notYet, after: [] },
+      yes: { say: eatenAlready, after: [] },
     },
     after: [],
   });
@@ -301,7 +300,7 @@ export const dayQuestions: readonly DayQuestion[] = [
     about: "day",
     asks: ["Your landlady looks over the stairs.", says.landlady("im-good#2")],
     answers: {
-      yes: { say: ["ive-eaten", "eaten-already"], after: [says.landlady("eaten-already#2")] },
+      yes: { say: eatenAlready, after: [says.landlady("eaten-already#2")] },
       no: { say: "there-yet#1", after: [says.landlady("not-yet-hungry#1")] },
       hungry: { say: "not-yet-hungry", after: [says.landlady("not-yet-hungry#1")] },
     },

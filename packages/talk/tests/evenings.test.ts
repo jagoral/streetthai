@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { startEvening, type Minutes, type TalkWorld } from "../index.ts";
+import { street } from "../street.ts";
 import { says, you } from "../write.ts";
 import {
   allLines,
@@ -61,11 +62,8 @@ const ownWord: Learner = (moment) =>
 const hadNothing: Learner = (moment) =>
   moment.kind === "your-day" ? moment.sentences.at(-1)?.press : goodLearner(moment);
 
-const mealOf = (syllables: number) => {
-  const world = worldOf({ evening: 2, memory: memoryOf({ hello: 1 }) });
-  const library = { ...world.library, lengthOf: () => ({ ms: 1200, syllables }) };
-  return turnsOf(on(2, { minutes: 1, world: { ...world, library } }))[1];
-};
+const mealIn = (minutes: Minutes) =>
+  turnsOf(on(2, { minutes, world: worldOf({ evening: 2, memory: memoryOf({ hello: 1 }) }) }))[1];
 
 describe("Evening 2: who told this woman?", () => {
   test("is a story from the stairs to the stall, with the words of its page in order", () => {
@@ -127,8 +125,8 @@ describe("Evening 2: who told this woman?", () => {
     }
   });
 
-  test("in one minute a dish of more than three syllables is only said after the voice", () => {
-    expect([mealOf(3), mealOf(4)]).toEqual(["new order-khao-pad", "after order-khao-pad"]);
+  test("in one minute a dish is only said after the voice, because the new line is one of the story", () => {
+    expect([mealIn(1), mealIn(3)]).toEqual(["after order-khao-pad", "new order-khao-pad-chicken"]);
   });
 
   test("whoever leaves finds the same plate again", () => {
@@ -229,7 +227,10 @@ function shortLines(memory: TalkWorld["memory"]): TalkWorld {
 
 describe("when much is due", () => {
   const due = allLines.slice(0, 9);
-  const steps = Object.fromEntries(allLines.map((line) => [line, 2]));
+  const wish = "gecko-in-my-room";
+  const steps = Object.fromEntries(
+    allLines.filter((line) => line !== wish).map((line) => [line, 2]),
+  );
   const world = worldOf({ evening: 4, memory: memoryOf(steps, due) });
 
   test("an Evening has the words of its one minute, without the new line and what needs it", () => {
@@ -242,8 +243,8 @@ describe("when much is due", () => {
   });
 
   test("a line that the Learner asked for comes all the same", () => {
-    const wished = on(4, { world, learnNow: ["gecko-in-my-room"] });
-    expect(of(wished, "grow").map(({ clip }) => clip.line)).toEqual(["gecko-in-my-room"]);
+    const wished = on(4, { world, learnNow: [wish] });
+    expect(of(wished, "grow").map(({ clip }) => clip.line)).toEqual([wish]);
   });
 });
 
@@ -253,13 +254,13 @@ describe("Evening 5: what is he hiding?", () => {
     memory: without("are-you-tired#1", "not-yet-hungry", "brought-you-something"),
   });
 
-  test("teaches one short line in one minute, and a second one from three minutes on", () => {
+  test("teaches a line of the day and one of the story from three minutes on, and none in one", () => {
     const memory = without("are-you-tired#1", "not-yet-hungry");
     const taught = lengths.map((minutes) =>
       of(on(5, { minutes, world: shortLines(memory) }), "grow").map(({ clip }) => clip.line),
     );
     expect(taught).toEqual([
-      ["are-you-tired#1"],
+      [],
       ["are-you-tired#1", "not-yet-hungry"],
       ["are-you-tired#1", "not-yet-hungry"],
     ]);
@@ -341,11 +342,12 @@ describe("Evening 17: the light goes out", () => {
       expect.arrayContaining([
         "[Open your envelope]",
         "Who passes everything on? Bpâa Noi.",
-        "It wasn't her. It was the one who never says a word.",
+        "It wasn't her.",
+        "It was the one who never says a word.",
       ]),
     );
-    expect(textOf(on(17, { record: havingWritten("driver") }))).toContain(
-      "You knew it. And you told him everything all the same.",
+    expect(textOf(on(17, { record: havingWritten("driver") }))).toEqual(
+      expect.arrayContaining(["You knew it.", "And you told him everything all the same."]),
     );
     expect(textOf(on(17))).not.toContain("[Open your envelope]");
   });
@@ -366,7 +368,7 @@ describe("coming back", () => {
     ]);
     const done = played.record.owed.filter(({ kind }) => kind === "evening");
     expect(done).toEqual([expect.objectContaining({ evening: 7 })]);
-    expect(textOf(back(7, 6))[0]).toBe("Bpâa Noi: i-hear-you-had-noodles");
+    expect(textOf(back(7, 6))[0]).toBe("Golf: lets-go-eat");
   });
 
   test("after three weeks the street calls the Learner by their name there", () => {
@@ -395,8 +397,9 @@ describe("coming back", () => {
 });
 
 test("nothing on a page calls what somebody says wrong before the Learner has acted", () => {
-  for (const evening of [2, 4, 5, 7, 8, 9, 17]) {
-    const asking = of(on(evening, { minutes: 6 }), "speak").flatMap(({ told }) => told);
+  for (const { evening } of street.evenings) {
+    const turns = of(on(evening, { minutes: 6 }), "speak");
+    const asking = turns.flatMap(({ belief, told }) => (belief === undefined ? [] : told));
     expect(asking.map(textOfTold).join(" ")).not.toMatch(/\b(wrong|right|not true)\b/i);
   }
 });
@@ -456,14 +459,7 @@ test("what the Learner hears in order to act on it keeps its English closed, als
 });
 
 test("lines that are due are said to the person who is there, and the story stays where it is", () => {
-  const due = [
-    "check-bill",
-    "no-bag",
-    "out-for-walk",
-    "so-hot-today",
-    "its-raining",
-    "my-name-sam",
-  ];
+  const due = ["im-good", "out-for-walk", "free-tonight#1", "like-thailand", "slept-well#1"];
   const steps = Object.fromEntries(allLines.map((line) => [line, 2]));
   const there = { 2: "desk ploy", 4: "door golf", 5: "boxing golf", 17: "traffic driver" };
   for (const [evening, here] of Object.entries(there)) {
@@ -475,8 +471,8 @@ test("lines that are due are said to the person who is there, and the story stay
   }
 });
 
-test("due lines have one reason before them, and in one minute somebody is there for them, too", () => {
-  const due = ["check-bill", "no-bag", "so-hot-today"];
+test("somebody is there for a line without a reason, too, also in one minute", () => {
+  const due = ["congratulations", "can-i-help", "lovely-home"];
   const reasons = (evening: number, minutes: Minutes) => {
     const world = worldOf({ evening, memory: memoryOf({ hello: 1, ...levels }, due) });
     const played = on(evening, { minutes, world });
@@ -485,7 +481,7 @@ test("due lines have one reason before them, and in one minute somebody is there
     return [first?.place, first?.to?.id, ...told];
   };
   const golf = "Golf has a moment, and he listens.";
-  expect([reasons(4, 3), reasons(4, 6), reasons(4, 1), reasons(5, 6), reasons(17, 1)]).toEqual([
+  expect([reasons(4, 3), reasons(4, 6), reasons(4, 1), reasons(5, 6), reasons(17, 3)]).toEqual([
     ["door", "golf", golf],
     ["door", "golf", golf],
     ["desk", "ploy", "Ploy has a minute, and she listens."],
@@ -500,7 +496,7 @@ test("a week away: a voice says each question of the Learner first, and the line
       world: worldOf({ evening, memory: everyLine, day: dayAfter(8) }),
     });
     const asked = of(played, "say-after").filter(({ clip }) => isQuestion(clip?.line));
-    expect(asked[0]?.asks).toMatch(/^Listen first, then ask (her|him):$/);
+    expect(asked[0]?.asks).toMatch(/^Listen first, then ask (her|him)( back)?:$/);
     expect(of(played, "speak").filter(({ line }) => isQuestion(line))).toEqual([]);
     expect(factsOf(played)).toContain(`${asked[0]?.clip?.line} unsure`);
     const silent = on(
@@ -547,7 +543,7 @@ test("a new line has its page with the tones after it, and two words that differ
 });
 
 test("every screen knows its step, and one that comes only sometimes doesn't move the line", () => {
-  for (const evening of [1, 2, 3, 4, 5, 7, 8, 17]) {
+  for (const { evening } of street.evenings) {
     const { moments } = on(evening, { minutes: 6 });
     const steps = moments.map(({ step }) => step.at);
     const lengthsShown = new Set(moments.map(({ step }) => step.of));

@@ -1,8 +1,17 @@
-import { asksForMissed, helpAfter, isPair, wentWell } from "./checks.ts";
+import { asksForMissed, canLetPass, helpAfter, linesToTake, isPair, wentWell } from "./checks.ts";
 import type { Clip, LineId } from "./lines.ts";
-import type { Place, Speaker } from "./people.ts";
+import type { Place, PlaceThing, Speaker } from "./people.ts";
 import type { TalkRecord } from "./record.ts";
-import type { Beat, Help, PlannedBelief, PlannedOption, ShownLine, Told, Turned } from "./visit.ts";
+import type {
+  Beat,
+  Check,
+  Help,
+  PlannedBelief,
+  PlannedOption,
+  ShownLine,
+  Told,
+  Turned,
+} from "./visit.ts";
 
 /** One screen: what is told on it, and the one thing to do there, with every move that fits it. */
 export type Moment =
@@ -78,13 +87,13 @@ export interface StoryMoment extends InVisit {
 }
 
 /** A new line. It grows by itself, once, and stands there while the Learner says it. */
-export interface GrowMoment extends Speaks {
+export interface GrowMoment extends Speaks, Means {
   readonly kind: "grow";
   readonly clip: Clip;
 }
 
 /** The Learner hears it and says it after. Nothing is checked. */
-export interface SayAfterMoment extends Speaks {
+export interface SayAfterMoment extends Speaks, Means {
   readonly kind: "say-after";
   /** Missing for a word of their own. */
   readonly clip?: Clip;
@@ -95,7 +104,7 @@ export interface SayAfterMoment extends Speaks {
 }
 
 /** The Learner says it from memory. Show neither the Thai nor the sound of `line` before `helped` is `whole`. */
-export interface SpeakMoment extends Speaks {
+export interface SpeakMoment extends Speaks, Means {
   readonly kind: "speak";
   readonly line: LineId;
   /** Show its English. Otherwise they find out themselves what to say. */
@@ -104,8 +113,13 @@ export interface SpeakMoment extends Speaks {
   readonly why?: string;
   /** The last voice in `told` shows what somebody believes. */
   readonly belief?: BeliefShown;
-  /** "Just nod". There whenever `belief` is. */
+  /** "Just nod". There with `belief`, but not again where the story needs the line after all. */
   readonly letPass?: Press;
+  /**
+   * Two lines are right, because it is about their own day. Show both in the place of the English, to take one. Whoever
+   * speaks without taking one has said `line`.
+   */
+  readonly either?: readonly ChoiceOption[];
   /** `meaning`: the English. `whole`: the whole line, with its voice and its tones. */
   readonly helped: Help;
   /** One step more: the English where it isn't shown yet, then the whole line. Missing after that. */
@@ -126,7 +140,7 @@ export interface BeliefShown {
 }
 
 /** The line of the Learner after their turn. The voice says it. */
-export interface LineMoment extends InVisit {
+export interface LineMoment extends InVisit, Means {
   readonly kind: "line";
   readonly clip: Clip;
   readonly turned: Exclude<Turned, "not-yet">;
@@ -176,6 +190,8 @@ export interface YourDayMoment extends InVisit {
   /** Missing where the answer has to be one of the sentences. */
   readonly own?: Blank<"words">;
   readonly dontSay: Press;
+  /** What `dontSay` is called here: "Just smile". Missing: the page has its own words for it. */
+  readonly quiet?: string;
   /** "I didn't ask." There when the question is about somebody that they wanted to ask, and as good as an answer. */
   readonly notThisTime?: Press;
 }
@@ -195,9 +211,32 @@ export interface DoneMoment extends InVisit {
 /** `undefined`: there is no visit in the record. The same record always gives the same moment. */
 export function momentNow({ visit, street }: TalkRecord): Moment | undefined {
   if (visit === null) return undefined;
-  const { at, beat, place, told, now, voice, to, asks, isSilent, held, gecko, chosen } = visit;
+  const {
+    at,
+    beat,
+    place,
+    things,
+    isEvening,
+    told,
+    now,
+    voice,
+    to,
+    asks,
+    isSilent,
+    held,
+    gecko,
+    chosen,
+  } = visit;
   const isFirstTurn = visit.lastTurn === null && visit.said.length <= 1;
-  const here: InVisit = { at, beat, place, told, step: { at: visit.step, of: visit.steps } };
+  const here: InVisit = {
+    at,
+    beat,
+    place,
+    ...(things.length > 0 && { things }),
+    ...(isEvening && { isEvening }),
+    told,
+    step: { at: visit.step, of: visit.steps },
+  };
   const press = (does: Does): Press => ({ at, does });
   const blank = <Field extends string>(needs: Field): Blank<Field> => ({ at, needs });
   const speaks = (isSecondTry: boolean) => ({
@@ -222,7 +261,12 @@ export function momentNow({ visit, street }: TalkRecord): Moment | undefined {
         goOn: press("go-on"),
       };
     case "grow":
-      return { ...speaks(now.isSecondTry), kind: "grow", clip: { line: now.grow.line, voice } };
+      return {
+        ...speaks(now.isSecondTry),
+        kind: "grow",
+        clip: { line: now.grow.line, voice },
+        ...meansOf(now.grow.check),
+      };
     case "say-after":
       return {
         ...speaks(now.isSecondTry),
@@ -230,19 +274,25 @@ export function momentNow({ visit, street }: TalkRecord): Moment | undefined {
         ...(now.line !== null && { clip: { line: now.line, voice } }),
         ...(now.ownWord !== null && { ownWord: now.ownWord }),
         ...(now.missedWord !== null && { missedWord: now.missedWord }),
+        ...meansOf(now),
       };
     case "speak": {
       const { check, help } = now.state;
+      const either = linesToTake(now.state)?.lines.map(({ id, line }, index) => ({
+        id,
+        line,
+        press: press(pick(index)),
+      }));
       return {
         ...speaks(now.isSecondTry),
         kind: "speak",
         line: check.line,
         showsMeaning: check.showsMeaning,
         ...(check.why !== null && { why: check.why }),
-        ...(check.belief !== null && {
-          belief: beliefShown(check.belief),
-          letPass: press("let-pass"),
-        }),
+        ...(check.belief !== null && { belief: beliefShown(check.belief) }),
+        ...(canLetPass(now.state) && { letPass: press("let-pass") }),
+        ...(either !== undefined && { either }),
+        ...meansOf(check),
         helped: help,
         ...(help !== "whole" && { help: press(`help-${helpAfter(now.state)}`) }),
       };
@@ -257,7 +307,7 @@ export function momentNow({ visit, street }: TalkRecord): Moment | undefined {
         options: now.choice.options.map(option),
       };
     case "your-day": {
-      const { id, pictures, sentences, notThisTime } = now.day;
+      const { id, pictures, sentences, notThisTime, quiet } = now.day;
       return {
         ...here,
         kind: "your-day",
@@ -266,6 +316,7 @@ export function momentNow({ visit, street }: TalkRecord): Moment | undefined {
         sentences: sentences.map((one, index) => option(one, pictures.length + index)),
         ...(pictures.length > 0 && { own: blank("words") }),
         dontSay: press("dont-say"),
+        ...(quiet !== null && { quiet }),
         ...(notThisTime !== null && { notThisTime: press("not-this-time") }),
       };
     }
@@ -297,6 +348,10 @@ interface InVisit {
   readonly at: number;
   readonly beat: Beat;
   readonly place: Place;
+  /** What the story has put there, by the names of the pictures. */
+  readonly things?: readonly PlaceThing[];
+  /** It is late in the story, so the picture shows the evening. */
+  readonly isEvening?: true;
   /** What one hears and reads before the Learner acts, in its order. At most one person speaks on a screen. */
   readonly told: readonly Told[];
   /**
@@ -304,6 +359,11 @@ interface InVisit {
    * more.
    */
   readonly step: Step;
+}
+
+interface Means {
+  /** The English of the line here, where the situation changes it. Missing: the English of the library. */
+  readonly means?: string;
 }
 
 interface Speaks extends InVisit {
@@ -320,7 +380,10 @@ interface Speaks extends InVisit {
   readonly explainsButton: boolean;
   /** Whom they say it to: "Tell her:". Missing when the story doesn't say. */
   readonly to?: Speaker;
-  /** "Ask her back:". Missing: "Tell her:" where the English stands there, and otherwise "What do you tell her?" */
+  /**
+   * The words before the turn: "Tell her:", "What do you ask him?", and before a line that the voice says first "Listen
+   * first, then tell her:". They change with the first help. Missing when the story doesn't say to whom.
+   */
   readonly asks?: string;
   /** Back to the question about their day, when they chose this line there. */
   readonly change?: Press;
@@ -338,6 +401,7 @@ function lineMoment(here: InVisit, { state, go }: ShownLine, clip: Clip): LineMo
     turned: turned === "not-yet" ? "unsaid" : turned,
     ...(pair !== undefined && { pair }),
     wentWell: wentWell(state),
+    ...meansOf(check),
     asksForMissed: asksForMissed(state, beat),
     missed: { at, needs: "word" },
     ...(pair !== undefined &&
@@ -345,6 +409,10 @@ function lineMoment(here: InVisit, { state, go }: ShownLine, clip: Clip): LineMo
     ...(go !== null && { go }),
     goOn: { at, does: "go-on" },
   };
+}
+
+function meansOf({ means }: Pick<Check, "means">): Means {
+  return means === null ? {} : { means };
 }
 
 function beliefShown(belief: PlannedBelief): BeliefShown {

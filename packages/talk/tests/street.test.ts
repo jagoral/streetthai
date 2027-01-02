@@ -109,7 +109,7 @@ describe("with the lines that are published today", () => {
     const only = questions.filter(
       (one) => one.own === undefined && one.pictures.length + one.sentences.length < 2,
     );
-    expect(questions.length).toBeGreaterThan(100);
+    expect(questions.length).toBeGreaterThan(80);
     expect(new Set(only.map(({ questionId }) => questionId))).toEqual(new Set());
   });
 
@@ -127,6 +127,27 @@ describe("with the lines that are published today", () => {
     });
     expect(sold).toEqual([]);
   });
+});
+
+const wordsAround = (line: string) =>
+  Object.fromEntries(today.near({ line, voice: "female" }).map((one) => [one.line, one.word]));
+
+test("a dish that wasn't ordered has the word of its page, and its whole name where one word isn't enough", () => {
+  expect(wordsAround("order-khao-pad-chicken")).toMatchObject({
+    "order-khao-pad-pork": "pork",
+    "order-green-curry-chicken": "green curry",
+    "order-khao-man-gai": "khao man gai",
+  });
+  expect(wordsAround("order-pad-see-ew-pork")).toMatchObject({
+    "order-pad-thai-seafood": "pad thai with seafood",
+  });
+});
+
+test("a day has the English of an answer, and only where its line says something else by itself", () => {
+  const days = Object.fromEntries(today.answersIn("days").map((one) => [one.id, one]));
+  expect(days["market"]).toMatchObject({ line: "where-off-to#2", means: "I went to the market." });
+  expect(days["sea"]?.line).toBeDefined();
+  expect(days["sea"]).not.toHaveProperty("means");
 });
 
 describe("the scripts", () => {

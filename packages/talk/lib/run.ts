@@ -1,9 +1,19 @@
-import type { Voice } from "@streetthai/content";
 import type { CheckResult, Day } from "@streetthai/progress";
-import { afterTurn, helpAfter, newLineState, resultOf, servedAfter, startCheck } from "./checks.ts";
-import { voiceOfBelief } from "./compile.ts";
+import {
+  afterTurn,
+  canLetPass,
+  helpAfter,
+  linesToTake,
+  newLineState,
+  resultOf,
+  servedAfter,
+  startCheck,
+} from "./checks.ts";
+import { servedTurns, story, toSetRight, voiceOfBelief } from "./compile.ts";
 import type { Answer, LineId } from "./lines.ts";
 import { mostLettersOfOwnWord, pick, type Does, type Move } from "./moment.ts";
+import { startingLarge } from "./letters.ts";
+import type { Look, PersonId } from "./people.ts";
 import type { Fact, TalkRecord } from "./record.ts";
 import type { WordOf } from "./script.ts";
 import {
@@ -17,17 +27,23 @@ import {
   type LineUse,
   type Open,
   type Planned,
+  type PlannedAfterAll,
   type PlannedDay,
   type PlannedLine,
   type PlannedOption,
+  type PlannedPlace,
   type PlannedPlate,
+  type PlannedRemember,
   type PlannedVoice,
+  type RightLines,
   type Shown,
   type ShownGrow,
   type ShownLine,
   type ShownSayAfter,
   type ShownSpeak,
   type Told,
+  type ToldSentence,
+  type ToldVoice,
   type Turned,
   type Visit,
 } from "./visit.ts";
@@ -104,9 +120,13 @@ function afterSpeaking(
     const { state } = now;
     const help = helpAfter(state);
     if (does(move, `help-${help}`) && state.help !== "whole") {
-      return { ...stage, visit: { ...stage.visit, now: { ...now, state: { ...state, help } } } };
+      const { asksHelped } = stage.visit;
+      const shown = { ...now, state: { ...state, help } };
+      return { ...stage, visit: { ...stage.visit, asks: asksHelped, now: shown } };
     }
-    if (does(move, "let-pass") && state.check.belief !== null) {
+    const taken = linesToTake(state)?.lines.find((_, index) => does(move, pick(index)));
+    if (taken !== undefined) return takeLine(stage, now, taken);
+    if (does(move, "let-pass") && canLetPass(state)) {
       return afterCheck(stage, afterTurn(state, "nodded"));
     }
   }
@@ -133,6 +153,30 @@ function afterSpeaking(
   return now.kind === "grow"
     ? afterGrowing(spoken, now.grow, turned)
     : afterCheck(spoken, afterTurn(now.state, turned));
+}
+
+function takeLine(
+  stage: Stage,
+  now: ShownSpeak,
+  { id, line }: RightLines["lines"][number],
+): Stage | undefined {
+  const { visit } = stage;
+  const { check } = now.state;
+  if (check.either === null) return undefined;
+  const { question } = check.either;
+  const answer = { id, line };
+  const asked = visit.told.findLast((one) => one.is === "voice");
+  const said = [...visit.said.filter((one) => one !== check.line), line];
+  const state = { ...now.state, check: { ...check, line, either: null } };
+  return show(
+    myDay(keep({ ...stage, visit: { ...visit, said } }, question, answer), {
+      questionId: question,
+      answer,
+      asked,
+      on: stage.day,
+    }),
+    { ...now, state },
+  );
 }
 
 function withLastTurn(stage: Stage, line: LineId): Stage {
@@ -162,12 +206,16 @@ function leastTime(
 
 function afterCheck(stage: Stage, state: CheckState): Stage {
   const { belief } = state.check;
+  if (state.turned === "nodded" && belief?.tellsAfterAll === true && !belief.isRight) {
+    const afterAll: PlannedAfterAll = { is: "after-all", state, to: stage.visit.to };
+    return goOn(stage, [...(belief.afterNod ?? []), afterAll]);
+  }
   const goesOnAtOnce =
     state.turned === "nodded" && (belief?.isRight === true || (belief?.afterNod ?? null) !== null);
   const turn = { state, day: stage.day };
   if (goesOnAtOnce) return goOn(settled(stage, turn), belief?.afterNod ?? []);
   const served = servedAfter(state);
-  const told: readonly Told[] = served === null ? [] : [sentence(stage, served.tells)];
+  const told = served === null ? [] : served.tells.map((parts) => sentence(stage, parts));
   const go = served === null ? null : startingLarge(textOf(stage, served.go));
   const next = withMyDay(stage);
   return show({ ...next, visit: { ...next.visit, told } }, { kind: "line", ...turn, go });
@@ -186,6 +234,10 @@ function settled(stage: Stage, { state, day }: Pick<ShownLine, "state" | "day">)
 
 function tellAfterAll(stage: Stage, state: CheckState): Stage | undefined {
   if (state.turned !== "nodded" || state.check.belief?.isNear !== true) return undefined;
+  return askOnceMore(stage, state);
+}
+
+function askOnceMore(stage: Stage, state: CheckState): Stage {
   return show(
     { ...stage, visit: { ...stage.visit, told: state.told } },
     { kind: "speak", state: { ...state, turned: "not-yet" }, isSecondTry: false },
@@ -213,7 +265,7 @@ function afterMissedWord(stage: Stage, { state, day }: ShownLine, word: number):
   const noted = settled(stage, { state: { ...state, missedWord: word }, day });
   return show(
     { ...noted, visit: { ...noted.visit, told: [] } },
-    { ...sayAfter(state.check.line, null), missedWord: word },
+    { ...sayAfter(state.check.line, null), missedWord: word, means: state.check.means },
   );
 }
 
@@ -242,7 +294,7 @@ function afterYourDay(stage: Stage, day: PlannedDay, move: Move): Stage | undefi
 
 function tellDay(stage: Stage, day: PlannedDay, answer: Answer, after: readonly Planned[]): Stage {
   const { visit, record } = stage;
-  const next = goOn(keep(stage, day.id, answer), after);
+  const next = goOn(day.isPrivate ? stage : keep(stage, day.id, answer), after);
   const chosen: Chosen = {
     day,
     on: stage.day,
@@ -259,22 +311,33 @@ function tellDay(stage: Stage, day: PlannedDay, answer: Answer, after: readonly 
 }
 
 function withMyDay(stage: Stage): Stage {
-  const { chosen, evening } = stage.visit;
+  const { chosen } = stage.visit;
   if (chosen === null) return stage;
-  const question = chosen.told.findLast((one) => one.is === "voice");
+  const { day, answer, on, told } = chosen;
+  const next = { ...stage, visit: { ...stage.visit, chosen: null } };
+  const asked = told.findLast((one) => one.is === "voice");
+  return day.isPrivate ? next : myDay(next, { questionId: day.id, answer, asked, on });
+}
+
+interface ToldOfDay {
+  readonly questionId: string;
+  readonly answer: Answer;
+  readonly asked: ToldVoice | undefined;
+  readonly on: Day;
+}
+
+function myDay(stage: Stage, { questionId, answer, asked, on }: ToldOfDay): Stage {
+  const { evening } = stage.visit;
   return note(
-    { ...stage, visit: { ...stage.visit, chosen: null } },
+    stage,
     {
       kind: "my-day",
-      questionId: chosen.day.id,
-      answer: chosen.answer,
-      ...(question !== undefined && {
-        questionLine: question.clip.line,
-        askedBy: question.who.name,
-      }),
+      questionId,
+      answer,
+      ...(asked !== undefined && { questionLine: asked.clip.line, askedBy: asked.who.name }),
       ...(evening !== null && { evening }),
     },
-    chosen.on,
+    on,
   );
 }
 
@@ -298,8 +361,13 @@ function afterChange(stage: Stage): Stage | undefined {
   );
 }
 
-function answerOf({ id, words, line }: PlannedOption): Answer {
-  return { id, ...(words !== null && { words }), ...(line !== null && { line }) };
+function answerOf({ id, words, line, means }: PlannedOption): Answer {
+  return {
+    id,
+    ...(words !== null && { words }),
+    ...(line !== null && { line }),
+    ...(means !== null && { means }),
+  };
 }
 
 function keep(stage: Stage, id: string, answer: Answer): Stage {
@@ -346,21 +414,44 @@ function goOn(from: Stage, first: readonly Planned[] = []): Stage {
   }
 }
 
-function needsNewScreen({ place, told }: Visit, turn: Planned): boolean {
+function needsNewScreen(visit: Visit, turn: Planned): boolean {
+  const { place, told } = visit;
   switch (turn.is) {
     case "place":
-      return turn.place !== place;
+      return turn.place !== place || !looksTheSame(lookAt(turn, visit), visit);
     case "voice":
       return told.some((one) => "who" in one && one.who.id !== turn.who.id);
     case "story":
     case "words":
       return told.filter((one) => one.is === "sentence").length >= mostSentences;
+    case "exchange": {
+      const who = personIn(turn.turns);
+      return who !== undefined && told.some((one) => "who" in one && one.who.id !== who);
+    }
     case "plate":
     case "open":
       return true;
     default:
       return false;
   }
+}
+
+function lookAt({ place, look }: PlannedPlace, visit: Visit): Look {
+  if (look !== null) return look;
+  const { things, isEvening } = visit;
+  return place === visit.place ? { things, isEvening } : { things: [], isEvening: false };
+}
+
+function looksTheSame(one: Look, other: Look): boolean {
+  return one.isEvening === other.isEvening && one.things.join() === other.things.join();
+}
+
+function personIn(turns: readonly Planned[]): PersonId | undefined {
+  for (const turn of turns) {
+    if (turn.is === "voice") return turn.who.id;
+    if (turn.is === "line") return turn.to?.id;
+  }
+  return undefined;
 }
 
 interface Played {
@@ -379,30 +470,38 @@ function play(stage: Stage, turn: Planned): Played {
   const tell = (one: Told): Played =>
     quiet({ ...stage, visit: { ...visit, told: [...visit.told, one] } });
   switch (turn.is) {
-    case "place":
-      return quiet({ ...stage, visit: { ...visit, place: turn.place, to: null } });
+    case "place": {
+      const look = lookAt(turn, visit);
+      return quiet({ ...stage, visit: { ...visit, ...look, place: turn.place, to: null } });
+    }
     case "story":
-      return tell({ is: "sentence", text: turn.text, isNote: turn.isNote });
+      return tell(turn.sentence);
     case "words":
-      return tell(sentence(stage, turn.parts));
+      return tell({ ...sentence(stage, turn.parts), ...(turn.isLarge && { isLarge: true }) });
     case "voice": {
       const own = turn.asked === null ? undefined : answers[turn.asked];
       if (own?.id === ownWordId && own.words !== undefined) {
         return tell({ is: "own-word", who: turn.who, words: own.words });
       }
       const isLost =
-        turn.asked !== null && turn.instead !== null && !isRecorded(stage, turn.asked, turn.voice);
+        turn.asked !== null && turn.instead !== null && ownLineIn(stage, turn) === undefined;
       return isLost
         ? tell({ is: "sentence", text: turn.instead, isNote: false })
         : quiet(withVoice(stage, turn));
     }
     case "go":
-      return visit.told.length === 0 ? quiet(stage) : shown({ kind: "story", go: turn.words });
+      return visit.told.length === 0
+        ? quiet(stage)
+        : shown({ kind: "story", go: startingLarge(textOf(stage, turn.words)) });
     case "line":
       return {
-        stage: playLine({ ...stage, visit: { ...visit, to: turn.to, asks: turn.asks } }, turn),
+        stage: withHeading(playLine({ ...stage, visit: { ...visit, to: turn.to } }, turn), turn),
         isShown: true,
       };
+    case "after-all": {
+      const { to, state } = turn;
+      return { stage: askOnceMore({ ...stage, visit: { ...visit, to } }, state), isShown: true };
+    }
     case "plate":
       return quiet(withPlate(stage, turn));
     case "choice":
@@ -410,9 +509,10 @@ function play(stage: Stage, turn: Planned): Played {
     case "day":
       return shown({ kind: "your-day", day: turn });
     case "ways": {
-      const { id = "unknown", picture = "unknown" } = answers[turn.choice] ?? {};
-      const way = turn.ways[id] ?? turn.ways[picture] ?? turn.ways["unknown"] ?? [];
-      return quiet(withNext(stage, way));
+      const own = answers[turn.choice];
+      const known =
+        own && (turn.ways[own.id] ?? turn.ways[own.picture ?? ""] ?? turn.ways["other"]);
+      return quiet(withNext(stage, known ?? turn.ways["unknown"] ?? []));
     }
     case "exchange": {
       const isOut = turn.needs === "new-place" ? visit.newLeft <= 0 : visit.oldLeft <= 0;
@@ -437,6 +537,10 @@ function play(stage: Stage, turn: Planned): Played {
       const marks = { ...street.shown, [turn.key]: street.visits };
       return quiet(withStreet(stage, { ...street, shown: marks }));
     }
+    case "remember":
+      return quiet(remembering(stage, turn));
+    case "closing":
+      return quiet({ ...stage, visit: { ...visit, closing: turn.text } });
     case "errand":
       return quiet(withStreet(stage, { ...record.street, errand: turn.id }));
     case "once-more": {
@@ -446,14 +550,16 @@ function play(stage: Stage, turn: Planned): Played {
       return quiet(withNext({ ...stage, visit: { ...visit, again } }, next.again));
     }
     case "open":
-      return shown({ kind: "done", done: turn.done }, finish(stage, turn.open));
+      return shown({ kind: "done", done: visit.closing ?? turn.done }, finish(stage, turn.open));
   }
 }
 
 function withVoice(stage: Stage, turn: PlannedVoice): Stage {
   const { visit, record } = stage;
   const { street } = record;
-  const line = lineOfVoice(stage, turn);
+  const own = ownLineIn(stage, turn);
+  const line = own?.line ?? turn.line;
+  const means = own?.means ?? turn.means;
   const isMet = street.met.includes(line);
   const voice: Told = {
     is: "voice",
@@ -461,6 +567,7 @@ function withVoice(stage: Stage, turn: PlannedVoice): Stage {
     clip: { line, voice: turn.voice },
     showsMeaning: turn.english === "open" || (turn.english === "when-new" && !isMet),
     isAgain: turn.isAgain,
+    ...(means !== null && { means }),
   };
   return withMet({ ...stage, visit: { ...visit, told: [...visit.told, voice] } }, line);
 }
@@ -482,6 +589,7 @@ function withPlate(stage: Stage, turn: PlannedPlate): Stage {
     spoke: turn.spoke,
     nodded: turn.nodded,
     afterNod: null,
+    tellsAfterAll: false,
   };
   const use: Check = {
     use: "check",
@@ -491,12 +599,33 @@ function withPlate(stage: Stage, turn: PlannedPlate): Stage {
     showsMeaning: false,
     why: null,
     belief,
+    means: null,
+    either: null,
   };
   return withNext({ ...stage, visit: { ...visit, servedWord: served.word ?? null } }, [
+    ...(turn.remembers === null ? [] : [turn.remembers]),
     voiceOfBelief(belief),
-    ...turn.situation.map((text) => ({ is: "story", text, isNote: false }) as const),
-    { is: "line", use, to: turn.who, asks: null },
+    ...turn.situation.map((text) => story(text)),
+    {
+      is: "line",
+      use,
+      to: turn.who,
+      ...toSetRight(turn.who),
+    },
   ]);
+}
+
+function remembering(stage: Stage, { choice, option }: PlannedRemember): Stage {
+  return keep(stage, choice, { id: option });
+}
+
+function withHeading(stage: Stage, { asks, asksNew, asksHelped }: PlannedLine): Stage {
+  const { visit } = stage;
+  const { now } = visit;
+  const isOwnWord = now.kind === "say-after" && now.ownWord !== null;
+  const isHeard = now.kind === "grow" || now.kind === "say-after";
+  const shown = isOwnWord ? asksHelped : isHeard ? asksNew : asks;
+  return { ...stage, visit: { ...visit, asks: shown, asksHelped } };
 }
 
 function playLine(stage: Stage, { use: planned }: PlannedLine): Stage {
@@ -515,18 +644,23 @@ function playLine(stage: Stage, { use: planned }: PlannedLine): Stage {
     const again = visit.again.filter((one) => one.line !== line);
     return playCheck({ ...next, visit: { ...next.visit, again } }, checkIn(use, line));
   }
+  const belief = use.use === "grow" ? use.check.belief : null;
+  const served = belief === null ? next : withNext(next, servedTurns(belief));
   if (use.use === "grow" && (visit.newLeft > 0 || use.isNeeded)) {
-    return show(next, { kind: "grow", grow: use, isSecondTry: false });
+    return show(served, { kind: "grow", grow: use, isSecondTry: false });
   }
   if (use.use === "check" && visit.oldLeft > 0) {
     return playCheck({ ...next, visit: { ...next.visit, oldLeft: visit.oldLeft - 1 } }, use);
   }
-  return show(next, { ...sayAfter(line, null), counts: use.use === "say-after" && use.counts });
+  const means = use.use === "grow" ? use.check.means : use.means;
+  const counts = use.use === "say-after" && use.counts;
+  return show(served, { ...sayAfter(line, null), counts, means });
 }
 
 function useNow(stage: Stage, use: LineUse): LineUse {
   if (use.use === "grow" || use.asked === null) return use;
-  return { ...use, line: lineOfVoice(stage, { ...use, voice: stage.visit.voice }) };
+  const own = ownLineIn(stage, { asked: use.asked, voice: stage.visit.voice });
+  return own === undefined ? use : { ...use, ...own };
 }
 
 function checkIn(use: LineUse, line: LineId): Check {
@@ -544,13 +678,10 @@ function checkIn(use: LineUse, line: LineId): Check {
         showsMeaning: true,
         why: null,
         belief: null,
+        means: use.means,
+        either: null,
       };
   }
-}
-
-function isRecorded({ record, visit }: Stage, asked: string, voice: Voice): boolean {
-  const line = record.street.answers[asked]?.line;
-  return line !== undefined && visit.leastTimes[clipKey({ line, voice })] !== undefined;
 }
 
 function playCheck(stage: Stage, check: Check): Stage {
@@ -562,14 +693,18 @@ function playCheck(stage: Stage, check: Check): Stage {
   return show(next, startCheck(check, stage.visit.told));
 }
 
-function lineOfVoice(
+interface OwnLine {
+  readonly line: LineId;
+  readonly means: string | null;
+}
+
+function ownLineIn(
   { record, visit }: Stage,
-  { asked, line, voice }: Pick<PlannedVoice, "asked" | "line" | "voice">,
-): LineId {
-  const own = asked === null ? undefined : record.street.answers[asked]?.line;
-  const isPlayable =
-    own !== undefined && visit.leastTimes[clipKey({ line: own, voice })] !== undefined;
-  return isPlayable ? own : line;
+  { asked, voice }: Pick<PlannedVoice, "asked" | "voice">,
+): OwnLine | undefined {
+  const { line, means = null } = (asked === null ? undefined : record.street.answers[asked]) ?? {};
+  const isPlayable = line !== undefined && visit.leastTimes[clipKey({ line, voice })] !== undefined;
+  return isPlayable ? { line, means } : undefined;
 }
 
 function sayAfter(line: LineId | null, ownWord: string | null): ShownSayAfter {
@@ -579,11 +714,12 @@ function sayAfter(line: LineId | null, ownWord: string | null): ShownSayAfter {
     ownWord,
     missedWord: null,
     counts: false,
+    means: null,
     isSecondTry: false,
   };
 }
 
-function sentence(stage: Stage, parts: readonly (string | WordOf)[]): Told {
+function sentence(stage: Stage, parts: readonly (string | WordOf)[]): ToldSentence {
   return { is: "sentence", text: textOf(stage, parts), isNote: false };
 }
 
@@ -592,10 +728,6 @@ function textOf({ record, visit }: Stage, parts: readonly (string | WordOf)[]): 
   const wordOf = ({ asked, or }: WordOf) =>
     asked === "served" ? (visit.servedWord ?? or) : (answers[asked]?.words ?? or);
   return parts.map((part) => (typeof part === "string" ? part : wordOf(part))).join("");
-}
-
-function startingLarge(text: string): string {
-  return `${text.slice(0, 1).toUpperCase()}${text.slice(1)}`;
 }
 
 function finish(stage: Stage, open: Open | null): Stage {

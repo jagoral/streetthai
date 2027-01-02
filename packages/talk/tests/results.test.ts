@@ -123,9 +123,9 @@ describe("one turn gives one result", () => {
 
 describe("whoever is never asked to speak", () => {
   const isSilent = true;
-  test("passes where only the situation stood there, and is unsure after the English", () => {
+  test("passes without help, and is unsure after it", () => {
     expect(resultsOf({}, { isSilent })).toEqual(["passed"]);
-    expect(resultsOf({}, { isSilent, line: englishStandsThere })).toEqual(["unsure"]);
+    expect(resultsOf({}, { isSilent, line: englishStandsThere })).toEqual(["passed"]);
     expect(resultsOf({ helps: 1 }, { isSilent })).toEqual(["unsure"]);
     const isRightThere = { isSilent, line: nearlyRight, chance: isRight };
     expect(resultsOf({ nods: "once" }, isRightThere)).toEqual(["passed"]);
@@ -191,8 +191,8 @@ test("a word missed in “Hear it all once more” makes its line unsure", () =>
 
 test("a fact stays owed until it is written, and has the day of its move", () => {
   const world = shortWorld({ memory: memoryOf({ "no-bag": 1 }, ["no-bag"]) });
-  let record = startEvening({ record: recordBefore(5), world, minutes: 1, random: chanceOf(0.5) });
-  while (!record.owed.some(({ kind }) => kind === "line")) {
+  let record = startEvening({ record: recordBefore(5), world, minutes: 3, random: chanceOf(0.5) });
+  while (!record.owed.some((fact) => fact.kind === "line" && fact.line === "no-bag")) {
     const moment = momentNow(record);
     const move = moment && goodLearner(moment);
     if (move === undefined) break;
