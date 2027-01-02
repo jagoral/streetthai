@@ -4,6 +4,7 @@ import {
   isBelieved,
   questionsIn,
   returnsBesideBigTalk,
+  newBesideStory,
   roomBeside,
   type Due,
 } from "./beats.ts";
@@ -148,14 +149,18 @@ function dueBeside(
       ? shop.neededForTalks.slice(0, 1)
       : [];
   const ownDue = new Set(own.filter((line) => shop.world.memory.knownLine(line).isDue)).size;
-  const room = roomBeside(shop, { ofStory: teaches.size, forTalk: forNextTalk.length }) - ownDue;
-  return {
+  const wanted = {
     besides: new Set(ownLinesIn(spoken).flatMap(linesOf)),
+    missing: new Set([...missing, ...forNextTalk]),
+  };
+  const besideIt = newBesideStory(shop, wanted).length;
+  const room = roomBeside(shop, { ofStory: teaches.size, besideIt }) - ownDue;
+  return {
+    ...wanted,
     notTonight,
     askedInVisit: new Set(voicesIn(spoken)),
     placesLeft: pieces.filter((piece) => piece.is === "returns").length,
     mistakes: turns.filter(isMistake).length,
-    missing: new Set([...missing, ...forNextTalk]),
     room: held === undefined ? room : Math.min(returnsBesideBigTalk, room),
   };
 }

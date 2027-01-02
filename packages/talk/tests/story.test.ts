@@ -852,15 +852,15 @@ test("every clip of the next visit is known ahead, whatever its length is and wh
         const random = chanceOf(chance, 0.5, 0.99 - chance);
         for (const start of [startEvening, startOneMore]) {
           const played = play(start({ record, world, minutes, random, learnNow }));
-          for (const moment of played.moments) {
-            const clips = [
-              ...moment.told.flatMap((one) => (one.is === "voice" ? [one.clip] : [])),
-              ...("clip" in moment && moment.clip !== undefined ? [moment.clip] : []),
-              ...(moment.kind === "speak" ? [{ line: moment.line, voice: "female" as const }] : []),
-              ...(moment.kind === "choice" ? moment.options.flatMap(({ hear }) => hear ?? []) : []),
-            ];
-            for (const { line, voice } of clips) expect(ahead).toContain(`${voice} ${line}`);
-          }
+          const clips = played.moments.flatMap((moment) => [
+            ...moment.told.flatMap((one) => (one.is === "voice" ? [one.clip] : [])),
+            ...("clip" in moment && moment.clip !== undefined ? [moment.clip] : []),
+            ...(moment.kind === "speak" ? [{ line: moment.line, voice: "female" as const }] : []),
+            ...(moment.kind === "choice" ? moment.options.flatMap(({ hear }) => hear ?? []) : []),
+          ]);
+          const unknown = clips.filter(({ line, voice }) => !ahead.has(`${voice} ${line}`));
+          expect(unknown).toEqual([]);
+          expect(clips.length).toBeGreaterThan(1);
         }
       }
     }

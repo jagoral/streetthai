@@ -633,10 +633,11 @@ function compileLineChoice(shop: Workshop, turn: LineChoice, setting: Setting) {
   });
   const known = all.filter(({ line }) => !shop.world.memory.knownLine(line).isNew);
   const offered = known.length > 0 ? known : all;
-  const options = (turn.offers === "known" ? offered.slice(0, mostKnownLines) : all).map(
+  const options = (turn.offers === "known" ? offered.slice(0, mostKnownLines) : all).flatMap(
     ({ id, line }) => {
-      const before = compile(shop, turn.before?.[id] ?? [], setting) ?? [];
-      return optionOf(id, { line, after: [...before, spoken(shop, line, setting)] });
+      const before = compile(shop, turn.before?.[id] ?? [], setting);
+      if (before === undefined) return [];
+      return [optionOf(id, { line, after: [...before, spoken(shop, line, setting)] })];
     },
   );
   const isWhole = turn.offers !== "every" || all.length === Object.keys(turn.options).length;

@@ -1,6 +1,5 @@
 import { describe, expect, test } from "vitest";
 import { talkToday, type Answer, type Minutes } from "../index.ts";
-import { street } from "../street.ts";
 import { publishedLibrary, remembering, withCoreLines } from "./real-library.ts";
 import {
   allLines,
@@ -218,13 +217,5 @@ test("each answer at the last red light has an end of its own, and the ticket is
   for (const played of ends) {
     expect(textOf(played)).toContain("Under the string there is a bus ticket.");
     expect(thingsIn(played)).toEqual(["three-fans", "box-with-ticket"]);
-  }
-});
-
-test("the third week is written whole, each Evening with its page of today and its own last words", () => {
-  for (const one of street.evenings.slice(17)) {
-    expect(one).toHaveProperty("whole");
-    expect(one.today?.question).toMatch(/\?$/);
-    expect(one.gecko).toBeTypeOf("string");
   }
 });

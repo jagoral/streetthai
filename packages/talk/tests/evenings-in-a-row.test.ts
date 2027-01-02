@@ -179,8 +179,8 @@ describe("every written Evening in a row", () => {
   });
 
   test("keep their length", () => {
-    const withANextOne = walks.map((walk) => walk.slice(1, -1));
-    const most = withANextOne.map((walk) =>
+    const afterTheFirst = walks.map((walk) => walk.slice(1));
+    const most = afterTheFirst.map((walk) =>
       Math.max(...walk.map(({ seconds }) => Math.round(seconds))),
     );
     expect(most[0]).toBeLessThan(95);

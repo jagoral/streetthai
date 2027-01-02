@@ -43,7 +43,7 @@ export function middleParts(shop: Workshop, middle: Middle): readonly Part[] {
   const { minutes, hasRoomForNew } = shop;
   const room = roomBeside(shop, {
     ofStory: hasRoomForNew ? middle.newLines : 0,
-    forTalk: hasRoomForNew ? 0 : middle.newLines,
+    besideIt: hasRoomForNew ? 0 : middle.newLines,
   });
   const questions = questionsOf(shop, middle).slice(0, minutes === 6 ? 2 : 1);
   const asked = middle.storyAsks ?? askBack(shop, middle.besides);
@@ -158,14 +158,23 @@ export function dueOn({ memory, scripts }: TalkWorld, evening: number): readonly
 
 export interface NewLines {
   readonly ofStory: number;
-  readonly forTalk: number;
+  readonly besideIt: number;
 }
 
-export function roomBeside(shop: Workshop, { ofStory, forTalk }: NewLines): number {
+export function roomBeside(shop: Workshop, { ofStory, besideIt }: NewLines): number {
   const room = roomForReturns(shop);
-  if (shop.minutes === 1) return shop.newLines > 0 && ofStory > 0 ? 0 : room;
-  const places = shop.hasRoomForNew ? forTalk : ofStory + forTalk * oldLinesForTalkLine;
+  if (shop.minutes === 1) return shop.newLines > 0 && ofStory + besideIt > 0 ? 0 : room;
+  const places = shop.hasRoomForNew ? besideIt : ofStory + besideIt * oldLinesForNewOne;
   return Math.max(0, room - places);
+}
+
+export function newBesideStory(
+  shop: Workshop,
+  { besides, missing }: Pick<Due, "besides" | "missing">,
+): readonly LineId[] {
+  return [...shop.mayBeNew]
+    .filter((line) => (shop.wishes.has(line) || missing.has(line)) && !besides.has(line))
+    .slice(0, shop.newLines);
 }
 
 export function questionsIn(turns: readonly Planned[]): readonly LineId[] {
@@ -183,7 +192,7 @@ export const mostOldLines = 8;
 
 export const muchIsDue = 9;
 
-const oldLinesForTalkLine = 3;
+const oldLinesForNewOne = 3;
 
 export const returnsBesideBigTalk = 1;
 
@@ -243,13 +252,11 @@ function waitingFor(
   shop: Workshop,
   { besides, notTonight, mistakes, missing, room, placesLeft }: Due,
 ): WaitingLines {
-  const wished = [...shop.mayBeNew].filter(
-    (line) => (shop.wishes.has(line) || missing.has(line)) && !besides.has(line),
-  );
+  const wished = newBesideStory(shop, { besides, missing });
   const waiting = neediestFirst(shop, [], new Set([...besides, ...wished, ...notTonight]));
   const most = Math.max(0, Math.min(room, waiting.length));
   return {
-    wished: wished.slice(0, shop.newLines),
+    wished,
     lines: waiting.slice(0, mostOldLines),
     room: Math.ceil(most / placesLeft),
     beliefs: beliefsIn[shop.minutes] - mistakes,

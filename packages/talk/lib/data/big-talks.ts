@@ -34,7 +34,7 @@ const tiredAtLunch: DayQuestion = {
   ],
 };
 
-export const food = word(whatYouBring, "food");
+const food = word(whatYouBring, "food");
 
 const withPies = [
   at("dinner"),

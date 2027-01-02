@@ -143,7 +143,10 @@ function linesInTurn(turn: Turn): readonly NamedLine[] {
     case "teach":
       return own(linesOf(isLineOf(turn.lines) ? turn.lines.or : turn.lines));
     case "line-choice":
-      return own(Object.values(turn.options).flatMap(linesOf));
+      return [
+        ...Object.values(turn.before ?? {}).flatMap((turns = []) => turns.flatMap(linesInTurn)),
+        ...own(Object.values(turn.options).flatMap(linesOf)),
+      ];
     case "day-question":
       return linesInQuestion(turn);
     case "when":

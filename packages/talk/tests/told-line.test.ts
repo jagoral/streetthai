@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { talkToday } from "../index.ts";
+import { linesIn, talkToday } from "../index.ts";
 import { chooseLine, firstOf, says, thingsAfter, when, type LineChoice } from "../write.ts";
 import {
   goodLearner,
@@ -51,6 +51,13 @@ describe("a line that the Learner chooses to say", () => {
     ]);
     const heat = tell(script, {}, choosing("heat"));
     expect(textOf(heat)).not.toContain("He sees the Thai book in your bag.");
+  });
+
+  test("gives the lines that stand before it to the list to load", () => {
+    const withVoice = { ...toldHim, before: { heat: [says.driver("what-happened")] } };
+    const evenings = [wholeEvening(1, [withVoice])];
+    const lines = linesIn({ ...shortStreet, evenings }).map(({ line }) => line);
+    expect(lines).toContain("what-happened");
   });
 
   const withoutCore = { library: libraryOf((line) => !line.startsWith("core-")) };

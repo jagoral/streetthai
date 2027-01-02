@@ -85,6 +85,8 @@ const oldBeside = (due: number, scripts: Scripts, ...own: readonly LineId[]) =>
   oldOnes(visit({ world: worldWith(due, withWhole(scripts, ...own)) })).length;
 const newBeside = (...own: readonly LineId[]) => newIn(worldWith(3, withWhole(needsNow, ...own)));
 
+const withAsked = (scripts: Scripts) =>
+  visit({ world: worldWith(9, scripts), learnNow: ["gecko-in-my-room"] });
 const teachesIt = (evening: number) =>
   withEvening(needsNow, shortEvening(evening, { answer: [you("delicious")] }));
 const reasonAfter = (...story: Turns) => {
@@ -192,6 +194,13 @@ describe("the next Big Talk", () => {
     expect(oldBeside(9, scriptsWith(), "sorry", "see-you-tomorrow")).toBe(6);
     expect(oldBeside(9, needsNow)).toBe(5);
     expect(oldBeside(9, needsNow, "sorry")).toBe(4);
+  });
+
+  test("takes as many places as a line that the Learner asked for", () => {
+    const framed = withAsked(scriptsWith());
+    const whole = withAsked(withWhole(scriptsWith()));
+    expect([framed, whole].map((played) => oldOnes(played).length)).toEqual([5, 5]);
+    expect([framed, whole].map(grown)).toEqual([["gecko-in-my-room"], ["gecko-in-my-room"]]);
   });
 
   test("takes one place while little is due", () => {
