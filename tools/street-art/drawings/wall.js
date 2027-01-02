@@ -6,6 +6,7 @@ import { threeOnKnob } from "../../../apps/web/src/features/acts/door-bags.ts";
 import { MangoBag } from "../../../apps/web/src/features/acts/mango-bag.tsx";
 import { still } from "../../../apps/web/src/features/words/moving/still.ts";
 import { blob } from "./gecko.js";
+import { onTheFloor } from "./floor.js";
 import { atTheDoor } from "./gifts.js";
 import {
   C,
@@ -130,6 +131,7 @@ const THINGS = {
   ...atTheDoor,
   "empty-bag": emptyBag,
   "moth-in-bag": mothInBag,
+  ...onTheFloor,
 };
 
 export default {

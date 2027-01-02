@@ -1,24 +1,27 @@
-import { channels, type Channel, type Pose } from "./cat-pose.ts";
+import type { Channel } from "./cat-pose.ts";
 
-/** One moment of an act. What it asks for begins from where the cat is then, with the speed that it has. */
-export interface Cue {
+/** One moment of an act. What it asks for begins from where the animal is then, with the speed that it has. */
+export interface Cue<Name extends string = Channel> {
   /** In ms from the start of the act. */
   readonly at: number;
-  readonly to?: Partial<Pose>;
-  /** How fast the cat follows. */
+  readonly to?: Partial<Where<Name>>;
+  /** How fast it follows. */
   readonly quick?: number;
   /** Below 1 it swings past what it aims at, and the lower the more. */
   readonly swing?: number;
   /** Goes there in exactly this time, in ms, such as in a jump. */
   readonly within?: { readonly ms: number; readonly speeds: "up" | "down" | "evenly" };
   /** A push from outside, in units a second. */
-  readonly kick?: Partial<Pose>;
+  readonly kick?: Partial<Where<Name>>;
   readonly look?: Partial<Look>;
   /** What happens to the things of the scene at this moment. */
   readonly does?: () => void;
   /** A small sign of life after the act. It doesn't happen when the act has to end at once. */
   readonly isExtra?: true;
 }
+
+/** Where each part of an animal is. */
+export type Where<Name extends string> = Readonly<Record<Name, number>>;
 
 /** What of the face changes at once. */
 export interface Look {
@@ -30,16 +33,16 @@ export interface Look {
 export const step = 1 / 240;
 
 /** Every part of a pose on a spring of its own. */
-export class Springs {
-  constructor(pose: Pose) {
-    this.#springs = new Map(channels.map((name) => [name, new Spring(pose[name])]));
+export class Springs<Name extends string = Channel> {
+  constructor(names: readonly Name[], pose: Where<Name>) {
+    this.#springs = new Map(names.map((name) => [name, new Spring(pose[name])]));
   }
 
-  at(name: Channel): number {
+  at(name: Name): number {
     return this.#spring(name).at;
   }
 
-  speed(name: Channel): number {
+  speed(name: Name): number {
     return this.#spring(name).speed;
   }
 
@@ -48,17 +51,18 @@ export class Springs {
     quick = 18,
     swing = 0.75,
     within,
-  }: Pick<Cue, "to" | "quick" | "swing" | "within">): void {
-    for (const [name, value] of entries(to)) this.#spring(name).aim(value, quick, swing, within);
+  }: Pick<Cue<Name>, "to" | "quick" | "swing" | "within">): void {
+    for (const [name, value] of this.#entries(to))
+      this.#spring(name).aim(value, quick, swing, within);
   }
 
-  kick(push: Partial<Pose>): void {
-    for (const [name, value] of entries(push)) this.#spring(name).speed += value;
+  kick(push: Partial<Where<Name>>): void {
+    for (const [name, value] of this.#entries(push)) this.#spring(name).speed += value;
   }
 
   /** Stands at once as this pose says. */
-  set(pose: Partial<Pose>): void {
-    for (const [name, value] of entries(pose)) this.#springs.set(name, new Spring(value));
+  set(pose: Partial<Where<Name>>): void {
+    for (const [name, value] of this.#entries(pose)) this.#springs.set(name, new Spring(value));
   }
 
   /** Goes on to where everything aims already, quickly and without a swing. */
@@ -80,23 +84,31 @@ export class Springs {
     for (const spring of this.#springs.values()) spring.rest();
   }
 
-  #spring(name: Channel): Spring {
+  #spring(name: Name): Spring {
     const spring = this.#springs.get(name);
     if (spring === undefined) throw new NoSuchPartError(name);
     return spring;
   }
 
-  readonly #springs: Map<Channel, Spring>;
+  #entries(pose: Partial<Where<Name>> = {}): readonly (readonly [Name, number])[] {
+    return [...this.#springs.keys()].flatMap((name) => {
+      const value = pose[name];
+      return value === undefined ? [] : [[name, value] as const];
+    });
+  }
+
+  readonly #springs: Map<Name, Spring>;
 }
 
 /** Something that hangs on a part that moves: it comes late and swings. */
 export class Hanging {
-  constructor(quick: number, swing: number) {
+  constructor(quick: number, swing: number, at = 0) {
+    this.at = at;
     this.#quick = quick;
     this.#swing = swing;
   }
 
-  at = 0;
+  at: number;
   speed = 0;
 
   follow(goal: number): number {
@@ -185,10 +197,3 @@ const curves = {
   down: (share: number) => 1 - (1 - share) ** 2,
   evenly: (share: number) => share,
 } as const satisfies Readonly<Record<string, Way["curve"]>>;
-
-function entries(pose: Partial<Pose> = {}): readonly (readonly [Channel, number])[] {
-  return channels.flatMap((name) => {
-    const value = pose[name];
-    return value === undefined ? [] : [[name, value] as const];
-  });
-}

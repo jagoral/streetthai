@@ -31,7 +31,7 @@ test("everything that the story puts somewhere lies over a picture that is there
     ride: 5 + 1,
     stall: 3 + 1,
     trips: 3,
-    wall: 6 + 8 + 2,
+    wall: 6 + 8 + 2 + 5,
   });
   const sizes = new Map(drawings.map(({ file, size }) => [file, `${size.width} x ${size.height}`]));
   const astray = things.filter(({ file, over = "" }) => sizes.get(file) !== sizes.get(over));
@@ -65,7 +65,11 @@ test("every drawing keeps the rules", () => {
 });
 
 test("no cat has open and sleeping eyes over each other, which looks like a heavy lid", () => {
-  const svgs = drawings.map(({ file, draw }) => ({ file, svg: draw("light") }));
+  const unseen = /<g data-part="asleep"[^>]* opacity="0">.*?<\/g>/g;
+  const svgs = drawings.map(({ file, draw }) => ({
+    file,
+    svg: draw("light").replaceAll(unseen, ""),
+  }));
   const awake = svgs.filter(({ svg }) => /<circle[^>]* r="2\.9"/.test(svg));
   const asleep = svgs.filter(({ svg }) => /M-12 ?-2C-10 1/.test(svg));
   expect(awake).not.toEqual([]);
