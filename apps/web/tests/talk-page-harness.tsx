@@ -39,6 +39,7 @@ export interface TalkPageSetup {
   random?: () => number;
   /** The lines that are published, where a test needs others. */
   content?: TalkPageProps["content"];
+  hasMotion?: boolean;
 }
 
 /** Everything that the first evenings teach. */
@@ -115,7 +116,7 @@ function Start({ isSoundMissing, onOpen, ...source }: StartProps) {
 /** The whole page of the Daily Talk, as a person uses it. */
 export class OpenTalk {
   readonly audio = new QuickVoices();
-  readonly clock = new FakeRideMotion(true);
+  readonly clock: FakeRideMotion;
   readonly phone: TalkPhone;
   readonly talk: DailyTalk;
   readonly container = document.createElement("div");
@@ -130,7 +131,9 @@ export class OpenTalk {
     knows = linesOfFirstWeeks,
     random = () => 0.5,
     content = catalog,
+    hasMotion = false,
   }: TalkPageSetup = {}) {
+    this.clock = new FakeRideMotion(!hasMotion);
     this.phone = phone;
     if (phone.open().talksDone.nextEvening() < evening) {
       phone.finished(evening - 1);
