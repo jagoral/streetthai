@@ -104,6 +104,14 @@ test("shapes of both themes stand once, a colour that changes is a pair, and the
   );
 });
 
+test("a drawing that goes on outside of its box still does so in its file, as every day does", async () => {
+  const files = await appFiles();
+  const closed = drawings
+    .filter(({ name }) => name.startsWith("days/"))
+    .filter(({ file }) => files.get(`${file}.svg`)?.includes(' overflow="visible">') !== true);
+  expect(closed.map(({ file }) => file)).toEqual([]);
+});
+
 function countsByGroup(some: readonly Drawing[]) {
   const groups = Map.groupBy(some, ({ file }) => file.split("-")[0]);
   return Object.fromEntries([...groups].map(([group, { length }]) => [group, length]));

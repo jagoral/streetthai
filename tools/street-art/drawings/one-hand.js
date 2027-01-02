@@ -1,0 +1,248 @@
+// What every picture is cut from: the four walls with their strip of ground, the cast of the moving pictures, and the things that come back.
+import { still } from "../../../apps/web/src/features/words/moving/still.ts";
+import { Ant } from "../../../apps/web/src/features/words/moving/ant.tsx";
+import { CatFace } from "../../../apps/web/src/features/words/moving/cat-face.tsx";
+import { CatFromBehind } from "../../../apps/web/src/features/words/moving/cat-from-behind.tsx";
+import { MouseHead } from "../../../apps/web/src/features/words/moving/hobbies/heads.tsx";
+import { Tortoise } from "../../../apps/web/src/features/words/moving/tortoise.tsx";
+
+const walls = {
+  light: {
+    blue: ["#e0e9f5", "#c9d7ea", "#a3b5d0"],
+    leaf: ["#e3eddf", "#cbdcc4", "#a6bf9e"],
+    rose: ["#f8e3e2", "#edcbc8", "#d6a5a2"],
+    lilac: ["#e9e5f5", "#d5cdea", "#b3a7d3"],
+  },
+  dark: {
+    blue: ["#173e55", "#28566b", "#0f2a3c"],
+    leaf: ["#23402f", "#395c44", "#172c20"],
+    rose: ["#4b2739", "#6c3d4f", "#331827"],
+    lilac: ["#352c57", "#4e4478", "#231c3e"],
+  },
+};
+
+/** The colours of one theme. Only the place, what is black and what is a lamp change in the evening. */
+export const inksOf = (theme) => ({
+  ...walls[theme],
+  tyre: theme === "light" ? "#1f3350" : "#587093",
+  pane: theme === "light" ? "#a9d3e0" : "#ffd98a",
+  paneLight: theme === "light" ? "#d3ebf2" : "#ffeab8",
+  sea: theme === "light" ? "#7cc4d6" : "#1f6a80",
+  sea2: theme === "light" ? "#5aa9c0" : "#174f63",
+  sand: theme === "light" ? "#f2e3c2" : "#8a7550",
+  isLight: theme === "light",
+});
+
+export const red = "#e2583e";
+export const red2 = "#b83f2c";
+export const coral = "#e9836b";
+export const coral2 = "#cf654e";
+export const navy = "#35506f";
+export const navy2 = "#506e98";
+export const cream = "#fdf0d8";
+export const cream2 = "#ecd7b0";
+export const green = "#2f9a78";
+export const green2 = "#237a5f";
+export const pink = "#f29aae";
+export const pink2 = "#dc7c93";
+export const wood = "#c9814a";
+export const wood2 = "#a5652f";
+export const yellow = "#ffd257";
+export const yellow2 = "#e5ad34";
+export const steel = "#c3cfe0";
+export const steel2 = "#93a2b8";
+export const paper = "#eef3fa";
+export const purple = "#a08bc4";
+export const purple2 = "#7f6aa6";
+export const brown = "#d3a368";
+export const brown2 = "#b98548";
+export const coat = "#f0b368";
+export const coat2 = "#d9924a";
+
+export const P = (fill, d) => `<path fill="${fill}" d="${d}"/>`;
+export const L = (stroke, width, d) =>
+  `<path fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" d="${d}"/>`;
+export const R = (fill, x, y, width, height, r = 0) =>
+  `<rect fill="${fill}" x="${x}" y="${y}" width="${width}" height="${height}"${r === 0 ? "" : ` rx="${r}"`}/>`;
+export const C = (fill, x, y, r) => `<circle fill="${fill}" cx="${x}" cy="${y}" r="${r}"/>`;
+export const E = (fill, x, y, rx, ry) =>
+  `<ellipse fill="${fill}" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`;
+/** Puts a drawing down with its own 0,0 at a point. */
+export const at = (x, y, s, drawing, turn = 0) =>
+  `<g transform="translate(${x} ${y})${turn === 0 ? "" : ` rotate(${turn})`}${s === 1 ? "" : ` scale(${s})`}">${drawing}</g>`;
+/** The same, looking the other way. */
+export const flipped = (x, y, s, drawing) =>
+  `<g transform="translate(${x} ${y}) scale(${-s} ${s})">${drawing}</g>`;
+
+/** One colour behind everything. It goes on outside of the picture, for a place with another shape. */
+export const wall = (colour) => R(colour, -60, -80, 292, 292);
+/** A strip from `top` down to the end. */
+export const ground = (colour, top) => R(colour, -60, top, 292, 212 - top);
+/** A plain wall and one strip of ground that begins at `floor`. */
+export const place = ([back, strip], floor) => wall(back) + ground(strip, floor);
+
+const face = still(CatFace);
+export const cat = {
+  face,
+  asleep: face
+    .replace(/<circle[^>]*#(?:33201c|ffffff)"[^>]*\/>/g, "")
+    .concat(L("#33201c", 2.2, "M-12-2C-10 1-7 1-5-2M5-2C7 1 10 1 12-2")),
+  fromBehind: still(CatFromBehind),
+  /** It lies on a line, 92 wide, with its head at the left. */
+  loaf: (head) =>
+    P(coat, "M-34 0C-37-26-8-33 14-31C38-29 50-17 50 0Z") +
+    L(coat2, 3, "M12-30C13-26 12-23 10-20M24-28C25-24 24-21 22-18M35-23C36-20 35-17 33-15") +
+    L(coat2, 7, "M48-4C58 0 42 1 18-1") +
+    at(-24, -17, 1, head) +
+    E(coat, -35, -2, 7, 4.5) +
+    E(coat, -10, -2, 7, 4.5),
+};
+export const ant = still(Ant);
+export const tortoise = still(Tortoise);
+export const mouseHead = still(MouseHead);
+
+export const wheel = (k, x, y, r) =>
+  C(k.tyre, x, y, r) + C(steel, x, y, r * 0.55) + C(k.tyre, x, y, r * 0.18);
+export const steam = (colour, x, y, s = 1) =>
+  at(x, y, s, L(colour, 3.2, "M0 0Q-4-5 0-10T0-19M9 0Q5-5 9-10T9-19"));
+/** Iced coffee in a clear cup with a flat lid. It stands on 0,0, 22 wide and 52 high. */
+export const coffee =
+  L(coral, 3.4, "M3-34L7-52") +
+  P(paper, "M-11-36H11L8-1Q8 0 6 0H-6Q-8 0-8-1Z") +
+  P("#a8683f", "M-9.600-26H9.600L8.400-13Q4-9 0-13T-8.400-13Z") +
+  P("#f3dfc2", "M-8.400-13Q-4-17 0-13T8.400-13L7.300-2H-7.300Z") +
+  R("#ffffff", -8, -31, 7, 7, 1.5) +
+  R("#dfe8f4", 0.5, -29, 7, 7, 1.5) +
+  R(steel, -13, -39, 26, 4, 2);
+export const bowl = (front = pink, filling = cream) =>
+  P(filling, "M-10-9C-8-14-3-14 0-12C3-15 8-14 10-9Z") +
+  P(front, "M-12-9H12C11-3 7 0 4 0H-4C-7 0-11-3-12-9Z");
+/** The green and white umbrella of the stall. The foot of its pole is 0,0, and its rim is 100 wide at -24. */
+export const umbrella =
+  R(steel2, -2, -28, 4, 28) +
+  P(green, "M-50-24C-46-48-24-58 0-58S46-48 50-24Z") +
+  P(cream, "M-30-24C-28-44-14-57 0-58C14-57 28-44 30-24H10C10-38 6-52 0-58C-6-52-10-38-10-24Z") +
+  P(green2, "M0-58C24-58 46-48 50-24H30C28-44 14-57 0-58Z") +
+  C(green2, 0, -59, 2.6);
+export const wok =
+  P("#eda64f", "M-15-12C-14-22-6-25 1-23C9-26 16-20 15-12Z") +
+  L("#c97a2f", 2, "M-9-13C-8-19-1-20 1-14M3-13C4-19 10-19 11-13") +
+  C("#7f9d42", -3, -19, 2.4) +
+  C("#7f9d42", 7, -19, 2) +
+  P(navy, "M-20-13H20C18-4 10 0 0 0S-18-4-20-13Z") +
+  P("#263b55", "M8-13H20C18-4 10 0 0 0C6-3 9-7 8-13Z");
+export const cabinet =
+  R("#a9d3e0", -13, -24, 26, 24, 3) +
+  R("#e4ebf5", -13, -24, 26, 4, 2) +
+  C("#7f9d42", -5, -6, 5.5) +
+  C(red, 5, -6, 5.5) +
+  R(steel2, -13, -3, 26, 3, 1);
+/** The steel cart. The middle of its top is 0,0. */
+export const cart = (k, width = 78) =>
+  R(steel, -width / 2, 6, width, 26, 3) +
+  R(steel2, -width / 2, 20, width, 12, 3) +
+  R("#e4ebf5", -width / 2 - 4, 0, width + 8, 7, 3) +
+  wheel(k, -width * 0.28, 31, 7) +
+  wheel(k, width * 0.28, 31, 7);
+const tin = (y) =>
+  P(coral, `M-21 ${y - 15}H21V${y - 5}Q21 ${y} 16 ${y}H-16Q-21 ${y}-21 ${y - 5}Z`) +
+  P(coral2, `M8 ${y - 15}H21V${y - 5}Q21 ${y} 16 ${y}H4Q8 ${y - 6} 8 ${y - 15}Z`) +
+  R("#f4ab98", -16, y - 11, 4, 7, 2) +
+  R(cream, -23, y - 16.5, 46, 4, 2);
+/** Ploy's lunch: three tins in a carrier. It stands on 0,0, 55 wide and 67 high. */
+export const lunch =
+  L(steel2, 3.4, "M-26-6V-52Q-26-64-14-64H14Q26-64 26-52V-6") +
+  R(wood, -11, -67, 22, 6, 3) +
+  [0, -15.5, -31].map(tin).join("") +
+  P(steel, "M-22-46.500C-20-56-10-58 0-58S20-56 22-46.500Z") +
+  P(steel2, "M7-57.800C15-57 20.500-54 22-46.500H10C10-51 9-55 7-57.800Z") +
+  C(wood, 0, -59, 3);
+export const helmet =
+  P(yellow, "M-17 1C-19-18-6-25 4-24S22-12 19-5C8-8-2-8-6 1Z") +
+  P(yellow2, "M7-23.500C18-20 21-11 19-5L9-7.500C12-13 11-19 7-23.500Z");
+/** The motorbike from the side, its nose to the right. Its wheels stand on 0, from -51 to 53. */
+export const motorbike = (k) =>
+  wheel(k, -36, -15, 15) +
+  wheel(k, 38, -15, 15) +
+  L(steel2, 5, "M38-15L26-52L20-62") +
+  L(k.tyre, 4.5, "M17-61L29-66") +
+  L(k.tyre, 2.6, "M27-65L36-78") +
+  C(k.tyre, 38, -82, 7) +
+  P(
+    red,
+    "M30-54L18-54C16-38 12-24 4-20H-22C-30-20-32-30-40-34C-48-38-54-36-54-40C-46-46-20-46-10-38C0-30 8-34 12-48Z",
+  ) +
+  P(red2, "M30-54L24-54C22-34 16-16 4-14H-22C-26-14-26-20-22-20H4C12-24 16-38 18-54Z") +
+  P(red, "M22-30C36-36 50-30 54-18L48-18C44-26 32-28 24-24Z") +
+  P(navy, "M-46-45C-46-50-40-51-34-50L-8-46C-4-45-4-40-8-40C-20-44-34-46-46-45Z");
+/** The head of the tortoise with its helmet, when it rides. */
+export const riderHead =
+  L("#c9c27a", 15, "M-26 24C-12 24-12 12-4 6") +
+  E("#c9c27a", 2, 2, 17, 14) +
+  C("#33201c", 8, 1, 3.6) +
+  C("#ffffff", 9.3, -0.4, 1.2) +
+  L("#6b6535", 2, "M9 9Q13 10 15 7") +
+  helmet;
+export const tortoiseShell =
+  P("#7f9d5a", "M-26-9C-26-30-13-36-2-36S22-30 22-9Z") +
+  P("#5f7a40", "M-26-9H22V-7Q22-5 19-5H-23Q-26-5-26-7Z") +
+  P("#9ab872", "M-10-11L-14-21L-6-30H3L10-21L6-11Z");
+/** A brown box with a strip of tape. It stands on 0,0. */
+export const box = (width, height) =>
+  R(brown, -width / 2, -height, width, height, 2) +
+  P(
+    brown2,
+    `M${width * 0.28} ${-height}H${width / 2 - 2}Q${width / 2} ${-height} ${width / 2} ${2 - height}V-2Q${width / 2} 0 ${width / 2 - 2} 0H${width * 0.28}Z`,
+  ) +
+  R(cream2, -3, -height, 6, height * 0.45) +
+  R("#ffffff", -width / 2 + 3, -8, 8, 5, 1);
+
+/** A yellow, a green or a brown of the cast that looks like the colour of a tone in one theme is a little different there. */
+const unlikeTones = {
+  light: {
+    "#5d9e62": "#65a66a",
+    "#7a4a33": "#7e4e3b",
+    "#68874a": "#6c874a",
+    "#5f7a40": "#637a40",
+    "#4f9a55": "#57a259",
+    "#a46bb8": "#a46fc0",
+    "#6d4a30": "#694a30",
+    "#87492a": "#975136",
+    "#8a5a3a": "#8e5e3e",
+    "#237a5f": "#237e67",
+    "#7a4f30": "#7a5338",
+    "#8a4b32": "#8e4f3a",
+    "#5b7a52": "#5f7a52",
+    "#7d5238": "#81563c",
+    "#4c7a34": "#5c7e30",
+  },
+  dark: {
+    "#f0ac3a": "#ffdd73",
+    "#d98a2b": "#eda257",
+    "#ffd257": "#ffda5f",
+    "#ffb347": "#ffa357",
+    "#f0b234": "#ffdd73",
+    "#fbd04e": "#fbd856",
+    "#f4c23c": "#ffdd73",
+    "#a46bb8": "#9c67b4",
+    "#f0973c": "#ec8f38",
+    "#e5ad34": "#eda257",
+    "#e8b534": "#eda257",
+    "#fbd65c": "#ffda60",
+    "#d99a1e": "#eda257",
+    "#e8a92c": "#eda257",
+    "#f4b52e": "#ffdd73",
+    "#f5a81c": "#fd9804",
+    "#f0a63c": "#dc8a30",
+    "#93cc78": "#97cc74",
+    "#a5d989": "#a9d985",
+    "#dda24a": "#d59e4a",
+    "#f3c063": "#f3c46b",
+    "#e59a4a": "#e59a4e",
+    "#eda64f": "#eda257",
+  },
+};
+
+/** The drawing as it is shown in this theme, far enough from every tone. */
+export const inTheme = (theme, drawing) =>
+  drawing.replace(/#[0-9a-f]{6}/g, (colour) => unlikeTones[theme][colour] ?? colour);

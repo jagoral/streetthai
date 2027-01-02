@@ -10,6 +10,7 @@ bun tools/street-art/sheet.ts stall ride   # writes sheet.html: these drawings, 
 | File | What it is |
 |---|---|
 | `drawings/<group>.js` | The drawings of one group, such as `stall` or `days`. Each gives `names` and `draw({ name, format, theme, width })`, which returns one whole `<svg>`. |
+| `drawings/one-hand.js` | What the pictures in one hand are cut from: the four walls, the cast of the moving pictures, and the things that come back, such as the motorbike. |
 | `drawings/gecko.js` | The gecko: `draw({ place, size, mood, theme })`. |
 | `drawings/bus-station.js`, `drawings/salt.js` | Two scenes that are large enough for a file of their own. `trips.js` and `stall.js` give them their names. |
 | `drawings/wall.js`, `drawings/gifts.js` | What the story puts on his small wall: the envelope, the suitcase, the oranges and the bags, and what the street brings to the door, such as fans and pots of rice. |
@@ -43,7 +44,7 @@ The app shows them with [`StreetPicture`](../../apps/web/src/features/street-pic
 | `food-104`, `food-72`, `food-44` | 104 x 88, 72 x 64, 44 x 40 | Choosing a dish |
 | `small-72`, `small-44` | 72 x 64, 44 x 40 | One day |
 
-`tile` and `wide` are one scene in two cuts: compose each, and never squeeze one into the other. A scene that only a talk shows has no `wide` one, because a `Place` shows the `tile`. A small size gets a simpler drawing with larger things where the large one is not clear enough. The gecko is `wall`, `wall-small`, `picture` (a circle of 56) or `alone`, in five moods.
+`tile` and `wide` are one scene in two cuts: compose each, and never squeeze one into the other. A scene that only a talk shows has no `wide` one, because a `Place` shows the `tile`. A small size gets a simpler drawing with larger things where the large one is not clear enough. A day is one drawing, and `small-44` is a closer cut of it. The gecko is `wall`, `wall-small`, `picture` (a circle of 56) or `alone`, in five moods.
 
 ## What the story puts there
 
@@ -64,7 +65,20 @@ On the wall a thing never touches the gecko or the slippers, and brings the knob
 
 ## The style
 
-The gecko sets it.
+**One hand for every picture, and the moving pictures of words lead.** The days are drawn this way. The scenes, the people and the dishes of a talk still have the older style below, until they are drawn again.
+
+- **One sentence, one picture.** An animal does one thing. It is slightly impossible, and the animal keeps a straight face: no laughing, no stars. The joke comes from size, weight or speed.
+- **Air.** The animal and its thing take about half of the picture. Behind them is one plain wall and one strip of ground, in blue, leaf, rose or lilac, and nothing else.
+- **About 30 large, round shapes that you could cut from paper,** in two tones. No outline, no perspective and no beam of light, only one flat ellipse under what stands.
+- **The cast comes from the code.** `still` in [`still.ts`](../../apps/web/src/features/words/moving/still.ts) gives one moment of a moving picture as SVG. Take an animal from there before you draw a new one.
+- **The picture says the same as the sentence.** "I missed my bus" is a bus that leaves, not an animal that rides in it.
+- **Only things stand beside words about a person,** because an animal there would be that person. The same goes for an illness.
+- **Evening changes the wall, the ground and the lit windows.** Animals and things keep their colours. `inTheme` moves the few that come too close to a tone.
+- **A day goes on outside of its box.** Draw walls and grounds with `wall`, `ground` and `place`, and let what is cut at the top or the bottom run on, because *My days* shows it in a tall place too. In a wide one the top and the bottom 8 of 64 are cut off, so nothing important stands there.
+
+### The older scenes
+
+The gecko set it.
 
 - **Flat shapes without outlines.** Each thing has two or three tones of one colour: its light side, its body and its shaded side. No gradients and no texture.
 - **One light, and you see it:** a lamp with its cone, the sun through a shutter. Things throw one flat, soft shadow away from it. Mix colours by hand, and lay no see-through yellow over blue.

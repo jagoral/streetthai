@@ -30,7 +30,9 @@ export function mergeThemes(light: string, dark: string): string {
     .shapes.map((shape) => written(shape, variable))
     .join("");
   const style = [...names].map(([both, name]) => `${name}:${both}`).join(";");
-  const symbol = `<symbol id="picture" viewBox="${viewBox}"><g style="${style}">${drawing}</g></symbol>`;
+  const overflow = day.attributes.get("overflow");
+  const goesOn = overflow === undefined ? "" : ` overflow="${overflow}"`;
+  const symbol = `<symbol id="picture" viewBox="${viewBox}"${goesOn}><g style="${style}">${drawing}</g></symbol>`;
   return `<svg xmlns="http://www.w3.org/2000/svg">${symbol}</svg>\n`;
 }
 
