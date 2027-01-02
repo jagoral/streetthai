@@ -1,6 +1,7 @@
 import {
   chooseLine,
   dayQuestion,
+  large,
   says,
   when,
   you,
@@ -74,6 +75,15 @@ export const ownLunch: DayQuestion = {
   asks: [says.ploy("eaten-already#1")],
   after: [says.ploy(["sounds-good", "eaten-already#2"])],
 };
+
+export const whatYouBring = dayQuestion("what-you-bring", {
+  about: "plans",
+  asks: [large("What do you bring?")],
+  list: "dishes",
+  answers: {},
+  after: [],
+  quiet: "Something else",
+});
 
 function eatenWith(who: PersonId, situation: string): DayQuestion {
   return dayQuestion("eaten", {

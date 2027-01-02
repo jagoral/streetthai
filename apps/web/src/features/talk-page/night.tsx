@@ -10,7 +10,7 @@ import { useSpokenParts } from "../daily-talk/use-spoken-parts.ts";
 import { lineOf, useTalkNow } from "./talk-now.ts";
 import { startingLarge } from "../daily-talk/talk-text.ts";
 import { sentencesOf, voicesOf } from "./turn-words.ts";
-import { useAfter } from "./use-after.ts";
+import { useAfter } from "../daily-talk/use-after.ts";
 
 export interface NightProps {
   told: readonly Told[];

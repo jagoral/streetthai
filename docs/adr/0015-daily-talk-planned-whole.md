@@ -12,22 +12,28 @@
 
 ## The app finds out how well a line sits from what the Learner does
 
-It hears nothing and says so. Three things count together: the help they took, the word they say they missed, and what they do in the story.
+It hears nothing and says so. Three things count together: the help they took, whether they want to say it once more, and what they do in the story.
 
 | What they do in one turn | Result for the line memory |
 | :--- | :--- |
-| Say it without help and without a missed word | `passed` |
-| Take the English as help, or read what the other one says, or miss a word, or nod first and then tell them after all | `unsure` |
+| Say it without help, and without “Say it once more” | `passed` |
+| Take the English as help, or read what the other one says, or say it once more, or nod first and then tell them after all | `unsure` |
 | Say a new line, or one that the voice said first after a week away, or misunderstand a voice | `unsure` |
-| Take the whole line, or the English and miss a word, or let a mistake about themselves pass | `failed` |
+| Take the whole line, or the English and then say it once more, or let a mistake about themselves pass | `failed` |
 | Say nothing, or too little twice, or nod where the other one was right | `unsaid` |
+| Choose the line that fits out of two, without help | `passed` for whoever never wants to speak, `unsaid` after "I can't talk here" |
+| Choose the line that doesn't fit | `failed` |
 
 - **Somebody is nearly right, or believes something wrong.** A cook serves the dish with one other word, and one time in three it is the right one. About the Learner themselves nobody can say a line back, because Thai leaves out the "I", so somebody asks what shows their mistake: "What did you have?" to whoever has eaten nothing. Both are data in [`street.ts`](../../packages/talk/street.ts), and [`checks.ts`](../../packages/talk/lib/checks.ts) holds every rule about them.
+- **A tap on a word counts nothing.** In the picture the word does what it says, so people tap for fun. Only “Say it once more” tells that a word was hard.
 - **A new line is never `passed`,** because it stood there. A line that the Learner never said is never asked for from a situation alone: it opens as a new one, and in one minute a voice says it first.
 - **The wrong plate is the same dish with something else,** such as pork for chicken, so that one word tells them apart. Only a dish that comes in one way is mixed up with a **Near Line**.
 - **What people have wrong was chosen by AI readers,** and no Thai person has read it yet.
 - **No choice between voices in a talk.** It tested the ear of somebody who wanted to speak.
 - **Whoever never wants to be asked to speak counts by what they do.** No line of theirs is `unsaid`, or all would come back every day. Whoever finds the right line without help has `passed` it, and so has whoever nods where the other one was right. So their course is as long as that of everybody else.
+- **Whoever doesn't speak chooses between two lines,** because reading their own line shows nothing about what they remember. That goes for the setting and for "I can't talk here". Both lines stand there by their sounds, and each can be heard first. The second one is what somebody mixed up with theirs, or an answer that the story rules out, such as "I've eaten already." for somebody with a loud stomach. Where the English stands there, it can also be another line that one says to this person in this place. All of this is data in [`second-lines.ts`](../../packages/talk/lib/data/second-lines.ts). It is always a line that they know, and never one that means nearly the same. Without one they read their own line as before, because a choice that nobody would take checks nothing.
+- **No second line comes again in the same visit or the next one.** The record keeps in which visit each one last stood there (`stoodBeside`), and the one that rested longest comes first. Without this rule 86% of the visits of three minutes showed one of them twice.
+- **Nothing says "wrong".** After the other line the page says the one that fits, and the story goes on as if they had said it. An answer of the other person to the wrong line would need new texts and recordings for every pair.
 
 ## A written Evening says where lines come back, and the plan finds the reason
 
@@ -37,7 +43,15 @@ An Evening is written out whole, in one, three and six minutes, and `returnsHere
 2. One that fits anywhere ([`anywhere.ts`](../../packages/talk/lib/data/anywhere.ts)): "Are you tired?" before "A little."
 3. For a line that makes sense only elsewhere, such as "Please pull over right here.", one short cut to its own place.
 
-Nobody asks the same question twice in a visit, or one that the story asks itself: the second line waits for the next visit. So does a line that an Evening doesn't fit, such as "I'm hungry!" after the soup, which its script names in `notTonight`. Due lines that the story brings by itself count towards the three of a visit of three minutes, or the six of one of six. With nine lines due, or after a week away, the Evening has a form without new lines. Three kinds of new lines still come: one that the next Big Talk needs, because otherwise nobody who fell behind would ever hold it, one that the story can't do without, and one that the Learner asked for with "Learn it now". A Big Talk waits after a week away, because the first visit back is the short one.
+Nobody asks the same question twice in a visit, or one that the story asks itself: the second line waits for the next visit. So does a line that an Evening doesn't fit, such as "I'm hungry!" after the soup, which its script names in `notTonight`. Due lines that the story brings by itself count towards the three of a visit of three minutes, or the six of one of six. With nine lines due, or after a week away, the Evening has a form without new lines. Three kinds of new lines still come: one that the next Big Talks need, one that the story can't do without, and one that the Learner asked for with "Learn it now". A Big Talk waits after a week away, because the first visit back is the short one.
+
+A sentence may have a short form, `orBriefly`, for a phone on which the page would scroll. One minute always takes the short form, and so does every page less than 700 px high and narrower than 1024 px. Somebody who speaks to their own family (`toFamily`) leaves out the polite word, in writing and in the sound. A recording without measured times stays whole.
+
+## The next Big Talks get their lines in time
+
+A Big Talk comes only after each of its lines was said once. Somebody who comes for three minutes every day soon has nine lines due on most days, and so held only three of nine Big Talks on their Evening. So the plan counts the lines that the Big Talks ahead still miss, without those that an Evening before them teaches in one of its lengths. As soon as there are 0.7 of them for each Evening that is left, each visit brings one, also while much is due. Then it takes the place of four old lines in three minutes and of two in six, as "Learn it now" does, and a line that the story teaches takes the place of one. Nobody gets such a line in one minute, on the first visit after a week away, on the Evening of another Big Talk, or beside two new lines of the story.
+
+In the simulation people now hold eight of nine on their Evening, and after twelve weeks they can say as many lines as without the rule. In three minutes the middle visit takes three seconds more, and one with a Big Talk takes forty seconds less, because nothing is missing any more. With three old lines in place of four the middle visit would take five seconds more, and with five it would take none, for two lines fewer.
 
 ## One minute teaches a line in every second visit at most
 
@@ -47,8 +61,10 @@ In one minute a new line comes when at most two lines are due and the last visit
 
 Each place in a script names several lines, the best first, then an English sentence. The plan takes the first that plays: recorded, and on the phone while there is no signal. The **Thailand Pass** makes no difference here ([ADR-0012](0012-entitlements-and-paddle-checkout.md)). So the whole story can be told before the last line is recorded, and also with the free lines alone, and [`tests/street.test.ts`](../../packages/talk/tests/street.test.ts) proves it with the published library. Only a question with fewer than two true answers left is not asked.
 
+*Today* (under `/new`) is where a visit begins and where it ends: the page of the talk has no start and no last page of its own, except for a whole talk that is held again. [`today-state.ts`](../../apps/web/src/features/today/today-state.ts) decides from the record, the **Diary** and the signal which of its eleven states *Today* shows, and every word of it.
+
 While there is a signal, the phone loads the clips of the next visit ahead, about 90 to 230 of them or 2 to 6 MB, and keeps them until that visit is over. Without a signal only clips on the phone count. When too few are there to tell the story, the visit has none, and the **Evening** waits for the next one.
 
 A Big Talk that was held can be held again from *My Days* (`startTalkAgain`). It changes neither the story nor what stays open. An **Evening** that was left in its middle begins from its start after it, because the record holds one visit.
 
-New lines come in the order in which the next Big Talks need them, because a Big Talk comes only after each of its lines was said once. `bun run simulate "3 min, every day" 400` in the package walks 400 people through 84 days and shows what a change of these rules does to the number of lines and to the length of a visit.
+New lines come in the order in which the next Big Talks need them. `bun run simulate "3 min, every day" 400` in the package walks 400 people through 84 days and shows what a change of these rules does to the number of lines and to the length of a visit.

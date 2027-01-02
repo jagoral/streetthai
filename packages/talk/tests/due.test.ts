@@ -3,6 +3,7 @@ import { linesIn, type LineMemory, type Minutes } from "../index.ts";
 import {
   answer,
   at,
+  bigTalkHere,
   go,
   lengths,
   mistaken,
@@ -21,7 +22,9 @@ import {
   of,
   shortStreet,
   tell,
+  textOf,
   textOfTold,
+  tonight,
   turnsOf,
   wholeEvening,
   type Telling,
@@ -79,6 +82,30 @@ const dueAt = (line: string, ...more: readonly string[]) => {
     last: of(played, "story").at(-1),
   };
 };
+
+test("a Big Talk leaves no place for a due line, and the short form that comes in its place has one", () => {
+  const talk = {
+    id: "a-talk",
+    title: "A talk",
+    soon: "you can have this talk",
+    done: "It is in My days.",
+    evening: tonight,
+    place: "dinner" as const,
+    turns: [says.ploy("hello#1"), you("hello")],
+  };
+  const script: Written = [
+    bigTalkHere([says.cook("eat-here#2"), returnsHere, "You eat alone."]),
+    "Then you go home.",
+  ];
+  const on = (known: Readonly<Record<string, number>>) =>
+    tell(script, {
+      memory: memoryOf({ "im-good": 4, ...known }, ["im-good"]),
+      scripts: { bigTalks: [talk] },
+    });
+  expect(turnsOf(on({ hello: 2 }))).toEqual(["hello"]);
+  expect(turnsOf(on({}))).toEqual(["new hello", "im-good"]);
+  expect(textOf(on({}))).toEqual(expect.arrayContaining(["You eat alone.", "Then you go home."]));
+});
 
 describe("the reason for a line that is due", () => {
   test("is a question of whoever is there, wherever the line has its own place", () => {
@@ -339,7 +366,7 @@ test("every form of an Evening gives its lines to the list to load", () => {
     nodded: [lengths(forms)],
     instead: [],
   });
-  for (const script of [[lengths(forms)], [inAMistake]]) {
+  for (const script of [[lengths(forms)], [inAMistake], [bigTalkHere([lengths(forms)])]]) {
     const evenings = [wholeEvening(1, script)];
     const lines = linesIn({ ...shortStreet, ...onlyThese({ evenings }) }).map(({ line }) => line);
     expect(lines).toEqual(

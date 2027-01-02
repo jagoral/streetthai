@@ -62,6 +62,8 @@ export interface ToldSentence {
   readonly isNote: boolean;
   /** The one that counts most on its screen. */
   readonly isLarge?: true;
+  /** In the place of `text` on a low phone, so that nothing there has to scroll. */
+  readonly brief?: string;
   /** Somebody else says it: “Only a little,” says Ploy. The sentence is the English of this voice. */
   readonly clip?: Clip;
 }
@@ -76,6 +78,8 @@ export interface ToldVoice {
   readonly isAgain: boolean;
   /** Its English here, where the situation changes it. Missing: the English of the library. */
   readonly means?: string;
+  /** To their own family: play the clip and show its sounds only up to the polite word at its end. */
+  readonly isToFamily?: true;
 }
 
 /** Somebody says a word that the Learner wrote themselves. Nobody recorded it, so it stands there large and silent. */
@@ -143,6 +147,7 @@ export interface PlannedWords {
   readonly is: "words";
   readonly parts: readonly (string | WordOf)[];
   readonly isLarge: boolean;
+  readonly brief?: readonly (string | WordOf)[];
 }
 
 export interface PlannedVoice {
@@ -155,6 +160,7 @@ export interface PlannedVoice {
   readonly isAgain: boolean;
   readonly english: "open" | "when-new" | "closed";
   readonly means: string | null;
+  readonly isToFamily?: true;
 }
 
 export interface PlannedLine {
@@ -187,6 +193,7 @@ export interface PlannedPlate {
 
 export interface ServedLine extends NearLine {
   readonly steps: KnownLine["steps"];
+  readonly other?: OtherLine;
 }
 
 export interface PlannedServed {
@@ -242,6 +249,12 @@ export interface Check {
   readonly belief: PlannedBelief | null;
   readonly means: string | null;
   readonly either: RightLines | null;
+  readonly other?: OtherLine;
+}
+
+export interface OtherLine {
+  readonly line: LineId;
+  readonly isFirst: boolean;
 }
 
 export interface PlannedBelief {
@@ -396,6 +409,7 @@ export interface CheckState {
   readonly hasNodded: boolean;
   readonly help: Help;
   readonly missedWord: number | null;
+  readonly tookOther?: true;
 }
 
 export type Help = "none" | "meaning" | "read" | "whole";
@@ -438,6 +452,8 @@ export interface StreetMemory {
   readonly visits: number;
   readonly met: readonly LineId[];
   readonly shown: Readonly<Record<string, number>>;
+  /** The visit in which each line last stood beside the line of the Learner, as the second one to choose from. */
+  readonly stoodBeside: Readonly<Record<LineId, number>>;
   readonly today: NewToday;
   readonly between: DayBetween | null;
 }
@@ -466,6 +482,7 @@ export const emptyStreet: StreetMemory = {
   visits: 0,
   met: [],
   shown: {},
+  stoodBeside: {},
   today: { day: null, lines: [] },
   between: null,
 };

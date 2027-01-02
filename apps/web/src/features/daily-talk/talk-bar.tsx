@@ -27,7 +27,7 @@ export function TalkBar({ progress, isSoundOff, onEvent }: TalkBarProps) {
   return (
     <div
       data-slot="talk-bar"
-      className="absolute inset-x-4 top-[calc(14px+env(safe-area-inset-top,0px))] flex items-center gap-4"
+      className="absolute inset-x-0 top-[calc(14px+env(safe-area-inset-top,0px))] flex items-center gap-4 px-4"
     >
       <button
         type="button"
@@ -48,6 +48,7 @@ export function TalkBar({ progress, isSoundOff, onEvent }: TalkBarProps) {
           className={cn(
             softLift,
             "h-2.5 w-27.5 shrink rounded-full bg-card p-0.5 forced-colors:border",
+            "compact:absolute compact:inset-x-0 compact:-top-3.5 compact:h-1.5 compact:w-auto compact:rounded-none compact:p-0",
           )}
         >
           <div

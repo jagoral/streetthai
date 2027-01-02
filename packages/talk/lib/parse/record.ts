@@ -131,6 +131,7 @@ const streetSchema = z.object({
   visits: z.catch(count, 0),
   met: z.catch(z.array(z.string()), []),
   shown: z.catch(z.record(z.string(), count), {}),
+  stoodBeside: z.catch(z.record(z.string(), count), {}),
   today: z.catch(
     z.object({
       day: z.nullable(day),

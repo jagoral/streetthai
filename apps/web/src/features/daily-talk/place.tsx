@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
 import { cn } from "../../lib/utils.ts";
 import { Gecko, type GeckoMood, type WallThing } from "../street-pictures/gecko.tsx";
@@ -8,7 +8,8 @@ import {
   type StreetPictureName,
   type StreetThing,
 } from "../street-pictures/street-picture.tsx";
-import { cameraTime } from "./talk-classes.ts";
+import { cameraStyle, geckoRatio, type PlaceView } from "./place-view.ts";
+import { cameraTime, nightClassName } from "./talk-classes.ts";
 
 export type PlacePicture =
   | StreetScene[StreetSceneName]
@@ -36,17 +37,6 @@ export type StreetSceneName = {
   [Name in StreetPictureName]: "tile" extends StreetPictureFormat<Name> ? Name : never;
 }[StreetPictureName];
 
-/** What the camera shows of a picture. */
-export interface PlaceView {
-  /** 1 shows the whole width of the picture, and 2 half of it. A frame that is too high for that shows less. */
-  readonly zoom: number;
-  /** The point of the picture to look at, from 0 at the left and the top to 1. The edges of the picture stay outside. */
-  readonly x: number;
-  readonly y: number;
-  /** How high the picture stands on a phone of 844 px. On a smaller one it has the same share, and gives way to words. */
-  readonly height: number;
-}
-
 export interface PlaceProps {
   picture: PlacePicture;
   /** Another view of the same picture moves the camera there. */
@@ -55,8 +45,10 @@ export interface PlaceProps {
   tells?: string | undefined;
   /** Puts the drawing into the page, where its parts can move. */
   isMovable?: boolean;
-  /** Shows the picture at night in both themes. */
-  isDark?: boolean;
+  /** It is night on the picture, and on what stands on it, in both themes. */
+  isNight?: boolean;
+  /** What stands in the picture and moves with its camera, in the coordinates of the picture. */
+  inside?: ReactNode;
   /** What stands on the picture, such as a `TalkBar`. */
   children?: ReactNode;
 }
@@ -71,7 +63,8 @@ export function Place({
   view,
   tells,
   isMovable = false,
-  isDark = false,
+  isNight = false,
+  inside,
   children,
 }: PlaceProps) {
   const [here, setHere] = useState<Shot>({ id: 0, picture, view });
@@ -89,7 +82,7 @@ export function Place({
       data-slot="place"
       className={cn(
         "relative min-h-24 shrink-[1000] grow-0 overflow-hidden [container-type:size]",
-        isDark && "dark",
+        isNight && nightClassName,
       )}
       style={{ flexBasis: `${(view.height / phoneHeight) * 100}%` }}
     >
@@ -108,6 +101,7 @@ export function Place({
         walks={here.id === 0 ? undefined : "in"}
         isMovable={isMovable}
         tells={tells}
+        inside={inside}
       />
       {children}
     </div>
@@ -125,10 +119,18 @@ interface ShotViewProps {
   walks: "in" | "out" | undefined;
   isMovable: boolean;
   tells?: string | undefined;
+  inside?: ReactNode;
   onGone?: () => void;
 }
 
-function ShotView({ shot: { picture, view }, walks, isMovable, tells, onGone }: ShotViewProps) {
+function ShotView({
+  shot: { picture, view },
+  walks,
+  isMovable,
+  tells,
+  inside,
+  onGone,
+}: ShotViewProps) {
   return (
     <div
       data-slot="place-shot"
@@ -147,7 +149,7 @@ function ShotView({ shot: { picture, view }, walks, isMovable, tells, onGone }: 
           "absolute top-0 left-0 w-full origin-top-left motion-safe:transition-[scale,translate]",
           cameraTime,
         )}
-        style={cameraStyle(picture, view)}
+        style={cameraStyle(picture.gecko === undefined ? 164 / 112 : geckoRatio, view)}
       >
         {picture.gecko === undefined ? (
           <StreetPicture
@@ -167,18 +169,32 @@ function ShotView({ shot: { picture, view }, walks, isMovable, tells, onGone }: 
             className="size-full rounded-none"
           />
         )}
+        {view.isWhole && picture.gecko !== undefined && <WallAbove />}
+        {inside}
       </div>
     </div>
   );
 }
 
-function cameraStyle({ gecko }: PlacePicture, { zoom, x, y }: PlaceView): CSSProperties {
-  const ratio = gecko === undefined ? 164 / 112 : 342 / 262;
-  const scale = `max(${zoom}, ${ratio} * tan(atan2(100cqh, 100cqw)))`;
-  const across = `clamp(100cqw - 100cqw * ${scale}, 50cqw - ${x * 100}cqw * ${scale}, 0px)`;
-  const high = 100 / ratio;
-  const down = `clamp(100cqh - ${high}cqw * ${scale}, 58cqh - ${y * high}cqw * ${scale}, 0px)`;
-  return { aspectRatio: ratio, scale, translate: `${across} ${down}` };
+/** More of the gecko's wall, and the cord of his lamp, for a frame that is higher than his picture. */
+function WallAbove() {
+  return (
+    <svg
+      aria-hidden="true"
+      data-slot="wall-above"
+      viewBox="0 0 342 262"
+      className="absolute inset-x-0 -top-full size-full translate-y-px"
+    >
+      <path
+        d="M0 0H342V262H0Z"
+        className="fill-(--wall) [--wall:var(--street-day,#e0e9f5)var(--street-night,#173e55)]"
+      />
+      <path
+        d="M202 0H206V262H202Z"
+        className="fill-(--cord) [--cord:var(--street-day,#35506f)var(--street-night,#0f2639)]"
+      />
+    </svg>
+  );
 }
 
 function sceneOf({ street }: PlacePicture): string {

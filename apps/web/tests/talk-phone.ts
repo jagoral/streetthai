@@ -1,6 +1,7 @@
 import { createContentCatalog, type Voice } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { parseTalkRecord, type ChoiceOption, type Moment, type Move } from "@streetthai/talk";
+import { street } from "@streetthai/talk/street";
 import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
 import { createDailyTalk, type DailyTalk } from "../src/features/talk-page/daily-talk.ts";
 import { talkRecordKey } from "../src/features/talk-page/talk-record-key.ts";
@@ -47,6 +48,12 @@ export class TalkPhone {
     for (let evening = 1; evening <= evenings; evening += 1) talksDone.finishEvening(evening);
   }
 
+  /** Every whole talk that had its Evening before this one. */
+  held(before: number): void {
+    const { talksDone } = this.open();
+    for (const { id, evening } of street.bigTalks) if (evening < before) talksDone.finishTalk(id);
+  }
+
   /** Lines that somebody has passed on three days. They come from memory, and none of them is due today. */
   knows(lines: readonly string[]): void {
     const { lineMemory } = this.open();
@@ -59,8 +66,8 @@ export class TalkPhone {
   /** The last talk was on that day, and so many Evenings came before. */
   hadTalk(day: string, visits: number): void {
     const before = parseTalkRecord(null);
-    const street = { ...before.street, visits, lastDay: day, doneOn: day };
-    this.local.set(talkRecordKey, JSON.stringify({ ...before, count: 100, street }));
+    const memory = { ...before.street, visits, lastDay: day, doneOn: day };
+    this.local.set(talkRecordKey, JSON.stringify({ ...before, count: 100, street: memory }));
   }
 
   readonly openStorage = (): AreaStorage => mapStorage(this.local);
@@ -121,7 +128,12 @@ export function movesIn(moment: Moment): readonly Move[] {
     case "speak":
       return given(
         [moment.change, moment.help, moment.cannotHear, moment.letPass],
-        [long(moment.said), short(moment.said), moment.cannotTalk],
+        [
+          long(moment.said),
+          short(moment.said),
+          moment.cannotTalk,
+          ...(moment.toChoose ?? []).map(({ press }) => press),
+        ],
       );
     case "line":
       return given([moment.tellAfterAll], [moment.goOn, { ...moment.missed, word: 0 }]);

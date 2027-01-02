@@ -29,8 +29,6 @@ test.each([
   forceText(text);
   for (const evening of [2, 4, 8, 17]) {
     const talk = new OpenTalk({ evening });
-    await talk.until(() => talk.buttons().length > 2);
-    expectWholeScreen(talk);
     await talk.start(3);
     const seen = await walkToTheEnd(talk, undefined, () => {
       expectWholeScreen(talk);
@@ -46,14 +44,14 @@ test.each([
 test("on a laptop a whole evening runs with the keyboard alone, and the focus stays in the talk", async () => {
   await page.viewport(1440, 900);
   const talk = new OpenTalk({ evening: 4 });
-  await talk.until(() => talk.buttons().length > 2);
+  await talk.start(3);
+  await talk.settle();
   const keys: string[] = [];
   const press = async (key: string) => {
     keys.push(key);
     await userEvent.keyboard(key);
     await talk.settle();
   };
-  await press("{Enter}");
   for (let screen = 0; screen < 40; screen += 1) {
     const moment = momentNow(talk.talk.store.read());
     if (moment?.kind === "done") break;
@@ -71,6 +69,7 @@ test("on a laptop a whole evening runs with the keyboard alone, and the focus st
   expect(wordsOfScreen(talk)).toContain("Done for now.");
   expect(talk.results[0]).toBe("like-it-a-lot unsure");
   expect(new Set(keys)).toEqual(new Set(["{Enter}", "h", "{/ }", "1"]));
+  await talk.press("One more talk now");
   await press("{Escape}");
-  expect(talk.leaves).toBe(1);
+  expect(wordsOfScreen(talk)).toContain("You were at");
 });

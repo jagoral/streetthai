@@ -178,23 +178,26 @@ test("the production API serves /api/v1/checkout/config from env and guards webh
 });
 
 test("only staging and production look after subscriptions, never a preview or a computer at home", async () => {
-  const placesThatLook: string[] = [];
-  for (const place of ["staging", "production", "thai-app-pr-12", "Staging", "", undefined]) {
-    const looked = await new Promise<boolean>((resolve) => {
-      createProductionApi(
-        { ...validEnv, RAILWAY_ENVIRONMENT_NAME: place },
-        {
-          fetch: recordingFetch(200).fetch,
-          write: (line) => {
-            if (line.includes("pass.look")) resolve(true);
-          },
-          setTimer: () => () => {},
-        },
-      );
-      setTimeout(() => resolve(false), 200);
-    });
-    if (looked) placesThatLook.push(place ?? "none");
-  }
+  const places = ["staging", "production", "thai-app-pr-12", "Staging", "", undefined];
+  const looks = await Promise.all(
+    places.map(
+      (place) =>
+        new Promise<boolean>((resolve) => {
+          createProductionApi(
+            { ...validEnv, RAILWAY_ENVIRONMENT_NAME: place },
+            {
+              fetch: recordingFetch(200).fetch,
+              write: (line) => {
+                if (line.includes("pass.look")) resolve(true);
+              },
+              setTimer: () => () => {},
+            },
+          );
+          setTimeout(() => resolve(false), 200);
+        }),
+    ),
+  );
+  const placesThatLook = places.filter((_, index) => looks[index]);
 
   expect(placesThatLook).toEqual(["staging", "production"]);
 });

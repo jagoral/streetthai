@@ -1,4 +1,5 @@
 export {
+  canTellStory,
   clipsAhead,
   linesToLoad,
   talkToday,
@@ -38,6 +39,7 @@ export {
   type Does,
   type DoneMoment,
   type GrowMoment,
+  type LineChoiceOption,
   type LineMoment,
   type MissedWord,
   type Moment,

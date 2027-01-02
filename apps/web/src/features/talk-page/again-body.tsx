@@ -1,6 +1,6 @@
 import { TalkFoot } from "../daily-talk/talk-foot.tsx";
 import { GroundText, TalkGround } from "../daily-talk/talk-screen.tsx";
-import { SoundMissing } from "./done-body.tsx";
+import { SoundMissing } from "./sound-missing.tsx";
 
 export interface AgainBodyProps {
   title: string;

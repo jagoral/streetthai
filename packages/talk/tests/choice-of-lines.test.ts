@@ -1,0 +1,243 @@
+import type { CheckResult } from "@streetthai/progress";
+import { describe, expect, test } from "vitest";
+import { linesIn, type LineId, type Place, type SpeakMoment } from "../index.ts";
+import {
+  linesAbout,
+  meanNearlyTheSame,
+  onlyToGuests,
+  onlyWhere,
+  ruledOut,
+  ruledOutByAnOrder,
+} from "../second-lines.ts";
+import { street } from "../street.ts";
+import { answer, at, chooseLine, lineOf, mistaken, says, you, type WholeStory } from "../write.ts";
+import {
+  goodLearner,
+  memoryOf,
+  of,
+  tell,
+  textOf,
+  type Learner,
+  type Played,
+  type Telling,
+} from "./world.ts";
+import { walkCourse } from "./learners.ts";
+import { publishedLibrary, withCoreLines } from "./real-library.ts";
+
+const atTheStall: WholeStory["whole"] = [
+  at("stall"),
+  says.cook("so-full#2"),
+  answer("delicious"),
+  says.cook("thank-you#1"),
+];
+
+const knowsBoth = memoryOf({ delicious: 2, "not-yet-hungry": 2 }, ["delicious"]);
+
+const picks =
+  (which: "own" | "other", helps = 0): Learner =>
+  (moment) => {
+    if (moment.kind !== "speak") return goodLearner(moment);
+    const order = ["none", "meaning", "whole"];
+    if (moment.help !== undefined && order.indexOf(moment.helped) < helps) return moment.help;
+    const isOwn = ({ clip }: NonNullable<SpeakMoment["toChoose"]>[number]) =>
+      clip.line === moment.line;
+    return (
+      moment.toChoose?.find((one) => isOwn(one) === (which === "own"))?.press ?? moment.cannotTalk
+    );
+  };
+
+const tells = (learner: Learner, options: Telling = {}) =>
+  tell(atTheStall, { memory: knowsBoth, ...options }, learner);
+
+const firstTurn = (played: Played) => of(played, "speak").find(({ line }) => line === "delicious");
+
+const linesOf = (moment: SpeakMoment | undefined) =>
+  moment?.toChoose?.map(({ clip }) => clip.line).toSorted();
+
+const resultOf = (learner: Learner, isSilent: boolean): CheckResult | undefined => {
+  const facts = tells(learner, { isSilent }).record.owed;
+  return facts.flatMap((one) =>
+    one.kind === "line" && one.line === "delicious" ? [one.result] : [],
+  )[0];
+};
+
+const beside = (own: LineId, place: Place, knows: readonly LineId[]) => {
+  const memory = memoryOf(Object.fromEntries([own, ...knows].map((line) => [line, 2])), [own]);
+  const played = tell([at(place), says.cook("thank-you#1"), you(own)], { memory }, picks("own"));
+  return linesOf(of(played, "speak").find(({ line }) => line === own))?.find(
+    (line) => line !== own,
+  );
+};
+
+const others = (played: Played) =>
+  of(played, "speak").flatMap(({ toChoose = [] }) =>
+    toChoose.map(({ clip }) => clip.line).filter((one) => one !== "delicious"),
+  );
+
+describe("two lines to choose from", () => {
+  test("are the one that fits and one that the story rules out, and not always in the same order", () => {
+    const orders = [0.2, 0.8].map((chance) =>
+      firstTurn(tells(picks("own"), { chance }))?.toChoose?.map(({ clip }) => clip.line),
+    );
+    expect(orders).toEqual([
+      ["not-yet-hungry", "delicious"],
+      ["delicious", "not-yet-hungry"],
+    ]);
+  });
+
+  test("are not there when the story rules out none of the lines that the Learner knows", () => {
+    const memory = memoryOf({ delicious: 2, "stop-here": 2, "from-uk": 2 }, ["delicious"]);
+    expect(linesOf(firstTurn(tells(picks("own"), { memory })))).toBeUndefined();
+  });
+
+  test("are not there for an answer that the Learner picked a moment ago", () => {
+    const aboutToday = chooseLine("about-today", "What do you say?", {
+      food: "delicious",
+      heat: "not-yet-hungry",
+    });
+    const played = tell(
+      [
+        at("stall"),
+        aboutToday,
+        says.cook("sorry-what"),
+        answer(lineOf(aboutToday, "not-yet-hungry")),
+      ],
+      {
+        memory: memoryOf(
+          { delicious: 2, "not-yet-hungry": 2, "eaten-already": 2, "so-full": 2 },
+          [],
+        ),
+      },
+      picks("own"),
+    );
+    const turns = of(played, "speak");
+    expect(turns.map(({ line }) => line)).toEqual(["delicious", "delicious"]);
+    expect(linesOf(turns[1])).toBeUndefined();
+  });
+
+  describe("where the English says which one to take", () => {
+    test("have one that people say there, about the same thing if there is one", () => {
+      expect(beside("im-off-see-you", "desk", ["stop-here", "im-good"])).toBe("im-good");
+      expect(beside("im-good", "desk", ["im-off-see-you", "im-sleepy"])).toBe("im-sleepy");
+      expect(beside("im-off-see-you", "desk", ["stop-here"])).toBeUndefined();
+      expect(beside("im-off-see-you", "motorbike", ["stop-here"])).toBe("stop-here");
+    });
+
+    test("never have two that mean nearly the same", () => {
+      expect(beside("thank-you", "desk", ["thank-you-so-much"])).toBeUndefined();
+      expect(beside("like-it-a-lot", "stall", ["delicious"])).toBeUndefined();
+    });
+  });
+
+  test("never have a second line of this visit or the last one again", () => {
+    const known = { delicious: 2, "not-yet-hungry": 2, "there-yet#1": 2, "core-hungry-already": 2 };
+    const memory = memoryOf(known, ["delicious"]);
+    const story = [...atTheStall, answer("delicious"), says.cook("thank-you#1")];
+    const first = tell(story, { memory }, picks("own"));
+    expect(new Set(others(first)).size).toBe(2);
+    const { stoodBeside } = first.record.street;
+    const next = tell(story, { memory, street: { stoodBeside, visits: 1 } }, picks("own"));
+    expect(others(next)).toHaveLength(1);
+    expect(others(first)).not.toContain(others(next)[0]);
+  });
+
+  test("are the line and the one that somebody mixed up with it", () => {
+    const nearly = mistaken(says.cook("want-to-try-some#2"), {
+      believes: "You are full.",
+      situation: [],
+      answer: you("no-thank-you"),
+      near: {
+        right: "no-thank-you",
+        whenRight: [],
+        spoke: { tells: "Oh.", go: "Go on" },
+      },
+      nodded: [],
+      instead: [],
+    });
+    const memory = memoryOf({ "no-thank-you": 2, "stop-here": 2 }, ["no-thank-you"]);
+    const played = tell([at("stall"), nearly], { memory }, picks("own"));
+    const turn = of(played, "speak").find(({ line }) => line === "no-thank-you");
+    expect(linesOf(turn)).toEqual(["no-thank-you", "want-to-try-some#2"]);
+  });
+
+  test("go once the whole line stands there", () => {
+    const turns = of(tells(picks("own", 2)), "speak").filter(({ line }) => line === "delicious");
+    expect(turns.map(({ helped, toChoose }) => [helped, toChoose?.length])).toEqual([
+      ["none", 2],
+      ["meaning", 2],
+      ["whole", undefined],
+    ]);
+  });
+});
+
+test("somebody who never speaks sees no second line again in a visit or on the next day", () => {
+  const days = Array.from({ length: 20 }, () => new Map<LineId, LineId>());
+  walkCourse(
+    {
+      scripts: street,
+      library: withCoreLines(publishedLibrary()),
+      minutes: 3,
+      comesOn: () => true,
+      days: days.length,
+      isSilent: true,
+      watch: (moment, day) => {
+        if (moment.kind !== "speak") return;
+        const other = moment.toChoose?.find(({ press }) => press.does === "take-other");
+        if (other === undefined) return;
+        const { line } = other.clip;
+        expect(days[day]?.get(line) ?? moment.line).toBe(moment.line);
+        expect(days[day - 1]?.has(line) ?? false).toBe(false);
+        days[day]?.set(line, moment.line);
+      },
+    },
+    7,
+  );
+  expect(days.filter(({ size }) => size > 1).length).toBeGreaterThan(10);
+});
+
+describe("what comes of the choice", () => {
+  test("counts as what it is for whoever never speaks", () => {
+    expect(resultOf(picks("own"), true)).toBe("passed");
+    expect(resultOf(picks("own", 1), true)).toBe("unsure");
+    expect(resultOf(picks("other"), true)).toBe("failed");
+    expect(resultOf(picks("other", 1), true)).toBe("failed");
+  });
+
+  test("leaves the right line unsaid for whoever only can't talk here", () => {
+    expect(resultOf(picks("own"), false)).toBe("unsaid");
+    expect(resultOf(picks("other"), false)).toBe("failed");
+  });
+
+  test("is the fitting line in the voice of the Learner, and the story goes on with it", () => {
+    for (const isSilent of [true, false]) {
+      const [right, wrong] = [picks("own"), picks("other")].map((one) => tells(one, { isSilent }));
+      expect(wrong && of(wrong, "line")[0]).toMatchObject({
+        clip: { line: "delicious" },
+        wentWell: false,
+      });
+      expect(wrong && textOf(wrong)).toEqual(right && textOf(right));
+    }
+  });
+});
+
+test("the lists name only lines that the Learner says somewhere, and no pair that means the same", () => {
+  const all = new Set(linesIn(street).map(({ line }) => line));
+  expect(
+    Object.values(linesAbout).flatMap((lines) => lines.filter((line) => !all.has(line))),
+  ).toEqual([]);
+  const own = new Set(linesIn(street).flatMap(({ line, by }) => (by === "learner" ? [line] : [])));
+  const named = [
+    ...Object.entries(ruledOut).flatMap(([line, unfit]) => [line, ...unfit]),
+    ...ruledOutByAnOrder,
+    ...meanNearlyTheSame.flat(),
+    ...Object.values(onlyWhere).flat(),
+    ...onlyToGuests,
+  ];
+  expect([...new Set(named)].filter((line) => !own.has(line))).toEqual([]);
+  const alike = Object.entries(ruledOut).filter(([line, unfit]) =>
+    unfit.some((one) =>
+      meanNearlyTheSame.some((same) => same.includes(line) && same.includes(one)),
+    ),
+  );
+  expect(alike).toEqual([]);
+});

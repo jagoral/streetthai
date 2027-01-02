@@ -4,6 +4,7 @@ import {
   isBelieved,
   questionsIn,
   returnsBesideBigTalk,
+  newBesideStory,
   roomBeside,
   type Due,
 } from "./beats.ts";
@@ -24,6 +25,7 @@ import {
   at,
   linesOf,
   type BigTalk,
+  type BigTalkHere,
   type LengthsOf,
   type Turn,
   type Turns,
@@ -141,16 +143,25 @@ function dueBeside(
   const spoken = held === undefined ? turns : [...turns, ...held.turns];
   const own = ownLinesIn(turns).flatMap((lines) => ownLine(trial(shop), lines) ?? []);
   const isNew = (line: LineId) => shop.world.memory.knownLine(line).isNew;
-  const teaches = shop.newLines > 0 && own.some(isNew);
-  return {
+  const teaches = new Set(own.filter(isNew));
+  const forNextTalk =
+    held === undefined && teaches.size <= mostNewBesideTalkLine
+      ? shop.neededForTalks.slice(0, 1)
+      : [];
+  const ownDue = new Set(own.filter((line) => shop.world.memory.knownLine(line).isDue)).size;
+  const wanted = {
     besides: new Set(ownLinesIn(spoken).flatMap(linesOf)),
+    missing: new Set([...missing, ...forNextTalk]),
+  };
+  const besideIt = newBesideStory(shop, wanted).length;
+  const room = roomBeside(shop, { ofStory: teaches.size, besideIt }) - ownDue;
+  return {
+    ...wanted,
     notTonight,
     askedInVisit: new Set(voicesIn(spoken)),
-    cameAlready: new Set(own.filter((line) => shop.world.memory.knownLine(line).isDue)).size,
     placesLeft: pieces.filter((piece) => piece.is === "returns").length,
     mistakes: turns.filter(isMistake).length,
-    missing: new Set(missing),
-    room: held === undefined ? roomBeside(shop, teaches) : returnsBesideBigTalk,
+    room: held === undefined ? room : Math.min(returnsBesideBigTalk, room),
   };
 }
 
@@ -165,7 +176,7 @@ function afterReturns(due: Due, made: readonly Planned[]): Due {
     ...due,
     askedInVisit: new Set([...due.askedInVisit, ...asked]),
     besides: new Set([...due.besides, ...came.map(({ line }) => line)]),
-    cameAlready: due.cameAlready + came.filter(({ needs }) => needs === "old-place").length,
+    room: due.room - came.filter(({ needs }) => needs === "old-place").length,
     placesLeft: due.placesLeft - 1,
     mistakes: due.mistakes + came.filter(({ turns }) => turns.some(isBelieved)).length,
   };
@@ -184,30 +195,47 @@ function piecesOf(
     const before = last?.is === "turns" && last.beat === beat ? last.turns : [];
     pieces.push({ is: "turns", beat, turns: [...before, ...turns] });
   };
-  for (const turn of inThisLength(shop, written)) {
+  for (const turn of inThisVisit(shop, written, bigTalk)) {
     if (typeof turn === "string") add([turn]);
     else if (turn.type === "beat") ({ beat } = turn);
     else if (turn.type === "returns-here") pieces.push({ is: "returns", beat, who: turn.who });
-    else if (turn.type !== "big-talk-here") add([turn]);
-    else if (bigTalk === undefined) add(turn.instead);
-    else pieces.push({ is: "talk", beat: "big-talk", talk: bigTalk });
+    else if (turn.type === "held-here")
+      pieces.push({ is: "talk", beat: "big-talk", talk: turn.talk });
+    else add([turn]);
   }
   return pieces;
 }
 
-function inThisLength(shop: Workshop, written: Written): readonly OfOneLength[] {
-  return written.flatMap((turn) =>
-    typeof turn === "object" && turn.type === "lengths"
-      ? inThisLength(shop, turnsFor(shop, turn))
-      : [turn],
-  );
+function inThisVisit(
+  shop: Workshop,
+  written: Written,
+  talk: BigTalk | undefined,
+): readonly OfThisVisit[] {
+  return written.flatMap((turn): readonly OfThisVisit[] => {
+    if (typeof turn === "string") return [turn];
+    switch (turn.type) {
+      case "lengths":
+        return inThisVisit(shop, turnsFor(shop, turn), talk);
+      case "big-talk-here":
+        return talk === undefined
+          ? inThisVisit(shop, turn.instead, talk)
+          : [{ type: "held-here", talk }];
+      default:
+        return [turn];
+    }
+  });
 }
 
 function trial(shop: Workshop): Workshop {
   return { ...shop, leastTimes: new Map<string, number>() };
 }
 
-type OfOneLength = Exclude<WrittenTurn, LengthsOf<WrittenTurn>>;
+interface HeldHere {
+  readonly type: "held-here";
+  readonly talk: BigTalk;
+}
+
+type OfThisVisit = Exclude<WrittenTurn, LengthsOf<WrittenTurn> | BigTalkHere> | HeldHere;
 
 function speakerBefore(before: readonly Piece[]): PersonId | undefined {
   const turns = before.flatMap(turnsOf);
@@ -237,3 +265,5 @@ function turnsOf(piece: Piece): Turns {
 function isSaidAloud(turn: Turn): boolean {
   return typeof turn === "object" && ["you", "says", "quote", "at", "first-of"].includes(turn.type);
 }
+
+const mostNewBesideTalkLine = 1;

@@ -2,27 +2,31 @@ import type { LineWord } from "@streetthai/content";
 import type { ReactNode } from "react";
 import { SpelledLine } from "../../components/spelled-line.tsx";
 import { cn } from "../../lib/utils.ts";
-import { heardType, lineType, questionType } from "./talk-classes.ts";
+import {
+  groundClassNames,
+  heardType,
+  lineType,
+  nightClassName,
+  questionType,
+  type TalkPlaceName,
+} from "./talk-classes.ts";
 
 export interface TalkScreenProps {
   /** Whose place it is. It gives the page a light tint in the light theme. Without it the page is plain. */
   ground?: TalkPlaceName | undefined;
-  /** The page is dark in both themes, because it is night in the street. */
-  isDark?: boolean;
+  /** The page is a deep blue night in both themes, because the power is out in the street. */
+  isNight?: boolean;
   /** What the whole page does as it opens: two small jumps, the way into the dark, or the picture that comes out of it. */
   moves?: "thump" | "goes-dark" | "comes-up";
   /** From top to bottom a `Place`, a `TalkGround` and a `TalkFoot`, or a `SaidPage` instead of the last two. */
   children: ReactNode;
 }
 
-/** `stairs` is in front of the Learner's own door, and `door` is the door of somebody else. */
-export type TalkPlaceName = "desk" | "stairs" | "stall" | "ride" | "door";
-
 /**
  * One screen of a talk, as high as the phone. The foot never moves, the picture gives way first when there is much to
  * read, and then the middle scrolls. On a laptop the picture stands on the left over the full height.
  */
-export function TalkScreen({ ground, isDark = false, moves, children }: TalkScreenProps) {
+export function TalkScreen({ ground, isNight = false, moves, children }: TalkScreenProps) {
   return (
     <main
       data-slot="talk-screen"
@@ -31,8 +35,8 @@ export function TalkScreen({ ground, isDark = false, moves, children }: TalkScre
       className={cn(
         "flex h-dvh flex-col overflow-hidden bg-background text-foreground compact:[--talk-largest-in-rows:25]",
         "lg:grid lg:grid-cols-[minmax(0,740fr)_minmax(0,700fr)] lg:grid-rows-[minmax(0,1fr)_auto] lg:*:data-[slot=place]:row-span-2",
-        ground !== undefined && grounds[ground],
-        isDark && "dark",
+        ground !== undefined && groundClassNames[ground],
+        isNight && nightClassName,
       )}
     >
       {children}
@@ -86,11 +90,13 @@ export interface GroundTextProps {
   size: "line" | "question";
   /** What stands at the end of the line, such as Play. */
   beside?: ReactNode;
+  /** Stands here instead for now. The large words keep their place, so nothing moves when they come. */
+  before?: string | undefined;
   children: string;
 }
 
 /** The large words of a screen, which are its title. */
-export function GroundText({ over, size, beside, children }: GroundTextProps) {
+export function GroundText({ over, size, beside, before, children }: GroundTextProps) {
   const isLong = children.length > mostLettersInLargeLine;
   return (
     <div>
@@ -112,7 +118,14 @@ export function GroundText({ over, size, beside, children }: GroundTextProps) {
             size === "question" ? questionType : isLong ? heardType : lineType,
           )}
         >
-          {children}
+          {before === undefined ? (
+            children
+          ) : (
+            <span className="grid *:col-start-1 *:row-start-1">
+              <span className="invisible">{children}</span>
+              <span>{before}</span>
+            </span>
+          )}
         </h1>
         {beside}
       </div>
@@ -133,11 +146,4 @@ export function ThaiWord({ word }: ThaiWordProps) {
   );
 }
 
-const grounds = {
-  desk: "[--background:var(--talk-desk)]",
-  stairs: "[--background:var(--talk-stairs)]",
-  stall: "[--background:var(--talk-stall)]",
-  ride: "[--background:var(--talk-ride)]",
-  door: "[--background:var(--talk-door)]",
-} as const satisfies Readonly<Record<TalkPlaceName, string>>;
 const mostLettersInLargeLine = 24;

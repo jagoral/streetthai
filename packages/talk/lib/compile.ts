@@ -1,6 +1,6 @@
 import type { Voice } from "@streetthai/content";
 import { chanceOfRight, leastTimeOf } from "./checks.ts";
-import { startingLarge, startingSmall } from "./letters.ts";
+import { startingSmall } from "./letters.ts";
 import type { AnswerToChoose, Clip, KindOfAnswer, LineId, NearLine } from "./lines.ts";
 import {
   isMet,
@@ -37,6 +37,7 @@ import {
   type WordOf,
   type You,
 } from "./script.ts";
+import { readOnce } from "./script-lines.ts";
 import {
   clipKey,
   type Check,
@@ -66,6 +67,7 @@ export interface Workshop {
   readonly mayBeNew: ReadonlySet<LineId>;
   readonly wishes: ReadonlySet<LineId>;
   readonly course: readonly LineId[];
+  readonly neededForTalks: readonly LineId[];
   readonly keepsQuiet: ReadonlySet<PersonId>;
   readonly leastTimes: Map<string, number>;
   readonly hasRoomForNew: boolean;
@@ -103,8 +105,9 @@ export function compile(
   setting: Setting,
 ): readonly Planned[] | undefined {
   const planned: Planned[] = [];
+  const partners = partnersIn(turns);
   for (const [index, turn] of turns.entries()) {
-    const to = partnerAt(turns, index) ?? setting.to;
+    const to = partners[index] ?? setting.to;
     const made = compileTurn(shop, turn, to === undefined ? setting : { ...setting, to });
     if (made === undefined) return undefined;
     planned.push(...made);
@@ -317,6 +320,8 @@ export function whoSpeaks(turn: Turn): readonly PersonId[] {
       return turn.of.asks.flatMap(whoSpeaks);
     case "if-said":
       return turn.said.flatMap(whoSpeaks);
+    case "when":
+      return turn.ways["unknown"]?.flatMap(whoSpeaks) ?? [];
     default:
       return [];
   }
@@ -328,10 +333,11 @@ function headingsOf(shop: Workshop, line: LineId, setting: Setting): Headings {
   const { asks, isHeardFirst = false, isUnaided = false } = setting;
   const to = partner(shop, setting);
   const verb = shop.world.library.isQuestion(line) ? "ask" : "tell";
-  const usual = to === null ? null : `${startingLarge(verb)} ${to.pronoun}:`;
+  const firstWord = verb === "ask" ? "Ask" : "Tell";
+  const usual = to === null ? null : `${firstWord} ${to.pronoun}:`;
   const withLine = asks?.endsWith(":") ? asks : usual;
   const question = to === null ? null : `What do you ${verb} ${to.pronoun}?`;
-  const order = withLine?.startsWith(startingLarge(verb)) ? withLine : usual;
+  const order = withLine?.startsWith(firstWord) ? withLine : usual;
   const heardFirst = order && `Listen first, then ${startingSmall(order)}`;
   return {
     asks: asks ?? (isUnaided ? question : withLine),
@@ -384,6 +390,14 @@ function compileTurn(shop: Workshop, turn: Turn, setting: Setting): readonly Pla
       return typeof turn.text === "string"
         ? [story(turn.text, { isLarge: true })]
         : [{ is: "words", parts: turn.text.parts, isLarge: true }];
+    case "brief": {
+      const brief = partsOf(turn.brief);
+      return [
+        shop.minutes === 1
+          ? { is: "words", parts: brief, isLarge: false }
+          : { is: "words", parts: partsOf(turn.text), isLarge: false, brief },
+      ];
+    }
     case "note":
       return [story(turn.text, { isNote: true })];
     case "quote": {
@@ -505,6 +519,7 @@ function compileMistaken(
   const afterNod = compile(shop, nodded, setting);
   if (wrong === undefined) return compile(shop, instead, { ...setting, to });
   const right = near && voiceIn(shop, { ...hears, lines: near.right });
+  if (near !== undefined) isPlayable(shop, { line: wrong.line, voice: shop.world.voice });
   const whenRight = near && compile(shop, near.whenRight, setting);
   if (said?.is !== "line" || afterNod === undefined) return undefined;
   const isRight = right !== undefined && whenRight !== undefined && shop.random() < chanceOfRight;
@@ -624,10 +639,15 @@ function compileLineChoice(shop: Workshop, turn: LineChoice, setting: Setting) {
   });
   const known = all.filter(({ line }) => !shop.world.memory.knownLine(line).isNew);
   const offered = known.length > 0 ? known : all;
-  const options = (turn.offers === "all" ? all : offered.slice(0, mostKnownLines)).map(
-    ({ id, line }) => optionOf(id, { line, after: [spoken(shop, line, setting)] }),
+  const options = (turn.offers === "known" ? offered.slice(0, mostKnownLines) : all).flatMap(
+    ({ id, line }) => {
+      const before = compile(shop, turn.before?.[id] ?? [], setting);
+      if (before === undefined) return [];
+      return [optionOf(id, { line, after: [...before, spoken(shop, line, setting)] })];
+    },
   );
-  if (options.length === 0) return undefined;
+  const isWhole = turn.offers !== "every" || all.length === Object.keys(turn.options).length;
+  if (options.length === 0 || !isWhole) return undefined;
   return [{ is: "choice", id: turn.id, asks: turn.asks, options } as const];
 }
 
@@ -665,7 +685,7 @@ function wordsOfTheirs(
 }
 
 function voiceIn(shop: Workshop, says: Says): PlannedVoice | undefined {
-  const { who, lines, instead, isAgain, english, means, seenAs } = says;
+  const { who, lines, instead, isAgain, english, means, seenAs, isToFamily } = says;
   const speaker = speakerOn(who, shop.metUpTo);
   const voice = voiceOf(who);
   const isOwn = isLineOf(lines);
@@ -684,6 +704,7 @@ function voiceIn(shop: Workshop, says: Says): PlannedVoice | undefined {
     isAgain: isAgain ?? false,
     english: english ?? (shop.world.memory.knownLine(line).isNew ? "when-new" : "closed"),
     means: means?.[line] ?? null,
+    ...(isToFamily && { isToFamily }),
   };
 }
 
@@ -816,14 +837,17 @@ function ordersLike(shop: Workshop, line: LineId): readonly FoundBelief[] {
 
 function nearOrders(shop: Workshop, line: LineId, voices: readonly Voice[]): readonly NearLine[] {
   const { world } = shop;
-  return world.library
+  const near = world.library
     .near({ line, voice: world.voice })
     .filter(
       (one) => one.line !== line && one.line.startsWith(world.scripts.sameOrder.orderIdPrefix),
     )
-    .slice(0, mostNearOrders)
-    .filter((one) => voices.every((voice) => isPlayable(shop, { line: one.line, voice })));
+    .slice(0, mostNearOrders);
+  for (const one of near) isPlayable(shop, { line: one.line, voice: world.voice });
+  return near.filter((one) => voices.every((voice) => isPlayable(shop, { line: one.line, voice })));
 }
+
+const partnersIn = readOnce((turns: Turns) => turns.map((_, index) => partnerAt(turns, index)));
 
 function partnerAt(turns: Turns, index: number): PersonId | undefined {
   const from = turns.slice(0, index).findLastIndex(isPlace) + 1;

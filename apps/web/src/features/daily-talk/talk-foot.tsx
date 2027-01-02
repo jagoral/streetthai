@@ -24,12 +24,16 @@ export interface TurnFoot {
    * for somebody who never wants to be asked.
    */
   speaking: "aloud" | "quietly" | "never";
+  /** The Learner taps one of two lines on the page, so there is no round button. */
+  chooses?: boolean;
   /** Give `slower` from the moment the whole line stands there, and nothing where there is no help. */
   help?: "help" | "slower" | undefined;
   /** Whether this turn was too short once already, as in `HoldToSay`. */
   wasTooShort: boolean;
   /** The turn is over and its line sounds. The buttons keep their look and their places, and none of them answers. */
   isOver?: boolean;
+  /** What stands in the place of the buttons once the turn is over. They keep their room, so nothing moves. */
+  instead?: ReactNode;
   /** Says "hold or tap" under "Speak". */
   hasHint?: boolean;
   clock?: TalkClock;
@@ -50,7 +54,15 @@ export interface StepFoot {
   form: "step";
   go: string;
   other?: string | undefined;
+  /** A quiet way above the wide button. It keeps its place from the start, so nothing moves when it comes. */
+  before?: QuietWay | undefined;
   onEvent: (event: StepFootEvent) => void;
+}
+
+export interface QuietWay {
+  readonly says: string;
+  readonly isThere: boolean;
+  readonly onPress: () => void;
 }
 
 export interface StepFootEvent {
@@ -83,9 +95,11 @@ export function TalkFoot(props: TalkFootProps) {
 function Turn({
   line,
   speaking,
+  chooses = false,
   help,
   wasTooShort,
   isOver = false,
+  instead,
   hasHint = false,
   clock,
   onEvent,
@@ -100,7 +114,7 @@ function Turn({
   const answers = !isOver && !isSpeaking;
   useStageKeys({
     h: help !== undefined && answers ? () => onEvent({ type: help }) : undefined,
-    " ": speaking !== "aloud" && answers ? () => onEvent({ type: "done" }) : undefined,
+    " ": speaking !== "aloud" && !chooses && answers ? () => onEvent({ type: "done" }) : undefined,
   });
 
   return (
@@ -109,8 +123,21 @@ function Turn({
       data-form="turn"
       inert={isOver}
       onContextMenu={(event) => event.preventDefault()}
-      className="grid min-h-45 shrink-0 touch-control lg:mx-auto lg:w-full lg:max-w-125 grid-cols-[1fr_112px_1fr] items-start justify-items-center px-3 pt-1.5 pb-[max(26px,env(safe-area-inset-bottom,0px))]"
+      className={cn(
+        "relative grid min-h-45 shrink-0 touch-control lg:mx-auto lg:w-full lg:max-w-125 grid-cols-[1fr_112px_1fr] items-start justify-items-center px-3 pt-1.5 pb-[max(26px,env(safe-area-inset-bottom,0px))]",
+        "*:transition-opacity *:duration-160 *:ease-linear",
+        instead !== undefined && "*:not-data-[slot=foot-instead]:opacity-0",
+        chooses && "compact:min-h-0",
+      )}
     >
+      {instead !== undefined && (
+        <div
+          data-slot="foot-instead"
+          className="absolute inset-x-0 top-1.5 flex justify-center starting:opacity-0"
+        >
+          {instead}
+        </div>
+      )}
       <SideSlot isAway={isSpeaking}>
         {help === "help" && (
           <SideButton icon="help" onPress={() => onEvent({ type: "help" })}>
@@ -123,7 +150,9 @@ function Turn({
           </SideButton>
         )}
       </SideSlot>
-      {speaking === "aloud" ? (
+      {chooses ? (
+        <span />
+      ) : speaking === "aloud" ? (
         <HoldToSay
           line={line}
           wasTooShort={wasTooShort}
@@ -161,10 +190,18 @@ function SideSlot({ isAway, children }: SideSlotProps) {
   return <div className={cn("w-full", isAway && "invisible")}>{children}</div>;
 }
 
-function Step({ go, other, onEvent }: StepFoot) {
+function Step({ go, other, before, onEvent }: StepFoot) {
   useStageKeys({ Enter: () => onEvent({ type: "go" }) });
   return (
     <div data-slot="talk-foot" data-form="step" className={barClassName}>
+      {before !== undefined && (
+        <QuietButton
+          onPress={before.onPress}
+          className={cn("justify-self-center", !before.isThere && "invisible")}
+        >
+          {before.says}
+        </QuietButton>
+      )}
       <button
         type="button"
         onClick={() => onEvent({ type: "go" })}

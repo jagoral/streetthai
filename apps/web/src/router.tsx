@@ -49,6 +49,7 @@ import {
 } from "./lib/area.ts";
 import { changeVersionCalmly, createAsking, createSurroundings } from "./lib/change-version.ts";
 import { createFocusReturn } from "./lib/focus-return.ts";
+import { askWorkerForLostFonts } from "./lib/fonts-from-worker.ts";
 import { inTurnAcrossTabs } from "./lib/in-turn.ts";
 import { createListScroll } from "./lib/list-scroll.ts";
 import { createOpenWords } from "./features/words/open-words.ts";
@@ -303,6 +304,7 @@ const loadBrowserSync = createClientOnlyFn(() => import("./sync/browser-sync.ts"
 
 /** The plugin would reload the page as soon as a new version is stored. `changeVersionCalmly` waits. */
 const registerServiceWorker = createClientOnlyFn(() => {
+  askWorkerForLostFonts();
   void import("virtual:pwa-register").then(({ registerSW }) =>
     registerSW({ immediate: true, onNeedReload: () => {} }),
   );

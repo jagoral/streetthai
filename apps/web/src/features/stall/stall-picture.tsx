@@ -19,7 +19,7 @@ export function StallPicture({ drinks, className }: StallPictureProps) {
     >
       <rect width="160" height="160" fill="var(--picture-rose)" />
       <rect y="128" width="160" height="32" fill="var(--picture-rose2)" />
-      <ellipse cx="80" cy="146" rx="60" ry="4.5" fill="var(--picture-sh)" />
+      <ellipse cx="80" cy="146" rx="60" ry="4.5" fill="var(--picture-rose3)" />
       <rect x="77" y="40" width="5" height="60" fill="var(--picture-k2)" />
       <path
         d="M14 46C18 20 46 10 80 10S142 20 146 46C140 41 131 41 124 46C117 41 105 41 97 46C91 41 69 41 63 46C55 41 43 41 36 46C29 41 20 41 14 46Z"

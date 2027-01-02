@@ -87,6 +87,24 @@ describe.each(themes)("%s theme WCAG contrast", (theme) => {
   });
 });
 
+describe("the night of a talk", () => {
+  const { color, tone } = designTokens.dark;
+
+  test.each(["talkNight", "talkNightCard"] as const)("text and tones stand out on %s", (ground) => {
+    for (const text of [color.foreground, color.mutedForeground, ...Object.values(tone)]) {
+      expect(contrastRatio(text, color[ground])).toBeGreaterThanOrEqual(textFloor);
+    }
+  });
+
+  test("text stands out on a raised button, and the night is the same in both themes", () => {
+    expect(contrastRatio(color.foreground, color.talkNightRaised)).toBeGreaterThanOrEqual(
+      textFloor,
+    );
+    const { talkNight, talkNightCard, talkNightRaised } = designTokens.light.color;
+    expect(color).toMatchObject({ talkNight, talkNightCard, talkNightRaised });
+  });
+});
+
 describe("no beige surfaces", () => {
   test.each(themes)("no %s color or tone is beige in OKLCH", (theme) => {
     const { color, tone } = designTokens[theme];

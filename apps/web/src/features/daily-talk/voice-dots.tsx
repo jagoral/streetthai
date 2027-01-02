@@ -1,7 +1,8 @@
 import { lineWords, type WordLine } from "@streetthai/content";
 import { lineWidth } from "@streetthai/ui";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, useState, type ReactNode } from "react";
 import { cn } from "../../lib/utils.ts";
+import { useActsAlong, type Acting } from "../acts/use-acting.ts";
 import { dotCount, dotRow, dotsFilled } from "./dots-filled.ts";
 import { lineOfWords, nameOf } from "./line-part.ts";
 import { speechOf } from "./press-run.ts";
@@ -23,6 +24,10 @@ export interface VoiceDotsProps {
   voice: TalkVoice;
   /** The place of a word that the Learner missed. It stands there already, and the rest of the line is dots. */
   missed?: number | undefined;
+  /** The picture in which the words of the line act while the voice says them in `heard`. */
+  acting?: Acting | undefined;
+  /** Called in `heard` with each syllable that the voice says, and with nothing when it is over. */
+  onSyllable?: (syllable: number | undefined) => void;
   /** Called in `heard` when the voice is over, also when it did not load. */
   onHeard?: (end: LineEnd) => void;
   /** What stands in the free place until the Learner speaks, such as "Just nod". */
@@ -39,6 +44,8 @@ export function VoiceDots({
   phase,
   voice,
   missed,
+  acting,
+  onSyllable = ignore,
   onHeard = ignore,
   children,
 }: VoiceDotsProps) {
@@ -73,6 +80,8 @@ export function VoiceDots({
           line={line}
           voice={voice}
           isLarge={missed !== undefined}
+          acting={acting}
+          onSyllable={onSyllable}
           onHeard={onHeard}
         />
       ) : (
@@ -89,18 +98,26 @@ interface HeardLineProps {
   line: WordLine;
   voice: TalkVoice;
   isLarge: boolean;
+  acting: Acting | undefined;
+  onSyllable: (syllable: number | undefined) => void;
   onHeard: (end: LineEnd) => void;
 }
 
-function HeardLine({ line, voice, isLarge, onHeard }: HeardLineProps) {
+function HeardLine({ line, voice, isLarge, acting, onSyllable, onHeard }: HeardLineProps) {
   const [first] = useState(() => [{ line, speed: "usual" } as const]);
-  const { arrived, ride } = useLineVoice({
+  const { arrived, ride, syllable } = useLineVoice({
     line,
     voice,
     first,
     isHushed: false,
-    onOver: onHeard,
+    onOver(end) {
+      along.end();
+      onHeard(end);
+    },
   });
+  const along = useActsAlong({ line, acting, motion: voice.clock, syllable });
+  const tell = useEffectEvent(onSyllable);
+  useEffect(() => tell(syllable), [syllable]);
   const look = isLarge ? { largest: 40, hasMeanings: true } : { largest: 21, least: 16 };
   return (
     <TalkWords line={line} ride={ride} arrived={arrived} dotsFrom={dotRow.height / 2} {...look} />

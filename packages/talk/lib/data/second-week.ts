@@ -975,7 +975,7 @@ export const secondWeek: readonly EveningScript[] = [
       beat("your-day"),
       dinnerForTheDriver,
       beat("stays-open"),
-      inTheEvening(at("stall")),
+      inTheEvening(at("dinner", "power-out")),
       large(
         "Late in the evening you come past the stall. Four tables are full, and everybody is listening.",
       ),
@@ -993,7 +993,7 @@ export const secondWeek: readonly EveningScript[] = [
       ),
       "You told that to one person.",
       go("Look who it is"),
-      inTheEvening(at("motorbike")),
+      inTheEvening(at("motorbike", "power-out")),
       large("There is no phone. Lung Chai tells it to his motorbike."),
       "You all tell him something at the red light. And at night four tables listen.",
       when(envelope, {

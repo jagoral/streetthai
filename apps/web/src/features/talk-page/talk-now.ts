@@ -1,10 +1,14 @@
 import type { WordLine } from "@streetthai/content";
+import type { PicturedWord } from "@streetthai/content/word-pictures";
 import type { Clip, Move } from "@streetthai/talk";
 import { createContext, use } from "react";
 import type { SaidBefore } from "../daily-talk/speaker-card.tsx";
 import type { TurnFoot } from "../daily-talk/talk-foot.tsx";
 import type { TalkVoice } from "../daily-talk/talk-voice.ts";
 import type { LineEnd } from "../daily-talk/use-line-voice.ts";
+import type { Answering } from "../acts/use-act-after-voice.ts";
+import type { Acting } from "../acts/use-acting.ts";
+import type { MovedPictures } from "../acts/use-line-picture.ts";
 import type { Shot } from "./camera.ts";
 import type { StoryNow } from "./scenes.ts";
 import { startingLarge } from "../daily-talk/talk-text.ts";
@@ -14,13 +18,25 @@ import type { Talk } from "./use-talk.ts";
 export interface TalkNow {
   readonly talk: Talk;
   readonly voice: TalkVoice;
+  /** Somebody is speaking now, or the Learner hears a line. */
+  readonly isVoiceHeard: boolean;
   readonly story: StoryNow;
   readonly shot: Shot;
+  /** What the words of a line do in the picture that stands there now, and nothing where no word does anything. */
+  readonly actingOf: (id: string, line: WordLine) => Acting | undefined;
+  /** The word of a line whose Moving Picture stands beside it, where no word does anything in the place itself. */
+  readonly picturedIn: (id: string, line: WordLine) => PicturedWord | undefined;
+  /** The Moving Pictures that have moved by themselves in this visit. */
+  readonly moved: MovedPictures;
+  /** The word of somebody else's line that is acted there after their voice. */
+  readonly answeringTo: (id: string) => Answering | undefined;
   readonly speaking: TurnFoot["speaking"];
   readonly onCanTalk: (canTalk: boolean) => void;
   /** The moment whose card says "AI voice". */
   readonly firstCardAt: number | undefined;
   readonly send: (move: Move) => void;
+  /** Goes on because of a tap that hit no button. A second fast tap then hits nothing on the next screen. */
+  readonly goOnByTap: (move: Move) => void;
   /** A voice is over. The page moves the focus then, and counts the sounds that didn't come, where `end` tells it. */
   readonly onHeard: (end?: LineEnd) => void;
   /** Moves the focus to the first words, for a second view of the same moment. */

@@ -62,6 +62,7 @@ function movesOf(moment: Moment): readonly Move[] {
         ...spoken([0, 5000]),
         ...(moment.letPass === undefined ? [] : [moment.letPass]),
         ...(moment.help === undefined ? [] : [moment.help]),
+        ...(moment.toChoose ?? []).map(({ press }) => press),
         ...changes,
       ];
     case "line":
@@ -165,10 +166,22 @@ function worldFor(one: Visit): TalkWorld {
   });
 }
 
+const started = new Map<string, TalkRecord>();
+
+/** The properties of one seed get the same visits, and the same visit always starts alike. */
 function startOf(one: Visit, world: TalkWorld): TalkRecord {
-  const record = recordBefore(one.evening);
+  const key = JSON.stringify(one);
   const start = one.more ? startOneMore : startEvening;
-  return start({ record, world, minutes: one.minutes, random: seeded(one.seed) });
+  const record =
+    started.get(key) ??
+    start({
+      record: recordBefore(one.evening),
+      world,
+      minutes: one.minutes,
+      random: seeded(one.seed),
+    });
+  started.set(key, record);
+  return record;
 }
 
 const runs = { seed: 20_270_102, numRuns: 300 } as const;
@@ -227,8 +240,8 @@ describe("a random visit", () => {
         const world = worldFor(one);
         const played = walk(startOf(one, world), seeded(one.seed), world.day);
         const beliefs = of(played, "speak").filter(
-          ({ belief, isSecondTry, helped }) =>
-            belief !== undefined && !isSecondTry && helped === "none",
+          ({ belief, letPass, isSecondTry, helped }) =>
+            belief !== undefined && letPass !== undefined && !isSecondTry && helped === "none",
         );
         const grown = new Set(of({ moments: kept(played) }, "grow").map(({ clip }) => clip.line));
         const isFree = !one.more && teachesItsOwn(one.evening);
@@ -238,7 +251,9 @@ describe("a random visit", () => {
           ...moment.told.flatMap((told) => (told.is === "voice" ? [told.clip.line] : [])),
           ...("clip" in moment && moment.clip !== undefined ? [moment.clip.line] : []),
           ...("belief" in moment && moment.belief !== undefined ? [moment.belief.clip.line] : []),
-          ...(moment.kind === "speak" ? [moment.line] : []),
+          ...(moment.kind === "speak"
+            ? [moment.line, ...(moment.toChoose ?? []).map(({ clip }) => clip.line)]
+            : []),
         ]);
         expect(heard.filter((line) => one.silent.includes(old(line)))).toEqual([]);
       }),
@@ -353,7 +368,7 @@ describe("a hundred visits", () => {
       record = settleFacts(parseTalkRecord(JSON.stringify(record)), record.owed);
       expect(record.owed).toEqual([]);
     }
-    expect(evening).toBe(18);
+    expect(evening).toBe(street.evenings.length + 1);
     expect(JSON.stringify(record).length).toBeLessThan(120_000);
   });
 });

@@ -4,8 +4,8 @@ import { Tortoise } from "./tortoise.tsx";
 export function WaitTortoise() {
   return (
     <>
-      <path d="M-10 -5H176" stroke="#9fb795" strokeWidth="2.500" />
-      <rect x="-10" y="-4" width="186" height="6" fill="#cbdcc4" />
+      <path d="M-10 -5H176" stroke="var(--ground-edge)" strokeWidth="2.500" />
+      <rect x="-10" y="-4" width="186" height="6" fill="var(--ground)" />
       <path d="M34 -5V-46" stroke="#506e98" strokeWidth="4.500" strokeLinecap="round" />
       <circle cx="34" cy="-62" r="21" fill="#506e98" />
       <circle cx="34" cy="-62" r="17" fill="#ffffff" />

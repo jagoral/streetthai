@@ -19,6 +19,8 @@ export interface LineVoiceOptions {
   first: readonly Saying[];
   /** While this is true nothing sounds, because the Learner speaks. */
   isHushed: boolean;
+  /** While this is true the first saying is still to come, and no syllable has arrived. */
+  isWaiting?: boolean;
   /** Called each time that what was asked for is over, however it ended, so that a talk never waits for a sound. */
   onOver: (end: LineEnd) => void;
   /**
@@ -37,6 +39,8 @@ export interface LineVoice {
   readonly isPlaying: boolean;
   /** How many syllables have sounded while the line comes for the first time, and afterwards all of them. */
   readonly arrived: number;
+  /** The syllable that sounds now, each time that the line is said. */
+  readonly syllable: number | undefined;
   /** Whether the last clip stayed silent. It holds until one comes to its end. */
   readonly hasFailed: boolean;
   readonly ride: BallRide;
@@ -55,6 +59,7 @@ export function useLineVoice({
   voice: { audio, clock, isOff, isSlower, onSound },
   first,
   isHushed,
+  isWaiting = false,
   onOver,
   onInterrupted,
 }: LineVoiceOptions): LineVoice {
@@ -94,7 +99,7 @@ export function useLineVoice({
   } = useClipPlayback({
     audio,
     url: isOff ? undefined : said.clip?.url,
-    autoPlay: isBusy && !isHushed,
+    autoPlay: isBusy && !isHushed && !isWaiting,
     turn: asked.turn,
     playbackRate: isSlower || now?.speed === "slow" ? slowerRate : 1,
     onEnd: goOn,
@@ -176,7 +181,17 @@ export function useLineVoice({
 
   const all = line.syllables.length;
   const arrived = isComing && isOwnLine && isBusy ? (syllable ?? -1) + 1 : all;
-  return { isPlaying, arrived, hasFailed, ride, clipTime, say, toggle, stop };
+  return {
+    isPlaying,
+    arrived,
+    syllable: isOwnLine ? syllable : undefined,
+    hasFailed,
+    ride,
+    clipTime,
+    say,
+    toggle,
+    stop,
+  };
 }
 
 interface Asked {

@@ -59,10 +59,10 @@ test("each merge to main has a CI run of its own, which no later merge cancels",
   );
 });
 
-test("the browser tests with every phrase run in three parts, and no part is left out", () => {
+test("the browser tests with every phrase run in four parts, and no part is left out", () => {
   const size = readFileSync(join(repoRoot, ".github/workflows/library-size.yml"), "utf8");
-  expect(size).toContain("        part: [1, 2, 3]\n");
-  expect(size).toContain("      - run: bun run test:browser --shard=${{ matrix.part }}/3\n");
+  expect(size).toContain("        part: [1, 2, 3, 4]\n");
+  expect(size).toContain("      - run: bun run test:browser --shard=${{ matrix.part }}/4\n");
 });
 
 test("only a draft leaves out the browser tests with every phrase, and Ready for review starts them", () => {
