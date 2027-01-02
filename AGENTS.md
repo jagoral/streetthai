@@ -29,7 +29,7 @@
 - Full suites and full builds run in CI.
 - Stop only a process you started, by its number; `pkill` has stopped other threads and the owner's apps.
 - Run a test file only through `bun test` or `bun run`. Plain `bun <file>` poisons the cache that all checkouts share.
-- Mute every browser you start, because Playwright does that only for Chromium without a window, and all others may play the recordings out loud to the owner.
+- No test browser makes a sound on this Mac, ever. Playwright mutes only Chromium without a window; WebKit, Firefox and a window play the recordings out loud to the owner. So give every context that a script of yours opens `playNoSound` of `e2e/no-sound.ts` before its first page. The e2e flows have it through `e2e/network-guard.ts`.
 
 ## Technology values
 

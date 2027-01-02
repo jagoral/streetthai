@@ -1,5 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { test as base, expect, type BrowserContext } from "@playwright/test";
+import { playNoSound } from "./no-sound.ts";
 
 export { expect };
 
@@ -56,10 +57,11 @@ export const test = base.extend<SpecFixtures>({
 
 /**
  * Aborts every request from `context` to a non-localhost origin and records its origin. Audio Clips are answered
- * from the local fixture.
+ * from the local fixture, and nobody hears them.
  */
 export async function guardNetwork(context: BrowserContext): Promise<NetworkGuard> {
   const blocked: string[] = [];
+  await playNoSound(context);
   await context.route("**/*", async (route) => {
     const url = new URL(route.request().url());
     if (isLocalOrigin(url)) {
