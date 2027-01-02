@@ -770,7 +770,7 @@ function spelling({ syllables }: WordLine): string {
 
 /** How many drinks stand on the picture of the stall. */
 function onStall(): number {
-  return document.querySelectorAll('main [data-slot="stall-picture"] use').length;
+  return document.querySelectorAll('main [data-slot="stall-picture"] [data-drink]').length;
 }
 
 /** How many pictures of drinks the page shows. */
