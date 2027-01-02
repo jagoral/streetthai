@@ -863,6 +863,15 @@ describe("a Big Talk", () => {
     expect(played.record.owed).toContainEqual(expect.objectContaining({ kind: "evening" }));
   });
 
+  test("waits after a week away, and Today doesn't promise it", () => {
+    const weekLater = tonight({ day: dayAfter(6) });
+    expect(heldIn(visit({ world: weekLater }))).toEqual([]);
+    expect(talkToday(recordBefore(8), weekLater).bigTalk?.comes).toBe("later");
+    expect(talkToday(recordBefore(8), tonight({ day: dayAfter(5) })).bigTalk?.comes).toBe(
+      "tonight",
+    );
+  });
+
   test("never comes on an Evening in one minute, before its Evening, on a later one, or twice", () => {
     expect(beatsOf({ minutes: 1, world: tonight() })).not.toContain("big-talk");
     for (const world of [

@@ -36,7 +36,9 @@ import {
 } from "../script.ts";
 import { dinnerForTheDriver, firstDinner } from "./day-questions.ts";
 import {
+  aboutAMeal,
   alreadyFull,
+  eatenAlready,
   deliciousButSpicy,
   envelope,
   fromThreeMinutes,
@@ -44,6 +46,7 @@ import {
   inSixMinutes,
   itsNothing,
   saidNothing,
+  stillHungry,
   toldGolf,
 } from "./story-parts.ts";
 
@@ -663,6 +666,7 @@ export const secondWeek: readonly EveningScript[] = [
       last: "Lung Chai doesn't eat spicy food. Only Bpâa Noi knew that, and now you know it, too.",
       question: "Does the whole street know it now?",
     },
+    notTonight: eatenAlready,
     whole: [
       when(toldGolf, {
         tell: [
@@ -765,7 +769,6 @@ export const secondWeek: readonly EveningScript[] = [
       fromThreeMinutes(beat("your-day"), whereToday, beat("comes-back"), returnsHere),
       beat("stays-open"),
       at("motorbike"),
-      lengths({ short: [], long: [], longest: [returnsHere], withoutNew: [returnsHere] }),
       "At the corner stands Lung Chai. He looks at his helmet, and not at you.",
       thankThem({ asks: "What do you tell him?", why: "He is the only one left." }),
       says.driver("dont-know"),
@@ -776,6 +779,12 @@ export const secondWeek: readonly EveningScript[] = [
         ],
         keep: ["So it was Lung Chai. He has noticed that nobody talks about his box."],
         unknown: ["So it was Lung Chai. He has noticed that nobody talks about his box."],
+      }),
+      lengths({
+        short: [],
+        long: [],
+        longest: [go("Nod"), returnsHere],
+        withoutNew: [go("Nod"), returnsHere],
       }),
       go("Good night"),
       at("door", "suitcase"),
@@ -853,6 +862,7 @@ export const secondWeek: readonly EveningScript[] = [
       last: "Bpâa Noi has put a soup in front of you. She makes it only for people who live here.",
       question: "What are they all waiting for?",
     },
+    notTonight: aboutAMeal,
     whole: [
       says.golf("really-really-delicious"),
       "Golf has the same soup. And he drinks two glasses of water.",
@@ -904,6 +914,7 @@ export const secondWeek: readonly EveningScript[] = [
       last: "You told Bpâa Noi: It's delicious but spicy. She closed early, and there was light in her kitchen until midnight.",
       question: "What has she done with the soup?",
     },
+    notTonight: aboutAMeal,
     whole: [
       says.cook(["core-try-this-one", "never-eaten-durian#1"], "“Try this one,” she says."),
       "She has been waiting for you, and a new bowl is steaming on the table.",
@@ -1026,6 +1037,7 @@ export const secondWeek: readonly EveningScript[] = [
       last: "Bpâa Noi's card was empty. You come past her stall on your way to a lunch for four.",
       question: "Why has she written nothing?",
     },
+    notTonight: aboutAMeal,
     whole: [
       says.cook("where-off-to"),
       "You ask her about her card. She forgets every name, she says. And that is even true.",
@@ -1069,6 +1081,7 @@ export const secondWeek: readonly EveningScript[] = [
       last: "Beam said: Be careful! And the name that you wrote down is still in its envelope.",
       question: "What does Beam know?",
     },
+    notTonight: stillHungry,
     whole: [
       lengths({
         short: [],

@@ -35,6 +35,9 @@ export function inSixMinutes(...turns: Written): LengthsOf<WrittenTurn> {
   return lengths({ short: [], long: [], longest: turns });
 }
 
+export const stillHungry = ["there-yet#1", "not-yet-hungry"] as const;
+export const eatenAlready = ["ive-eaten", "eaten-already"] as const;
+export const aboutAMeal = [...stillHungry, ...eatenAlready, "eaten-yet"] as const;
 export const likeIt = ["like-it-a-lot", "yes-i-like-it"] as const;
 export const hereItIs = ["brought-you-something", "yes-please#2"] as const;
 export const thanksALot = ["brought-you-something#1", "thank-you#1"] as const;

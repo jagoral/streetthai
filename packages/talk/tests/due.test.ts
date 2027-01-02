@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { linesIn, type Minutes } from "../index.ts";
+import { linesIn, type LineMemory, type Minutes } from "../index.ts";
 import {
   answer,
   at,
@@ -263,6 +263,16 @@ describe("what somebody has wrong about a line that is due", () => {
     expect(believed({ street: { today } })).toEqual([[undefined, "stall"]]);
     expect(believed({}, "He stands at his door.")).toEqual([[undefined, "stall"]]);
   });
+});
+
+const turnsWithout = (notTonight: readonly string[], memory: LineMemory) =>
+  turnsOf(tell([...golfIsHere, needed(you("live-here"))], { memory, story: { notTonight } }));
+
+test("a line that doesn't fit an Evening waits for the next one, and can still be a new one there", () => {
+  const due = dueWith(4, "im-sleepy", "im-good");
+  expect(turnsWithout([], due)).toEqual(["im-sleepy", "im-good", "new live-here"]);
+  expect(turnsWithout(["im-sleepy"], due)).toEqual(["im-good", "new live-here"]);
+  expect(turnsWithout(["live-here"], memoryOf({ hello: 1 }))).toEqual(["new live-here"]);
 });
 
 describe("beside a new line", () => {

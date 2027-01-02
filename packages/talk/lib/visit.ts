@@ -269,6 +269,7 @@ export interface PlannedOption {
   readonly name: string | null;
   readonly kinds: readonly PlannedOption[];
   readonly line: LineId | null;
+  readonly means: string | null;
   readonly hear: Clip | null;
   readonly after: readonly Planned[];
 }

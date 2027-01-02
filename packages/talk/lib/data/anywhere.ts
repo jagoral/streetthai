@@ -1,5 +1,5 @@
 import type { AnswerList, LineId } from "../lines.ts";
-import { sayLetsGo } from "./story-parts.ts";
+import { itsNothing, sayLetsGo } from "./story-parts.ts";
 import { you, type Anywhere, type Lines } from "../script.ts";
 
 type Around = (line: LineId) => Anywhere;
@@ -46,7 +46,7 @@ export const anywhere: Readonly<Record<LineId, Anywhere>> = {
   ...each(askedWith("yes-i-have#1"), "like-it-a-lot", "yes-i-like-it", "delicious"),
   ...each(askedWith("do-you-like-thailand"), "like-thailand"),
   ...each(askedWith("slept-well"), "slept-well#1", "slept-well#2", "cant-sleep"),
-  ...each(askedWith("a-little-sad#1"), "why#2"),
+  "why#2": (they) => [they("a-little-sad#1"), itsNothing],
   ...each(askedWith("how-long-here"), "here-a-week", "how-long-here#1", "how-long-here#2"),
   ...each(askedWith("want-to-try-some"), "want-to-try-some#2", "no-thank-you"),
   ...each(askedWith("want-to-try-some", "yes-please#2"), "yes-please"),

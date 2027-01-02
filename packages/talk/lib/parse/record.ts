@@ -64,6 +64,7 @@ const answer = {
   id: z.string(),
   words: z.exactOptional(z.string()),
   line: z.exactOptional(z.string()),
+  means: z.exactOptional(z.string()),
   picture: z.exactOptional(z.string()),
 };
 

@@ -1,4 +1,3 @@
-import type { Voice } from "@streetthai/content";
 import type { CheckResult, Day } from "@streetthai/progress";
 import {
   afterTurn,
@@ -362,8 +361,13 @@ function afterChange(stage: Stage): Stage | undefined {
   );
 }
 
-function answerOf({ id, words, line }: PlannedOption): Answer {
-  return { id, ...(words !== null && { words }), ...(line !== null && { line }) };
+function answerOf({ id, words, line, means }: PlannedOption): Answer {
+  return {
+    id,
+    ...(words !== null && { words }),
+    ...(line !== null && { line }),
+    ...(means !== null && { means }),
+  };
 }
 
 function keep(stage: Stage, id: string, answer: Answer): Stage {
@@ -480,7 +484,7 @@ function play(stage: Stage, turn: Planned): Played {
         return tell({ is: "own-word", who: turn.who, words: own.words });
       }
       const isLost =
-        turn.asked !== null && turn.instead !== null && !isRecorded(stage, turn.asked, turn.voice);
+        turn.asked !== null && turn.instead !== null && ownLineIn(stage, turn) === undefined;
       return isLost
         ? tell({ is: "sentence", text: turn.instead, isNote: false })
         : quiet(withVoice(stage, turn));
@@ -553,7 +557,9 @@ function play(stage: Stage, turn: Planned): Played {
 function withVoice(stage: Stage, turn: PlannedVoice): Stage {
   const { visit, record } = stage;
   const { street } = record;
-  const line = lineOfVoice(stage, turn);
+  const own = ownLineIn(stage, turn);
+  const line = own?.line ?? turn.line;
+  const means = own?.means ?? turn.means;
   const isMet = street.met.includes(line);
   const voice: Told = {
     is: "voice",
@@ -561,7 +567,7 @@ function withVoice(stage: Stage, turn: PlannedVoice): Stage {
     clip: { line, voice: turn.voice },
     showsMeaning: turn.english === "open" || (turn.english === "when-new" && !isMet),
     isAgain: turn.isAgain,
-    ...(turn.means !== null && { means: turn.means }),
+    ...(means !== null && { means }),
   };
   return withMet({ ...stage, visit: { ...visit, told: [...visit.told, voice] } }, line);
 }
@@ -655,7 +661,8 @@ function playLine(stage: Stage, { use: planned }: PlannedLine): Stage {
 
 function useNow(stage: Stage, use: LineUse): LineUse {
   if (use.use === "grow" || use.asked === null) return use;
-  return { ...use, line: lineOfVoice(stage, { ...use, voice: stage.visit.voice }) };
+  const own = ownLineIn(stage, { asked: use.asked, voice: stage.visit.voice });
+  return own === undefined ? use : { ...use, ...own };
 }
 
 function checkIn(use: LineUse, line: LineId): Check {
@@ -679,11 +686,6 @@ function checkIn(use: LineUse, line: LineId): Check {
   }
 }
 
-function isRecorded({ record, visit }: Stage, asked: string, voice: Voice): boolean {
-  const line = record.street.answers[asked]?.line;
-  return line !== undefined && visit.leastTimes[clipKey({ line, voice })] !== undefined;
-}
-
 function playCheck(stage: Stage, check: Check): Stage {
   const { street } = stage.record;
   const lines = street.today.lines.map((one) =>
@@ -693,14 +695,18 @@ function playCheck(stage: Stage, check: Check): Stage {
   return show(next, startCheck(check, stage.visit.told));
 }
 
-function lineOfVoice(
+interface OwnLine {
+  readonly line: LineId;
+  readonly means: string | null;
+}
+
+function ownLineIn(
   { record, visit }: Stage,
-  { asked, line, voice }: Pick<PlannedVoice, "asked" | "line" | "voice">,
-): LineId {
-  const own = asked === null ? undefined : record.street.answers[asked]?.line;
-  const isPlayable =
-    own !== undefined && visit.leastTimes[clipKey({ line: own, voice })] !== undefined;
-  return isPlayable ? own : line;
+  { asked, voice }: Pick<PlannedVoice, "asked" | "voice">,
+): OwnLine | undefined {
+  const { line, means = null } = (asked === null ? undefined : record.street.answers[asked]) ?? {};
+  const isPlayable = line !== undefined && visit.leastTimes[clipKey({ line, voice })] !== undefined;
+  return isPlayable ? { line, means } : undefined;
 }
 
 function sayAfter(line: LineId | null, ownWord: string | null): ShownSayAfter {

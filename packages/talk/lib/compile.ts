@@ -242,13 +242,14 @@ export function turnsFor<One>(
 
 export function optionOf(
   id: string,
-  { words, name, line, hear, kinds = [], after = [] }: OptionScript,
+  { words, name, line, means, hear, kinds = [], after = [] }: OptionScript,
 ): PlannedOption {
   return {
     id,
     words: words ?? null,
     name: name ?? null,
     line: line ?? null,
+    means: means ?? null,
     hear: hear ?? null,
     kinds,
     after,
@@ -604,6 +605,7 @@ interface OptionScript {
   readonly words?: string | undefined;
   readonly name?: string | undefined;
   readonly line?: LineId | undefined;
+  readonly means?: string | undefined;
   readonly hear?: Clip | undefined;
   readonly kinds?: readonly PlannedOption[];
   readonly after?: readonly Planned[];
@@ -704,17 +706,17 @@ function pictureOf(shop: Workshop, answer: AnswerToChoose, setting: Setting): Pl
 
 function oneOf(
   shop: Workshop,
-  { id, words, line }: AnswerToChoose | KindOfAnswer,
+  { id, words, line, means }: AnswerToChoose | KindOfAnswer,
   setting: Setting,
 ): PlannedOption {
   const clip = line === undefined ? undefined : { line, voice: shop.world.voice };
   const isSpoken = clip !== undefined && isPlayable(shop, clip);
   const after: readonly Planned[] = isSpoken
-    ? [spoken(shop, clip.line, setting)]
+    ? [spoken(shop, clip.line, { ...setting, ...(means && { means: { [clip.line]: means } }) })]
     : words === undefined
       ? []
       : [{ is: "own-word", words }];
-  return optionOf(id, { words, line, after });
+  return optionOf(id, { words, line, means, after });
 }
 
 function sentenceOf(

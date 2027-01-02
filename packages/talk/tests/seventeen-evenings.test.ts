@@ -14,7 +14,19 @@ import {
 import { street } from "../street.ts";
 import { keepLines, secondsOf } from "./learners.ts";
 import { isForEverybody, publishedLibrary, remembering, withCoreLines } from "./real-library.ts";
-import { chanceOf, dayAfter, goodLearner, newRecord, textOfTold, type Learner } from "./world.ts";
+import {
+  allLines,
+  chanceOf,
+  dayAfter,
+  goodLearner,
+  memoryOf,
+  newRecord,
+  of,
+  textOfTold,
+  visit,
+  worldOf,
+  type Learner,
+} from "./world.ts";
 
 const lengths: readonly Minutes[] = [1, 3, 6];
 
@@ -310,6 +322,36 @@ describe("what one Evening leaves to another", () => {
     expect(new Set(names).size).toBe(names.length);
     expect(names.at(-1)).toBe("none");
   });
+});
+
+const allKnown = Object.fromEntries(allLines.map((line) => [line, 4]));
+
+const comesBackOn = (evening: number, line: string) =>
+  lengths.some((minutes) => {
+    const world = worldOf({ evening, library: everything, memory: memoryOf(allKnown, [line]) });
+    return of(visit({ world, minutes }), "speak").some(
+      (one) => one.line === line && one.beat !== "stays-open",
+    );
+  });
+
+const eveningsWith = (line: string) =>
+  [6, 10, 11, 13, 14, 15, 17].filter((evening) => comesBackOn(evening, line));
+
+test("nobody says that they are hungry after a meal, or where the next question is what they had", () => {
+  expect(eveningsWith("there-yet#1")).toEqual([10, 11, 15]);
+  expect(eveningsWith("not-yet-hungry")).toEqual([10, 11, 15]);
+  expect(eveningsWith("eaten-already")).toEqual([6, 11, 15, 17]);
+});
+
+const atTheMarket: Learner = (moment) =>
+  (moment.kind === "your-day" && moment.pictures.find(({ id }) => id === "market")?.press) ||
+  speaksForLong(moment);
+
+test("where the Learner was yesterday has the English of an answer", () => {
+  const said = twoWeeks({ minutes: 3, learner: atTheMarket })
+    .flatMap(({ moments }) => moments)
+    .flatMap((one) => ("clip" in one && one.clip?.line === "where-off-to#2" ? [one.means] : []));
+  expect(said).toContain("I went to the market.");
 });
 
 test("help is there whenever no English is, and it says why only after the Learner asked for it", () => {

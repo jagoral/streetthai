@@ -4,6 +4,7 @@ import {
   clipsAhead,
   linesToLoad,
   momentNow,
+  parseTalkRecord,
   settleFacts,
   startEvening,
   startOneMore,
@@ -249,6 +250,36 @@ describe("the Learner's own life", () => {
     const [inOneMore] = daysTold(play(more).record);
     expect(inOneMore).toMatchObject({ questionId: "dinner", askedBy: "Ploy" });
     expect(inOneMore).not.toHaveProperty("evening");
+  });
+
+  test("an answer keeps its own English in the next Evening, in anybody's mouth, and in My Days", () => {
+    const where = dayQuestion("where", {
+      about: "memories",
+      asks: [says.ploy("hello#1")],
+      list: "days",
+      answers: {},
+      after: [],
+    });
+    const later = [says.golf(lineOf(where, "great")), answer(lineOf(where, "great"))];
+    const usual = libraryOf();
+    const means = "I went to the market.";
+    const library: TalkLibrary = {
+      ...usual,
+      answersIn: (list) => usual.answersIn(list).map((one) => ({ ...one, means })),
+    };
+    const scripts = {
+      ...shortStreet,
+      evenings: [wholeEvening(5, [where]), wholeEvening(6, later)],
+    };
+    const first = visit({ world: shortWorld({ scripts, library }) });
+    expect(first.record.owed).toContainEqual(
+      expect.objectContaining({ answer: expect.objectContaining({ id: "market", means }) }),
+    );
+    const world = shortWorld({ evening: 6, day: dayAfter(1), scripts, library });
+    const second = visit({ record: parseTalkRecord(JSON.stringify(first.record)), world });
+    expect(voicesOf(second)[0]).toMatchObject({ clip: { line: "where-off-to#2" }, means });
+    const own = second.moments.find(({ kind }) => kind === "speak" || kind === "say-after");
+    expect(own).toMatchObject({ means });
   });
 
   test("a picture that the Learner takes back never reaches My Days, also when the app writes at once", () => {

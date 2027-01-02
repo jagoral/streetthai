@@ -38,11 +38,11 @@ export interface TalkOfEvening {
 
 export function compileWritten(
   shop: Workshop,
-  { place: start, whole }: WrittenForm,
+  { place: start, whole, notTonight = [] }: WrittenForm,
   tonight: TalkOfEvening,
 ): readonly Part[] | undefined {
   const pieces = piecesOf(shop, whole, tonight.held);
-  let due = dueBeside(shop, pieces, tonight);
+  let due = dueBeside(shop, pieces, { ...tonight, notTonight });
   let here = place(start, { things: [], isEvening: false });
   const parts: Part[] = [{ beat: "answer", turns: [here] }];
   for (const [index, piece] of pieces.entries()) {
@@ -74,6 +74,11 @@ export function compileBigTalk(shop: Workshop, talk: BigTalk): readonly Planned[
 interface WrittenForm {
   readonly place: Place;
   readonly whole: Written;
+  readonly notTonight?: readonly LineId[];
+}
+
+interface BesideDue extends TalkOfEvening {
+  readonly notTonight: readonly LineId[];
 }
 
 interface InBeat {
@@ -129,13 +134,14 @@ function compilePiece(
 function dueBeside(
   shop: Workshop,
   pieces: readonly Piece[],
-  { held, missing }: TalkOfEvening,
+  { held, missing, notTonight }: BesideDue,
 ): Due {
   const turns = pieces.flatMap((piece) => (piece.is === "turns" ? piece.turns : []));
   const spoken = held === undefined ? turns : [...turns, ...held.turns];
   const own = ownLinesIn(turns).flatMap((lines) => ownLine(trial(shop), lines) ?? []);
   return {
     besides: new Set(ownLinesIn(spoken).flatMap(linesOf)),
+    notTonight,
     askedInStory: new Set(voicesIn(spoken)),
     cameAlready: new Set(own.filter((line) => shop.world.memory.knownLine(line).isDue)).size,
     placesLeft: pieces.filter((piece) => piece.is === "returns").length,

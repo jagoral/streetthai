@@ -17,6 +17,8 @@ export interface Answer {
   readonly words?: string;
   /** Missing for a word of their own, and while no line for it can be played. */
   readonly line?: LineId;
+  /** The English of `line` as this answer: "I went to the market." Missing: the English of the library. */
+  readonly means?: string;
   /** The id of its picture. Missing for a sentence and for a word of their own. */
   readonly picture?: string;
 }

@@ -122,6 +122,7 @@ export function dueHere(shop: Workshop, due: Due, here: Here): readonly Planned[
 
 export interface Due {
   readonly besides: ReadonlySet<LineId>;
+  readonly notTonight: readonly LineId[];
   readonly askedInStory: ReadonlySet<LineId>;
   readonly cameAlready: number;
   readonly placesLeft: number;
@@ -220,12 +221,12 @@ interface WaitingLines extends Returning {
 
 function waitingFor(
   shop: Workshop,
-  { besides, mistakes, missing, room, cameAlready, placesLeft }: Due,
+  { besides, notTonight, mistakes, missing, room, cameAlready, placesLeft }: Due,
 ): WaitingLines {
   const wished = [...shop.mayBeNew].filter(
     (line) => (shop.wishes.has(line) || missing.has(line)) && !besides.has(line),
   );
-  const waiting = neediestFirst(shop, [], new Set([...besides, ...wished]));
+  const waiting = neediestFirst(shop, [], new Set([...besides, ...wished, ...notTonight]));
   const most = Math.max(0, Math.min(room, roomForReturns(shop) - cameAlready, waiting.length));
   return {
     wished: wished.slice(0, shop.newLines),

@@ -330,6 +330,8 @@ export type StoryScript = WholeStory | FramedStory;
 
 export interface WholeStory extends StoryBase {
   readonly whole: Written;
+  /** What the Learner wouldn't say on this Evening. When these are due, they wait for the next one. */
+  readonly notTonight?: readonly LineId[];
   readonly opens: OpenQuestion | "nothing";
 }
 

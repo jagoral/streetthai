@@ -235,12 +235,12 @@ function planEvening(options: StartOptions): Visit {
 }
 
 function tonightsTalk(shop: Workshop): TalkOfEvening {
-  const { world, minutes } = shop;
+  const { world, minutes, isBack } = shop;
   const talk = world.scripts.bigTalks.find(
     ({ id, evening }) => evening === world.evening && !world.held.has(id),
   );
   if (talk === undefined) return { held: undefined, missing: [] };
-  if (minutes > 1 && canBeHeld(shop, talk)) return { held: talk, missing: [] };
+  if (minutes > 1 && !isBack && canBeHeld(shop, talk)) return { held: talk, missing: [] };
   const isMissing = (line: LineId) => world.memory.knownLine(line).isNew;
   return { held: undefined, missing: linesOfTalk(shop, talk).filter(isMissing) };
 }
@@ -390,6 +390,7 @@ function isTalkInNeed(shop: Workshop): boolean {
 function bigTalkParts(shop: Workshop, talk: BigTalk): readonly Part[] {
   const due = dueAnywhere(shop, {
     besides: new Set(linesOfTalk(shop, talk)),
+    notTonight: [],
     askedInStory: new Set(),
     cameAlready: 0,
     placesLeft: 1,

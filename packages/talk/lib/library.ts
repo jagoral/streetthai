@@ -61,7 +61,9 @@ export function talkLibrary(options: LibraryOptions): TalkLibrary {
         ? dishes.map(dishToChoose)
         : days.map(({ id, words }) => {
             const line = lines.dayAnswers(id, voice).find(plays);
-            return { id, words, ...(line !== undefined && { line: line.id }) };
+            if (line === undefined) return { id, words };
+            const isUsual = line.meaning === lines.find(line.id, voice)?.meaning;
+            return { id, words, line: line.id, ...(!isUsual && { means: line.meaning }) };
           }),
   };
 

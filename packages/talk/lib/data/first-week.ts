@@ -50,6 +50,7 @@ import {
 import { firstTalk, firstTalkWith, landladyKnows } from "./first-talks.ts";
 import {
   cookedForYou,
+  eatenAlready,
   fromThreeMinutes,
   hereItIs,
   inOneMinute,
@@ -58,6 +59,7 @@ import {
   likeIt,
   notYet,
   plateFromTheCook,
+  stillHungry,
   thanksALot,
 } from "./story-parts.ts";
 
@@ -567,6 +569,7 @@ export const firstWeek: readonly EveningScript[] = [
       last: "A girl of nine beat Golf. He told it to you, and only to you.",
       question: "How long does it stay a secret?",
     },
+    notTonight: stillHungry,
     whole: [
       says.ploy("lets-go-eat", "“Let's go eat!” says Ploy."),
       "It is noon, and Ploy is hungry.",
@@ -807,6 +810,7 @@ export const firstWeek: readonly EveningScript[] = [
         question: "Then lunch with Ploy. Your first whole talk.",
       },
     },
+    notTonight: ["there-yet#1", ...eatenAlready],
     whole: [
       notSpicyReady,
       when(cookedForYou, {

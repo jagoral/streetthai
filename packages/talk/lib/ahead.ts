@@ -227,7 +227,7 @@ function bigTalkAhead(record: TalkRecord, world: TalkWorld): BigTalkAhead | unde
   if (talk === undefined) return undefined;
   const lines = linesOfTalk(shop, talk);
   const missing = lines.filter((line) => world.memory.knownLine(line).isNew);
-  const isTonight = talk.evening === evening && canBeHeld(shop, talk);
+  const isTonight = talk.evening === evening && !shop.isBack && canBeHeld(shop, talk);
   return {
     id: talk.id,
     title: talk.title,
