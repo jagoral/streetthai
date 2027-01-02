@@ -16,20 +16,18 @@ import {
   linesIn,
   momentNow,
   parseTalkRecord,
-  settleFacts,
   startEvening,
   startOneMore,
   type LineId,
   type Minutes,
   type Moment,
-  type Move,
   type TalkRecord,
   type TalkWorld,
 } from "../index.ts";
 import { street } from "../street.ts";
 import type { Scripts } from "../write.ts";
-import { keepLines, seeded } from "./learners.ts";
-import { publishedLibrary, remembering, withCoreLines } from "./real-library.ts";
+import { seeded } from "./learners.ts";
+import { mostMoments, movesOf } from "./moves.ts";
 import {
   allLines,
   dayAfter,
@@ -43,51 +41,6 @@ import {
 } from "./world.ts";
 
 const sizes: readonly Minutes[] = [1, 3, 6];
-const mostMoments = 200;
-const library = remembering(withCoreLines(publishedLibrary()));
-
-function movesOf(moment: Moment): readonly Move[] {
-  const spoken = (times: readonly number[]) =>
-    "said" in moment ? times.map((ms) => ({ ...moment.said, ms })) : [];
-  const changes = "change" in moment && moment.change !== undefined ? [moment.change] : [];
-  switch (moment.kind) {
-    case "story":
-      return [moment.goOn];
-    case "grow":
-    case "say-after":
-      return [moment.cannotTalk, ...spoken([0, 100, 5000]), ...changes];
-    case "speak":
-      return [
-        moment.cannotTalk,
-        ...spoken([0, 5000]),
-        ...(moment.letPass === undefined ? [] : [moment.letPass]),
-        ...(moment.help === undefined ? [] : [moment.help]),
-        ...changes,
-      ];
-    case "line":
-      return [
-        moment.goOn,
-        { ...moment.missed, word: 1 },
-        ...(moment.tellAfterAll === undefined ? [] : [moment.tellAfterAll]),
-      ];
-    case "choice":
-      return moment.options.map(({ press }) => press);
-    case "your-day":
-      return [
-        ...[...moment.pictures, ...moment.sentences].flatMap(({ press, kinds = [] }) => [
-          press,
-          ...kinds.map((kind) => kind.press),
-        ]),
-        moment.dontSay,
-        ...(moment.notThisTime === undefined ? [] : [moment.notThisTime]),
-        ...["", " my own soup "].flatMap((words) =>
-          moment.own === undefined ? [] : [{ ...moment.own, words }],
-        ),
-      ];
-    case "done":
-      return [];
-  }
-}
 
 interface Walk extends Played {
   readonly records: readonly TalkRecord[];
@@ -239,8 +192,8 @@ describe("a random visit", () => {
         const world = worldFor(one);
         const played = walk(startOf(one, world), seeded(one.seed), world.day);
         const beliefs = of(played, "speak").filter(
-          ({ belief, isSecondTry, helped }) =>
-            belief !== undefined && !isSecondTry && helped === "none",
+          ({ belief, letPass, isSecondTry, helped }) =>
+            belief !== undefined && letPass !== undefined && !isSecondTry && helped === "none",
         );
         const grown = new Set(of({ moments: kept(played) }, "grow").map(({ clip }) => clip.line));
         const isFree = !one.more && teachesItsOwn(one.evening);
@@ -250,7 +203,9 @@ describe("a random visit", () => {
           ...moment.told.flatMap((told) => (told.is === "voice" ? [told.clip.line] : [])),
           ...("clip" in moment && moment.clip !== undefined ? [moment.clip.line] : []),
           ...("belief" in moment && moment.belief !== undefined ? [moment.belief.clip.line] : []),
-          ...(moment.kind === "speak" ? [moment.line] : []),
+          ...(moment.kind === "speak"
+            ? [moment.line, ...(moment.toChoose ?? []).map(({ clip }) => clip.line)]
+            : []),
         ]);
         expect(heard.filter((line) => one.silent.includes(old(line)))).toEqual([]);
       }),
@@ -311,61 +266,5 @@ describe("a random visit", () => {
       }),
       runs,
     );
-  });
-});
-
-interface Habit {
-  readonly minutes: Minutes;
-  readonly day: (visit: number) => number;
-  readonly move: (moment: Moment, chance: () => number) => Move | undefined;
-}
-
-const any = (moment: Moment, chance: () => number): Move | undefined => {
-  const moves = movesOf(moment);
-  return moves[Math.floor(chance() * moves.length)];
-};
-const wayOn = (moment: Moment): Move | undefined => movesOf(moment).at(0);
-const daily = (visit: number) => visit;
-
-const habits: Readonly<Record<string, Habit>> = {
-  "can never talk": { minutes: 3, day: daily, move: wayOn },
-  "takes one minute each time": { minutes: 1, day: daily, move: any },
-  "takes six minutes each time": { minutes: 6, day: daily, move: any },
-  "comes once in ten days": { minutes: 3, day: (visit) => visit * 10, move: any },
-  "comes three times a day": { minutes: 3, day: (visit) => Math.floor(visit / 3), move: any },
-  "has a clock that jumps": { minutes: 3, day: (visit) => visit + (visit % 7) * 40, move: any },
-};
-
-describe("a hundred visits", () => {
-  test.each(Object.entries(habits))("of somebody who %s", (_name, habit) => {
-    const chance = seeded(7);
-    const memory = keepLines();
-    const held = new Set<string>();
-    let record = parseTalkRecord(null);
-    let evening = 1;
-    for (let visit = 0; visit < 100; visit += 1) {
-      const on = habit.day(visit);
-      const day = dayAfter(on);
-      const world = { ...worldOf({ evening, day, held, library }), memory: memory.on(on) };
-      record = startEvening({ record, world, minutes: habit.minutes, random: chance });
-      let moment = momentNow(record);
-      for (let count = 0; moment !== undefined && moment.kind !== "done"; count += 1) {
-        expect(count).toBeLessThan(mostMoments);
-        const move = habit.move(moment, chance);
-        if (move === undefined) break;
-        record = afterMove(record, move, day);
-        moment = momentNow(record);
-      }
-      expect(moment?.kind).toBe("done");
-      for (const fact of record.owed) {
-        if (fact.kind === "line") memory.record(fact.line, fact.result, on);
-        if (fact.kind === "evening") evening = fact.evening + 1;
-        if (fact.kind === "big-talk") held.add(fact.talk);
-      }
-      record = settleFacts(parseTalkRecord(JSON.stringify(record)), record.owed);
-      expect(record.owed).toEqual([]);
-    }
-    expect(evening).toBe(street.evenings.length + 1);
-    expect(JSON.stringify(record).length).toBeLessThan(120_000);
   });
 });

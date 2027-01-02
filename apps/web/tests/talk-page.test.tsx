@@ -1,4 +1,5 @@
-import { startEvening, type Minutes } from "@streetthai/talk";
+import { flushSync } from "react-dom";
+import { momentNow, startEvening, type Minutes } from "@streetthai/talk";
 import { street } from "@streetthai/talk/street";
 import { you } from "@streetthai/talk/write";
 import { beforeEach, expect, test } from "vitest";
@@ -450,6 +451,30 @@ test("after a whole talk somebody can hear it all once more, and a word that the
   await talk.press("Go on");
   expect(namesOf(talk)).toContain("Hear it all once more");
   await walkToTheEnd(talk);
+});
+
+test("the second of two fast taps, and any tap in the first moment of a screen, skips nothing", async () => {
+  const talk = await opened(8);
+  await talk.settle();
+  const at = () => momentNow(talk.talk.store.read())?.at;
+  const tap = () => {
+    const button = talk.container.querySelector('[data-slot="talk-foot"] button');
+    for (const type of ["pointerdown", "click"]) {
+      const finger = { bubbles: true, cancelable: true, detail: 1 };
+      flushSync(() => button?.dispatchEvent(new PointerEvent(type, finger)));
+    }
+  };
+  const first = at();
+  tap();
+  const second = at();
+  expect(second).not.toBe(first);
+  tap();
+  talk.clock.advance(250);
+  tap();
+  expect(at()).toBe(second);
+  talk.clock.advance(50);
+  tap();
+  expect(at()).not.toBe(second);
 });
 
 test("the click of the tap that ended a turn does not press the button that came in its place", async () => {

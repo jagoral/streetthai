@@ -25,9 +25,11 @@ import { useSpokenParts } from "../daily-talk/use-spoken-parts.ts";
 import { VoiceDots, type TurnPhase } from "../daily-talk/voice-dots.tsx";
 import { wordsOfOption } from "./choice-body.tsx";
 import { hasCard, HeardCard } from "./heard-card.tsx";
+import { LinesToChoose } from "./lines-to-choose.tsx";
 import type { StoryNow } from "./scenes.ts";
 import { rowsOfLines } from "./stage-directions.ts";
 import { lineOf, useTalkNow } from "./talk-now.ts";
+import { timeToSee } from "./use-own-press.ts";
 import { startingLarge } from "../daily-talk/talk-text.ts";
 import { sentencesOf, withAsked } from "./turn-words.ts";
 import { useAfter } from "../daily-talk/use-after.ts";
@@ -102,7 +104,9 @@ function LineTurn({ turn, after }: TurnBodyProps) {
   }, [end, hasPicture, pause, picture.hasMoved]);
   const canGoOn = next !== undefined && end !== undefined;
   useAfter(voice.clock, canGoOn ? pause + wait : undefined, () => next && send(next));
-  useTapAnywhere(canGoOn && hasPicture, () => next && goOnByTap(next));
+  const [isSeen, setIsSeen] = useState(false);
+  useAfter(voice.clock, isOver ? timeToSee : undefined, () => setIsSeen(true));
+  useTapAnywhere(canGoOn && hasPicture && (hasSounded || isSeen), () => next && goOnByTap(next));
 
   const sendWhatWaits = useEffectEvent(() => {
     if (waiting !== undefined) send(waiting);
@@ -157,6 +161,7 @@ function LineTurn({ turn, after }: TurnBodyProps) {
           ? "quietly"
           : "ready";
   const words = wordsOf(turn, meaning, line);
+  const toChoose = turn.kind === "speak" && speaking !== "aloud" ? turn.toChoose : undefined;
   const either = turn.kind === "speak" && !isOver ? turn.either : undefined;
   const title =
     either === undefined ? (
@@ -166,6 +171,29 @@ function LineTurn({ turn, after }: TurnBodyProps) {
     ) : (
       <LinesToTake over={words.over} options={either} onTake={({ press }) => send(press)} />
     );
+
+  const justNod = letPass !== undefined && (
+    <QuietButton isAnswer onPress={() => send(letPass)} className="w-fit">
+      Just nod
+    </QuietButton>
+  );
+  const dots = (below?: ReactNode) => (
+    <VoiceDots
+      line={line}
+      phase={shownPhase}
+      voice={voice}
+      missed={missed}
+      acting={actingOf(clip.line, line)}
+      onSyllable={setSyllable}
+      onHeard={(heard) => {
+        onHeard(heard);
+        picture.reach();
+        setEnd(heard);
+      }}
+    >
+      {below}
+    </VoiceDots>
+  );
 
   return (
     <>
@@ -216,35 +244,33 @@ function LineTurn({ turn, after }: TurnBodyProps) {
             {words.large}
           </GroundText>
         )}
-        <VoiceDots
-          line={line}
-          phase={shownPhase}
-          voice={voice}
-          missed={missed}
-          acting={actingOf(clip.line, line)}
-          onSyllable={setSyllable}
-          onHeard={(heard) => {
-            onHeard(heard);
-            picture.reach();
-            setEnd(heard);
-          }}
-        >
-          {letPass !== undefined && (
-            <QuietButton isAnswer onPress={() => send(letPass)} className="w-fit">
-              Just nod
-            </QuietButton>
-          )}
-          {saysWhoHears(turn, story) && (
-            <p className="max-w-72 pt-1.5 text-ui-note text-balance text-muted-foreground">
-              No microphone: only your room hears you.
-            </p>
-          )}
-        </VoiceDots>
+        {toChoose === undefined ? (
+          dots(
+            <>
+              {justNod}
+              {saysWhoHears(turn, story) && (
+                <p className="max-w-72 pt-1.5 text-ui-note text-balance text-muted-foreground">
+                  No microphone: only your room hears you.
+                </p>
+              )}
+            </>,
+          )
+        ) : (
+          <LinesToChoose
+            lines={toChoose}
+            isOver={isOver}
+            onChoose={({ press }) => send(press)}
+            other={justNod}
+          >
+            {dots()}
+          </LinesToChoose>
+        )}
       </TalkGround>
       <TalkFoot
         form="turn"
         line={line}
         speaking={speaking}
+        chooses={toChoose !== undefined}
         help={helpOf(turn, standsThere)}
         wasTooShort={turn.isSecondTry}
         isOver={isOver}
@@ -255,7 +281,7 @@ function LineTurn({ turn, after }: TurnBodyProps) {
                 picture={picture}
                 word={pictured}
                 timing={line.clip?.timing}
-                className="w-56 lg:w-64"
+                className={cn("w-56 lg:w-64", toChoose !== undefined && "compact:w-44")}
               />
             </div>
           ) : undefined

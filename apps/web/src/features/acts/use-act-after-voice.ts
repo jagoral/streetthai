@@ -15,6 +15,8 @@ export interface ActAfterVoiceOptions {
   voice: TalkVoice;
   /** The Learner speaks now, or has spoken. */
   isHushed: boolean;
+  /** Any voice of the page sounds, such as one of two lines that the Learner hears before they choose. */
+  isVoiceHeard?: boolean;
 }
 
 export interface ActAfterVoice {
@@ -32,6 +34,7 @@ export function useActAfterVoice({
   answering,
   voice,
   isHushed,
+  isVoiceHeard = false,
 }: ActAfterVoiceOptions): ActAfterVoice {
   const { clock, onSound } = voice;
   const [step, setStep] = useState<"waits" | "heard" | "acted">("waits");
@@ -55,7 +58,14 @@ export function useActAfterVoice({
     if (isHushed) onHush();
   }, [isHushed]);
 
-  const canAct = answering !== undefined && step === "heard" && !isHushed;
+  const onOtherVoice = useEffectEvent(() => {
+    if (!isHushed) answering?.rest();
+  });
+  useEffect(() => {
+    if (isVoiceHeard) onOtherVoice();
+  }, [isVoiceHeard]);
+
+  const canAct = answering !== undefined && step === "heard" && !isHushed && !isVoiceHeard;
   useAfter(clock, canAct ? pauseAfterVoice : undefined, act);
 
   const onSounding = useEffectEvent((isSounding: boolean) => {

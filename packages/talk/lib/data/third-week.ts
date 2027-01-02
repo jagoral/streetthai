@@ -313,7 +313,7 @@ const underTheString = "Under the string there is a bus ticket.";
 const comeAndEat = [
   at("motorbike", "box-with-ticket"),
   says.driver("not-yet-hungry#1"),
-  "He doesn't stop at your door. He stops at the stall and sits down at his table.",
+  "He doesn't stop at your door. He stops in front of the stall and gets off his motorbike.",
   large("Beside it stands the brown box."),
   underTheString,
   go("Sit down"),

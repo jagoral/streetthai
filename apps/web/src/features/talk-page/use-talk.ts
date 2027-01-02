@@ -56,6 +56,8 @@ export interface Talk {
   /** The day that it is for the Learner. */
   readonly day: LocalDay;
   readonly hasSignal: boolean;
+  /** How many recordings the phone last set out to fetch for the next talks. Missing until there was a signal. */
+  readonly recordingsAhead: number | undefined;
   /** Whether the next Evening can be told with what the phone has now. It plans the Evening, so ask it once. */
   readonly canTellStory: () => boolean;
   /** The Evening that comes next. */
@@ -87,6 +89,7 @@ export function useTalk(source: TalkSource): Talk | undefined {
   const day = useLearnerDay(diary);
   const [texts, setTexts] = useState<TalkTexts>();
   const [error, setError] = useState<unknown>();
+  const [recordingsAhead, setRecordingsAhead] = useState<number>();
   const learner = useMemo<LearnerNow>(
     () => ({ lineMemory, talksDone, today: diary.today, voice, saved, learnNow, country }),
     [country, diary, learnNow, lineMemory, saved, talksDone, voice],
@@ -134,6 +137,7 @@ export function useTalk(source: TalkSource): Talk | undefined {
       const world = talkWorld(now, learner, undefined);
       const urls = addressesAhead(store.read(), world, now, learner.learnNow());
       void clips.need(urls);
+      setRecordingsAhead(urls.length);
       for (const url of urls) void audio.load(url);
     });
   }, [audio, clips, hasSignal, isDone, learner, store, withTexts]);
@@ -159,6 +163,7 @@ export function useTalk(source: TalkSource): Talk | undefined {
     today,
     day,
     hasSignal,
+    recordingsAhead,
     canTellStory: () =>
       canTellStory({
         record,

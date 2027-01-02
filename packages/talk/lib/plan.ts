@@ -14,6 +14,7 @@ import type { LineId } from "./lines.ts";
 import type { PersonId } from "./people.ts";
 import type { TalkRecord } from "./record.ts";
 import { begin } from "./run.ts";
+import { withOtherLines } from "./other-line.ts";
 import { ownLinesIn, ownLinesOfStory } from "./script-lines.ts";
 import type { AfterAway, BigTalk, FramedStory, OpenQuestion, Turns, WholeStory } from "./script.ts";
 import {
@@ -133,7 +134,7 @@ export function bigTalksAhead({ scripts, held }: TalkWorld): readonly BigTalk[] 
 }
 
 export function linesOfTalk(shop: Workshop, talk: BigTalk): readonly LineId[] {
-  const planned = linesPlanned({ ...shop, leastTimes: new Map() }, talk);
+  const planned = linesPlanned({ ...shop, isTrial: true, leastTimes: new Map() }, talk);
   return planned ?? ownLinesOf(shop, talk.turns);
 }
 
@@ -164,7 +165,7 @@ export function openShop(options: StartOptions, metUpTo: number): Workshop {
   };
   const isNew = (line: LineId) =>
     world.memory.knownLine(line).isNew && world.library.lengthOf({ line, voice }) !== undefined;
-  const trial = { ...shop, leastTimes: new Map<string, number>() };
+  const trial: Workshop = { ...shop, isTrial: true, leastTimes: new Map() };
   const course = scripts.course.flatMap((lines) => ownLine(trial, lines) ?? []);
   const soon = bigTalksAhead(world).filter(({ evening }) => evening <= metUpTo + eveningsToLearnIt);
   const tonight = scripts.evenings.find((one) => one.evening === metUpTo);
@@ -412,11 +413,12 @@ function linesNeededForTalks(shop: Workshop): readonly LineId[] {
   const missing = new Set<LineId>();
   let needed: readonly LineId[] = [];
   for (const talk of bigTalksAhead(world).filter(({ evening }) => evening > metUpTo)) {
-    const inStory = world.scripts.evenings
-      .filter(({ evening }) => evening >= metUpTo && evening < talk.evening)
-      .flatMap(ownLinesOfStory);
+    const stories = world.scripts.evenings.filter(
+      ({ evening }) => evening >= metUpTo && evening < talk.evening,
+    );
     for (const line of linesOfTalk(shop, talk)) {
-      if (world.memory.knownLine(line).isNew && !inStory.includes(line)) missing.add(line);
+      const isInStory = () => stories.some((one) => ownLinesOfStory(one).includes(line));
+      if (world.memory.knownLine(line).isNew && !isInStory()) missing.add(line);
     }
     if (missing.size >= (talk.evening - metUpTo) * newLinesADay) needed = [...missing];
   }
@@ -525,7 +527,8 @@ interface VisitParts extends Pick<
   readonly parts: readonly Part[];
 }
 
-function visitOf(shop: Workshop, { newLines, parts, ...rest }: VisitParts): Visit {
+function visitOf(shop: Workshop, { newLines, parts: planned, ...rest }: VisitParts): Visit {
+  const parts = withOtherLines(shop, planned);
   const { minutes, world, leastTimes, metUpTo, isBack } = shop;
   return {
     ...rest,
