@@ -22,6 +22,10 @@ export interface TalkNow {
   readonly isVoiceHeard: boolean;
   readonly story: StoryNow;
   readonly shot: Shot;
+  /** The gecko comes in with the picture of his wall, and nobody speaks before he has made a few steps. */
+  readonly isGeckoComing: boolean;
+  /** The Learner speaks before the voice is over, or even before it began. */
+  readonly onHush: () => void;
   /** What the words of a line do in the picture that stands there now, and nothing where no word does anything. */
   readonly actingOf: (id: string, line: WordLine) => Acting | undefined;
   /** The word of a line whose Moving Picture stands beside it, where no word does anything in the place itself. */
