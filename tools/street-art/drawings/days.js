@@ -47,8 +47,6 @@ import {
   box,
   brown,
   brown2,
-  cabinet,
-  cart,
   cat,
   coat2,
   coffee,
@@ -59,10 +57,8 @@ import {
   flipped,
   green,
   green2,
-  lyingHelmet,
   inTheme,
   inksOf,
-  lunch,
   motorbike,
   mouseHead,
   navy,
@@ -80,9 +76,7 @@ import {
   steel2,
   tortoise,
   tortoiseShell,
-  umbrella,
   wheel,
-  wok,
   wood,
   wood2,
   wall,
@@ -182,10 +176,6 @@ const mug = (colour) =>
   L(colour, 2.6, "M6-10H9Q11-10 11-7.500T9-4H6") +
   R(colour, -7, -13, 14, 13, 2.5) +
   R("#8a5a3a", -5.5, -13, 11, 2, 1);
-const chair = (colour, shade) =>
-  L(shade, 3, "M-8 0V-12M8 0V-12") +
-  R(colour, -11, -15, 22, 5, 2) +
-  P(colour, "M-11-36Q-11-39-8-39H-7V-12H-11Z");
 const leaves = (x, y, s, colour = "#7f9d42") =>
   at(
     x,
@@ -701,71 +691,6 @@ const pictures = {
     [2, 13, 24].map((x) => R(k.pane, x, 18, 8, 7, 1.5)).join("") +
     P(k.pane, "M35 18H40C43 19 45 22 45.500 25H35Z") +
     at(-22, 55, 0.58, giraffe),
-  "next-before-lunch": (k) =>
-    on(k.lilac, 0, 0) +
-    C(navy, 55, 19, 12) +
-    C("#ffffff", 55, 19, 9.6) +
-    L(navy, 2, "M55 19V12.500M55 19L51.500 14.500") +
-    at(27, 51.5, 0.82, lunch) +
-    R(wood, -2, 51.5, 76, 5) +
-    R(wood2, -2, 54.5, 76, 2),
-  "next-at-the-table": (k) =>
-    on(k.rose, 0, 0) +
-    at(8, 57, 0.95, chair("#8fb6dc", "#6d97c2")) +
-    flipped(64, 57, 0.95, chair(pink, pink2)) +
-    R(wood2, 33.5, 40, 5, 15) +
-    R(wood, 10, 36, 52, 5, 2.5) +
-    E("#ffffff", 36, 35.5, 13, 2.2) +
-    at(
-      36,
-      2,
-      1,
-      P("#e59a4a", "M-11 31C-7 25 2 25 7 31L13 27V36L7 33C2 37-7 37-11 31Z") +
-        L("#c4762c", 1.5, "M-3 28.500Q-1 31-3 34M2 28Q4 31 2 34") +
-        C("#33201c", -7, 30.3, 1),
-    ) +
-    [17, 56]
-      .map(
-        (x) =>
-          P("#ffffff", `M${x - 5} 33C${x - 4} 28 ${x + 4} 28 ${x + 5} 33Z`) +
-          R("#8fb6dc", x - 6.5, 33, 13, 3, 1.5),
-      )
-      .join(""),
-  "next-stall": (k) =>
-    on(k.rose, 36, 28) +
-    at(36, 33, 0.62, umbrella) +
-    at(20, 34, 0.68, cabinet) +
-    at(43, 34, 0.68, wok) +
-    at(36, 33, 0.66, cart(k, 74)),
-  "next-ride": (k) =>
-    on(k.blue, 35, 27) + at(35, 54, 0.54, motorbike(k)) + at(21, 27.5, 0.5, lyingHelmet()),
-  "next-home": (k) =>
-    on(k.leaf, 36, 30) +
-    at(12, 54, 0.95, chair(purple, purple2)) +
-    flipped(60, 54, 0.95, chair("#9dbb5e", "#7f9d42")) +
-    R(wood2, 34, 38, 4, 15) +
-    R(wood, 23, 35, 26, 4, 2) +
-    [30, 42]
-      .map((x) =>
-        at(
-          x,
-          35,
-          1,
-          L("#ffffff", 1.6, "M1-12L3-20") +
-            P("#f0a05a", "M-4.500-13H4.500L3.500 0H-3.500Z") +
-            P("#ffffff", "M-4.500-13H4.500L4.200-9Q0-7-4.200-9Z"),
-        ),
-      )
-      .join(""),
-  "next-nobody": (k) =>
-    on(k.leaf, 36, 20) +
-    R(wood, 3, 4, 6, 50, 2) +
-    R(wood, 63, 4, 6, 50, 2) +
-    L(cream2, 1.8, "M8 16L18 30M64 16L54 30") +
-    P(coral, "M12 24C20 50 52 50 60 24C50 36 22 36 12 24Z") +
-    P(cream, "M19 33C28 46 44 46 53 33C44 38 28 38 19 33Z") +
-    P(yellow, "M21 32C21 25 34 23 37 30C39 36 24 41 21 32Z") +
-    P(yellow2, "M33 26C36 27 38 31 36 34C33 37 27 38 24 36C32 35 34 31 33 26Z"),
 };
 
 export default {
