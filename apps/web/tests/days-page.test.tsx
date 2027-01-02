@@ -270,7 +270,7 @@ test("a row reads as one sentence, with its date in full", async () => {
   await expect
     .element(link("“… hungry …”. A neighbour, for real, one word you caught, 29 December."))
     .toBeVisible();
-  await expect.element(link("At the market. A whole talk from memory, 2 January.")).toBeVisible();
+  await expect.element(link("At the market. A whole talk without help, 2 January.")).toBeVisible();
 });
 
 test("from the seventh day on the page asks once to keep a copy, until somebody says Not now", async () => {
@@ -336,7 +336,9 @@ test.each([
     await mountDays(where.days, { told: twoMonths, signedInAs });
     await expect
       .element(
-        page.getByText("Your days are only on this phone, and signing in does not keep them."),
+        page.getByText(
+          "This page keeps what you tell people in the story about your own day. It is only on this phone, and signing in does not save it.",
+        ),
       )
       .toBeVisible();
     await button("Keep a copy").click();
@@ -352,7 +354,7 @@ test("whole talks of another phone stand without a date", async () => {
   await mountDays(where.days, { told: twoMonths, talksBefore: ["you-are-late", "gone"] });
   const before = page.getByRole("region", { name: "Before this phone" });
   await expect.element(before.getByRole("link")).toHaveTextContent("You are lateA whole talk");
-  await expect.element(link(/^8 ?whole talks from memory$/)).toBeVisible();
+  await expect.element(link(/^8 ?whole talks$/)).toBeVisible();
 });
 
 test("nothing is cut and every control is large enough", async () => {

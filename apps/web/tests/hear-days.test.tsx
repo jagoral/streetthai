@@ -156,7 +156,7 @@ test("without a signal only the days whose sound is on the phone are in the mont
 test("a whole talk plays line after line, and a line of it alone", async () => {
   const app = await mountDays(lunch, { told: twoMonths, learned: learnedLines });
   await expect.element(title("Lunch with Ploy")).toBeVisible();
-  await expect.element(page.getByText("You and Ploy, from memory.")).toBeVisible();
+  await expect.element(page.getByText("You and Ploy, without help.")).toBeVisible();
   await button("Hear the whole talk").click();
   await expect.element(button("Stop").first()).toBeVisible();
   const lines = document.querySelectorAll('[data-slot="spoken-row"]').length;
@@ -211,7 +211,7 @@ test("Play of a line keeps the focus while it sounds and after it", async () => 
 
 test("a whole talk leads to the same talk again, and to the other ones", async () => {
   const app = await mountDays(where.days, { told: twoMonths });
-  await link(/^6 ?whole talks from memory$/).click();
+  await link(/^6 ?whole talks$/).click();
   await expect.element(title("At the market")).toBeVisible();
   await link(/^Lunch with Ploy\./).click();
   await expect.element(title("Lunch with Ploy")).toBeVisible();
@@ -219,7 +219,7 @@ test("a whole talk leads to the same talk again, and to the other ones", async (
   await expect.poll(app.address).toBe(`${where.talk}#lunch-with-ploy`);
 });
 
-test("a whole talk with help does not say that it was from memory", async () => {
+test("a whole talk with help does not say that it went without one", async () => {
   await mountDays(where.held, {
     told: twoMonths.flatMap((told) => {
       if (told.kind !== "talk") return [];
@@ -229,7 +229,7 @@ test("a whole talk with help does not say that it was from memory", async () => 
   });
   await expect.element(title("At the market")).toBeVisible();
   await expect.element(page.getByText("You and Ploy.", { exact: true })).toBeVisible();
-  await expect.element(page.getByText("from memory", { exact: false })).not.toBeInTheDocument();
+  await expect.element(page.getByText("without help", { exact: false })).not.toBeInTheDocument();
 });
 
 test("the real people speak in the voice that is not the one of the Learner", async () => {

@@ -20,7 +20,7 @@ test("a row says what was told, and below it when, with the second sentence of t
     { title: "Noodles.", below: "27 Dec" },
     { title: "“I've eaten already.”", below: "A colleague, for real, 5 Nov" },
     { title: "“… hungry …”", below: "A neighbour, for real, one word you caught, 4 Nov" },
-    { title: "At the market", below: "A whole talk from memory, 3 Nov" },
+    { title: "At the market", below: "A whole talk without help, 3 Nov" },
     { title: "Lunch with Ploy", below: "A whole talk, 2 Nov" },
   ]);
   expect([longDate("2026-11-28"), longDate("2026-11-02"), shortDate("2027-02-03")]).toEqual([

@@ -59,7 +59,7 @@ test("somebody new holds their first talk in Thai, without a signal from Ploy's 
 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Done for now.");
   await expect(page.getByText("You said these today:")).toBeVisible();
-  await expect(page.getByText("Saved in this browser.")).toBeVisible();
+  await expect(page.getByText("Saved on this phone.")).toBeVisible();
   expect(new URL(page.url()).pathname).toBe("/new");
   await page.getByRole("link", { name: "Your banana. Now in My days." }).click();
   await expect(page.getByText("Thank you.").first()).toBeVisible();

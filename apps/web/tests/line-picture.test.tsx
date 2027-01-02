@@ -147,9 +147,9 @@ test("nothing says that the word acts before its picture is there", async () => 
   const opened = openSaid();
   await momentOf(() => document.querySelector("[data-slot=line-picture]") !== null);
   expect(picture()).toBeNull();
-  expect(document.body.innerText).toContain("Tap a word to hear it.");
+  expect(document.body.innerText).toContain("Missed a word? Tap it to hear it.");
   await opened;
-  expect(document.body.innerText).toContain("Tap a word. It does what it says.");
+  expect(document.body.innerText).toContain("Missed a word? Tap it and see it.");
 });
 
 test("the picture of a line moves with its word, and again with a tap on that word only", async () => {
@@ -157,7 +157,7 @@ test("the picture of a line moves with its word, and again with a tap on that wo
   await holdAnimations();
   const world = await openSaid();
   await expectStarted(world, 1);
-  await expect.element(page.getByText("Tap a word. It does what it says.")).toBeVisible();
+  await expect.element(page.getByText("Missed a word? Tap it and see it.")).toBeVisible();
   soundTo(world, gift.spoken, wordStarts - 0.1);
   expect(picture()).toEqual({ step: "0", next: "1" });
   soundTo(world, gift.spoken, wordStarts + 0.06);

@@ -244,6 +244,8 @@ test("the button that one sees gets the tap, in the very moment in which it can 
 test("the lines behind the one of today stand in a sheet, each with its use", async () => {
   await isOpen("done-errand");
   await button(/^\d+ more lines?$/).click();
-  await expect.element(page.getByRole("dialog", { name: "You knew these today" })).toBeVisible();
+  await expect
+    .element(page.getByRole("dialog", { name: "You practised these today" }))
+    .toBeVisible();
   await expect.poll(() => page.getByRole("dialog").getByText(/^If /).elements().length).not.toBe(0);
 });
