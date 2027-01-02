@@ -189,7 +189,7 @@ test("the second of two fast taps skips no screen, and the bar answers at once",
     tap(visit.button(name));
     await expect.poll(() => visit.container.querySelector(`[data-step="${next}"]`)).not.toBeNull();
     const buttons = () => visit.buttons().filter((one) => one.closest(bar) === null);
-    expect(buttons().length, next).toBeGreaterThan(0);
+    expect(buttons().length).toBeGreaterThan(0);
     for (const one of buttons()) tap(one);
     visit.pass(250);
     for (const one of buttons()) tap(one);
