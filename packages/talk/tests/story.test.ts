@@ -742,7 +742,7 @@ describe("Today", () => {
       state: "ready",
       place: "door",
       open: {
-        question: "What did the street make of it?",
+        question: "What did the others hear?",
         last: "Golf brought you mango, and you told him:",
         said: "like-it-a-lot",
         recap: "Golf brought you a mango, and you told him that you like it a lot.",
@@ -758,7 +758,7 @@ describe("Today", () => {
 
   test("knows on a new phone what stays open, and nothing before the first Evening", () => {
     expect(talkToday(newRecord, worldOf({ evening: 7 })).open?.question).toBe(
-      "Which story comes back?",
+      "Which story will you hear again?",
     );
     expect(talkToday(newRecord, worldOf()).open).toBeUndefined();
   });
@@ -766,7 +766,7 @@ describe("Today", () => {
   test("asks the question of the last Evening, also when another device did it, and so does one more talk", () => {
     const record = recordBefore(6);
     const world = worldOf({ evening: 9 });
-    const question = "Who doesn't want to be the not-spicy one?";
+    const question = "Whose bowl was the second one?";
     expect(talkToday(record, world).open?.question).toBe(question);
     const more = play(startOneMore({ record, world, minutes: 3, random: chanceOf(0.5) }));
     expect(of(more, "done")[0]?.question).toBe(question);

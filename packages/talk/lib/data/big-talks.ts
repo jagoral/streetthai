@@ -96,7 +96,7 @@ export const bigTalks: readonly BigTalk[] = [
     place: "desk",
     turns: [
       large("Lunch with Ploy."),
-      "You know every line of it. You begin.",
+      "You have met every line of it before. You begin.",
       go("Stop at her desk"),
       "Ploy looks up from her screen.",
       you("hello", "What do you say first?"),
@@ -167,7 +167,7 @@ export const bigTalks: readonly BigTalk[] = [
       you("live-here", "What do you tell him?"),
       quote(says.beam("really"), "“Really?” asks Beam."),
       says.ploy("just-a-little#2", "“Have some more!” says Ploy."),
-      "Mint has ordered for eight people, and Ploy holds out another plate.",
+      "Mint has ordered for eight people, and Ploy holds out another plate. You can't eat any more.",
       you(alreadyFull),
       says.mint("that-was-fun", "“That was so much fun!” says Mint."),
       "An hour later you all have to go back.",
@@ -218,7 +218,7 @@ export const bigTalks: readonly BigTalk[] = [
       "Ploy can't cook, and everybody here knows it. Somebody coughs.",
       go("Look at the clock"),
       atTheEnd,
-      "It is late, and they have come back to the weather. Beside Lung Chai one chair has been empty all evening. He looks at it, and not at his phone.",
+      "It is late. Beside Lung Chai one chair has been empty all evening. He looks at it, and not at his phone.",
       answer("im-off-see-you", {
         asks: "You have to get up early. Tell them all:",
         why: "You don't just go.",

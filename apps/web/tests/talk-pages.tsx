@@ -246,7 +246,7 @@ export function PlatePage({ voice, state, onHeard = ignore }: PlatePageProps) {
           }
         >
           <GroundText
-            over="In the evening you order the same again at the stall. She puts a plate in front of you."
+            over="In the evening you order the same again at the stall. She puts a plate in front of you. Is it yours?"
             size="question"
           >
             What do you tell her?
@@ -266,7 +266,9 @@ export function PlatePage({ voice, state, onHeard = ignore }: PlatePageProps) {
             onHeard={onHeard}
           />
           <GroundText size="question">
-            {state === "nodded" ? "So tonight you eat shrimp." : "She laughs, and takes it back."}
+            {state === "nodded"
+              ? "So tonight you eat shrimp."
+              : "It was the wrong plate. She laughs, and takes it back."}
           </GroundText>
         </TalkGround>
       )}

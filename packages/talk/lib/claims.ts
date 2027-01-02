@@ -61,12 +61,18 @@ export function toldLines(
     .map(({ line }) => line);
 }
 
-/** What an exchange says, without what somebody in it has wrong. */
-export function linesOfExchange(turns: readonly Planned[]): readonly LineId[] {
+/** What an exchange says about the Learner and the weather, without what somebody in it has wrong. */
+export function linesOfExchange(
+  { scripts, library }: ClaimsWorld,
+  turns: readonly Planned[],
+): readonly LineId[] {
   const isWrong = turns.some((turn) => turn.is === "line" && believes(turn));
   return turns.flatMap((turn) => {
     if (turn.is === "line") return [turn.use.line];
-    return turn.is === "voice" && !isWrong ? [turn.line] : [];
+    if (turn.is !== "voice" || isWrong) return [];
+    const isAboutThem =
+      !library.isQuestion(turn.line) && !(scripts.claims[turn.line] ?? []).some(isOfEverybody);
+    return isAboutThem ? [] : [turn.line];
   });
 }
 

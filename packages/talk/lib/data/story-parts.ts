@@ -4,6 +4,7 @@ import {
   inMind,
   lengths,
   meaning,
+  says,
   you,
   type Lengths,
   type LengthsOf,
@@ -63,7 +64,7 @@ export const toldTheStreet = chooseLine("told-the-street", "What may the whole s
   food: ["core-food-here-is-delicious", "really-really-delicious"],
 });
 
-export const envelope = choose("envelope", "Who passes everything on?", {
+export const envelope = choose("envelope", "Who tells everything to the others?", {
   landlady: "Your landlady",
   cook: "Bpâa Noi",
   golf: "Golf",
@@ -71,3 +72,6 @@ export const envelope = choose("envelope", "Who passes everything on?", {
   ploy: "Ploy",
   unsure: "I don't know yet",
 });
+
+/** In the library somebody gets into a car. */
+export const getOn = meaning({ "to-this-place#2": "OK, get on." }, says.driver("to-this-place#2"));
