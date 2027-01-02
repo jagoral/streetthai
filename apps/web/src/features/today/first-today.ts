@@ -5,7 +5,8 @@ import {
   type TaughtLine,
 } from "../first-visit/visit-run.ts";
 import { anotherTalk } from "./another-talk.ts";
-import { firstQuestion, type TodayNow, type TodayShown } from "./today-state.ts";
+import { firstQuestion, newHere } from "./new-here.ts";
+import type { TodayNow, TodayShown } from "./today-state.ts";
 
 /** What *Today* has to know until the first visit is over, and on that day. */
 export interface FirstNow {
@@ -76,16 +77,7 @@ export function firstShown({
 }
 
 function notBegun(brought: BroughtAlong): TodayShown {
-  const toVisit = { minutes: 3, how: "evening", goesTo: "first visit" } as const;
-  if (!brought.hasLearned) {
-    return {
-      is: "new",
-      onWall: false,
-      question: firstQuestion,
-      large: { ...toVisit, words: "Start" },
-      small: [],
-    };
-  }
+  if (!brought.hasLearned) return newHere;
   const things = thingsOf(brought);
   const { newForPloy } = brought;
   return {
@@ -100,7 +92,7 @@ function notBegun(brought: BroughtAlong): TodayShown {
           ? "You need three small lines."
           : `${upper(numbers[newForPloy])} of the four lines ${newForPloy === 1 ? "is" : "are"} new.`,
     saysWhere: true,
-    large: { ...toVisit, words: "Talk to Ploy" },
+    large: { ...newHere.large, words: "Talk to Ploy" },
     small: [],
   };
 }

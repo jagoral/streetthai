@@ -7,6 +7,7 @@ import {
   type TalkMemoryOptions,
 } from "../daily-talk/talk-memory.ts";
 import { createFirstVisitStore, type FirstVisitStore } from "../first-visit/first-visit-store.ts";
+import { createKeptScenes, type KeptScenes } from "../today/kept-scenes.ts";
 import { createTalkLength, type TalkLength } from "../today/talk-length.ts";
 import { createLearnNext } from "../lines/learn-next.ts";
 import { createTalkStore, type TalkStore } from "./talk-store.ts";
@@ -16,6 +17,7 @@ export interface DailyTalk extends TalkMemory {
   readonly store: TalkStore;
   readonly firstVisit: FirstVisitStore;
   readonly length: TalkLength;
+  readonly scenes: KeptScenes;
   /** The lines behind "Learn it next", the next one first, as they are now. Another tab can have changed them. */
   readonly learnNow: () => readonly string[];
   readonly clips: ClipsAhead;
@@ -54,6 +56,7 @@ export function createDailyTalk(
     store,
     firstVisit: createFirstVisitStore({ openStorage, hearOtherTabs }),
     learnNow,
+    scenes: createKeptScenes(openStorage),
     length: createTalkLength(options.openDeviceStorage),
     clips,
     signal,

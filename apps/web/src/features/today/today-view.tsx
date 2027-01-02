@@ -8,11 +8,17 @@ import { SoundMissing } from "../talk-page/sound-missing.tsx";
 import { WayToSettings } from "../three-places/place-parts.tsx";
 import { anotherTalk } from "./another-talk.ts";
 import { LengthChoice, LengthsToCome } from "./length-choice.tsx";
+import type { FirstScene } from "./first-scene.ts";
+import { heightOf, heights } from "./today-heights.ts";
 import type { TodayButton, TodayShown } from "./today-state.ts";
 
 export interface TodayViewProps {
   /** Missing while the phone reads what it has. Then nothing can be started. */
   shown?: TodayShown | undefined;
+  /** What keeps the place of the words while they are missing. */
+  waits?: FirstScene | undefined;
+  /** The page from the server, which nobody can start from. */
+  isFromServer?: boolean;
   /** Fills its place. */
   picture: ReactNode;
   /** Stands on the picture: the way to where its thing is kept. */
@@ -46,6 +52,8 @@ export interface TodayViewProps {
  */
 export function TodayView({
   shown,
+  waits,
+  isFromServer = false,
   picture,
   onPicture,
   ground = "stairs",
@@ -74,7 +82,7 @@ export function TodayView({
     early.current = true;
   };
   const startButton = useTapBeforeApp(wait);
-  const isReady = shown !== undefined;
+  const isReady = shown !== undefined && !isFromServer;
   const beginWaiting = useEffectEvent(() => {
     const isWanted = early.current && !document.hidden;
     early.current = false;
@@ -97,34 +105,29 @@ export function TodayView({
   const isDone = isGain || shown?.firstDone !== undefined;
   const isWhole = shown?.is === "done-whole-talk";
   const isMore = shown?.large.words === anotherTalk && shown.firstDone === undefined;
-  const pictureHeight =
-    shown?.firstDone !== undefined
-      ? heights.firstDone
-      : isGain
-        ? gecko === undefined
-          ? heights.gain
-          : heights.gainOnWall
-        : hasTrouble
-          ? heights.trouble
-          : gecko !== undefined
-            ? heights.gecko
-            : note !== undefined
-              ? heights.manyWords
-              : heights.usual;
+  const height = shown === undefined ? (waits?.height ?? "usual") : heightOf(shown, hasTrouble);
   return (
     <main
       data-slot="today"
       data-state={shown?.is ?? "loading"}
       data-ground={ground}
+      data-waits={shown === undefined ? waits?.waits : undefined}
       data-recordings-ahead={recordingsAhead}
       aria-busy={shown === undefined}
+      suppressHydrationWarning
       className={cn(
-        "flex min-h-dvh flex-col bg-background pb-(--tab-clear) text-foreground wrap-anywhere lg:grid lg:grid-cols-[minmax(0,740fr)_minmax(0,604fr)] lg:pb-0",
+        "group/today flex min-h-dvh flex-col bg-background pb-(--tab-clear) text-foreground wrap-anywhere lg:grid lg:grid-cols-[minmax(0,740fr)_minmax(0,604fr)] lg:pb-0",
         groundClassNames[ground],
+        isFromServer && "in-data-[today]:invisible",
       )}
     >
       <div
-        className={cn("relative flex shrink-0 flex-col lg:sticky lg:top-0 lg:h-dvh", pictureHeight)}
+        data-slot="today-frame"
+        suppressHydrationWarning
+        className={cn(
+          "relative flex shrink-0 flex-col lg:sticky lg:top-0 lg:h-dvh",
+          heights[height],
+        )}
       >
         {picture}
         <button
@@ -183,8 +186,15 @@ export function TodayView({
               isGainOverFloor && "text-[1.5rem]/[1.2] lg:text-[1.875rem]/[1.2]",
             )}
           >
-            {shown === undefined ? <Waiting /> : shown.question}
+            {shown === undefined ? (
+              <span className="sr-only">Today</span>
+            ) : (
+              <span className={cn(isFromServer && "group-data-waits/today:sr-only")}>
+                {shown.question}
+              </span>
+            )}
           </h1>
+          {(shown === undefined || isFromServer) && <WordsToCome />}
           {held}
           {isWhole && isGain && (
             <div className="mt-4 grid gap-2 compact:mt-2.5">
@@ -226,37 +236,44 @@ export function TodayView({
               {kept}
             </div>
           )}
-          {large === undefined ? (
-            <LengthsToCome />
-          ) : (
-            shown?.asksLength && <LengthChoice chosen={large.minutes} onChoose={choose} />
+          {(shown === undefined || isFromServer) && <LengthsToCome />}
+          {large !== undefined && shown?.asksLength && (
+            <LengthChoice chosen={large.minutes} onChoose={choose} />
           )}
           <button
             ref={startButton}
             type="button"
             data-slot="today-start"
-            aria-disabled={!isReady}
+            aria-disabled={shown === undefined}
+            suppressHydrationWarning
             onClick={isReady ? () => start(large) : wait}
             className={cn(
               actionClassName,
               "relative",
-              shown === undefined
-                ? "bg-muted text-muted-foreground"
-                : isMore
-                  ? cn(answerEdge, "bg-card text-card-foreground")
-                  : "bg-primary text-primary-foreground",
+              isMore
+                ? cn(answerEdge, "bg-card text-card-foreground")
+                : "bg-primary text-primary-foreground",
+              (shown === undefined || isFromServer) && paleWhileWaiting,
             )}
           >
-            {shown?.large.words ?? "Start"}
-            {shown !== undefined && (
-              <kbd
-                aria-hidden="true"
-                className="absolute right-5 hidden rounded-md bg-current/15 px-1.5 font-sans text-ui-sm lg:block"
-              >
-                Enter
-              </kbd>
-            )}
+            <span data-slot="today-start-words" suppressHydrationWarning>
+              {shown?.large.words ?? waits?.button ?? "Start"}
+            </span>
+            <kbd
+              aria-hidden="true"
+              className="absolute right-5 hidden rounded-md bg-current/15 px-1.5 font-sans text-ui-sm lg:block"
+            >
+              Enter
+            </kbd>
           </button>
+          {(shown === undefined || isFromServer) && (
+            <span
+              aria-hidden="true"
+              className="hidden text-ui-note group-data-[waits~=under]/today:block"
+            >
+              &nbsp;
+            </span>
+          )}
           {shown?.between !== undefined && (
             <p className="text-center text-ui-note text-muted-foreground">{shown.between}</p>
           )}
@@ -293,15 +310,31 @@ function SmallButtons({ buttons, onPress }: SmallButtonsProps) {
   );
 }
 
-function Waiting() {
+/** Marks in the place of the words. `data-waits` of the page says which of them will come. */
+function WordsToCome() {
   return (
-    <>
-      <span className="sr-only">Today</span>
-      <span aria-hidden="true" className="block h-5 w-[84%] rounded-full bg-muted" />
-      <span aria-hidden="true" className="mt-3 block h-5 w-[58%] rounded-full bg-muted" />
-    </>
+    <div
+      aria-hidden="true"
+      data-slot="words-to-come"
+      className="hidden group-data-waits/today:block motion-safe:animate-pulse"
+    >
+      <span className="hidden pb-3 group-data-[waits~=lead]/today:block">
+        <span className={cn(mark, "h-3.5 w-[46%]")} />
+      </span>
+      <span className={cn(mark, "my-2 h-5 w-[88%]")} />
+      <span className={cn(mark, "my-4 h-5 w-[62%]")} />
+      <span className="hidden pt-2 group-data-[waits~=note]/today:block">
+        <span className={cn(mark, "my-3 h-3.5 w-[78%]")} />
+        <span className={cn(mark, "my-3 h-3.5 w-[40%]")} />
+      </span>
+    </div>
   );
 }
+
+const mark = "block rounded-full bg-foreground/12";
+
+const paleWhileWaiting =
+  "group-data-[waits~=more]/today:bg-card group-data-[waits~=more]/today:text-card-foreground group-data-[waits~=more]/today:shadow-[inset_0_0_0_1.5px_var(--answer-edge)]";
 
 /** Whether Enter belongs to nobody else: no button, no link and no field has the focus. A length may have it. */
 function isOnPage(target: EventTarget | null): boolean {
@@ -310,17 +343,6 @@ function isOnPage(target: EventTarget | null): boolean {
     target.closest('button, a, input:not([type="radio"]), [role="dialog"]') === null
   );
 }
-
-/** 330 px of 844, and 178 of 640. Large text makes the picture smaller first. */
-const heights = {
-  usual: "h-[clamp(6rem,calc(74.5dvh-18.7rem),50dvh)]",
-  manyWords: "h-[clamp(6rem,calc(88dvh-26.8rem),50dvh)]",
-  gecko: "h-[clamp(6rem,calc(51dvh-11rem),50dvh)]",
-  trouble: "h-[clamp(6rem,calc(68dvh-14rem),50dvh)]",
-  gain: "h-[clamp(5rem,calc(60.8dvh-18.3rem),50dvh)]",
-  gainOnWall: "h-[clamp(11rem,calc(51dvh-13rem),50dvh)]",
-  firstDone: "h-[clamp(6rem,calc(60.8dvh-20.5rem),50dvh)]",
-} as const;
 
 const questionClassName =
   "text-[1.875rem]/[1.2] font-medium tracking-[-0.022em] text-balance outline-none compact:text-[1.625rem]/[1.2]";

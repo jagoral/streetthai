@@ -281,7 +281,7 @@ test("the search offers words before the first letter, and Cancel and Escape lea
 });
 
 test.each([
-  [where.today, "Today"],
+  [where.today, "Your new colleague has a question."],
   [where.days, "My days"],
   [where.phrases, "What do you need?"],
   [where.place.replace("$id", "eat"), "Order a dish"],
