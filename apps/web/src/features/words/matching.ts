@@ -208,7 +208,8 @@ export const smallWords: ReadonlySet<string> = new Set(
 
 /** Whether a text with a space at both ends has one of `parts`, which begin with a space too. */
 function hasOne(said: string, parts: readonly string[]): boolean {
-  return parts.some((part) => said.includes(part));
+  for (const part of parts) if (said.includes(part)) return true;
+  return false;
 }
 
 /** `parts` without those that hold another one, because a text with the longer part has the shorter one too. */
