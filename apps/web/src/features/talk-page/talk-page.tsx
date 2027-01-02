@@ -7,6 +7,7 @@ import {
   useEffectEvent,
   useRef,
   useState,
+  type ComponentType,
   type MouseEvent,
   type PointerEvent,
 } from "react";
@@ -15,6 +16,7 @@ import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
 import { pictureBeside } from "@streetthai/talk/acts";
 import { actsWithMango, answerWithMango, thingAfter, type ThingAct } from "../acts/acts.ts";
 import { useTable } from "../acts/use-acting.ts";
+import type { WalkingGeckoProps } from "../acts/walking-gecko.tsx";
 import { Place } from "../daily-talk/place.tsx";
 import { SoundSheet } from "../daily-talk/sound-sheet.tsx";
 import { TalkBar } from "../daily-talk/talk-bar.tsx";
@@ -23,7 +25,7 @@ import { TalkScreen } from "../daily-talk/talk-screen.tsx";
 import { useTalkVoice, type TalkVoice } from "../daily-talk/talk-voice.ts";
 import type { LineEnd } from "../daily-talk/use-line-voice.ts";
 import { AgainBody } from "./again-body.tsx";
-import { shotOf, type Shot } from "./camera.ts";
+import { geckoTurn, shotOf, type Shot } from "./camera.ts";
 import { ChoiceBody } from "./choice-body.tsx";
 import { DayBody } from "./day-body.tsx";
 import { LineBody } from "./line-body.tsx";
@@ -100,6 +102,8 @@ const betweenFastTaps = 400;
 const MangoTable = lazy(async () => ({
   default: (await import("../acts/mango-table.tsx")).MangoTable,
 }));
+
+const loadGecko = async () => (await import("../acts/walking-gecko.tsx")).WalkingGecko;
 
 const loadPlaceThing = async () => ({
   default: (await import("../acts/place-thing.tsx")).PlaceThing,
@@ -253,8 +257,14 @@ function RunningTalk({
   const [moved] = useState(() => new Set<string>());
   const tappedOn = useRef<number>(undefined);
   const [thing, setThing] = useState<ThingInPlace>();
+  const [hushedAt, setHushedAt] = useState<number>();
+  const [WalkingGecko, setWalkingGecko] = useState<ComponentType<WalkingGeckoProps>>();
   useEffect(() => {
     loadPlaceThing().catch(() => undefined);
+    loadGecko().then(
+      (loaded) => setWalkingGecko(() => loaded),
+      () => undefined,
+    );
   }, []);
   const middle = useRef<HTMLDivElement>(null);
 
@@ -278,12 +288,15 @@ function RunningTalk({
   );
   const { focus, focusWords } = useScreenFocus(middle, screen, !isHeardFirst && !isStillTheTurn);
 
+  const turnOfGecko = hushedAt === at ? "waits" : geckoTurn(moment, shot);
   const talkNow: TalkNow = {
     talk,
     voice,
     isVoiceHeard,
     story,
     shot,
+    isGeckoComing: shot.isWallNew && turnOfGecko === "heard" && !voice.clock.reduced(),
+    onHush: () => setHushedAt(at),
     actingOf(id, line) {
       const acts = shot.hasTable ? actsWithMango(id, line) : undefined;
       return acts && { acts, tell: table.tell };
@@ -374,12 +387,23 @@ function RunningTalk({
           view={shot.view}
           tells={tells}
           isNight={isNight}
+          isMovable={shot.picture.gecko !== undefined}
           inside={
-            shot.hasTable && (
-              <Suspense>
-                <MangoTable pose={table.pose} />
-              </Suspense>
-            )
+            <>
+              {WalkingGecko !== undefined && shot.picture.gecko !== undefined && (
+                <WalkingGecko
+                  at={at}
+                  turn={turnOfGecko}
+                  clock={voice.clock}
+                  isVoiceHeard={isVoiceHeard}
+                />
+              )}
+              {shot.hasTable && (
+                <Suspense>
+                  <MangoTable pose={table.pose} />
+                </Suspense>
+              )}
+            </>
           }
         >
           {thing?.at === at && (

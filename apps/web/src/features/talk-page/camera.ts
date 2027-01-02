@@ -1,4 +1,5 @@
 import type { Moment, PersonId, Place } from "@streetthai/talk";
+import type { GeckoTurn } from "../acts/gecko-on-wall.ts";
 import type { PlacePicture } from "../daily-talk/place.tsx";
 import type { PlaceView } from "../daily-talk/place-view.ts";
 import type { TalkPlaceName } from "../daily-talk/talk-classes.ts";
@@ -18,6 +19,8 @@ export interface Shot {
   readonly direction: Direction;
   /** The Learner's own table stands there, with the cat and what the talk is about. */
   readonly hasTable: boolean;
+  /** The wall of the gecko takes the place of another picture. */
+  readonly isWallNew: boolean;
   /** The page is a deep blue night in both themes: the power is out in the street, until the story goes on by day. */
   readonly isNight: boolean;
 }
@@ -34,7 +37,7 @@ export function shotOf(
   staysOnTurn: boolean,
 ): Shot {
   const { at, place } = moment;
-  if (staysOnTurn && last !== undefined) return { ...last, at };
+  if (staysOnTurn && last !== undefined) return { ...last, at, isWallNew: false };
   const direction = directionOf(moment);
   const who = direction.who ?? whoIsThere(moment) ?? (last?.place === place ? last.who : undefined);
   const isDone = moment.kind === "done";
@@ -42,6 +45,8 @@ export function shotOf(
   const scene = isOnWall ? wall : sceneAt(direction.place ?? place, who, story, moment);
   const picture = pictureOf(scene, moment, story, isDone ? "sure" : undefined);
   const { ground, pointsTo } = scene;
+  const isWallNew =
+    picture.gecko !== undefined && last !== undefined && last.picture.gecko === undefined;
   const hasThings = (picture.things ?? []).length > 0;
   const hasTable = isOnTable(moment, who) && scene === wall;
   const view = isDone
@@ -50,7 +55,31 @@ export function shotOf(
       : doneView
     : (direction.view ?? (hasTable ? tableView : usualView(moment, scene, last)));
   const isNight = isDone ? last?.isNight === true : moment.things?.includes("power-out") === true;
-  return { at, place, who, picture, ground, pointsTo, view, direction, hasTable, isNight };
+  return {
+    at,
+    place,
+    who,
+    picture,
+    ground,
+    pointsTo,
+    view,
+    direction,
+    hasTable,
+    isWallNew,
+    isNight,
+  };
+}
+
+/**
+ * What the page leaves to the gecko on the wall. He comes in before somebody speaks, looks
+ * up where there are only words to read, and stands still beside something that the story has put there, because that is what they should see.
+ */
+export function geckoTurn({ kind, told }: Moment, { picture, view, hasTable }: Shot): GeckoTurn {
+  const isAlone = !hasTable && (picture.things ?? []).every((thing) => thing === "envelope");
+  const isInSight = view.x - 0.5 / view.zoom < 0.15 && view.y - 0.5 / view.zoom < 0.4;
+  if (kind === "line" || !isAlone || !isInSight) return "waits";
+  if (told.some(({ is }) => is === "voice")) return "heard";
+  return kind === "story" ? "told" : "waits";
 }
 
 /** The landlady asks about the mango of the evening before, and it lies on the Learner's table. */
