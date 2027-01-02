@@ -4,6 +4,8 @@ import { cn } from "../../lib/utils.ts";
 export interface DrawingProps {
   /** The address of a file that tools/street-art/export.ts wrote. */
   file: string;
+  /** Files of the same size that lie over it, from the lowest to the top one. */
+  over?: readonly string[];
   size: DrawingSize;
   slot: string;
   className: string;
@@ -22,12 +24,12 @@ export interface DrawingSize {
  */
 export function Drawing({
   file,
+  over = [],
   size: { width, height },
   slot,
   className,
   isMovable,
 }: DrawingProps) {
-  const parts = useParts(isMovable ? file : undefined);
   return (
     <svg
       aria-hidden="true"
@@ -37,12 +39,20 @@ export function Drawing({
       viewBox={`0 0 ${width} ${height}`}
       className={cn("shrink-0", className)}
     >
-      {parts === undefined ? (
-        <use href={`${file}#picture`} />
-      ) : (
-        <g dangerouslySetInnerHTML={{ __html: parts }} />
-      )}
+      <Shapes file={file} isMovable={isMovable} />
+      {over.map((upper) => (
+        <Shapes key={upper} file={upper} isMovable={isMovable} />
+      ))}
     </svg>
+  );
+}
+
+function Shapes({ file, isMovable }: Pick<DrawingProps, "file" | "isMovable">) {
+  const parts = useParts(isMovable ? file : undefined);
+  return parts === undefined ? (
+    <use href={`${file}#picture`} />
+  ) : (
+    <g dangerouslySetInnerHTML={{ __html: parts }} />
   );
 }
 

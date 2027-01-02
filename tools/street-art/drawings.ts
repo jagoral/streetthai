@@ -1,5 +1,6 @@
 import type { ThemeName } from "../../packages/ui/index.ts";
 import drawGecko from "./drawings/gecko.js";
+import wall from "./drawings/wall.js";
 
 /** The size a drawing is made for, in CSS pixels, and the limit of its file. */
 export interface Size {
@@ -29,12 +30,18 @@ export const geckoPlaces = {
   alone: { width: 240, height: 240, maxCompressedBytes: 5_350 },
 } as const satisfies Readonly<Record<string, Size>>;
 
+const wallThingSize = {
+  width: 342,
+  height: 262,
+  maxCompressedBytes: 1_500,
+} as const satisfies Size;
+
 export const geckoMoods = ["asks", "sure", "wrong", "right", "asleep"] as const;
 
 export interface Drawing {
   /** The name of its file, without the ending. */
   readonly file: string;
-  /** What the app asks for: the picture, or the place of the gecko. */
+  /** What the app asks for: the picture, the place of the gecko, or the thing on his wall. */
   readonly name: string;
   /** The format of the picture, or the mood of the gecko. */
   readonly kind: string;
@@ -47,7 +54,7 @@ export async function streetDrawings(): Promise<readonly Drawing[]> {
   const groups = Object.entries(formatsOfGroup).map(async ([group, its]) => {
     const { default: art }: ArtFile = await import(`./drawings/${group}.js`);
     return art.names.flatMap((name) =>
-      its.map((kind) => {
+      (formatsOfVariant[`${group}/${name}`] ?? its).map((kind) => {
         const [formatWithoutWidth = ""] = kind.split("-");
         const { width } = formats[kind];
         return {
@@ -61,6 +68,21 @@ export async function streetDrawings(): Promise<readonly Drawing[]> {
     );
   });
   return (await Promise.all(groups)).flat();
+}
+
+/** What may stand on the wall behind the small gecko: each one a drawing of the whole wall with nothing but the thing. */
+export function wallThingDrawings(): readonly Drawing[] {
+  return wall.names.map((name) => ({
+    file: `wall-${name}`,
+    name,
+    kind: "thing",
+    size: wallThingSize,
+    draw: (theme) => wall.draw({ name, theme }),
+  }));
+}
+
+export async function allDrawings(): Promise<readonly Drawing[]> {
+  return [...(await streetDrawings()), ...geckoDrawings(), ...wallThingDrawings()];
 }
 
 export function geckoDrawings(): readonly Drawing[] {
@@ -87,6 +109,10 @@ const formatsOfGroup: Readonly<Record<string, readonly Format[]>> = {
   profiles: ["round-56", "round-40"],
   food: ["food-104", "food-72", "food-44"],
   days: ["small-72", "small-44"],
+};
+
+const formatsOfVariant: Readonly<Record<string, readonly Format[]>> = {
+  "ploy/lunch-two-not-spicy": ["tile"],
 };
 
 interface ArtWish {

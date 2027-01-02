@@ -1,4 +1,4 @@
-// Nine people, and nobody is seen: each one's thing sits for its portrait in the cone of an evening lamp.
+// Nine people, and nobody is seen: each one's thing, and for one of them his door too, sits for its portrait in the cone of an evening lamp.
 // `draw` gives the round pictures. `things` gives each thing whole, on no ground, for other drawings.
 
 const f1 = (v) => +v.toFixed(1);
@@ -855,6 +855,53 @@ const stool = (dark) => {
   );
 };
 
+// Golf's own door, in the green of his place, with the door of home.js. Somebody is at home: the lace of something lies under it, on the floor
+const door = (dark, lite) => {
+  const C = dark
+    ? {
+        frame: "#a9c8a0",
+        frameD: "#7fa57d",
+        door: "#14344f",
+        lit: "#1e4766",
+        panel: "#2b5a7a",
+        edge: "#0d2539",
+        rim: "#bd8f40",
+        knob: "#e9c874",
+        shine: "#fbe9b0",
+        lace: "#f3e6c4",
+      }
+    : {
+        frame: "#f6fbee",
+        frameD: "#dcebcf",
+        door: "#2d607e",
+        lit: "#3a7492",
+        panel: "#4f8ba7",
+        edge: "#21495f",
+        rim: "#dca343",
+        knob: "#ffd76a",
+        shine: "#fff3c4",
+        lace: "#fbf1d6",
+      };
+  const k = lite ? 1.25 : 1;
+  return (
+    path("M-29 0V-72Q-29 -76 -25 -76H25Q29 -76 29 -72V0Z", C.frame) +
+    path("M24 -76H25Q29 -76 29 -72V0H24Z", C.frameD) +
+    path("M-23 0V-70H23V0Z", C.door) +
+    path("M-23 0V-70H-1L-13 0Z", C.lit) +
+    box(-16, -63, 32, 22, 2, C.edge) +
+    box(-15, -62, 32, 22, 2, C.panel) +
+    box(-16, -25, 32, 18, 2, C.edge) +
+    box(-15, -24, 32, 18, 2, C.panel) +
+    path("M-23 -3H23V0H-23Z", C.edge) +
+    oval(-15.5, -33, f1(4.6 * k), f1(4.6 * k), C.rim) +
+    oval(-16, -33.5, f1(3.8 * k), f1(3.8 * k), C.knob) +
+    oval(-17.2, -34.8, 1.4, 1, C.shine) +
+    (lite
+      ? ""
+      : `<path d="M-5 -1C-3.500 4.500 2 2 7 3.500C12 5 12.500 9 19 7.500" fill="none" stroke="${C.lace}" stroke-width="1.500"/>`)
+  );
+};
+
 // ---- the round pictures: wall, its softer light, its brightest light; then where the lamp stands and how far its cone turns
 const WALL = {
   ploy: {
@@ -873,6 +920,11 @@ const WALL = {
     lamp: [26, -16],
   },
   golf: {
+    light: ["#9ac65e", "#b2d77c", "#d2eda4"],
+    dark: ["#1c3c1f", "#4b7f3c", "#93c261"],
+    lamp: [13, -12],
+  },
+  "golf-door": {
     light: ["#9ac65e", "#b2d77c", "#d2eda4"],
     dark: ["#1c3c1f", "#4b7f3c", "#93c261"],
     lamp: [13, -12],
@@ -942,6 +994,13 @@ const THINGS = {
     make: (d, l) => put("translate(-50 -8) scale(.62)", gloves(d, l)),
     at: "translate(50 87) scale(.93)",
     floor: [["M0 78H100V100H0Z", ["#7fb04a", "#2b5527"]]],
+  },
+  "golf-door": {
+    box: [58, 76],
+    from: "foot",
+    make: door,
+    at: "translate(50 85) scale(.94)",
+    floor: [["M0 85H100V100H0Z", ["#7fb04a", "#2b5527"]]],
   },
   mint: {
     box: [106, 94],

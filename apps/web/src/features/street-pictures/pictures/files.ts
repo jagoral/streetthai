@@ -1,4 +1,4 @@
-/** Written by tools/street-art/export.ts: the file of every picture and of the gecko, and their sizes. */
+/** Written by tools/street-art/export.ts: the file of every picture, of the gecko and of each thing on his wall, and their sizes. */
 import daysAirportSmall44 from "./days-airport-small-44.svg?url&no-inline";
 import daysAirportSmall72 from "./days-airport-small-72.svg?url&no-inline";
 import daysBirthdaySmall44 from "./days-birthday-small-44.svg?url&no-inline";
@@ -158,6 +158,7 @@ import ployDeskTile from "./ploy-desk-tile.svg?url&no-inline";
 import ployDeskWide from "./ploy-desk-wide.svg?url&no-inline";
 import ployLunchFourTile from "./ploy-lunch-four-tile.svg?url&no-inline";
 import ployLunchFourWide from "./ploy-lunch-four-wide.svg?url&no-inline";
+import ployLunchTwoNotSpicyTile from "./ploy-lunch-two-not-spicy-tile.svg?url&no-inline";
 import ployLunchTwoTile from "./ploy-lunch-two-tile.svg?url&no-inline";
 import ployLunchTwoWide from "./ploy-lunch-two-wide.svg?url&no-inline";
 import profilesBeamRound40 from "./profiles-beam-round-40.svg?url&no-inline";
@@ -166,6 +167,8 @@ import profilesCookRound40 from "./profiles-cook-round-40.svg?url&no-inline";
 import profilesCookRound56 from "./profiles-cook-round-56.svg?url&no-inline";
 import profilesDriverRound40 from "./profiles-driver-round-40.svg?url&no-inline";
 import profilesDriverRound56 from "./profiles-driver-round-56.svg?url&no-inline";
+import profilesGolfDoorRound40 from "./profiles-golf-door-round-40.svg?url&no-inline";
+import profilesGolfDoorRound56 from "./profiles-golf-door-round-56.svg?url&no-inline";
 import profilesGolfRound40 from "./profiles-golf-round-40.svg?url&no-inline";
 import profilesGolfRound56 from "./profiles-golf-round-56.svg?url&no-inline";
 import profilesGuestRound40 from "./profiles-guest-round-40.svg?url&no-inline";
@@ -206,6 +209,12 @@ import visitsFriendArrivesTile from "./visits-friend-arrives-tile.svg?url&no-inl
 import visitsFriendArrivesWide from "./visits-friend-arrives-wide.svg?url&no-inline";
 import visitsPloysHomeTile from "./visits-ploys-home-tile.svg?url&no-inline";
 import visitsPloysHomeWide from "./visits-ploys-home-wide.svg?url&no-inline";
+import wallBag from "./wall-bag.svg?url&no-inline";
+import wallEnvelope from "./wall-envelope.svg?url&no-inline";
+import wallOranges from "./wall-oranges.svg?url&no-inline";
+import wallSuitcase from "./wall-suitcase.svg?url&no-inline";
+import wallThreeBags from "./wall-three-bags.svg?url&no-inline";
+import wallTwoBags from "./wall-two-bags.svg?url&no-inline";
 
 export const streetPictureFiles = {
   "ploy/desk": {
@@ -215,6 +224,9 @@ export const streetPictureFiles = {
   "ploy/lunch-two": {
     tile: ployLunchTwoTile,
     wide: ployLunchTwoWide,
+  },
+  "ploy/lunch-two-not-spicy": {
+    tile: ployLunchTwoNotSpicyTile,
   },
   "ploy/lunch-four": {
     tile: ployLunchFourTile,
@@ -307,6 +319,10 @@ export const streetPictureFiles = {
   "profiles/golf": {
     "round-56": profilesGolfRound56,
     "round-40": profilesGolfRound40,
+  },
+  "profiles/golf-door": {
+    "round-56": profilesGolfDoorRound56,
+    "round-40": profilesGolfDoorRound40,
   },
   "profiles/mint": {
     "round-56": profilesMintRound56,
@@ -662,4 +678,13 @@ export const geckoSizes = {
     width: 240,
     height: 240,
   },
+} as const;
+
+export const wallThingFiles = {
+  envelope: wallEnvelope,
+  suitcase: wallSuitcase,
+  oranges: wallOranges,
+  bag: wallBag,
+  "two-bags": wallTwoBags,
+  "three-bags": wallThreeBags,
 } as const;

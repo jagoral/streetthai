@@ -2,8 +2,8 @@
 //
 //   draw({ place, size, mood, theme })
 //
-//   place  "wall"        he is large on the wall, with lamp, moth, door and envelope (342 x 262)
-//          "wall-small"  the same wall, he is about 127 px long on a phone of 390 px
+//   place  "wall"        he is large on the wall, with lamp, moth and door (342 x 262)
+//          "wall-small"  the same wall, he is about 127 px long on a phone of 390 px. What may stand on it is in wall.js
 //          "picture"     his round picture; under 60 px it has fewer spots and a larger eye
 //          "alone"       only he, on no background, in a square
 //   size   the width in px (342, 342, 56 and 240 if you leave it out)
@@ -35,7 +35,7 @@ const curve = (P, closed, k = 1 / 6) => {
   }
   return d;
 };
-const blob = (P) => `M${pt(P[0])}${curve(P, true)}Z`;
+export const blob = (P) => `M${pt(P[0])}${curve(P, true)}Z`;
 const band = (A, B) => `M${pt(A[0])}${curve(A)}L${pt(B[0])}${curve(B)}Z`;
 const sample = (P, m) => {
   const o = [];
@@ -100,9 +100,9 @@ const spine = (P, soft = 24) => {
     start: S[0],
   };
 };
-const dot = ([x, y], r, fill) =>
+export const dot = ([x, y], r, fill) =>
   `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${fill}"/>`;
-const egg = ([x, y], rx, ry, a, fill) =>
+export const egg = ([x, y], rx, ry, a, fill) =>
   `<ellipse rx="${f1(rx)}" ry="${f1(ry)}" fill="${fill}" transform="translate(${f1(x)} ${f1(y)})${a ? ` rotate(${f1(a)})` : ""}"/>`;
 const line = (P, fill, w = 1) =>
   `<path d="${spine(
@@ -723,15 +723,8 @@ const PLACE = {
     lamp: "#2d4f74",
     lit: "#4a7099",
     glow: "#fffbe6",
-    paper: "#ffffff",
-    side: "#eaf0f8",
-    fold: "#d9e3f0",
-    under: "#bfcde0",
-    seal: "#e0523f",
-    mark: "#ffe3d6",
     moth: "#8d84c4",
     wing: "#b9b1e2",
-    cast: "#d3dcb9",
     shade: "#123a52",
   },
   dark: {
@@ -747,15 +740,8 @@ const PLACE = {
     lamp: "#0f2639",
     lit: "#214763",
     glow: "#fff0b8",
-    paper: "#f6f7fa",
-    side: "#dfe6ef",
-    fold: "#c9d4e2",
-    under: "#9fb2c6",
-    seal: "#d94c3b",
-    mark: "#ffe0d2",
     moth: "#7f78b8",
     wing: "#b0a9da",
-    cast: "#34696c",
     shade: "#03121d",
   },
 };
@@ -764,26 +750,6 @@ const cone = (x, r, a, b, y) =>
 const scene = ({ mood, theme, small }) => {
   const W = PLACE[theme],
     go = (x, html) => (small ? `<g transform="translate(${x})">${html}</g>` : html);
-  const print = [
-    [-62, 1],
-    [-30, 1.15],
-    [0, 1.25],
-    [30, 1.15],
-    [62, 1],
-  ]
-    .map(([a, l]) => {
-      const t = ((a - 90) * Math.PI) / 180;
-      return egg([Math.cos(t) * 4.6 * l, 1.5 + Math.sin(t) * 4.6 * l], 1.6, 1, a - 90, W.mark);
-    })
-    .join("");
-  const wax = blob(
-    Array.from({ length: 16 }, (_, i) => {
-      const t = (i / 16) * 2 * Math.PI,
-        r = i % 2 ? 9.6 : 8.3;
-      return [Math.cos(t) * r, Math.sin(t) * r];
-    }),
-  );
-  const letter = `<g transform="translate(208 207.500) rotate(-4)"><path d="M-37 -18H-30V22H-37Z" fill="${W.cast}"/><rect x="-33" y="-22" width="66" height="44" rx="2.500" fill="${W.side}"/><path d="M-32 21.500L-3 -1Q0 -3 3 -1L32 21.500Q31.500 22 30.500 22H-30.500Q-31.500 22 -32 21.500Z" fill="${W.fold}"/><path d="M-33 -18L-4 7.500Q0 10.500 4 7.500L33 -18V-20H-33Z" fill="${W.under}"/><path d="M-33 -19.500Q-33 -22 -30.500 -22H30.500Q33 -22 33 -19.500L4 5Q0 8 -4 5Z" fill="${W.paper}"/><g transform="translate(0 4)"><path d="${wax}" fill="${W.seal}"/>${dot([0, 2], 2.1, W.mark)}${print}</g></g>`;
   const moth = `<g transform="translate(300 42) rotate(-28)"><path d="M0 -4C-4 -3 -11 3 -13 9C-8 11 -3 9 0 5C3 9 8 11 13 9C11 3 4 -3 0 -4Z" fill="${W.wing}"/><path d="M-9 5.500Q-5 5 -1.500 2M9 5.500Q5 5 1.500 2" stroke="${W.moth}" stroke-width="1.200" fill="none"/><ellipse cy="1.500" rx="1.900" ry="6" fill="${W.moth}"/><path d="M-.8 -4L-4 -8M.8 -4L4 -8" stroke="${W.moth}" stroke-width=".9"/></g>`;
   const shoe = (x, a) =>
     `<g transform="translate(${x} 250) rotate(${a})"><path d="${blob([
@@ -803,7 +769,7 @@ const scene = ({ mood, theme, small }) => {
   const door = `<path d="M287 238V74Q287 68 293 68H402V238Z" fill="${W.frame}"/><path d="M295 238V76H402V238Z" fill="${W.door}"/><rect x="305" y="88" width="80" height="58" rx="3" fill="${W.panel}"/><rect x="305" y="170" width="80" height="54" rx="3" fill="${W.panel}"/>${dot([303, 158], 4, W.knob)}`;
   const him = ([dx, dy], flat) =>
     `<g${flat ? ' opacity=".14"' : ""} transform="${small ? `translate(${169 + dx} ${f1(114 + dy - Math.max(0, MOOD[mood].hip) * 0.25)}) rotate(-12) scale(.39)` : `translate(${188 + dx} ${f1(108 + dy - Math.max(0, MOOD[mood].hip) * 0.7)}) rotate(-10) scale(.75)`}">${figure({ mood, theme, lite: !!small, big: small ? 1.2 : 1, lean: small ? -12 : -10, flat })}</g>`;
-  return `<rect width="342" height="262" fill="${W.wall}"/>${go(-66, light)}<rect y="231" width="342" height="7" fill="${W.skirt}"/><rect y="238" width="342" height="24" fill="${W.floor}"/>${go(-30, door + shoe(255, -5) + shoe(270, 6))}${go(-66, lamp + moth + letter)}${him(small ? [-2.5, 4] : [-5, 7], W.shade)}${him([0, 0])}`;
+  return `<rect width="342" height="262" fill="${W.wall}"/>${go(-66, light)}<rect y="231" width="342" height="7" fill="${W.skirt}"/><rect y="238" width="342" height="24" fill="${W.floor}"/>${go(-30, door + shoe(255, -5) + shoe(270, 6))}${go(-66, lamp + moth)}${him(small ? [-2.5, 4] : [-5, 7], W.shade)}${him([0, 0])}`;
 };
 const ROUND = {
   light: ["#24667b", "#357d8b", "#569b98"],

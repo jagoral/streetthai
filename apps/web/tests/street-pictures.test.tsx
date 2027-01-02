@@ -87,6 +87,33 @@ test("a movable picture shows at once, and then its parts stand in the page, in 
   expect(getComputedStyle(wall).fill).toBe("rgb(23, 62, 85)");
 });
 
+test("the small wall is bare until the story puts something on it, also two things at a time", async () => {
+  const showNext = mount(<Gecko place="wall-small" mood="asks" />);
+  const [gecko] = pictures();
+  if (gecko === undefined) throw new Error("there is no gecko");
+  const [envelope, oranges] = [[0.415, 0.735] as const, [0.801, 0.786] as const];
+  expect(await paintedAt(gecko, ...envelope)).toEqual(channelsOf("#f0f2cb"));
+  expect(await paintedAt(gecko, ...oranges)).toEqual(channelsOf("#2d607e"));
+  showNext(<Gecko place="wall-small" mood="asks" things={["envelope", "oranges"]} />);
+  expect(await paintedAt(gecko, ...envelope)).toEqual(channelsOf("#ffffff"));
+  expect(await paintedAt(gecko, ...oranges)).toEqual(channelsOf("#f5983f"));
+});
+
+test.each([
+  ["envelope", "envelope", 1],
+  ["suitcase", "suitcase", 1],
+  ["oranges", "oranges", 1],
+  ["bag", "bag", 1],
+  ["two-bags", "bag", 2],
+  ["three-bags", "bag", 3],
+] as const)("%s on the wall can move, and so can the gecko", async (thing, part, count) => {
+  mount(<Gecko place="wall-small" mood="sure" things={[thing]} isMovable />);
+  const [gecko] = pictures();
+  await expect.poll(() => gecko?.querySelectorAll("use").length).toBe(0);
+  expect(gecko?.querySelectorAll(`[data-part="${part}"]`)).toHaveLength(count);
+  expect(gecko?.querySelectorAll('[data-part="eyes"]')).toHaveLength(1);
+});
+
 test("every wide scene and every gecko has parts that can move", async () => {
   mount(
     <>
