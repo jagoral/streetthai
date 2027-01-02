@@ -47,7 +47,16 @@ export const linesOfFirstWeeks: readonly string[] = [
   "eaten-already",
 ];
 
-await Promise.all([catalog.loadTalkLines(linesOfFirstWeeks), catalog.loadLists()]);
+/** The talk loads its pictures and the things on its table late. A test doesn't wait for that. */
+await Promise.all([
+  catalog.loadTalkLines(linesOfFirstWeeks),
+  catalog.loadLists(),
+  import("../src/features/acts/mango-table.tsx"),
+  import("../src/features/acts/bag-on-desk.tsx"),
+  import("../src/features/acts/place-thing.tsx"),
+  import("../src/features/acts/walking-gecko.tsx"),
+  import("../src/features/words/moving/evening-words.tsx"),
+]);
 
 /** The talk, and before and after it the words and the buttons of *Today*, whose page has tests of its own. */
 function StartAndTalk(props: Omit<TalkPageProps, "onLeave">) {

@@ -45,6 +45,19 @@ export function useCurrentNavIndex(): number {
   return navItems.findIndex(({ to }) => owner === to || (to !== "/" && owner.startsWith(`${to}/`)));
 }
 
+/** Whether a page belongs to Settings. The Thailand Pass does, unless something with a lock led there. */
+export function isOfSettings({ pathname, search }: OpenAddress): boolean {
+  if (pathname === "/plans") return !["phrase", "topic", "set"].some((lead) => lead in search);
+  return (
+    pathname === "/settings" || pathname.startsWith("/settings/") || settingsPages.has(pathname)
+  );
+}
+
+interface OpenAddress {
+  readonly pathname: string;
+  readonly search: object;
+}
+
 export function NavGlyph({ className, strokeWidth = 1.8, children }: NavGlyphProps) {
   return (
     <svg

@@ -8,6 +8,9 @@ import {
 import { committedLibrary } from "@streetthai/content/committed";
 import { frozenCatalog, frozenPack } from "./frozen-pack.ts";
 import { worstCaseCard } from "./phrase-content.ts";
+import { libraryIsThere } from "./library-there.ts";
+
+await libraryIsThere();
 
 /** Every dish of the frozen pack. */
 export function packDishes(): readonly Dish[] {

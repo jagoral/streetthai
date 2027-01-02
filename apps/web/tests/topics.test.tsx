@@ -23,6 +23,9 @@ import { asTitle } from "../src/lib/as-title.ts";
 import { topicCatalog, topicLibrary, topicOf } from "./topic-library.ts";
 import { zoomText } from "./zoom-text.ts";
 import { startFreeDays } from "./start-free-days.ts";
+import { libraryIsThere } from "./library-there.ts";
+
+await libraryIsThere();
 
 const withPass: AppSetup = {
   signedInAs: learner,

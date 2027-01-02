@@ -1,14 +1,12 @@
-import { useLocation, useRouteContext } from "@tanstack/react-router";
-import { useRef, type ReactNode } from "react";
-import { settingsItem } from "../../components/nav-items.tsx";
-import { RailTab, SideRail } from "../../components/side-rail.tsx";
+import { useLocation } from "@tanstack/react-router";
+import { useRef, useState, type ReactNode } from "react";
 import { TabBar } from "../../components/tab-bar.tsx";
 import { atOnce } from "../../lib/screen-change.ts";
 import { useTabChange } from "../../lib/use-tab-change.ts";
-import { RailAccount } from "../account/rail-account.tsx";
 import { placeItems } from "./place-items.tsx";
+import { PlacesRail } from "./places-rail.tsx";
 import { tellAgain } from "./tapped-again.ts";
-import { hasBar, isBehindPhrases, where } from "./where.ts";
+import { hasBar, isInPlaces, placeOf, where } from "./where.ts";
 
 export interface PlacesFrameProps {
   children: ReactNode;
@@ -17,28 +15,18 @@ export interface PlacesFrameProps {
 /**
  * The frame of the three places: the bar on a phone, which stands on solid ground so that no text shines through it,
  * and the rail on a laptop, with the account and Settings at its foot. One phrase and one dish have keys of their own in
- * the place of the bar.
+ * the place of the bar. While a page outside still loads, the bar stays as it is.
  */
 export function PlacesFrame({ children }: PlacesFrameProps) {
-  const { billingApi, clock, db } = useRouteContext({ from: "__root__" });
-  const path = useLocation({ select: ({ pathname }) => pathname });
-  const href = useLocation({ select: (location) => location.href });
+  const ahead = useLocation({ select: ({ pathname }) => pathname });
+  const [path, setPath] = useState(ahead);
+  if (ahead !== path && isInPlaces(ahead)) setPath(ahead);
   const screen = useRef<HTMLDivElement>(null);
   const current = placeOf(path);
-  const name = placeItems[current]?.label ?? "";
   useTabChange(screen, current);
   return (
     <>
-      <SideRail
-        items={placeItems}
-        current={current}
-        foot={
-          <div className="flex flex-col gap-2">
-            <RailAccount connection={db} billingApi={billingApi} clock={clock} />
-            <RailTab item={settingsItem} active={false} state={{ cameFrom: { name, href } }} />
-          </div>
-        }
-      />
+      <PlacesRail />
       <div
         data-learner-shell=""
         data-places=""
@@ -71,10 +59,4 @@ export function PlacesFrame({ children }: PlacesFrameProps) {
       </div>
     </>
   );
-}
-
-function placeOf(path: string): number {
-  const place = isBehindPhrases(path) ? where.phrases : path;
-  const at = placeItems.findLastIndex(({ to }) => place === to || place.startsWith(`${to}/`));
-  return Math.max(at, 0);
 }
