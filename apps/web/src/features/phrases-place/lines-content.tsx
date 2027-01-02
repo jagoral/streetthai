@@ -55,7 +55,7 @@ function LatelyLines({ place }: ShownLinesProps) {
       <Note>{"The lines that you said, played or showed in the last two weeks come here."}</Note>
     );
   }
-  return <LineList ids={ids} place={place} from={yourLines} />;
+  return <LineList ids={ids} place={place} from={yourLines} search={{ list: "lately" }} />;
 }
 
 function SavedLines({ place }: ShownLinesProps) {
@@ -70,7 +70,12 @@ function SavedLines({ place }: ShownLinesProps) {
   const where = saved.place();
   return (
     <>
-      <LineList ids={rows.map(({ id }) => id)} place={place} from={yourLines} list="saved" />
+      <LineList
+        ids={rows.map(({ id }) => id)}
+        place={place}
+        from={yourLines}
+        search={{ list: "saved" }}
+      />
       <p className="pt-7 text-ui-note text-balance text-muted-foreground">
         <span className="lg:hidden">{keptWhere[where]("on this phone")}</span>
         <span className="max-lg:hidden">{keptWhere[where]("in this browser")}</span>
@@ -125,7 +130,13 @@ function LearnedLines({ place }: ShownLinesProps) {
       </button>
       {parts.map(({ title, ids: inPlace }) => (
         <PlacePart key={title ?? "none"} title={title ?? "More"}>
-          <LineList ids={inPlace} place={place} from={yourLines} inTurn={all.inTurn} />
+          <LineList
+            ids={inPlace}
+            place={place}
+            from={yourLines}
+            search={{ list: "learned" }}
+            inTurn={all.inTurn}
+          />
         </PlacePart>
       ))}
     </>

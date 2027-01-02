@@ -7,6 +7,7 @@ import { NotEverything } from "../food/not-everything.tsx";
 import type { StoredLine } from "../lines/row-line.ts";
 import { LinesMark, hiddenForLines } from "../lines/lines-mark.tsx";
 import { PlacePart, placeLinkClassName } from "../three-places/place-parts.tsx";
+import { where } from "../three-places/where.ts";
 import { countSetWords } from "../words/set-words.ts";
 import { LineList } from "./line-list.tsx";
 import type { LoadedPlace } from "./load-place.ts";
@@ -76,7 +77,13 @@ interface LinePartProps extends Pick<PlaceContentProps, "shown" | "place" | "bro
 function LinePart({ title, ids, shown, place, brought }: LinePartProps) {
   return (
     <PlacePart title={title}>
-      <LineList ids={ids} place={place} from={shown.title} brought={brought} />
+      <LineList
+        ids={ids}
+        place={place}
+        from={shown.title}
+        brought={brought}
+        search={{ place: shown.id }}
+      />
     </PlacePart>
   );
 }
@@ -93,7 +100,7 @@ function Dishes({ dishes, from }: DishesProps) {
     <PlacePart
       title="Order a dish"
       aside={
-        <Link to="/food" state={here} {...all} className={placeLinkClassName}>
+        <Link to={where.dishes} state={here} {...all} className={placeLinkClassName}>
           All {content.dishCount} dishes
         </Link>
       }
@@ -122,7 +129,7 @@ function StripDishLink({ dish: { slug, name }, from }: StripDishLinkProps) {
   return (
     <li className="w-23 shrink-0 snap-start lg:max-snug:nth-[n+6]:hidden">
       <Link
-        to="/food/$slug"
+        to={where.dish}
         params={{ slug }}
         state={useHere(from)}
         {...useOpener(focusReturn, openerIn("dishes", slug))}

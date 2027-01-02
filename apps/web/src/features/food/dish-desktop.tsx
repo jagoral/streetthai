@@ -1,5 +1,5 @@
 import type { Dish, OrderChange, ShortOrders, Voice } from "@streetthai/content";
-import { Link, linkOptions, useHydrated, useNavigate } from "@tanstack/react-router";
+import { Link, useHydrated, useNavigate } from "@tanstack/react-router";
 import { useWayBack } from "../../lib/came-from.tsx";
 import { cn } from "../../lib/utils.ts";
 import { hiddenUnderHeadForFood } from "../../components/device-marks.tsx";
@@ -33,6 +33,7 @@ import { DishPlate } from "./dish-plate.tsx";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
 import { notEverything } from "./dish-words.ts";
 import type { FoodMemoryStore } from "./food-memory.ts";
+import { foodToday, type FoodPlace } from "./food-place.ts";
 import { useHowItStays } from "./how-it-stays.ts";
 import { NotEverything } from "./not-everything.tsx";
 import { LivingPlate } from "./living-plate.tsx";
@@ -61,6 +62,8 @@ export interface DishDesktopProps {
   motion?: RideMotion | undefined;
   /** Where the dish was opened. Back leads there, also from the next dish. */
   search?: DishSearch;
+  /** Where the menu and the other dishes are. */
+  place?: FoodPlace | undefined;
   /** Hears that the way back is taken. */
   onBack?: () => void;
 }
@@ -76,6 +79,7 @@ export function DishDesktop({
   memory,
   food,
   search = {},
+  place = foodToday,
   onBack,
   changes = noChanges,
   short,
@@ -86,19 +90,20 @@ export function DishDesktop({
   const settled = useHydrated();
   const stays = useHowItStays(said, food, dish.slug);
   const sound = useRef<OrderSound>(null);
-  const back = useWayBack(dishWayBack(search));
+  const back = useWayBack(dishWayBack(search, place.menu));
   const saying = useSaying();
   const isLearning = saying.isOpen && canLearn(said);
   const navigate = useNavigate();
   const { slug, kind } = dish;
   const menu = useMemo(() => inMenuOrder(dishes), [dishes]);
-  const place = menu.findIndex((candidate) => candidate.slug === slug);
-  const side = useSide(place);
+  const at = menu.findIndex((candidate) => candidate.slug === slug);
+  const side = useSide(at);
   useEffect(() => void memory.lastOpen.set(dishListName, slug), [memory, slug]);
   const step = useRowSteps(
     menu,
-    place,
-    (next) => void navigate({ ...linkTo(next, search), replace: true, resetScroll: false }),
+    at,
+    (next) =>
+      void navigate({ ...place.wayTo(next.slug, search), replace: true, resetScroll: false }),
   );
   useStageKeys({
     ...(!isLearning && {
@@ -179,7 +184,13 @@ export function DishDesktop({
             </p>
           )}
         </div>
-        <SameKind dishes={dishes} dish={dish} plateOf={said.plateOf} search={search} />
+        <SameKind
+          dishes={dishes}
+          dish={dish}
+          plateOf={said.plateOf}
+          search={search}
+          wayTo={place.wayTo}
+        />
       </div>
       <Order
         key={slug}
@@ -192,10 +203,6 @@ export function DishDesktop({
       />
     </main>
   );
-}
-
-function linkTo({ slug }: Dish, search: DishSearch) {
-  return linkOptions({ to: "/food/$slug", params: { slug }, search });
 }
 
 /** From which side the dish at `place` comes: 1 from the right, -1 from the left, 0 when it opened first. */
@@ -220,10 +227,11 @@ interface SameKindProps {
   readonly dish: Dish;
   readonly plateOf: DishOrder["plateOf"];
   readonly search: DishSearch;
+  readonly wayTo: FoodPlace["wayTo"];
 }
 
 /** The dishes of the same kind, one stop for Tab. The name of a dish stands under it at the pointer and the focus. */
-function SameKind({ dishes, dish, plateOf, search }: SameKindProps) {
+function SameKind({ dishes, dish, plateOf, search, wayTo }: SameKindProps) {
   const list = useRef<HTMLUListElement>(null);
   const { slug, kind } = dish;
   const group = dishGroups(dishes).find((candidate) => candidate.kind === kind);
@@ -249,7 +257,7 @@ function SameKind({ dishes, dish, plateOf, search }: SameKindProps) {
         return (
           <li key={candidate.slug} className="relative">
             <Link
-              {...linkTo(candidate, search)}
+              {...wayTo(candidate.slug, search)}
               replace
               resetScroll={false}
               activeProps={{}}
