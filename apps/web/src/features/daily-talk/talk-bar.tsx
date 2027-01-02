@@ -1,5 +1,6 @@
 import { CloseIcon } from "../../components/close-icon.tsx";
 import { cn } from "../../lib/utils.ts";
+import { useStageKeys } from "../../stage/stage-keys.ts";
 import { softLift } from "./talk-classes.ts";
 import { TalkIcon } from "./talk-icon.tsx";
 
@@ -22,6 +23,7 @@ export interface TalkBarEvent {
 
 /** What stands on the picture of a talk: the cross, how far the talk is, and the way to the sheet "Sound". */
 export function TalkBar({ progress, isSoundOff, onEvent }: TalkBarProps) {
+  useStageKeys({ Escape: () => onEvent({ type: "leave" }) });
   return (
     <div
       data-slot="talk-bar"

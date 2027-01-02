@@ -126,7 +126,7 @@ test.each([
 test("only a name is asked about in words of its own", async () => {
   const { sheet } = await ask(phone, [], false, { isOnlyAboutThem: true });
   expect(sheet.element().textContent).toContain(
-    "Somebody has entered a name, a country or their work on this phone, or has talked at the drinks stall. If it was you, the app goes on using it here. It is not sent to your account.If you say no, the app hides it for good and shows it to nobody. You can enter your own.",
+    "Somebody has entered a name, a country or their work on this phone, has told something about their day, or has begun a talk. If it was you, the app goes on using it here. It is not sent to your account.If you say no, the app hides it for good and shows it to nobody. You can enter your own.",
   );
 });
 

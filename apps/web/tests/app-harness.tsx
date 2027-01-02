@@ -12,6 +12,7 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeAll, beforeEach, expect, onTestFinished } from "vitest";
 import { page } from "vitest/browser";
+import { networkClips } from "../src/audio/kept-clips.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { createAccessStore } from "../src/billing/access-store.ts";
 import { createPaymentNotes } from "../src/billing/payment-note.ts";
@@ -27,6 +28,7 @@ import { createHighPoliteNote } from "../src/features/learner/high-polite-note.t
 import { createSoundsMark } from "../src/features/sounds/sounds-mark.ts";
 import { createMissedStore } from "../src/features/answer-drill/missed-store.ts";
 import { createStallVisits } from "../src/features/stall/stall-visits.ts";
+import { createLateDailyTalk } from "../src/features/talk-page/late-daily-talk.ts";
 import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import { createMeaningsSetting } from "../src/features/phrases/meanings-setting.ts";
@@ -218,10 +220,11 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     billingApi: server.api,
     clock: { now: clock.now, sleep: neverEnds },
   });
-  const metDays = createMetDaysStore(() => localStorage, clock);
+  const openStorage = () => localStorage;
+  const metDays = createMetDaysStore(openStorage, clock);
   const context: RouterContext = {
     db: connection,
-    openStorage: () => localStorage,
+    openStorage,
     registerServiceWorker: () => {},
     content,
     audio,
@@ -264,6 +267,13 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     soundsMark: createSoundsMark(() => localStorage),
     highPoliteNote: createHighPoliteNote(() => localStorage),
     conversationStore: createConversationStore(() => localStorage),
+    dailyTalk: createLateDailyTalk({
+      openStorage,
+      openDeviceStorage: () => localStorage,
+      clock,
+      metDays,
+      clips: networkClips,
+    }),
     stallVisits: createStallVisits(() => localStorage),
     movingPictures: setup.movingPictures ?? movingPictures,
     ...(setup.daysPhone !== undefined && { daysPhone: setup.daysPhone }),
@@ -388,6 +398,7 @@ function joinRoutes() {
       placesDishRoute,
       placesTopicRoute,
     ]),
+    talkRoute,
     dishRoute,
     phraseRoute.addChildren([repliesRoute]),
     buildUpRoute.addChildren([buildUpRepliesRoute]),
@@ -404,7 +415,6 @@ function joinRoutes() {
     politeWordRoute,
     helloRoute,
     stallRoute,
-    talkRoute,
   ]);
 }
 

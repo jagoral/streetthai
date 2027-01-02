@@ -27,7 +27,9 @@ export const accountCopy = {
     cannotRead:
       "This phone cannot read your saved phrases right now, so nothing is sent to your account. What you have saved stays on this phone. Close the app and open it again.",
     signOut:
-      "After you sign out, the app starts empty. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again. If the app cannot send everything first, it tells you and keeps your progress here, hidden.",
+      "After you sign out, the app starts empty. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again.",
+    staysHere:
+      "Your days stay on this phone, hidden. If anything cannot be sent first, the app tells you and keeps it.",
     deletion,
   },
   device: {
@@ -35,7 +37,9 @@ export const accountCopy = {
     cannotRead:
       "This device cannot read your saved phrases right now, so nothing is sent to your account. What you have saved stays on this device. Close the app and open it again.",
     signOut:
-      "After you sign out, the app starts empty. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again. If the app cannot send everything first, it tells you and keeps your progress here, hidden.",
+      "After you sign out, the app starts empty. Your phrases, progress and pass come back when you sign in again. You may have to enter your name, country, work and food choices again.",
+    staysHere:
+      "Your days stay on this device, hidden. If anything cannot be sent first, the app tells you and keeps it.",
     deletion,
   },
 } as const;

@@ -1,0 +1,85 @@
+import type { Told, ToldOwnWord } from "@streetthai/talk";
+import { SpeakerCard } from "../daily-talk/speaker-card.tsx";
+import { lineType } from "../daily-talk/talk-classes.ts";
+import type { LineEnd } from "../daily-talk/use-line-voice.ts";
+import { shownSpeaker } from "./scenes.ts";
+import { lineOf, useTalkNow } from "./talk-now.ts";
+import { startingLarge } from "../daily-talk/talk-text.ts";
+import { quotedBefore, voicesOf } from "./turn-words.ts";
+
+export interface HeardCardProps {
+  /** The number of the moment, because "AI voice" stands on the first card of a visit only. */
+  at: number;
+  told: readonly Told[];
+  /** The Learner speaks now, or has spoken. */
+  isHushed?: boolean;
+  /** Somebody comes back to it, so nobody speaks by themselves. */
+  isSilentAtFirst?: boolean;
+  onHeard?: (end: LineEnd) => void;
+}
+
+/** Whether somebody is heard on this screen, or says a word that nobody recorded. */
+export function hasCard(told: readonly Told[]): boolean {
+  return told.some(({ is }) => is !== "sentence");
+}
+
+/** What somebody says on this screen. What they say right before it stands on the same card. */
+export function HeardCard({
+  at,
+  told,
+  isHushed = false,
+  isSilentAtFirst = false,
+  onHeard,
+}: HeardCardProps) {
+  const { talk, voice, story, shot, firstCardAt, onHeard: tellPage } = useTalkNow();
+  const voices = voicesOf(told);
+  const last = voices.at(-1);
+  const ownWord = told.find((one) => one.is === "own-word");
+  if (last === undefined) {
+    return ownWord === undefined ? null : <SilentCard said={ownWord} />;
+  }
+  const speaker = shownSpeaker(last.who, story);
+  const slowerPlease = talk.lines.find("core-slower-please", talk.voice);
+  return (
+    <SpeakerCard
+      {...lineOf(talk, last.clip, last.means)}
+      speaker={{ ...speaker, ...(shot.direction.speaker && { name: shot.direction.speaker }) }}
+      others={quotedBefore(told).map((clip) => lineOf(talk, clip).line)}
+      before={voices.slice(0, -1).map(({ clip, means }) => lineOf(talk, clip, means))}
+      voice={voice}
+      isInEnglish={voices.every(({ showsMeaning }) => showsMeaning)}
+      isFirstOfVisit={at === firstCardAt}
+      isHushed={isHushed}
+      pointsTo={shot.pointsTo}
+      isSilentAtFirst={isSilentAtFirst}
+      slowerPlease={slowerPlease?.spoken}
+      onHeard={(end) => {
+        tellPage(end);
+        onHeard?.(end);
+      }}
+    />
+  );
+}
+
+interface SilentCardProps {
+  said: ToldOwnWord;
+}
+
+function SilentCard({ said: { who, words } }: SilentCardProps) {
+  const { story } = useTalkNow();
+  const { name, role } = shownSpeaker(who, story);
+  return (
+    <section
+      tabIndex={-1}
+      aria-label={name}
+      data-slot="speaker-card"
+      className="mx-3 rounded-[26px] bg-card p-4 text-card-foreground outline-none"
+    >
+      <p className="flex flex-wrap gap-x-2 text-ui-note">
+        <span className="font-medium">{name}</span>
+        <span className="text-muted-foreground">{role}</span>
+      </p>
+      <p className={lineType}>{startingLarge(words)}.</p>
+    </section>
+  );
+}

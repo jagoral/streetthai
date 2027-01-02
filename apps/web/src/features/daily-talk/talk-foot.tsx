@@ -2,13 +2,17 @@ import type { SpokenLine } from "@streetthai/content";
 import { useState, type ReactNode } from "react";
 import { actionClassName } from "../../components/action-class.ts";
 import { cn } from "../../lib/utils.ts";
+import { useStageKeys } from "../../stage/stage-keys.ts";
 import { HoldToSay, roundClassName, type SayEvent } from "./hold-to-say.tsx";
 import { QuietButton } from "./quiet-button.tsx";
 import { SideButton } from "./side-button.tsx";
 import { answerEdge } from "./talk-classes.ts";
 import type { TalkClock } from "./talk-clock.ts";
 
-/** What the hand of the Learner does on a screen. Two turns have every button in the same place. */
+/**
+ * What the hand of the Learner does on a screen. Two turns have every button in the same place. On a keyboard Space
+ * speaks, H is the button on the left, Enter goes on, and 1 and 2 choose.
+ */
 export type TalkFootProps = TurnFoot | StepFoot | ChoiceFoot;
 
 /** The Learner's turn: the round button, help on its left, and the way out of speaking on its right. */
@@ -93,13 +97,19 @@ function Turn({
     onEvent(event);
   }
 
+  const answers = !isOver && !isSpeaking;
+  useStageKeys({
+    h: help !== undefined && answers ? () => onEvent({ type: help }) : undefined,
+    " ": speaking !== "aloud" && answers ? () => onEvent({ type: "done" }) : undefined,
+  });
+
   return (
     <div
       data-slot="talk-foot"
       data-form="turn"
       inert={isOver}
       onContextMenu={(event) => event.preventDefault()}
-      className="grid min-h-45 shrink-0 touch-control grid-cols-[1fr_112px_1fr] items-start justify-items-center px-3 pt-1.5 pb-[max(26px,env(safe-area-inset-bottom,0px))]"
+      className="grid min-h-45 shrink-0 touch-control lg:mx-auto lg:w-full lg:max-w-125 grid-cols-[1fr_112px_1fr] items-start justify-items-center px-3 pt-1.5 pb-[max(26px,env(safe-area-inset-bottom,0px))]"
     >
       <SideSlot isAway={isSpeaking}>
         {help === "help" && (
@@ -152,6 +162,7 @@ function SideSlot({ isAway, children }: SideSlotProps) {
 }
 
 function Step({ go, other, onEvent }: StepFoot) {
+  useStageKeys({ Enter: () => onEvent({ type: "go" }) });
   return (
     <div data-slot="talk-foot" data-form="step" className={barClassName}>
       <button
@@ -171,6 +182,10 @@ function Step({ go, other, onEvent }: StepFoot) {
 }
 
 function Choice({ answers, onEvent }: ChoiceFoot) {
+  useStageKeys({
+    1: () => onEvent({ type: "chose", which: 0 }),
+    2: () => onEvent({ type: "chose", which: 1 }),
+  });
   return (
     <div
       data-slot="talk-foot"
@@ -192,4 +207,4 @@ function Choice({ answers, onEvent }: ChoiceFoot) {
 }
 
 const barClassName =
-  "grid shrink-0 gap-2.5 px-6 pt-2 pb-[max(40px,env(safe-area-inset-bottom,0px))] compact:pb-8";
+  "grid shrink-0 gap-2.5 px-6 pt-2 pb-[max(40px,env(safe-area-inset-bottom,0px))] compact:pb-8 lg:mx-auto lg:w-full lg:max-w-125";

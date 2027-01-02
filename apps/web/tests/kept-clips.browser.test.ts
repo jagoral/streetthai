@@ -1,3 +1,4 @@
+import { createClipsAhead } from "../src/audio/clips-ahead.ts";
 import { afterEach, expect, test } from "vitest";
 import { createKeptClips, type KeptClipsOptions } from "../src/audio/kept-clips.ts";
 
@@ -42,6 +43,40 @@ test("at the limit the clip that was not used for the longest time goes first", 
   await stored(app, "four");
   expect(await keptNames("limit")).toEqual(["three", "one", "four"]);
   expect(await app.clips.find(urlOf("two"))).toBeUndefined();
+});
+
+test("the clips of the next talk go last, also those that came before somebody needed them", async () => {
+  const app = open("needed", { limit: 12 });
+  for (const name of ["one", "two", "three"]) {
+    await app.clips.load(urlOf(name));
+    await stored(app, name);
+  }
+  await createClipsAhead(app.clips).need([urlOf("one"), `${urlOf("five")}#quiet=0.1-0.2`]);
+  for (const name of ["four", "five", "six", "seven"]) {
+    await app.clips.load(urlOf(name));
+    await stored(app, name);
+  }
+  expect(await keptNames("needed")).toEqual(["one", "five", "seven"]);
+  await createClipsAhead(app.clips).need([]);
+  await app.clips.load(urlOf("eight"));
+  await stored(app, "eight");
+  expect(await keptNames("needed")).toEqual(["five", "seven", "eight"]);
+});
+
+test("the phone knows which clips it has, and a broken database has none", async () => {
+  const app = open("addresses");
+  for (const name of ["one", "two"]) {
+    await app.clips.load(urlOf(name));
+    await stored(app, name);
+  }
+  expect(await createClipsAhead(app.clips).addresses()).toEqual(
+    new Set([urlOf("one"), urlOf("two")]),
+  );
+  names.add("no-addresses");
+  (await rawDatabase("no-addresses", 1)).close();
+  const broken = open("no-addresses");
+  expect(await createClipsAhead(broken.clips).addresses()).toEqual(new Set());
+  await expect(createClipsAhead(broken.clips).need([urlOf("one")])).resolves.toBeUndefined();
 });
 
 test("two open tabs together stay under the limit", async () => {

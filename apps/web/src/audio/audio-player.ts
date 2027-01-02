@@ -4,6 +4,9 @@ import { networkClips, type KeptClips } from "./kept-clips.ts";
 import { quietPartOf, silenced } from "./quiet-part.ts";
 import { createPartPlayer, type ClipPart, type PartPlayer } from "./part-player.ts";
 
+/** What a player needs of the clips on the device. */
+export type PlayedClips = Pick<KeptClips, "load" | "find" | "forget">;
+
 /**
  * Plays one Audio Clip at a time. Injected from the composition root (`router.tsx`) through the
  * router context key `audio`, so tests pass a fake instead of touching real media.
@@ -94,7 +97,7 @@ export class ClipPlaybackError extends Error {
 export function createHtmlAudioPlayer(
   createElement: () => HTMLAudioElement = () => new Audio(),
   parts: PartPlayer = createPartPlayer(),
-  clips: KeptClips = networkClips,
+  clips: PlayedClips = networkClips,
 ): AudioPlayer {
   let element: HTMLAudioElement | undefined;
   let finishCurrent: (() => void) | undefined;
