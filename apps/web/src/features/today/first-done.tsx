@@ -16,6 +16,7 @@ import type { Soup } from "../first-visit/visit-run.ts";
 import { SoundsInRow } from "../lines/sounds-in-row.tsx";
 import { where } from "../three-places/where.ts";
 import { useSaidSyllable } from "../words/use-said-syllable.ts";
+import { useLowPhone } from "../talk-page/use-media.ts";
 import { PlainSheet } from "./plain-sheet.tsx";
 import type { FirstDone } from "./first-today.ts";
 
@@ -29,16 +30,19 @@ export interface FirstDoneListProps {
 export function FirstDoneList({ done, soup, voice }: FirstDoneListProps) {
   const lines = useVisitLines();
   const [isOpen, setIsOpen] = useState(false);
+  const isLow = useLowPhone();
   const here = useHere("Today");
   const understood = lines === undefined ? [] : onlyUnderstood(lines, soup);
+  const first = isLow && done.hasUnderstood ? done.lines.slice(0, linesOnLowPhone) : done.lines;
+  const rest = done.lines.slice(first.length);
   return (
     <>
       {done.title !== undefined && (
-        <section className="pt-2" aria-label={done.title}>
-          <p className="pb-2 text-ui-lead">{done.title}</p>
+        <section className="pt-2 compact:pt-1" aria-label={done.title}>
+          <p className="pb-2 text-ui-lead compact:pb-1.5">{done.title}</p>
           <div className="rounded-3xl bg-card px-4 py-1 compact:px-3 text-card-foreground">
             <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-x-4 compact:gap-x-3">
-              {done.lines.map((line) => (
+              {first.map((line) => (
                 <li key={line} className="min-h-14 border-b border-border">
                   {lines !== undefined && <HearLine said={lines.own(line, voice)} />}
                 </li>
@@ -46,7 +50,9 @@ export function FirstDoneList({ done, soup, voice }: FirstDoneListProps) {
             </ul>
             {done.hasUnderstood && (
               <button type="button" className={moreClassName} onClick={() => setIsOpen(true)}>
-                And you understood 5 more
+                {rest.length === 0
+                  ? "And you understood 5 more"
+                  : `${rest.length + 5} more from today`}
                 <Chevron direction="forward" className="size-5 shrink-0" />
               </button>
             )}
@@ -59,9 +65,24 @@ export function FirstDoneList({ done, soup, voice }: FirstDoneListProps) {
           </div>
         </section>
       )}
-      <h2 className="pt-5 text-ui-xl font-medium text-balance compact:pt-3">{done.next}</h2>
-      <p className="pt-1 text-ui-lead text-muted-foreground">{done.comfort}</p>
-      <PlainSheet title="You understood these" isOpen={isOpen} onOpenChange={setIsOpen}>
+      <h2 className="pt-5 text-ui-xl font-medium text-balance compact:pt-2.5 compact:text-ui-lg">
+        {done.next}
+      </h2>
+      <p className="pt-1 text-ui-lead text-muted-foreground compact:pt-0">{done.comfort}</p>
+      <PlainSheet
+        title={rest.length === 0 ? "You understood these" : "The rest of today"}
+        isOpen={isOpen}
+        onOpenChange={setIsOpen}
+      >
+        {rest.length > 0 && lines !== undefined && (
+          <ul className="mb-3 divide-y divide-border rounded-3xl bg-muted px-4">
+            {rest.map((line) => (
+              <li key={line}>
+                <HearLine said={lines.own(line, voice)} />
+              </li>
+            ))}
+          </ul>
+        )}
         <ul className="divide-y divide-border">
           {understood.map((said) => (
             <li key={said.line.thai}>
@@ -142,6 +163,8 @@ function useVisitLines(): VisitLines | undefined {
   }, [content]);
   return lines;
 }
+
+const linesOnLowPhone = 4;
 
 const moreClassName = cn(
   "flex min-h-12 w-full items-center justify-between gap-3 text-left text-ui-lead touch-control transition-opacity duration-120 ease-settle active:opacity-60",

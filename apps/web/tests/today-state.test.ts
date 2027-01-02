@@ -1,8 +1,11 @@
-import { talkToday, type TalkToday } from "@streetthai/talk";
+import { linesIn, talkToday, type TalkToday } from "@streetthai/talk";
+import { street } from "@streetthai/talk/street";
 import { describe, expect, test } from "vitest";
+import type { CheckedLine } from "../src/features/daily-talk/line-memory.ts";
 import { createDiary } from "../src/features/days/diary.ts";
 import { talkWorld } from "../src/features/talk-page/talk-world.ts";
 import { createTalkLength, talkLengthKey } from "../src/features/today/talk-length.ts";
+import { usesOfLines } from "../src/features/today/line-uses.ts";
 import { todayShown, type TodayNow, type TodayShown } from "../src/features/today/today-state.ts";
 import { dayTold, talkHeld } from "./diary-samples.ts";
 import { mapStorage } from "./map-storage.ts";
@@ -183,9 +186,9 @@ describe("every state of Today", () => {
       is: "done-whole-talk",
       question: "You held a whole talk from memory.",
       held: { id: "t" },
-      note: `Next time: ${mango.recap} ${mango.question}`,
+      next: { question: mango.question, recap: mango.recap },
     });
-    expect(now.errand).toBeUndefined();
+    expect(now.gain).toBeUndefined();
     const { isFromMemory: _, ...withHelp } = talkHeld(day);
     const helped = shown({ state: "done" }, { entries: [{ ...withHelp, id: "t", toldAt: 1 }] });
     expect(helped.question).toBe("You held a whole talk.");
@@ -196,8 +199,44 @@ describe("every state of Today", () => {
     const errand = { line: "how-much", words: "If you buy something tomorrow:" };
     expect(shown({ state: "done", errand })).toMatchObject({
       is: "done-errand",
+      lead: "Next time:",
       question: mango.question,
-      errand,
+      gain: { title: undefined, line: errand.line, use: errand.words },
+    });
+  });
+
+  describe("what somebody takes with them from today", () => {
+    const old = { id: "thank-you", result: "passed", isNew: false } as const;
+    const fresh = { id: "no-bag", result: "unsure", isNew: true } as const;
+    test("the new line comes first, with its use, and the others wait behind it", () => {
+      expect(gainAfter(["thank-you", "no-bag"], [old, fresh])).toEqual({
+        title: "You said this today",
+        line: "no-bag",
+        use: "If you buy something:",
+        more: ["thank-you"],
+        moreTitle: "You said these today",
+      });
+    });
+
+    test("only a line that was spoken counts as said", () => {
+      expect(gainAfter(["thank-you"], [old, fresh])).toMatchObject({
+        title: "You said this today",
+        line: "thank-you",
+        more: [],
+      });
+      const tooShort = { ...old, result: "unsaid" } as const;
+      expect(gainAfter(["thank-you"], [tooShort])?.title).toBe("You knew this today");
+    });
+
+    test("who only tapped knows the lines, except those that went wrong", () => {
+      const wrong = { ...old, id: "hello", result: "failed" } as const;
+      expect(gainAfter([], [old, fresh, wrong])).toMatchObject({
+        title: "You knew this today",
+        line: "no-bag",
+        more: ["thank-you"],
+        moreTitle: "You knew these today",
+      });
+      expect(gainAfter([], [wrong])).toBeUndefined();
     });
   });
 
@@ -295,3 +334,13 @@ test("rule 19: for 1 to 20 days away Today is the same page, and no text counts 
     expect(text).not.toMatch(/\d|\b(days|weeks?|months?)\b|\bago\b|\bsince\b/i);
   }
 });
+
+test("every use belongs to a line that the street asks the Learner for", () => {
+  const own = new Set(linesIn(street).flatMap(({ line, by }) => (by === "learner" ? line : [])));
+  expect(Object.keys(usesOfLines).filter((line) => !own.has(line))).toEqual([]);
+});
+
+function gainAfter(spoken: readonly string[], checked: readonly CheckedLine[]) {
+  const wasSpoken = (id: string) => spoken.includes(id);
+  return shown({ state: "done" }, { lines: { checked, wasSpoken } }).gain;
+}

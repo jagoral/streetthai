@@ -41,6 +41,16 @@ export interface KnownLines {
   due(): readonly string[];
   /** Every line that a talk has asked for, whatever came of it. */
   asked(): readonly AskedLine[];
+  /** The lines that a talk asked for today. */
+  checkedToday(): readonly CheckedLine[];
+}
+
+export interface CheckedLine {
+  readonly id: string;
+  /** The heaviest one of today. */
+  readonly result: CheckResult;
+  /** No talk asked for it before today, and it did not count as known. */
+  readonly isNew: boolean;
 }
 
 export interface AskedLine {
@@ -131,6 +141,14 @@ function knownLines(
         return last === undefined
           ? []
           : [{ id, passedOn: line.passed.filter(isPassed).length, last }];
+      }),
+    checkedToday: () =>
+      [...lines].flatMap(([id, line]) => {
+        const result = checkResults.findLast((one) => line[one].includes(today));
+        if (result === undefined) return [];
+        const before = withDaysMet(line, met.get(id))?.before.length ?? 0;
+        const isFirst = checkResults.every((one) => line[one].every((day) => day === today));
+        return [{ id, result, isNew: isFirst && before === 0 }];
       }),
   };
 }
