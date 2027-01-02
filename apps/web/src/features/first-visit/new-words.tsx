@@ -6,6 +6,7 @@ import { NewLine } from "../daily-talk/new-line.tsx";
 import { TalkFoot, type TurnFootEvent } from "../daily-talk/talk-foot.tsx";
 import { TalkGround } from "../daily-talk/talk-screen.tsx";
 import { VoiceDots } from "../daily-talk/voice-dots.tsx";
+import { noEars } from "../daily-talk/talk-text.ts";
 import { useAfter } from "../daily-talk/use-after.ts";
 import { WordLink } from "./plain-screen.tsx";
 import type { VisitLine } from "./visit-lines.ts";
@@ -17,8 +18,6 @@ export interface NewWordsProps {
   over: ReactNode;
   /** What is new in the line, under it. */
   note: ReactNode;
-  /** Stands after the turn, while the page waits. */
-  after?: ReactNode;
   /** Waits for "Once more" or "Go on" after the turn. In a talk it goes on by itself. */
   waits: boolean;
   /** "Not kâ? Change it" */
@@ -26,7 +25,7 @@ export interface NewWordsProps {
 }
 
 /** A line that the Learner says for the first time: it grows, they say it, and the voice says it after them. */
-export function NewWords({ said, over, note, after, waits, change }: NewWordsProps) {
+export function NewWords({ said, over, note, waits, change }: NewWordsProps) {
   const { voice, speaking, lettersTold, send, onCanTalk, onHeard } = useVisitNow();
   const { line, meaning } = said;
   const [phase, setPhase] = useState<"ready" | "speaking" | "heard" | "over">("ready");
@@ -90,7 +89,7 @@ export function NewWords({ said, over, note, after, waits, change }: NewWordsPro
         />
         <div role={phase === "over" ? "status" : undefined} className="text-ui-lead text-balance">
           {phase === "over" && waits
-            ? (after ?? "That was the voice again. Say it once more with it, or go on.")
+            ? "That was the voice again. Say it once more with it, or go on."
             : note}
         </div>
         <VoiceDots
@@ -141,14 +140,19 @@ export function NewWords({ said, over, note, after, waits, change }: NewWordsPro
   );
 }
 
-/** The one thing that the first turn needs. The button says "hold or tap", and while they speak the page says how to end. */
+/**
+ * What the first turn needs: one thing to do, and that nobody hears it. The button says "hold or tap", and while they
+ * speak the page says how to end.
+ */
 export function HowToSpeak() {
-  return <>Now you. Hold the button while you speak.</>;
-}
-
-/** Once they have spoken, and may wonder who heard it. */
-export function WhoHeard() {
-  return <>This app never listens: only your room heard you. Say it once more, or go on.</>;
+  const { speaking } = useVisitNow();
+  if (speaking !== "aloud") return <>Now you.</>;
+  return (
+    <>
+      Now you: hold the button and speak.
+      <span className="block text-ui-note text-muted-foreground">{noEars}</span>
+    </>
+  );
 }
 
 /** The last word of a line, which is the polite one. */

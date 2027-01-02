@@ -67,7 +67,7 @@ async function openNew(world: TalkWorld = talkWorld(), width = 390, height = 844
 
 test("a new line begins with one word, and then grows around it", async () => {
   const { world } = await openNew();
-  await expect.poll(title, { interval: 4 }).toBe("One word of it first:");
+  await expect.poll(title, { interval: 4 }).toBe("First one word, then the whole line:");
   expect(wordsThere()).toEqual(["as a gift"]);
   expect(world.audio.parts).toEqual([]);
 

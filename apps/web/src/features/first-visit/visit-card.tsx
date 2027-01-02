@@ -13,6 +13,8 @@ export interface VisitCardProps {
   /** Shows the English, when it gives nothing away. */
   isInEnglish?: boolean;
   isHushed?: boolean;
+  /** Answers stand under it, and need the room. */
+  isSmall?: boolean;
   /** Nobody speaks by themselves, because this was heard already. */
   isSilentAtFirst?: boolean;
   onHeard?: (end: LineEnd) => void;
@@ -24,6 +26,7 @@ export function VisitCard({
   says,
   isInEnglish = false,
   isHushed = false,
+  isSmall = false,
   isSilentAtFirst = false,
   onHeard,
 }: VisitCardProps) {
@@ -42,6 +45,7 @@ export function VisitCard({
       isSilentAtFirst={isSilentAtFirst}
       pointsTo={who === "ploy" ? 0.82 : 0.5}
       reveals="writing"
+      isSmall={isSmall}
       onHeard={(end) => {
         now.onHeard();
         onHeard?.(end);
