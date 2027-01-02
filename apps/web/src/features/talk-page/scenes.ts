@@ -138,8 +138,8 @@ export const wall: Scene = {
   }),
   ground: "stairs",
   pointsTo: 0.82,
-  close: view(1.33, 0.7, 0.44),
-  wide: view(1.12, 0.6, 0.5),
+  close: view(1.2, 0.45, 0.44),
+  wide: view(1, 0.5, 0.5),
 };
 
 const viewsOfThings: Readonly<Partial<Record<PlaceThing, Pick<Scene, "close" | "wide">>>> = {

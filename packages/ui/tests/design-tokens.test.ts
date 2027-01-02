@@ -38,7 +38,7 @@ describe("designTokens", () => {
       strokeLocked: "#a3b2ca",
       strokeLink: "#b9c5d8",
       talkDesk: "#f2eefb",
-      talkStairs: "#eef7f5",
+      talkStairs: "#eff4fb",
       talkStall: "#fdf1ee",
       talkRide: "#f6fadb",
       talkDoor: "#f0f7e8",

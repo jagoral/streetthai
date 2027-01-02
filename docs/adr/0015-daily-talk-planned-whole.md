@@ -12,17 +12,18 @@
 
 ## The app finds out how well a line sits from what the Learner does
 
-It hears nothing and says so. Three things count together: the help they took, the word they say they missed, and what they do in the story.
+It hears nothing and says so. Three things count together: the help they took, whether they want to say it once more, and what they do in the story.
 
 | What they do in one turn | Result for the line memory |
 | :--- | :--- |
-| Say it without help and without a missed word | `passed` |
-| Take the English as help, or read what the other one says, or miss a word, or nod first and then tell them after all | `unsure` |
+| Say it without help, and without “Say it once more” | `passed` |
+| Take the English as help, or read what the other one says, or say it once more, or nod first and then tell them after all | `unsure` |
 | Say a new line, or one that the voice said first after a week away, or misunderstand a voice | `unsure` |
-| Take the whole line, or the English and miss a word, or let a mistake about themselves pass | `failed` |
+| Take the whole line, or the English and then say it once more, or let a mistake about themselves pass | `failed` |
 | Say nothing, or too little twice, or nod where the other one was right | `unsaid` |
 
 - **Somebody is nearly right, or believes something wrong.** A cook serves the dish with one other word, and one time in three it is the right one. About the Learner themselves nobody can say a line back, because Thai leaves out the "I", so somebody asks what shows their mistake: "What did you have?" to whoever has eaten nothing. Both are data in [`street.ts`](../../packages/talk/street.ts), and [`checks.ts`](../../packages/talk/lib/checks.ts) holds every rule about them.
+- **A tap on a word counts nothing.** In the picture the word does what it says, so people tap for fun. Only “Say it once more” tells that a word was hard.
 - **A new line is never `passed`,** because it stood there. A line that the Learner never said is never asked for from a situation alone: it opens as a new one, and in one minute a voice says it first.
 - **The wrong plate is the same dish with something else,** such as pork for chicken, so that one word tells them apart. Only a dish that comes in one way is mixed up with a **Near Line**.
 - **What people have wrong was chosen by AI readers,** and no Thai person has read it yet.

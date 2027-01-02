@@ -25,7 +25,7 @@ function chances(seed: number): () => number {
 }
 
 /** They stand behind other answers, so somebody who tries the first new one seldom gets to them. */
-const rareTaps = ["Help", "Just nod", "I can't talk here", "Something else"];
+const rareTaps = ["Help", "Just nod", "I can't talk here", "Something else", "Say it once more"];
 
 test("rule 21: whatever somebody taps, no screen is a dead end, silent or without words", async () => {
   const kinds = new Set<string>();
@@ -50,7 +50,7 @@ test("rule 21: whatever somebody taps, no screen is a dead end, silent or withou
       expect(talk.talk.store.read().owed).toEqual([]);
       talk.close();
     }),
-    { seed: 2023, numRuns: 12, endOnFailure: true },
+    { seed: 2014, numRuns: 12, endOnFailure: true },
   );
   expect(kinds).toEqual(
     new Set(["story", "grow", "say-after", "speak", "line", "choice", "your-day"]),

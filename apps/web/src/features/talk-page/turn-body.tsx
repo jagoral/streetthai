@@ -40,7 +40,7 @@ export function TurnBody({ turn, after }: TurnBodyProps) {
 }
 
 function LineTurn({ turn, after }: TurnBodyProps) {
-  const { talk, voice, story, speaking, onCanTalk, send, onHeard } = useTalkNow();
+  const { talk, voice, story, speaking, onCanTalk, send, onHeard, actingOf } = useTalkNow();
   const clip = clipOf(turn, talk.voice);
   const { line, meaning } = lineOf(talk, clip, turn.means);
   const [phase, setPhase] = useState<"ready" | "speaking">("ready");
@@ -180,6 +180,7 @@ function LineTurn({ turn, after }: TurnBodyProps) {
           phase={shownPhase}
           voice={voice}
           missed={missed}
+          acting={actingOf(clip.line)}
           onHeard={(heard) => {
             onHeard(heard);
             setEnd(heard);
