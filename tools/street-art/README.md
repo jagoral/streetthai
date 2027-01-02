@@ -17,6 +17,7 @@ bun tools/street-art/sheet.ts stall ride   # writes sheet.html: these drawings, 
 | `drawings/trouble.js` | What the gecko gets into trouble with on *Today*: the empty bag on his tail, and the moth that lives in it a day later. |
 | `drawings/floor.js` | What comes and goes on the floor of his wall on *Today*: the tortoise, and the cat on the router. Each stands where its movement begins, and two of them have a still one for less motion. Their parts are placed by the code that moves them ([`acts/floor/`](../../apps/web/src/features/acts/floor/)), so run the export after a change there. |
 | `drawings/posed.js` | Writes the places that a moving scene gives its parts into a drawing. |
+| `drawings/home.js` | The house of the Learner. Its `empty-table` is moved by [`empty-table.ts`](../../apps/web/src/features/acts/empty-table.ts), and `empty-table-shrug` is the still one for less motion. |
 | `drawings/street-things.js` | What the story puts into a street scene, such as the brown box at the corner. |
 | `drawings.ts` | The formats with their sizes and largest files, and which group has which format. |
 | `check.ts` | The rules that a machine can check. |

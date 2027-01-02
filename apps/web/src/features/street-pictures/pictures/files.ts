@@ -128,6 +128,8 @@ import geckoWallWrong from "./gecko-wall-wrong.svg?url&no-inline";
 import homeAirConTile from "./home-air-con-tile.svg?url&no-inline";
 import homeBoxingTile from "./home-boxing-tile.svg?url&no-inline";
 import homeDoorTile from "./home-door-tile.svg?url&no-inline";
+import homeEmptyTableShrugTile from "./home-empty-table-shrug-tile.svg?url&no-inline";
+import homeEmptyTableTile from "./home-empty-table-tile.svg?url&no-inline";
 import homeSaturdayTile from "./home-saturday-tile.svg?url&no-inline";
 import ployDeskTile from "./ploy-desk-tile.svg?url&no-inline";
 import ployDeskTileLunchEaten from "./ploy-desk-tile-lunch-eaten.svg?url&no-inline";
@@ -249,6 +251,12 @@ export const streetPictureFiles = {
   },
   "ride/broken": {
     tile: rideBrokenTile,
+  },
+  "home/empty-table": {
+    tile: homeEmptyTableTile,
+  },
+  "home/empty-table-shrug": {
+    tile: homeEmptyTableShrugTile,
   },
   "home/door": {
     tile: homeDoorTile,

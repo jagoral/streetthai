@@ -14,7 +14,7 @@ test("there is a drawing of every picture in each of its formats", () => {
     ploy: 5,
     stall: 5,
     ride: 4,
-    home: 4,
+    home: 4 + 2,
     visits: 3,
     trips: 4,
     profiles: 10 * 2,

@@ -675,9 +675,9 @@ const pictures = {
     at(50, 47, 0.6, mug(coral)),
   sea: (k) =>
     wall(k.blue[0]) +
-    R(k.sea, 0, 30, width, 16) +
-    R(k.sea2, 0, 30, width, 3) +
-    P(k.sand, "M0 48Q20 42 40 45T72 44V140H0Z") +
+    R(k.sea, -40, 30, 160, 20) +
+    R(k.sea2, -40, 30, 160, 3) +
+    P(k.sand, "M-40 50L0 48Q20 42 40 45T72 44T120 44V140H-40Z") +
     at(-1, 58, 0.72, sunshade) +
     at(-1, 58, 0.72, sunbather),
   skytrain: (k) =>

@@ -1,4 +1,11 @@
 // The house of the Learner: the door of Golf, whose thing is his red gloves, and what the landlady has to do with, whose thing is two keys.
+import { EmptyTableScene, shrugsAt } from "../../../apps/web/src/features/acts/empty-table.ts";
+import {
+  CatArms,
+  CatBehind,
+  CatHead,
+} from "../../../apps/web/src/features/acts/cat/cat-drawing.tsx";
+import { still } from "../../../apps/web/src/features/words/moving/still.ts";
 import {
   otherGlove,
   flipped,
@@ -29,6 +36,7 @@ import {
   yellow,
   yellow2,
 } from "./one-hand.js";
+import { posed } from "./posed.js";
 import { group, room } from "./scene.js";
 
 const iceBag =
@@ -48,7 +56,27 @@ const key = (front, back) =>
   C(front, 0, 0, 9) +
   C(back, 0, -2.5, 3);
 
+// the cat behind a table with nothing on it, which the page lets look and shrug (apps/web/src/features/acts/empty-table.ts)
+const catAt = (drawing) => at(171, 199, 1.62, drawing);
+const emptyTable = (k, stopsAt) =>
+  room(k.blue, 92.5, [87, 104, 54]) +
+  at(
+    -9.95,
+    -9.68,
+    0.5377,
+    posed(
+      new EmptyTableScene(),
+      catAt(still(CatBehind) + still(CatHead)) +
+        P("#a5652f", "M86 168L80 212H91L98 168ZM256 168L262 212H251L244 168Z") +
+        R(wood, 66, 161, 210, 11, 4) +
+        catAt(still(CatArms)),
+      stopsAt,
+    ),
+  );
+
 export default group({
+  "empty-table": (k) => emptyTable(k),
+  "empty-table-shrug": (k) => emptyTable(k, shrugsAt),
   door: (k) =>
     room(k.leaf, 92, [64, 104, 44]) +
     R(wood, 112, 4, 62, 90, 2) +

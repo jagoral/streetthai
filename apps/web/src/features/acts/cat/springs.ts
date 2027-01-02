@@ -1,3 +1,4 @@
+import { bezier } from "../bezier.ts";
 import type { Channel } from "./cat-pose.ts";
 
 /** One moment of an act. What it asks for begins from where the animal is then, with the speed that it has. */
@@ -9,8 +10,8 @@ export interface Cue<Name extends string = Channel> {
   readonly quick?: number;
   /** Below 1 it swings past what it aims at, and the lower the more. */
   readonly swing?: number;
-  /** Goes there in exactly this time, in ms, such as in a jump. */
-  readonly within?: { readonly ms: number; readonly speeds: "up" | "down" | "evenly" };
+  /** Goes there in exactly this time, in ms, such as in a jump, or as water does. */
+  readonly within?: { readonly ms: number; readonly speeds: keyof typeof curves };
   /** A push from outside, in units a second. */
   readonly kick?: Partial<Where<Name>>;
   readonly look?: Partial<Look>;
@@ -196,4 +197,6 @@ const curves = {
   up: (share: number) => share * share,
   down: (share: number) => 1 - (1 - share) ** 2,
   evenly: (share: number) => share,
+  comes: bezier(0.23, 1, 0.32, 1),
+  goes: bezier(0.45, 0, 0.3, 1),
 } as const satisfies Readonly<Record<string, Way["curve"]>>;

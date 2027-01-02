@@ -1,6 +1,8 @@
+import { bezier } from "../bezier.ts";
 import { Hanging, Springs, step, type Cue } from "../cat/springs.ts";
 import { asText, placed, turned, type Matrix, type Point } from "../cat/matrix.ts";
 import type { PartNow, PartsScene } from "../parts-scene.ts";
+import { Script } from "../script.ts";
 
 /** What of the tortoise can move. Lengths are in the units of its drawing, with its feet on 0 and up below 0. */
 export const channels = [
@@ -64,8 +66,7 @@ export class TortoiseActor implements PartsScene {
   }
 
   play(cues: readonly TortoiseCue[]): void {
-    this.#time = 0;
-    this.#cues = cues.toSorted((one, other) => one.at - other.at);
+    this.#script = new Script(cues);
   }
 
   advance(ms: number): void {
@@ -75,7 +76,7 @@ export class TortoiseActor implements PartsScene {
 
   get isStill(): boolean {
     const isHanging = [this.#tail, this.#nod].some(({ speed }) => Math.abs(speed) >= 0.3);
-    return this.#cues.length === 0 && !this.#isWalking && this.#springs.isStill && !isHanging;
+    return this.#script.isOver && !this.#isWalking && this.#springs.isStill && !isHanging;
   }
 
   /** Where each part of the drawing stands. */
@@ -123,8 +124,7 @@ export class TortoiseActor implements PartsScene {
   }
 
   #advanceStep(): void {
-    this.#time += step * 1000;
-    while (this.#cues[0] !== undefined && this.#cues[0].at <= this.#time) this.#take(this.#cues[0]);
+    for (const cue of this.#script.advance(step * 1000)) this.#take(cue);
     this.#springs.advance();
     this.#walk();
     const speed = (name: Channel) => this.#springs.speed(name);
@@ -133,7 +133,6 @@ export class TortoiseActor implements PartsScene {
   }
 
   #take(cue: TortoiseCue): void {
-    this.#cues = this.#cues.slice(1);
     const { to, steps, walks } = cue;
     this.#ground = { y: to?.y ?? this.#ground.y, turn: to?.turn ?? this.#ground.turn };
     this.#springs.aim(cue);
@@ -143,7 +142,7 @@ export class TortoiseActor implements PartsScene {
     foot.way = {
       from: foot.x,
       to: foot.x + steps.by,
-      since: this.#time,
+      since: this.#script.time,
       takes: steps.takes,
     };
   }
@@ -154,7 +153,7 @@ export class TortoiseActor implements PartsScene {
     for (const [name, foot] of this.#feet) {
       const { way } = foot;
       if (way === undefined) continue;
-      const share = (this.#time - way.since) / way.takes;
+      const share = (this.#script.time - way.since) / way.takes;
       const ahead = name.endsWith("front") ? 1 : -1;
       if (share >= 1) {
         Object.assign(foot, { x: way.to, lift: 0, angle: 0, way: undefined });
@@ -190,8 +189,7 @@ export class TortoiseActor implements PartsScene {
   );
   #ground: Pick<TortoisePose, "y" | "turn">;
   #isWalking = false;
-  #cues: readonly TortoiseCue[] = [];
-  #time = 0;
+  #script = new Script<TortoiseCue>();
   #left = 0;
 }
 
@@ -240,14 +238,4 @@ function between(least: number, value: number, most: number): number {
   return Math.max(least, Math.min(most, value));
 }
 
-/** `cubic-bezier(0.45, 0, 0.3, 1)`, solved for its time by halving. */
-function evenly(share: number): number {
-  let [from, to] = [0, 1];
-  for (let i = 0; i < 20; i += 1) {
-    const time = (from + to) / 2;
-    const x = 1.35 * time * (1 - time) ** 2 + 0.9 * time ** 2 * (1 - time) + time ** 3;
-    if (x < share) from = time;
-    else to = time;
-  }
-  return 3 * from ** 2 * (1 - from) + from ** 3;
-}
+const evenly = bezier(0.45, 0, 0.3, 1);
