@@ -14,6 +14,7 @@ import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
 import { pictureBeside } from "@streetthai/talk/acts";
 import { actsWithMango, answerWithMango, thingAfter, type ThingAct } from "../acts/acts.ts";
+import type { BagsAtDoorProps, FourthBagIs } from "../acts/bags-at-door.tsx";
 import { useBag } from "../acts/bag.ts";
 import { actingOnTable, useTable } from "../acts/use-acting.ts";
 import type { WalkingGeckoProps } from "../acts/walking-gecko.tsx";
@@ -106,6 +107,8 @@ const BagOnDesk = lazy(async () => ({
 }));
 
 const loadGecko = async () => (await import("../acts/walking-gecko.tsx")).WalkingGecko;
+
+const loadBagsAtDoor = async () => (await import("../acts/bags-at-door.tsx")).BagsAtDoor;
 
 const loadPlaceThing = async () => ({
   default: (await import("../acts/place-thing.tsx")).PlaceThing,
@@ -259,12 +262,18 @@ function RunningTalk({
   const bag = useBag();
   const [moved] = useState(() => new Set<string>());
   const [thing, setThing] = useState<ThingInPlace>();
+  const [fourth, setFourth] = useState<FourthBagIs>("away");
+  const [BagsAtDoor, setBagsAtDoor] = useState<ComponentType<BagsAtDoorProps>>();
   const [hushedAt, setHushedAt] = useState<number>();
   const [WalkingGecko, setWalkingGecko] = useState<ComponentType<WalkingGeckoProps>>();
   useEffect(() => {
     loadPlaceThing().catch(() => undefined);
     loadGecko().then(
       (loaded) => setWalkingGecko(() => loaded),
+      () => undefined,
+    );
+    loadBagsAtDoor().then(
+      (loaded) => setBagsAtDoor(() => loaded),
       () => undefined,
     );
   }, []);
@@ -310,6 +319,9 @@ function RunningTalk({
     },
     answeringTo(id) {
       if (shot.bag === "hers") return bag.eating;
+      if (shot.door === "fourth-comes") {
+        return { act: () => setFourth("comes"), rest: () => setFourth(hung) };
+      }
       if (shot.hasTable) {
         const act = answerWithMango(id);
         return {
@@ -365,7 +377,7 @@ function RunningTalk({
         {...(moves !== undefined && { moves })}
       >
         <Place
-          picture={shot.picture}
+          picture={BagsAtDoor === undefined ? shot.picture : shot.behindBags}
           view={shot.view}
           tells={tells}
           isNight={isNight}
@@ -378,6 +390,13 @@ function RunningTalk({
                   turn={turnOfGecko}
                   clock={voice.clock}
                   isVoiceHeard={isVoiceHeard}
+                />
+              )}
+              {BagsAtDoor !== undefined && shot.door !== undefined && (
+                <BagsAtDoor
+                  fall={shot.door === "bags-fall"}
+                  fourth={shot.door === "four" ? "hangs" : fourth}
+                  clock={voice.clock}
                 />
               )}
               {shot.hasTable && (
@@ -478,6 +497,11 @@ function useScreenFocus(
 interface ScreenFocus {
   readonly focus: () => void;
   readonly focusWords: () => void;
+}
+
+/** What comes through the door is on the peg at once when it has to end. */
+function hung(now: FourthBagIs): FourthBagIs {
+  return now === "comes" ? "hangs" : now;
 }
 
 /** The bag that the line is about stands there already. */

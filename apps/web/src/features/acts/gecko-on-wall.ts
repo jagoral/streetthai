@@ -5,8 +5,9 @@ import { GeckoWalk, type Standing } from "./gecko-walk.ts";
 /**
  * What a page leaves to him. `waits`: the Learner has something to do or to look at, so nothing of him begins. `heard`:
  * somebody is about to speak, and until then he may come in with his picture. `told`: there are only words to read.
+ * `knocked`: somebody has knocked, and he goes to look.
  */
-export type GeckoTurn = "waits" | "heard" | "told";
+export type GeckoTurn = "waits" | "heard" | "told" | "knocked";
 
 export type GeckoState = "stands" | "walks" | "caught" | "looks";
 
@@ -64,13 +65,25 @@ export class GeckoOnWall {
   }
 
   #plansOfPage(): readonly Plan[] {
+    if (this.#turn === "knocked") {
+      return [
+        { in: 2450, act: () => this.#walk.lookAt([4, 2], 3) },
+        { in: 2750, act: () => this.#goToLook() },
+        { in: 3900, act: () => this.#walk.blink() },
+      ];
+    }
     if (this.#turn !== "told") return [];
     return [
-      { in: 600, act: () => this.#walk.walkTo(home) },
+      { in: 600, act: () => this.#walk.walkTo(this.#place) },
       { in: 750, act: () => this.#walk.lookAt([3.5, 3], 5) },
       { in: 1800, act: () => this.#walk.blink() },
       { in: 1890, act: () => this.#walk.lookAt([0, 0], 0) },
     ];
+  }
+
+  #goToLook(): void {
+    this.#place = nearDoor;
+    this.#walk.walkTo(nearDoor);
   }
 
   #mayCome(): boolean {
@@ -117,6 +130,8 @@ export class GeckoOnWall {
   }
 
   #walk = new GeckoWalk(home);
+  /** Where he belongs in this picture. */
+  #place = home;
   #turn: GeckoTurn = "waits";
   #plans: readonly Plan[] = [];
   #isVoiceHeard = false;
@@ -136,6 +151,9 @@ const longestFrame = 50;
 
 /** Where he stands in the drawing. */
 export const home: Standing = { x: 106, y: 104, angle: -12, size: 0.36 };
+
+/** Two steps nearer to the door, and well away from whatever hangs there. */
+const nearDoor: Standing = { ...home, x: 118, y: 101.45 };
 
 /** Four strides before it, half outside of the picture. */
 const start: Standing = { ...home, x: 44.02, y: 117.17 };

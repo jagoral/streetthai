@@ -13,6 +13,8 @@ export interface PlaceView {
   readonly isWhole?: boolean;
   /** What stands above this point, from 0 at the top to 1, never goes behind a card that lies over the lower edge. */
   readonly clearTo?: number;
+  /** The view in a frame so low that the buttons over the picture would cover what this one shows. */
+  readonly low?: Pick<PlaceView, "zoom" | "x" | "y">;
 }
 
 export function view(zoom: number, x: number, y: number, height = 340): PlaceView {

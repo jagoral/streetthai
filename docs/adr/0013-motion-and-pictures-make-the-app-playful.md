@@ -67,6 +67,8 @@ The next tap wins: it ends what moves and begins its own line. The shelf keeps i
 
 **On *Today* the gecko gets into trouble, and nobody explains it.** After Evening 4 the empty bag of the mango hangs on his tail, and before Evening 5 a moth lives in it. It plays once when the page opens, and waits for whoever was away. He never looks at the Learner for help. His line comes after he has looked at the bag himself, and a screen reader hears what hangs there. With less motion the picture alone tells it. The page loads the movement after the words.
 
+**On Evening 4 the door acts.** Three bags of mango fall on the knob, one after the other, and a knock moves the picture twice by 3 px. Here alone the gecko moves beside a thing of the story: he goes to look, and stops more than half of his own length away, because an animal near food isn't funny to everybody. Nothing moves while the landlady speaks. After her voice the door opens by the breadth of a hand, and a fourth bag takes the peg, because the knob is full. A tap too early finds everything in its place, and with less motion it hangs there from the start.
+
 ## A picture of the street holds both themes in one file
 
 The places, the things of the people, the dishes, the days and the gecko ([`tools/street-art`](../../tools/street-art/README.md)) show the same place by day and in the evening. Most shapes stay and change only their colour, so one file holds both themes, and the page chooses with two CSS variables. The first 207 drawings took 462 kB compressed this way and 749 kB with a file for each theme, and a change of the theme loads nothing.

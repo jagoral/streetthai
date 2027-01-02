@@ -611,6 +611,7 @@ const PLAIN = {
     soft: 0.16,
     lamp: "#35506f",
     door: "#506e98",
+    hook: ["#c8824a", "#a5642f"],
   },
   dark: {
     wall: "#173e55",
@@ -619,6 +620,7 @@ const PLAIN = {
     soft: 0.043,
     lamp: "#0f2639",
     door: "#35557a",
+    hook: ["#b98050", "#7c5238"],
   },
 };
 const slipper = (x, a) =>
@@ -632,10 +634,11 @@ const plainScene = ({ mood, theme }) => {
     return `<path d="M${f1(204 - top)} 46H${f1(204 + top)}L${f1(204 + low)} ${end}Q204 ${end + (end < 238 ? 14 : 0)} ${f1(204 - low)} ${end}Z" fill="${W.beam}" opacity="${W.soft}"/>`;
   }).join("");
   const lamp = `<rect x="202" width="4" height="22" fill="${W.lamp}"/><path d="M190 47H218C218 57 190 57 190 47Z" fill="${PLACE[theme].glow}"/><path d="M174 47C174 27 188 19 204 19S234 27 234 47Z" fill="${W.lamp}"/>`;
+  const hook = `<circle cx="213" cy="151" r="5.500" fill="${W.hook[1]}"/><circle cx="213" cy="150" r="4" fill="${W.hook[0]}"/>`;
   const door = `<path d="M257 238V90Q257 86 261 86H342V238Z" fill="${W.door}"/>${dot([273, 158], 4, PLACE[theme].knob)}`;
   const him = (x, y, flat) =>
     `<g data-part="${flat ? "gecko-shadow" : "gecko"}"${flat ? ' opacity=".12"' : ""} transform="translate(${x} ${f1(y - Math.max(0, MOOD[mood].hip) * 0.25)}) rotate(-12) scale(.36)">${figure({ mood, theme, lite: true, big: 1.2, lean: -12, flat })}</g>`;
-  return `<rect width="342" height="262" fill="${W.wall}"/><rect y="238" width="342" height="24" fill="${W.floor}"/>${beams}${lamp}${door}${slipper(274, -5)}${slipper(290, 6)}${him(103.5, 108, PLACE[theme].shade)}${him(106, 104)}`;
+  return `<rect width="342" height="262" fill="${W.wall}"/><rect y="238" width="342" height="24" fill="${W.floor}"/>${beams}${hook}${lamp}${door}${slipper(274, -5)}${slipper(290, 6)}${him(103.5, 108, PLACE[theme].shade)}${him(106, 104)}`;
 };
 const ROUND = {
   light: ["#24667b", "#357d8b", "#569b98"],

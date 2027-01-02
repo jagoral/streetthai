@@ -2,6 +2,7 @@
 // The app lays them over the wall, also two at a time, so none of them comes near the gecko.
 // The wall, in gecko.js: the lamp hangs at 204, the floor begins at 238, the door goes from 257 to the edge, its knob is at 273 158.
 
+import { threeOnKnob } from "../../../apps/web/src/features/acts/door-bags.ts";
 import { MangoBag } from "../../../apps/web/src/features/acts/mango-bag.tsx";
 import { still } from "../../../apps/web/src/features/words/moving/still.ts";
 import { blob } from "./gecko.js";
@@ -125,7 +126,7 @@ const THINGS = {
   oranges,
   bag: bags([[[0, 0], dinner]]),
   "two-bags": bags([[[17, 0]], [[-16, 3], dinner]]),
-  "three-bags": bags([[[-29, 0]], [[29, 1]], [[0, 7]]]),
+  "three-bags": bags(threeOnKnob.map((place) => [place])),
   ...atTheDoor,
   "empty-bag": emptyBag,
   "moth-in-bag": mothInBag,

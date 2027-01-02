@@ -116,15 +116,22 @@ test("the gecko moves beside nothing that the story has put there, and never bes
   const serious =
     /\b(hurts?|ill|sick|pain|doctor|hospital|medicine|allerg\w*|police|emergency|died|dead|pray\w*|king)\b/i;
   const moving: string[] = [];
+  const knocks: string[] = [];
   for (const { evening } of street.evenings) {
     for (const { moment, shot } of await walk(evening)) {
-      if (shot.picture.gecko === undefined || geckoTurn(moment, shot) === "waits") continue;
+      const turn = geckoTurn(moment, shot);
+      if (shot.picture.gecko === undefined || turn === "waits") continue;
       const words = JSON.stringify(moment.told);
       expect(words).not.toMatch(serious);
+      if (turn === "knocked") {
+        knocks.push(`${evening} ${shot.picture.things?.join(" ")}`);
+        continue;
+      }
       expect(shot.picture.things?.filter((thing) => thing !== "envelope")).toEqual([]);
       moving.push(moment.kind);
     }
   }
+  expect(knocks).toEqual(["4 three-bags"]);
   expect(moving.length).toBeGreaterThan(10);
   expect(moving).not.toContain("line");
 });
