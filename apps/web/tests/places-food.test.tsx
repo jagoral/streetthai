@@ -63,7 +63,7 @@ test("rule 22: on a small phone the sounds of every order can be read over the k
     await expect.element(title(name)).toBeVisible();
     const keys = document.querySelector('[data-slot="screen-footer"]')?.getBoundingClientRect();
     const sounds = largeWords();
-    expect(sounds.length, slug).toBeGreaterThan(0);
+    expect({ slug, hasSounds: sounds.length > 0 }).toEqual({ slug, hasSounds: true });
     const isOver = (one: Element) => one.getBoundingClientRect().bottom <= (keys?.top ?? 0);
     if (!sounds.every(isOver)) covered.push(slug);
   }
