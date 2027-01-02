@@ -62,8 +62,8 @@ describe("every state of Today", () => {
     expect(now.note).toBeUndefined();
   });
 
-  test("on evenings 2 to 5 a line says what is coming", () => {
-    expect([2, 5].map(noteOn)).toEqual([
+  test("on evenings 2 to 4 a line says what is coming, and then the tortoise has the word", () => {
+    expect([2, 4].map(noteOn)).toEqual([
       "You will hear it. Then somebody asks about your day, and you answer in Thai.",
       "You will hear it. Then somebody asks about your day, and you answer in Thai.",
     ]);

@@ -22,6 +22,7 @@ export const channels = [
   "tail",
   "curl",
   "puff",
+  "lie",
 ] as const;
 
 export type Channel = (typeof channels)[number];
@@ -52,6 +53,7 @@ export const standing: Pose = {
   tail: 0,
   curl: 0,
   puff: 1,
+  lie: 0,
 };
 
 /** Its arms hang down. */
@@ -90,4 +92,5 @@ export const calm = {
   tail: 0,
   curl: 0,
   puff: 1,
+  lie: 0,
 } as const satisfies Partial<Pose>;

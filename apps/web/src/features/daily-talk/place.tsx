@@ -166,6 +166,7 @@ function ShotView({
           />
         )}
         {view.isWhole && picture.gecko !== undefined && <WallAbove />}
+        {view.wholeFrom !== undefined && picture.gecko !== undefined && <WallBeside />}
         {inside}
       </div>
     </div>
@@ -198,6 +199,27 @@ function WallAbove() {
       <path
         d="M202 0H206V262H202Z"
         className="fill-(--cord) [--cord:var(--street-day,#35506f)var(--street-night,#0f2639)]"
+      />
+    </svg>
+  );
+}
+
+/** More of the gecko's wall and his floor at the left, for a frame that is so low that the camera steps back. */
+function WallBeside() {
+  return (
+    <svg
+      aria-hidden="true"
+      data-slot="wall-beside"
+      viewBox="0 0 342 262"
+      className="absolute inset-y-0 -left-full size-full translate-x-px"
+    >
+      <path
+        d="M0 0H342V238.5H0Z"
+        className="fill-(--wall) [--wall:var(--street-day,#e0e9f5)var(--street-night,#173e55)]"
+      />
+      <path
+        d="M0 238H342V262H0Z"
+        className="fill-(--floor) [--floor:var(--street-day,#c9d7ea)var(--street-night,#28566b)]"
       />
     </svg>
   );

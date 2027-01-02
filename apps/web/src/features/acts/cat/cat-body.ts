@@ -72,25 +72,40 @@ export class CatBody {
   parts(): PartsNow {
     const at = (name: Channel) => this.#springs.at(name);
     const moves = new Map<string, Matrix>();
-    const [x, y, hipX, hipY] = [at("rootX"), at("rootY"), at("hipX"), at("hipY")];
+    const [x, y, hipX] = [at("rootX"), at("rootY"), at("hipX")];
+    const lie = this.#lie();
+    const hips = this.#hips();
     for (const [side, footX] of [
       ["left", -7.5],
       ["right", 7.5],
     ] as const) {
-      const tall = between(0.25, (11 - hipY) / 11, 1.5);
+      const tall = between(0.25, (11 - hips.y + y) / 11, 1.5);
       moves.set(`foot-${side}`, [1, 0, 0, 1, x + footX, y - 2.5]);
       moves.set(`leg-${side}`, [1, 0, (-hipX * 0.8) / 9, tall, x + footX * 0.8, y - 4]);
     }
     const chest = this.#chest();
-    moves.set("hips", [chest.wide, 0, 0, chest.tall, x + hipX, y + hipY]);
+    moves.set("hips", [chest.wide, 0, 0, chest.tall, hips.x, hips.y]);
     moves.set("chest", chest.matrix);
-    moves.set("belly", placed(chest.point(at("yaw") * 1.6, -4), chest.wide, chest.tall));
+    const belly = between(0, 1 - lie * 1.6, 1);
+    moves.set(
+      "belly",
+      placed(chest.point(at("yaw") * 1.6, -4), chest.wide * belly, chest.tall * belly),
+    );
+    const loaf = { x: hips.x - 2 * (1 - lie), y };
+    moves.set("loaf", placed(loaf, mix(0.2, 1, lie), mix(0.5, 1, lie) * mix(1, at("squash"), lie)));
     const neck = chest.point(0, -18);
-    const head = { x: neck.x + at("headX"), y: neck.y - 12 + at("headY") };
-    moves.set("head", turned(head, at("tilt") + at("lean") * 0.3, 0.86, 0.86));
-    const shows = this.#turnFace(moves);
+    const head = {
+      x: neck.x + at("headX") - lie * 7,
+      y: neck.y - mix(12, 3, lie) + at("headY") + lie * 4.2,
+    };
+    const tilt = (at("tilt") + this.#lean() * 0.3) * (1 - lie * 0.7);
+    moves.set("head", turned(head, tilt, 0.86, 0.86));
+    const shows = new Map([...this.#turnFace(moves), ["loaf", lie > 0.05 ? 1 : 0]]);
     const paws = { left: this.#arm(moves, "left"), right: this.#arm(moves, "right") };
-    this.#tailFrom(moves, { x: x + hipX - 9, y: y + hipY - 12 });
+    this.#tailFrom(moves, {
+      x: hips.x + mix(-9, 41, lie),
+      y: hips.y - lie * 9 + mix(-12, -5, lie),
+    });
     return { moves, shows, paws };
   }
 
@@ -127,13 +142,27 @@ export class CatBody {
     ]);
   }
 
+  #lie(): number {
+    return between(0, this.#springs.at("lie"), 1.06);
+  }
+
+  #lean(): number {
+    return this.#springs.at("lean") - this.#lie() * 34;
+  }
+
+  #hips(): Point {
+    const at = (name: Channel) => this.#springs.at(name);
+    const lie = this.#lie();
+    return { x: at("rootX") + at("hipX") + lie * 3, y: at("rootY") + at("hipY") + lie * 9 };
+  }
+
   /** The chest stands on the hips and turns there. */
   #chest() {
-    const at = (name: Channel) => this.#springs.at(name);
-    const tall = at("squash");
+    const tall = this.#springs.at("squash");
     const wide = 1 / Math.sqrt(tall);
-    const foot = { x: at("rootX") + at("hipX"), y: at("rootY") + at("hipY") - 16 * tall };
-    const matrix = turned(foot, at("lean"), wide, tall);
+    const hips = this.#hips();
+    const foot = { x: hips.x, y: hips.y - 16 * tall };
+    const matrix = turned(foot, this.#lean(), wide, tall);
     const [a, b, c, d] = matrix;
     return {
       wide,
@@ -149,7 +178,11 @@ export class CatBody {
   #reach(side: Side) {
     const at = (name: Channel) => this.#springs.at(name);
     const shoulderX = side === "left" ? -10 : 10;
-    const shoulder = this.#chest().point(shoulderX, -13.5);
+    const lie = Math.min(1, this.#lie());
+    const shoulder = this.#chest().point(
+      mix(shoulderX, shoulderX * 0.3 - 6, lie),
+      mix(-13.5, -9, lie),
+    );
     const free = 1 - at(`${side}Pin`);
     const asked = {
       x: at(`${side}X`) + (shoulder.x - shoulderX) * free,
@@ -189,9 +222,13 @@ export class CatBody {
     const puff = this.#springs.at("puff");
     const long = 1 + (puff - 1) * 0.3;
     const curl = this.#springs.at("curl");
+    const lie = this.#lie();
     let { x, y } = from;
     this.#tail.forEach((piece, at) => {
-      const angle = (tailCurve[at] ?? 0) + piece.at * (0.45 + at * 0.1) + curl * at * 0.32;
+      const angle =
+        mix(tailCurve[at] ?? 0, tailLying[at] ?? 0, lie) +
+        piece.at * (0.45 + at * 0.1) +
+        curl * at * 0.32;
       moves.set(tail[at] ?? "", turned({ x, y }, angle, puff, long));
       const turn = angle * degree;
       x += Math.sin(turn) * pieceOfTail * long;
@@ -244,6 +281,10 @@ function softly(value: number, most: number): number {
   return most * Math.tanh(value / most);
 }
 
+function mix(from: number, to: number, share: number): number {
+  return from + (to - from) * share;
+}
+
 function between(least: number, value: number, most: number): number {
   return Math.max(least, Math.min(most, value));
 }
@@ -252,3 +293,4 @@ const degree = Math.PI / 180;
 const longestArm = 25.5;
 const pieceOfTail = 3.9;
 const tailCurve = [-104, -94, -78, -56, -32, -12, 4, 18] as const;
+const tailLying = [96, 90, 80, 66, 48, 28, 8, -10] as const;

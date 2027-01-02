@@ -1,5 +1,5 @@
 import { CatBody, type PartsNow } from "./cat-body.ts";
-import { standing, type Pose } from "./cat-pose.ts";
+import { channels, standing, type Pose } from "./cat-pose.ts";
 import { asText } from "./matrix.ts";
 import { Springs, step, type Cue, type Look } from "./springs.ts";
 
@@ -43,6 +43,10 @@ export class CatActor {
     return this.#springs.at(name);
   }
 
+  speed(name: keyof Pose): number {
+    return this.#springs.speed(name);
+  }
+
   /** One step of time, of the length `step`. */
   advance(): void {
     this.#time += step * 1000;
@@ -58,7 +62,16 @@ export class CatActor {
   }
 
   parts(): PartsNow {
-    return this.#body.parts();
+    const body = this.#body.parts();
+    const { eyes, mouth } = this.#look;
+    const shows = new Map([
+      ...body.shows,
+      ["awake", eyes === "open" ? 1 : 0],
+      ["asleep", eyes === "shut" ? 1 : 0],
+      ["smile", mouth === "smiles" ? 1 : 0],
+      ["oh", mouth === "says-oh" ? 1 : 0],
+    ]);
+    return { ...body, shows };
   }
 
   /** Writes where each part is now into the drawing. */
@@ -67,14 +80,7 @@ export class CatActor {
     const { moves, shows } = this.parts();
     for (const [name, matrix] of moves)
       this.#found.get(name)?.setAttribute("transform", asText(matrix));
-    const seen = new Map([
-      ...shows,
-      ["awake", this.#look.eyes === "open" ? 1 : 0],
-      ["asleep", this.#look.eyes === "shut" ? 1 : 0],
-      ["smile", this.#look.mouth === "smiles" ? 1 : 0],
-      ["oh", this.#look.mouth === "says-oh" ? 1 : 0],
-    ]);
-    for (const [name, much] of seen)
+    for (const [name, much] of shows)
       this.#found.get(name)?.setAttribute("opacity", much.toFixed(2));
   }
 
@@ -109,7 +115,7 @@ export class CatActor {
     this.#body.rest();
   }
 
-  readonly #springs = new Springs(standing);
+  readonly #springs = new Springs(channels, standing);
   readonly #body = new CatBody(this.#springs);
   #drawing: Element | undefined;
   #found: ReadonlyMap<string, Element> = new Map();
