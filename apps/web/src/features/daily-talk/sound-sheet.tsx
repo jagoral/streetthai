@@ -1,4 +1,5 @@
 import { actionClassName } from "../../components/action-class.ts";
+import { Chevron } from "../../components/chevron.tsx";
 import { SwitchTrack } from "../../components/switch-track.tsx";
 import {
   BottomSheet,
@@ -17,6 +18,8 @@ export interface SoundSheetProps {
   /** Whether the Learner can talk where they are. The page keeps it until the visit ends, and "I can't talk here" ends it too. */
   canTalk: boolean;
   onCanTalkChange: (canTalk: boolean) => void;
+  /** Puts "I hear nothing" under the switches, for somebody whose phone may be silent. */
+  onHearNothing?: () => void;
 }
 
 /** The sheet "Sound": how people are heard in a talk, and whether it asks the Learner to speak. Each switch works at once. */
@@ -26,6 +29,7 @@ export function SoundSheet({
   switches,
   canTalk,
   onCanTalkChange,
+  onHearNothing,
 }: SoundSheetProps) {
   const neverSpeaks = useDeviceSwitch(switches.neverSpeak);
   return (
@@ -47,6 +51,16 @@ export function SoundSheet({
               I can talk here
             </SwitchRow>
             <KeptSwitch kept={switches.neverSpeak}>Never ask me to speak</KeptSwitch>
+            {onHearNothing !== undefined && (
+              <button
+                type="button"
+                onClick={onHearNothing}
+                className="flex min-h-13 w-full items-center justify-between gap-4 py-2 text-left text-ui-lead touch-control"
+              >
+                I hear nothing
+                <Chevron direction="forward" className="size-5 shrink-0 text-muted-foreground" />
+              </button>
+            )}
           </div>
           <button
             type="button"

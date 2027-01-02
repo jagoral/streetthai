@@ -3,6 +3,7 @@ import { useCallback, useEffect, useEffectEvent, useRef, useState, type MouseEve
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
 import { Place } from "../daily-talk/place.tsx";
+import type { LettersTold } from "../daily-talk/letters-told.ts";
 import { SoundSheet } from "../daily-talk/sound-sheet.tsx";
 import { TalkBar } from "../daily-talk/talk-bar.tsx";
 import type { TalkClock } from "../daily-talk/talk-clock.ts";
@@ -30,6 +31,7 @@ import { inSentence } from "../daily-talk/talk-text.ts";
 import { voicesOf } from "./turn-words.ts";
 import { useMoreContrast } from "./use-more-contrast.ts";
 import { useOwnPress } from "./use-own-press.ts";
+import { useScreenFocus } from "./use-screen-focus.ts";
 import { useTalk, type Talk, type TalkSource } from "./use-talk.ts";
 import { WholeTalkBody } from "./whole-talk-body.tsx";
 
@@ -69,6 +71,7 @@ export function TalkPage({ onLeave, clock, talkAgain, ...source }: TalkPageProps
       voice={voice}
       isVoiceHeard={sounds > 0}
       switches={source.dailyTalk.switches}
+      lettersTold={source.dailyTalk.lettersTold}
       talkAgain={talkAgain}
       onLeave={onLeave}
     />
@@ -80,6 +83,7 @@ interface OpenPageProps extends Pick<TalkPageProps, "talkAgain" | "onLeave"> {
   voice: TalkVoice;
   isVoiceHeard: boolean;
   switches: TalkSource["dailyTalk"]["switches"];
+  lettersTold: LettersTold;
 }
 
 interface VisitOnPage {
@@ -91,7 +95,15 @@ interface VisitOnPage {
 }
 
 /** A talk begins and ends on *Today*. Whoever opens this page without one goes there. */
-function OpenPage({ talk, voice, isVoiceHeard, switches, talkAgain, onLeave }: OpenPageProps) {
+function OpenPage({
+  talk,
+  voice,
+  isVoiceHeard,
+  switches,
+  lettersTold,
+  talkAgain,
+  onLeave,
+}: OpenPageProps) {
   const [again] = useState(() => bigTalkNamed(talkAgain));
   const [visit, setVisit] = useState<VisitOnPage>(() => ({
     isOpen: again === undefined,
@@ -139,6 +151,7 @@ function OpenPage({ talk, voice, isVoiceHeard, switches, talkAgain, onLeave }: O
             voice={voice}
             isVoiceHeard={isVoiceHeard}
             switches={switches}
+            lettersTold={lettersTold}
             visit={visit}
             onChange={change}
             onHeard={hear}
@@ -201,6 +214,7 @@ function RunningTalk({
   voice,
   isVoiceHeard,
   switches,
+  lettersTold,
   visit,
   onChange,
   onHeard,
@@ -238,6 +252,7 @@ function RunningTalk({
   const talkNow: TalkNow = {
     talk,
     voice,
+    lettersTold,
     story,
     shot,
     speaking: neverSpeaks ? "never" : visit.canTalk ? "aloud" : "quietly",
@@ -329,36 +344,6 @@ function RunningTalk({
         return null;
     }
   }
-}
-
-function useScreenFocus(
-  place: React.RefObject<HTMLDivElement | null>,
-  screen: string,
-  isAtOnce: boolean,
-): ScreenFocus {
-  const done = useRef<string>(undefined);
-  const focusWords = useCallback(() => {
-    const middle = place.current?.querySelector('[data-slot="talk-middle"]');
-    const isUsed = document.activeElement?.closest('button, input, [role="dialog"]') != null;
-    if (isUsed || middle == null) return;
-    const first =
-      middle.querySelector('[data-slot="speaker-card"]') ?? middle.querySelector('[tabindex="-1"]');
-    if (first instanceof HTMLElement) first.focus({ preventScroll: true });
-  }, [place]);
-  const focus = useCallback(() => {
-    if (done.current === screen) return;
-    done.current = screen;
-    focusWords();
-  }, [focusWords, screen]);
-  useEffect(() => {
-    if (isAtOnce) focus();
-  }, [focus, isAtOnce]);
-  return { focus, focusWords };
-}
-
-interface ScreenFocus {
-  readonly focus: () => void;
-  readonly focusWords: () => void;
 }
 
 function isTurn(moment: Moment): moment is Turn {

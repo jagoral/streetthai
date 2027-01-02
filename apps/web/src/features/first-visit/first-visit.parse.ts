@@ -20,6 +20,7 @@ const visitSchema = z.object({
   step: z.enum(visitSteps),
   wrong: z.nullable(z.string()),
   hasMissed: z.boolean(),
+  hasMissedWord: z.boolean(),
   fresh: linesSchema,
   linesReady: linesSchema,
   said: linesSchema,

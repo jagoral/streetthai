@@ -20,9 +20,9 @@ const silentDay: VisitNow = { day, voice: undefined, isHeard: false };
 const firstDay: VisitNow = { day, voice: undefined, isHeard: true };
 
 const go: VisitEvent = { type: "go" };
-const said: VisitEvent = { type: "turn", how: "said", hadHelp: false };
-const helped: VisitEvent = { type: "turn", how: "said", hadHelp: true };
-const unsaid: VisitEvent = { type: "turn", how: "unsaid", hadHelp: false };
+const said: VisitEvent = { type: "turn", how: "said", help: "none" };
+const helped: VisitEvent = { type: "turn", how: "said", help: "whole" };
+const unsaid: VisitEvent = { type: "turn", how: "unsaid", help: "none" };
 const ka: VisitEvent = { type: "polite-word", voice: "female" };
 const krap: VisitEvent = { type: "polite-word", voice: "male" };
 const tap = (choice: string): VisitEvent => ({ type: "choose", choice });
@@ -347,12 +347,15 @@ describe("rules of the first visit", () => {
     expect(results("say-hello", said)).toEqual(["hello unsure"]);
     expect(results("hello", said)).toEqual(["hello passed"]);
     expect(results("hello", helped)).toEqual(["hello failed"]);
+    expect(results("hello", { type: "turn", how: "said", help: "meaning" })).toEqual([
+      "hello unsure",
+    ]);
     expect(results("hello", unsaid)).toEqual(["hello unsaid"]);
     expect(results("answer-her", said)).toEqual(["there-yet#1 passed", "and-you passed"]);
     expect(results("stairs", said)).toEqual([]);
     expect(results("was-it-good", helped)).toEqual(["delicious unsure"]);
     const tapped = (how: "right" | "wrong") =>
-      results("hello", { type: "turn", how, hadHelp: false });
+      results("hello", { type: "turn", how, help: "none" });
     expect(tapped("right")).toEqual(["hello passed"]);
     expect(tapped("wrong")).toEqual(["hello failed"]);
   });

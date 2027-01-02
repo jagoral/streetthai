@@ -56,18 +56,36 @@ export function TalkBar({ progress, isSoundOff, onEvent }: TalkBarProps) {
           />
         </div>
       )}
-      <button
-        type="button"
-        onClick={() => onEvent({ type: "sound" })}
-        className={cn(
-          pillClassName,
-          "ml-auto min-h-11 shrink-0 gap-1.75 pr-3.5 pl-2.75 text-[min(0.9375rem,18px)]/[1.3]",
-        )}
-      >
-        <TalkIcon name={isSoundOff ? "soundOff" : "sound"} className="size-5" />
-        {isSoundOff ? "Sound off" : "Sound"}
-      </button>
+      <SoundPill
+        isSoundOff={isSoundOff}
+        onPress={() => onEvent({ type: "sound" })}
+        className="ml-auto"
+      />
     </div>
+  );
+}
+
+export interface SoundPillProps {
+  isSoundOff: boolean;
+  onPress: () => void;
+  className?: string;
+}
+
+/** The way to the sheet "Sound", with its word. */
+export function SoundPill({ isSoundOff, onPress, className }: SoundPillProps) {
+  return (
+    <button
+      type="button"
+      onClick={onPress}
+      className={cn(
+        pillClassName,
+        "min-h-11 shrink-0 gap-1.75 pr-3.5 pl-2.75 text-[min(0.9375rem,18px)]/[1.3]",
+        className,
+      )}
+    >
+      <TalkIcon name={isSoundOff ? "soundOff" : "sound"} className="size-5" />
+      {isSoundOff ? "Sound off" : "Sound"}
+    </button>
   );
 }
 

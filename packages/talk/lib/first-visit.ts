@@ -7,7 +7,7 @@ export interface FirstVisitHeld {
   readonly world: Pick<TalkWorld, "scripts" | "day">;
   /** Whom they talked to, as the first choice of Evening 1 names them. */
   readonly who: "ploy";
-  /** The lines that were new to the Learner, in their order. They return on the same day, as new lines do. */
+  /** The lines that were new to the Learner, in their order. They said each once more there. */
   readonly learned: readonly LineId[];
   /** Everything else that was heard or said there. */
   readonly met: readonly LineId[];
@@ -38,7 +38,7 @@ export function afterFirstVisit(
       doneOn: day,
       visits: street.visits + 1,
       met: [...new Set([...street.met, ...met, ...learned])],
-      today: { day, lines: learned.map((line) => ({ line, returns: 0 })) },
+      today: { day, lines: learned.map((line) => ({ line, returns: 1 })) },
     },
   };
   return withFact(held, { kind: "evening", evening }, day);

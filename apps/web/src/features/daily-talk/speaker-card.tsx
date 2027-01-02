@@ -42,6 +42,11 @@ export interface SpeakerCardProps {
   isSilentAtFirst?: boolean;
   /** "Slower, please." in the Learner's voice. Without it the line is only said slower. */
   slowerPlease?: WordLine | undefined;
+  /**
+   * What the small button brings: the English, or only the words by sound, where the English would give an answer away.
+   * A voice that did not come leaves the same behind.
+   */
+  reveals?: "english" | "writing";
   /** Called each time the voice is over, also when it did not load, so that the talk never waits for it. */
   onHeard?: (end: LineEnd) => void;
 }
@@ -69,6 +74,7 @@ function OpenCard({
   pointsTo,
   isSilentAtFirst = false,
   slowerPlease,
+  reveals = "english",
   onHeard = ignore,
 }: SpeakerCardProps) {
   const all = [...before.map((one) => one.line), line];
@@ -84,7 +90,11 @@ function OpenCard({
   const [hasAsked, setHasAsked] = useState(false);
   const [hasSlowed, setHasSlowed] = useState(false);
   const english = useRef<HTMLParagraphElement>(null);
-  const isOpen = isInEnglish || hasAsked || said.hasFailed;
+  const onlyWrites = reveals === "writing";
+  const isLeft = hasAsked || said.hasFailed;
+  const isOpen = isInEnglish || (isLeft && !onlyWrites);
+  const isWritten = voice.isWritten || (isLeft && onlyWrites);
+  const hasMore = onlyWrites ? !isWritten : !isOpen;
   const canSlow = !voice.isOff && (!said.hasFailed || hasSlowed);
 
   useEffect(() => {
@@ -133,7 +143,7 @@ function OpenCard({
             </span>
           </p>
           {said.hasFailed && <NoSound />}
-          {voice.isWritten ? (
+          {isWritten ? (
             <div className="pt-1">
               {before.map((one) => (
                 <TalkWords key={one.line.thai} line={one.line} largest={28} least={19} />
@@ -161,17 +171,17 @@ function OpenCard({
           className={cn(
             heardType,
             "px-0.5 pt-2 text-balance outline-none",
-            hasAsked && "animate-meaning-in",
+            hasAsked && !onlyWrites && "animate-meaning-in",
           )}
         >
           {[...before.map((one) => one.meaning), meaning].join(" ")}
         </p>
       )}
-      {(!isOpen || canSlow) && (
+      {(hasMore || canSlow) && (
         <div className="flex flex-wrap gap-2 pt-3">
-          {!isOpen && (
+          {hasMore && (
             <button type="button" onClick={() => setHasAsked(true)} className={chipClassName}>
-              In English
+              {!onlyWrites ? "In English" : isOpen ? "In Thai" : "Show it"}
             </button>
           )}
           {canSlow && (

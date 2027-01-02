@@ -1,4 +1,4 @@
-import type { SettingStorage } from "../../lib/device-switch.ts";
+import type { AreaStorage } from "../../lib/area.ts";
 import { firstVisitKey } from "./first-visit-key.ts";
 import { parseFirstVisit } from "./first-visit.parse.ts";
 import type { FirstVisit } from "./visit-run.ts";
@@ -13,7 +13,7 @@ export interface FirstVisitStore {
 }
 
 export interface FirstVisitStoreOptions {
-  readonly openStorage: () => SettingStorage & Partial<Pick<Storage, "removeItem">>;
+  readonly openStorage: () => Pick<AreaStorage, "getItem" | "setItem" | "removeItem">;
   /** Tells of each key that another tab changes. */
   readonly hearOtherTabs?: ((hear: (key: string | null) => void) => void) | undefined;
 }
@@ -50,7 +50,7 @@ export function createFirstVisitStore({
       visit = next;
       try {
         text = next === undefined ? null : JSON.stringify(next);
-        if (text === null) openStorage().removeItem?.(firstVisitKey);
+        if (text === null) openStorage().removeItem(firstVisitKey);
         else openStorage().setItem(firstVisitKey, text);
         isRefused = false;
       } catch {

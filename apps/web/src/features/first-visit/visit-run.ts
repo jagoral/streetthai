@@ -51,6 +51,8 @@ export interface FirstVisit {
   readonly wrong: string | null;
   /** One of the two orders took more than one tap, so nobody is praised for both. */
   readonly hasMissed: boolean;
+  /** They tapped another word before the one for "not yet". */
+  readonly hasMissedWord: boolean;
   /** What they had not met when the visit began. */
   readonly fresh: readonly TaughtLine[];
   /** What they learned in this visit, the first one first. */
@@ -89,8 +91,11 @@ export type VisitEvent =
       readonly type: "turn";
       /** `right` and `wrong` are for somebody who taps what they would say. */
       readonly how: "said" | "unsaid" | "right" | "wrong";
-      readonly hadHelp: boolean;
+      readonly help: HelpTaken;
     };
+
+/** Nothing, the English of the line, or the whole line with its tones. */
+export type HelpTaken = "none" | "meaning" | "whole";
 
 /** What the visit has to know of the phone at the moment of a tap. */
 export interface VisitNow {
@@ -256,6 +261,7 @@ function begun(day: string): Omit<FirstVisit, "from" | "soup" | "step" | "fresh"
     person: "ploy",
     wrong: null,
     hasMissed: false,
+    hasMissedWord: false,
     linesReady: [],
     said: [],
     hearsAgain: false,
@@ -287,7 +293,11 @@ function afterChoice(visit: FirstVisit, choice: string, { goOn, stays }: Ways): 
   }
   if (isRight) return goOn();
   const isOrder = step === "her-order" || step === "his-order";
-  return stays({ wrong: choice, ...(isOrder && { hasMissed: true }) });
+  return stays({
+    wrong: choice,
+    ...(isOrder && { hasMissed: true }),
+    ...(step === "find-not-yet" && { hasMissedWord: true }),
+  });
 }
 
 const rightChoices: Partial<Record<VisitStep, (visit: FirstVisit) => string>> = {
@@ -308,10 +318,11 @@ export function isSoup(choice: string): choice is Soup {
 
 function factsOf(
   visit: FirstVisit,
-  { how, hadHelp }: Extract<VisitEvent, { type: "turn" }>,
+  { how, help }: Extract<VisitEvent, { type: "turn" }>,
 ): readonly Extract<VisitFact, { is: "line" }>[] {
   const isNew = teaches(visit) !== undefined;
-  const fromMemory = hadHelp || how === "wrong" ? "failed" : "passed";
+  const fromMemory =
+    help === "whole" || how === "wrong" ? "failed" : help === "meaning" ? "unsure" : "passed";
   const result = how === "unsaid" ? how : isNew ? "unsure" : fromMemory;
   return linesOfTurn(visit).map((line) => ({ is: "line", line, result }));
 }

@@ -17,7 +17,10 @@ test("the first visit leaves the street as Evening 1 with Ploy leaves it", () =>
 
   expect(momentNow(told)?.kind).toBe("done");
   const { open, lastDay, lastLine, doneOn, visits, today } = told.street;
-  expect(held.street).toMatchObject({ open, lastDay, lastLine, doneOn, visits, today });
+  expect(held.street).toMatchObject({ open, lastDay, lastLine, doneOn, visits });
+  expect(held.street.today.lines.map(({ line }) => line)).toEqual(
+    today.lines.map(({ line }) => line),
+  );
   expect(held.street.answers["first-talk"]?.id).toBe(told.street.answers["first-talk"]?.id);
   expect(held.street.met).toEqual([...met, ...learned]);
   const evenings = (record: typeof told) =>

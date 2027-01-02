@@ -1,5 +1,5 @@
 import type { LineWord, WordLine } from "@streetthai/content";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import type { WordRow } from "./fit-words.ts";
 import { LinePlay } from "./line-play.tsx";
 import { NoSound } from "./no-sound.tsx";
@@ -25,6 +25,8 @@ export interface SaidPageProps {
   voice: TalkVoice;
   /** Where the sense breaks a long line: the places of the words of each row. */
   rows?: readonly WordRow[] | undefined;
+  /** What stands under the words, such as a `LetterNote`. */
+  children?: ReactNode;
   onEvent: (event: SaidPageEvent) => void;
 }
 
@@ -36,7 +38,7 @@ export function SaidPage(props: SaidPageProps) {
   return <OpenPage key={props.line.clip?.url ?? props.line.thai} {...props} />;
 }
 
-function OpenPage({ line, meaning, voice, rows, onEvent }: SaidPageProps) {
+function OpenPage({ line, meaning, voice, rows, children, onEvent }: SaidPageProps) {
   const [first] = useState(() => [{ line, speed: "usual" } as const]);
   const said = useLineVoice({
     line,
@@ -84,6 +86,7 @@ function OpenPage({ line, meaning, voice, rows, onEvent }: SaidPageProps) {
           onWord={miss}
         />
         {said.hasFailed && <NoSound />}
+        {children}
       </TalkGround>
       <TalkFoot form="step" go="Go on" onEvent={() => onEvent({ type: "go" })} />
     </>
