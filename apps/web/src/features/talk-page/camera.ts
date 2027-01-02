@@ -13,6 +13,8 @@ export interface Shot {
   readonly place: Place;
   readonly who: PersonId | undefined;
   readonly picture: PlacePicture;
+  /** The same without the bags at the door, for a page on which they move. */
+  readonly behindBags: PlacePicture;
   readonly ground: TalkPlaceName;
   readonly pointsTo: number;
   readonly view: PlaceView;
@@ -21,6 +23,8 @@ export interface Shot {
   readonly hasTable: boolean;
   /** Where a bag of mango stands on Ploy's desk as the page opens. */
   readonly bag: Direction["bag"];
+  /** What is at the Learner's own door while bags of mango hang there. */
+  readonly door: Direction["door"] | "three" | "four";
   /** The wall of the gecko takes the place of another picture. */
   readonly isWallNew: boolean;
   /** The page is a deep blue night in both themes: the power is out in the street, until the story goes on by day. */
@@ -58,18 +62,21 @@ export function shotOf(
       ? wholeWall
       : doneView
     : (direction.view ?? stays ?? (hasTable ? tableView : usualView(moment, scene, last)));
+  const door = doorOf(direction, picture, last);
   const isNight = isDone ? last?.isNight === true : moment.things?.includes("power-out") === true;
   return {
     at,
     place,
     who,
     picture,
+    behindBags: withoutBags(picture),
     ground,
     pointsTo,
     view,
     direction,
     hasTable,
     bag,
+    door,
     isWallNew,
     isNight,
   };
@@ -77,14 +84,25 @@ export function shotOf(
 
 /**
  * What the page leaves to the gecko on the wall. He comes in before somebody speaks, looks
- * up where there are only words to read, and stands still beside something that the story has put there, because that is what they should see.
+ * up where there are only words to read, and stands still beside something that the story has
+ * put there, because that is what they should see. Only after a knock he goes to look.
  */
-export function geckoTurn({ kind, told }: Moment, { picture, view, hasTable }: Shot): GeckoTurn {
+export function geckoTurn(
+  { kind, told }: Moment,
+  { picture, view, hasTable, direction }: Shot,
+): GeckoTurn {
+  if (kind === "story" && direction.moves === "knock") return "knocked";
   const isAlone = !hasTable && (picture.things ?? []).every((thing) => thing === "envelope");
   const isInSight = view.x - 0.5 / view.zoom < 0.15 && view.y - 0.5 / view.zoom < 0.4;
   if (kind === "line" || !isAlone || !isInSight) return "waits";
   if (told.some(({ is }) => is === "voice")) return "heard";
   return kind === "story" ? "told" : "waits";
+}
+
+function withoutBags(picture: PlacePicture): PlacePicture {
+  if (picture.gecko === undefined) return picture;
+  const things = picture.things?.filter((thing) => thing !== "three-bags") ?? [];
+  return { gecko: picture.gecko, things };
 }
 
 /** The landlady asks about the mango of the evening before, and it lies on the Learner's table. */
@@ -98,11 +116,19 @@ function isOnTable(
 }
 
 function directionOf({ told }: Pick<Moment, "told">): Direction {
-  for (const one of told) {
-    const direction = one.is === "sentence" ? directions[one.text] : undefined;
-    if (direction !== undefined) return direction;
-  }
-  return {};
+  return told
+    .flatMap((one) => (one.is === "sentence" ? [directions[one.text] ?? {}] : []))
+    .reduce((first, next) => ({ ...next, ...first }), {});
+}
+
+function doorOf(
+  { door }: Direction,
+  { things = [] }: PlacePicture,
+  last: Shot | undefined,
+): Shot["door"] {
+  if (door !== undefined) return door;
+  if (!things.some((thing) => thing === "three-bags")) return undefined;
+  return last?.door === "fourth-comes" || last?.door === "four" ? "four" : "three";
 }
 
 function whoIsThere(moment: Moment): PersonId | undefined {

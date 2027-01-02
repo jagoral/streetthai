@@ -84,6 +84,33 @@ test("a small button starts at once with its length, and the next talk has it in
   });
 });
 
+const pictureOf = (name: string) => page.getByRole("img", { name, exact: true });
+const thingsOnTail = () => document.querySelectorAll('[data-part="hung-bag"]').length;
+const moths = () => document.querySelectorAll('[data-part="moth"]').length;
+
+test("after Evening 4 the empty bag hangs on the gecko's tail, and his line is about it", async () => {
+  await isOpen("done");
+  await expect.poll(thingsOnTail).toBe(1);
+  expect(moths()).toBe(0);
+  await expect.element(pictureOf("The gecko has an empty bag on his tail.")).toBeVisible();
+  expect(today()?.textContent).toContain("I am not a hook.");
+});
+
+test.each([1, 30])(
+  "after %i days away a moth lives in the bag before Evening 5",
+  async (daysAway) => {
+    await openToday(phoneBefore({ evening: 5, daysAway }));
+    await expect.poll(moths).toBe(1);
+    await expect.element(pictureOf("A moth lives in the bag on the gecko's tail.")).toBeVisible();
+  },
+);
+
+test.each([4, 6])("before Evening %i nothing hangs on his tail", async (evening) => {
+  await openToday(phoneBefore({ evening }));
+  await expect.poll(() => today()?.ariaBusy).toBe("false");
+  expect(thingsOnTail()).toBe(0);
+});
+
 test("the picture does the same as the large button", async () => {
   const app = await isOpen("left");
   today()?.querySelector<HTMLButtonElement>('[data-slot="today-picture"]')?.click();

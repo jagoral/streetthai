@@ -31,7 +31,7 @@ test("everything that the story puts somewhere lies over a picture that is there
     ride: 5 + 1,
     stall: 3 + 1,
     trips: 3,
-    wall: 6 + 8,
+    wall: 6 + 8 + 2,
   });
   const sizes = new Map(drawings.map(({ file, size }) => [file, `${size.width} x ${size.height}`]));
   const astray = things.filter(({ file, over = "" }) => sizes.get(file) !== sizes.get(over));

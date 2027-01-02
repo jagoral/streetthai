@@ -14,6 +14,7 @@ bun tools/street-art/sheet.ts stall ride   # writes sheet.html: these drawings, 
 | `drawings/gecko.js` | The gecko: `draw({ place, size, mood, theme })`. His bones stand in [`gecko-shapes.ts`](../../apps/web/src/features/acts/gecko-shapes.ts), because the page of a talk moves them on his small wall. |
 | `drawings/scene.js` | The frame of a place in the street: its wall, its ground, and the shadow under each thing. |
 | `drawings/wall.js`, `drawings/gifts.js` | What the story puts on his small wall: the envelope, the suitcase, the oranges and the bags, and what the street brings to the door, such as fans and pots of rice. |
+| `drawings/trouble.js` | What the gecko gets into trouble with on *Today*: the empty bag on his tail, and the moth that lives in it a day later. |
 | `drawings/street-things.js` | What the story puts into a street scene, such as the brown box at the corner. |
 | `drawings.ts` | The formats with their sizes and largest files, and which group has which format. |
 | `check.ts` | The rules that a machine can check. |
@@ -57,7 +58,7 @@ A scene is one drawing. The page of a talk moves a camera over it ([`stage-direc
 
 The picture of a `Place` takes the same `things`. Each thing is one small file in the coordinates of its wall or its tile, and lies over it. So a thing that should stand behind something draws that once more, as the pies do with the helmet. In a street scene the order of `street-things.js` counts, from the back to the front.
 
-On the wall a thing never touches the gecko or the slippers, and brings the knob with it when it hangs there. What the street brings stands on the floor under the lamp, beside the door, and four of them stand in a row, so that somebody can count them.
+On the wall a thing never touches the gecko or the slippers, and brings the knob with it when it hangs there. What the street brings stands on the floor under the lamp, beside the door, and four of them stand in a row, so that somebody can count them. The peg beside the door is always there, and a bag may hang on it. Only what he gets into trouble with (`drawings/trouble.js`) hangs on his tail, and [`gecko-in-trouble.tsx`](../../apps/web/src/features/acts/gecko-in-trouble.tsx) moves it with him.
 
 ## Evening
 

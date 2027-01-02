@@ -7,6 +7,7 @@ import {
   type FirstVisit,
 } from "../src/features/first-visit/visit-run.ts";
 import type { BroughtAlong, FirstNow } from "../src/features/today/first-today.ts";
+import { troubleOn } from "../src/features/today/today-look.ts";
 import { todayShown, type TodayNow, type TodayShown } from "../src/features/today/today-state.ts";
 
 const day = "2027-01-02";
@@ -161,6 +162,25 @@ describe("after it, until the day changes", () => {
     const today = { ...visit, day };
     expect(shown({ visit: today }, { nextEvening: 3 }).is).toBe("before");
   });
+});
+
+test("no state of the first visit shows the trouble of the gecko, also not the one on his wall", () => {
+  const states = [
+    shown({}),
+    shown({ brought: much }),
+    left({ step: "falls-or-rises" }),
+    left({ step: "her-word" }),
+    over({}),
+  ];
+  expect(states.map(({ is }) => is)).toEqual([
+    "new",
+    "from-old-app",
+    "first-visit-left",
+    "first-visit-left",
+    "first-visit-done",
+  ]);
+  expect(states.map((now) => troubleOn(now, 5))).toEqual(states.map(() => undefined));
+  expect(troubleOn(shown({}, { first: undefined }), 5)).toBe("moth-in-bag");
 });
 
 test("a tap on “Go on” after the last screen changes nothing", () => {

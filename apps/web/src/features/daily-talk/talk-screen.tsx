@@ -16,8 +16,8 @@ export interface TalkScreenProps {
   ground?: TalkPlaceName | undefined;
   /** The page is a deep blue night in both themes, because the power is out in the street. */
   isNight?: boolean;
-  /** What the whole page does as it opens: two small jumps, the way into the dark, or the picture that comes out of it. */
-  moves?: "thump" | "goes-dark" | "comes-up";
+  /** What the whole page does as it opens: two small jumps, a knock at the door, the way into the dark, or the picture that comes out of it. */
+  moves?: "thump" | "knock" | "goes-dark" | "comes-up";
   /** From top to bottom a `Place`, a `TalkGround` and a `TalkFoot`, or a `SaidPage` instead of the last two. */
   children: ReactNode;
 }

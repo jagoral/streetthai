@@ -20,6 +20,8 @@ export interface Direction {
   readonly shows?: "pieces" | "one-piece" | "envelope";
   /** A bag of mango stands on Ploy's desk: on the Learner's side, or beside her coffee. */
   readonly bag?: "yours" | "hers";
+  /** What happens at the Learner's own door: three bags fall on its knob, or a fourth one comes through it. */
+  readonly door?: "bags-fall" | "fourth-comes";
 }
 
 /**
@@ -47,10 +49,20 @@ export const directions: Readonly<Record<string, Direction>> = {
   },
 
   "An hour later three bags hang outside your door. All mango.": {
-    view: view(1, 0.5, 0.5, 372),
+    view: { ...view(1, 0.5, 0.5, 372), isWhole: true },
     tells: "Three bags hang on the knob of your door.",
+    door: "bags-fall",
   },
-  "It is a fourth bag, and she holds it out to you.": { view: view(1.2, 0.58, 0.44) },
+  "In this street people listen to you. Now somebody is knocking.": { moves: "knock" },
+  "It is a fourth bag, and she holds it out to you.": {
+    view: {
+      ...view(1, 0.5, 0.7),
+      isWhole: true,
+      clearTo: 0.88,
+      low: { zoom: 1.5, x: 0.667, y: 0.695 },
+    },
+    door: "fourth-comes",
+  },
   "Her own lunch is still closed.": { view: view(1.7, 0.49, 0.52) },
   "Ploy is hungry. Say it as your landlady did.": {
     view: view(1, 0.446, 0.72, 320),

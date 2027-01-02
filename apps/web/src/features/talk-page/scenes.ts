@@ -136,7 +136,7 @@ function onStreet(name: StreetSceneName, scene: Omit<Scene, "pictureWith">): Sce
 export const wall: Scene = {
   pictureWith: ({ things = [] }, mood = "asks") => ({
     gecko: mood,
-    things: things.filter(isWallThing),
+    things: things.flatMap((thing) => (isWallThing(thing) ? [thing] : [])),
   }),
   ground: "stairs",
   pointsTo: 0.82,

@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
 import { cn } from "../../lib/utils.ts";
 import { Gecko, type GeckoMood, type WallThing } from "../street-pictures/gecko.tsx";
@@ -124,6 +124,7 @@ function ShotView({
   inside,
   onGone,
 }: ShotViewProps) {
+  const lowStyle = view.low && inLowFrame(cameraOn(picture, { ...view.low, height: view.height }));
   return (
     <div
       data-slot="place-shot"
@@ -141,12 +142,10 @@ function ShotView({
         className={cn(
           "absolute top-0 left-0 w-full origin-top-left motion-safe:transition-[scale,translate]",
           cameraTime,
+          lowStyle !== undefined &&
+            "[@container_(height<165px)]:[scale:var(--low-scale)]! [@container_(height<165px)]:[translate:var(--low-translate)]!",
         )}
-        style={
-          picture.gecko === undefined
-            ? cameraStyle(164 / 112, view, { goesOnOutside: true })
-            : cameraStyle(geckoRatio, view)
-        }
+        style={{ ...cameraOn(picture, view), ...lowStyle }}
       >
         {picture.gecko === undefined ? (
           <StreetPicture
@@ -171,6 +170,16 @@ function ShotView({
       </div>
     </div>
   );
+}
+
+function cameraOn({ gecko }: PlacePicture, view: PlaceView): CSSProperties {
+  return gecko === undefined
+    ? cameraStyle(164 / 112, view, { goesOnOutside: true })
+    : cameraStyle(geckoRatio, view);
+}
+
+function inLowFrame({ scale, translate }: CSSProperties): Record<`--low-${string}`, unknown> {
+  return { "--low-scale": scale, "--low-translate": translate };
 }
 
 /** More of the gecko's wall, and the cord of his lamp, for a frame that is higher than his picture. */
