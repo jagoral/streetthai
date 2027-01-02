@@ -2,7 +2,16 @@ import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { SpeakerCard } from "../src/features/daily-talk/speaker-card.tsx";
 import type { LineEnd } from "../src/features/daily-talk/use-line-voice.ts";
-import { mountTalk, pass, soundTo, talkLine, talkWorld, useTalkPage } from "./talk-harness.tsx";
+import { OpenTalk } from "./talk-page-harness.tsx";
+import {
+  momentOf,
+  mountTalk,
+  pass,
+  soundTo,
+  talkLine,
+  talkWorld,
+  useTalkPage,
+} from "./talk-harness.tsx";
 
 useTalkPage();
 
@@ -43,14 +52,8 @@ test("time cannot pass while nothing counts it", () => {
   expect(world.clock.now()).toBe(talkWorld().clock.now());
 });
 
-/** The moment of a change of the page, before React does what it puts off until after it. */
-function momentOf(isSo: () => boolean): Promise<void> {
-  return new Promise((resolve) => {
-    const observer = new MutationObserver(() => {
-      if (!isSo()) return;
-      observer.disconnect();
-      resolve();
-    });
-    observer.observe(document.body, { subtree: true, childList: true, attributes: true });
-  });
-}
+test("on the whole page, too, time cannot pass while nothing counts it", async () => {
+  const talk = new OpenTalk({ evening: 4 });
+  await talk.until(() => talk.button(/minute$/) !== undefined);
+  expect(() => talk.pass(1000)).toThrow("nothing counts");
+});
