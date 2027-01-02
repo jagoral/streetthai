@@ -48,7 +48,7 @@ export const directions: Readonly<Record<string, Direction>> = {
 
   "“My leg hurts,” he says.": { view: view(1.9, 0.62, 0.66, 300) },
   "His leg hurts, so he rests. You were at the market after work, and one of your bags is for him.":
-    { view: view(1.7, 0.62, 0.4) },
+    { view: view(1.7, 0.68, 0.4) },
   "His leg hurts a little less already.": { view: view(1.25, 0.5, 0.55) },
 
   "It is noon, and Ploy is hungry.": { view: view(1.5, 0.75, 0.5) },
@@ -64,7 +64,7 @@ export const directions: Readonly<Record<string, Direction>> = {
   "Six chillies go into the pan. Your eyes are watering already.": { place: "stall", view: pan() },
   "She laughs. One small word got lost on the way.": {
     place: "stall",
-    view: view(1.4, 0.8, 0.66, 300),
+    view: view(1.35, 0.34, 0.5, 300),
   },
 
   "Ploy looks up from her screen.": { view: view(1.35, 0.6, 0.36) },
@@ -85,7 +85,7 @@ export const directions: Readonly<Record<string, Direction>> = {
   "He waits at the corner after work. You show him the map.": { view: map() },
   "Now he asks you. You show him the map.": { view: map() },
   "He hasn't looked at the map. You hold your phone closer.": { view: atTheCorner() },
-  "You didn't ask him that.": { view: view(2, 0.54, 0.76) },
+  "You didn't ask him that.": { view: view(2, 0.86, 0.5) },
   "You see your door.": { view: view(1.5, 0.3, 0.5) },
 
   "In the morning Golf is at the corner. He is on the phone, and he has no news for anybody.": {
@@ -211,7 +211,7 @@ function soup(height?: number): PlaceView {
 }
 
 function nextTable(): PlaceView {
-  return view(2, 0.3, 0.8);
+  return view(2, 0.33, 0.5);
 }
 
 function curry(): PlaceView {

@@ -60,20 +60,20 @@ export default group({
     board(20, 108, 74) +
     part("gloves", 64, 75, 1, at(-21, 0, 1.25, glove) + flipped(21, 0, 1.25, otherGlove)),
   boxing: (k) =>
-    room(k.leaf, 84, [88, 104, 50]) +
-    L(steel2, 2.6, "M146-60V16") +
+    room(k.leaf, 84, [99, 104, 50]) +
+    L(steel2, 2.6, "M157-60V16") +
     part(
       "bag",
-      146,
+      157,
       14,
       1,
       R(k.tyre, -12, 0, 24, 66, 6) + R(navy2, -12, 14, 24, 5) + R(navy2, -12, 46, 24, 5),
     ) +
-    legs(34, 128, 96, 106) +
-    board(28, 134, 92) +
-    at(54, 93, 1.35, glove) +
-    flipped(102, 93, 1.35, otherGlove) +
-    part("ice", 104, 48, 0.9, iceBag),
+    legs(51, 139, 96, 106) +
+    board(46, 145, 92) +
+    at(65, 93, 1.35, glove) +
+    flipped(113, 93, 1.35, otherGlove) +
+    part("ice", 115, 48, 0.9, iceBag),
   "air-con": (k) =>
     room(k.leaf, 90) +
     R("#ffffff", 8, 10, 88, 30, 5) +

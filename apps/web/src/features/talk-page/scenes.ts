@@ -19,6 +19,8 @@ export interface Scene {
   /** Close on that thing, and wider. */
   readonly close: PlaceView;
   readonly wide: PlaceView;
+  /** Where a thing that somebody's line brings has room beside them. Without it, both other views have it. */
+  readonly withThing?: PlaceView;
 }
 
 /** How far the story is, as far as the pictures tell it. */
@@ -188,8 +190,9 @@ const scenes: Readonly<Record<Place, Scene>> = {
   stall: onStreet("stall/stall", {
     ground: "stall",
     pointsTo: 0.4,
-    close: view(1.7, 0.8, 0.7),
+    close: view(1.7, 0.36, 0.46),
     wide: view(1.2, 0.42, 0.5),
+    withThing: view(1.2, 0.42, 0.5),
   }),
   closed: onStreet("stall/closed", {
     ground: "stall",
@@ -202,6 +205,7 @@ const scenes: Readonly<Record<Place, Scene>> = {
     pointsTo: 0.5,
     close: view(1.5, 0.3, 0.45),
     wide: view(1.25, 0.7, 0.5),
+    withThing: view(1.35, 0.3, 0.45),
   }),
   motorbike: onStreet("ride/motorbike", {
     ground: "ride",
@@ -230,8 +234,9 @@ const scenes: Readonly<Record<Place, Scene>> = {
   boxing: onStreet("home/boxing", {
     ground: "door",
     pointsTo: 0.84,
-    close: view(1.7, 0.62, 0.4),
-    wide: view(1.25, 0.5, 0.55),
+    close: view(1.7, 0.68, 0.4),
+    wide: view(1.25, 0.56, 0.55),
+    withThing: view(1.25, 0, 0.55),
   }),
   "air-con": onStreet("home/air-con", {
     ground: "door",

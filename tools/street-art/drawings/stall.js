@@ -43,14 +43,14 @@ const orange = C("#f0973c", 0, 0, 5) + L("#86b063", 1.8, "M0-5L2-7");
 
 export default group({
   stall: (k) =>
-    room(k.rose, 88, [54, 99, 46], [134, 103, 24]) +
+    room(k.rose, 88, [54, 99, 46], [139, 103, 24]) +
     part("umbrella", 52, 62, 1, mended(4)) +
     part("cabinet", 29, 65, 1, cabinet) +
     part("wok", 57, 65, 0.9, wok) +
     part("cart", 52, 64, 1, cart(k)) +
     part("bowl", 80, 64, 0.82, bowl()) +
     part("steam", 77, 51, 0.5, steam(k.isLight ? "#ffffff" : "#b98aa0", 0, 0)) +
-    part("stool", 134, 104, 1.15, stool()),
+    part("stool", 139, 104, 1.15, stool()),
   rain: (k) =>
     room(k.blue, 88, [62, 102, 30], [126, 102, 20]) +
     P(
@@ -100,7 +100,7 @@ export default group({
       at(-7, -5, 1, orange) + at(4, -5, 1, orange) + at(-1, -13, 1, orange),
     ),
   dinner: (k) =>
-    room(k.rose, 84, [20, 106, 20], [62, 106, 20], [132, 106, 20]) +
+    room(k.rose, 84, [57, 106, 18], [91, 106, 20], [132, 106, 20]) +
     R(steel2, 96.7, 30, 4.6, 74) +
     at(99, 38, 1.15, umbrella + at(-18, -38, 1, patch, -14)) +
     part("rice", 12, 63, 0.95, plate(mound("#fffaf0", "#e6dcc6") + egg)) +
@@ -123,8 +123,8 @@ export default group({
         P("#7fa9d6", "M5-9H12C11-3 7 0 4 0H0C4-2 6-5 5-9Z"),
     ) +
     board(-60, 232, 62, "#5b9bd0", "#3f7fb8") +
-    at(20, 106, 1.05, stool(pink, pink2)) +
-    part("towel-stool", 62, 106, 1.05, towelStool) +
+    at(57, 106, 1, stool(pink, pink2)) +
+    part("towel-stool", 91, 106, 1.05, towelStool) +
     part("stool", 132, 106, 1.05, stool()) +
     part("helmet", 132, 82, 0.9, lyingHelmet()),
   salt: (k) =>

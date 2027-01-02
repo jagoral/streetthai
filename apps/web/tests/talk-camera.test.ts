@@ -59,6 +59,16 @@ test("the picture is of the place where the talk is, and the camera moves with e
   }
 });
 
+test("a line that brings a thing is seen from where the thing has room", async () => {
+  const walked = await walk(16);
+  const brings = walked.find(({ moment }) =>
+    moment.told.some((one) => one.is === "voice" && one.clip.line === "too-spicy#2"),
+  );
+  expect(brings?.shot.view).toBe(
+    sceneAt("dinner", "cook", { evening: 16, isRunning: true }).withThing,
+  );
+});
+
 test("a line that sounds after a turn leaves the camera where it was", async () => {
   for (const [index, { moment, shot }] of (await walk(4)).entries()) {
     if (moment.kind !== "line") continue;
