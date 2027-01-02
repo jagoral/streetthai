@@ -12,6 +12,8 @@ export interface PartsScene {
 export interface PartNow {
   /** As the attribute of SVG. Missing for a part that only comes and goes. */
   readonly transform?: string;
+  /** Its outline, for water. */
+  readonly path?: string;
   /** From 0 to 1. Missing for a part that is always there. */
   readonly seen?: number;
 }
@@ -25,10 +27,19 @@ export interface PlayOnceOptions {
   /** In ms from the moment in which the parts are there. */
   wait: number;
   clock: TalkClock;
+  /** Nothing moves any more. It isn't told when something else ended it. */
+  onOver?: (() => void) | undefined;
 }
 
 /** Plays a scene in the parts of a drawing, and stops asking for frames after it. Gives back what ends it earlier. */
-export function playOnce({ within, thing, scene, wait, clock }: PlayOnceOptions): () => void {
+export function playOnce({
+  within,
+  thing,
+  scene,
+  wait,
+  clock,
+  onOver,
+}: PlayOnceOptions): () => void {
   let parts: ReadonlyMap<string, Element> | undefined;
   let left = wait;
   let last = clock.now();
@@ -42,7 +53,9 @@ export function playOnce({ within, thing, scene, wait, clock }: PlayOnceOptions)
     if (left > 0) return;
     scene.advance(passed);
     drawParts(parts, scene.parts());
-    if (scene.isStill) stop();
+    if (!scene.isStill) return;
+    stop();
+    onOver?.();
   });
   return stop;
 }
@@ -56,9 +69,10 @@ function partsIn(thing: Element | null): ReadonlyMap<string, Element> | undefine
 }
 
 function drawParts(parts: ReadonlyMap<string, Element>, now: ReadonlyMap<string, PartNow>): void {
-  for (const [name, { transform, seen }] of now) {
+  for (const [name, { transform, path, seen }] of now) {
     const part = parts.get(name);
     if (transform !== undefined) part?.setAttribute("transform", transform);
+    if (path !== undefined) part?.setAttribute("d", path);
     if (seen !== undefined) part?.setAttribute("opacity", seen.toFixed(2));
   }
 }

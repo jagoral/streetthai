@@ -20,9 +20,10 @@ import { DayWordsOver } from "./day-words-over.tsx";
 import { knobClassName } from "./days-classes.ts";
 import { toDays } from "./days-words.ts";
 import { wayToDay } from "./diary-links.ts";
-import { useDaysVoice, useDiary, useMyDays } from "./my-days.ts";
+import { useDaysPhone, useDiary, useMyDays } from "./my-days.ts";
 import { useDayLines, type DayLines } from "./use-day-lines.ts";
-import { useDayRun } from "./use-day-run.ts";
+import { useDayRun, useTellVoice, useVoiceOfPage, type DayVoice } from "./use-day-run.ts";
+import { WaveAfterVoice } from "./wave-after-voice.tsx";
 import { useDaySwipe, useGoToDay } from "./use-day-swipe.ts";
 
 /** One day on a phone. Its address says which one. */
@@ -67,6 +68,7 @@ function OpenDay({ day, entries, lines }: OpenDayProps) {
   const go = useGoToDay(entries);
   const moved = useRef<HTMLDivElement>(null);
   const [isChanging, setIsChanging] = useState(false);
+  const [heard, setHeard] = useState<DayVoice>("nothing");
   const line = lines.lineOf(day.line);
 
   useEffect(() => {
@@ -84,7 +86,13 @@ function OpenDay({ day, entries, lines }: OpenDayProps) {
           data-slot="day-moved"
           className="group/day flex h-full flex-col transition-[translate] duration-300 ease-settle motion-reduce:transition-none @max-[17.5rem]:h-auto @max-[17.5rem]:min-h-dvh"
         >
-          <DayTop day={day} entries={entries} near={near} onChange={() => setIsChanging(true)} />
+          <DayTop
+            day={day}
+            entries={entries}
+            near={near}
+            heard={heard}
+            onChange={() => setIsChanging(true)}
+          />
           {line === undefined ? (
             <DayMiddle>
               <DayWordsOver day={day} heading="h1" />
@@ -95,7 +103,7 @@ function OpenDay({ day, entries, lines }: OpenDayProps) {
               )}
             </DayMiddle>
           ) : (
-            <SayDay key={line.id} day={day} lineOf={lines.lineOf} line={line} />
+            <SayDay key={line.id} day={day} lineOf={lines.lineOf} line={line} onVoice={setHeard} />
           )}
         </div>
       </div>
@@ -107,16 +115,18 @@ function OpenDay({ day, entries, lines }: OpenDayProps) {
 interface SayDayProps extends Pick<DayLines, "lineOf"> {
   day: DiaryDay;
   line: TalkLine;
+  onVoice: (heard: DayVoice) => void;
 }
 
-function SayDay({ day, line, lineOf }: SayDayProps) {
+function SayDay({ day, line, lineOf, onVoice }: SayDayProps) {
   const { stage } = useRouteContext({ from: "__root__" });
   const [isHeardAtOnce] = useState(() => stage.takePlay(day.id));
-  const voice = useDaysVoice();
+  const { voice, isLoud } = useVoiceOfPage();
   const { diary, openedDays, switches } = useMyDays();
   const neverSpeaks = useDeviceSwitch(switches.neverSpeak);
   const [hasHint] = useState(() => openedDays.open(diary.today()));
   const run = useDayRun({ line, voice, isHeardAtOnce });
+  useTellVoice(run, isLoud, onVoice);
   const hasThai = run.isOpen || run.firstWord !== undefined;
   return (
     <>
@@ -168,18 +178,21 @@ interface DayTopProps {
   day: DiaryDay;
   entries: readonly DiaryEntry[];
   near: DaysNextTo;
+  heard: DayVoice;
   onChange: () => void;
 }
 
 /** It gives room to the line as soon as that stands there. On a low phone the two arrows then go up to the other keys. */
-function DayTop({ day, entries, near, onChange }: DayTopProps) {
+function DayTop({ day, entries, near, heard, onChange }: DayTopProps) {
+  const { clock } = useDaysPhone();
   const back = useWayBack(toDays);
   return (
     <div
       data-slot="day-top"
       className="relative h-74.75 shrink-0 compact:h-44 group-has-data-open/day:h-59.75 compact:group-has-data-open/day:h-[calc(72px+env(safe-area-inset-top,0px))] @max-[17.5rem]:h-42!"
     >
-      <DayPicture name={day.picture} travels={day.id} className="size-full" />
+      <DayPicture name={day.picture} travels={day.id} isBesideKeys className="size-full" />
+      <WaveAfterVoice name={day.picture} isBesideKeys heard={heard} clock={clock} />
       <div className="absolute inset-x-4 top-[calc(14px+env(safe-area-inset-top,0px))] flex justify-between">
         <Link
           {...back.link}

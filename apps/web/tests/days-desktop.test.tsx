@@ -176,7 +176,7 @@ test("the address of a talk that is not here says so, beside those that are", as
 
 test("before the first talk and on the first day the stage has the same words as a phone", async () => {
   const empty = await mountDays(where.days);
-  await expect.element(onStage("What did you do today?")).toBeVisible();
+  await expect.element(onStage("No days here yet.")).toBeVisible();
   await expect.element(link("Go to the first talk")).toBeVisible();
   await empty.close();
   await mountDays(where.days, { told: firstDay, today: "2026-11-02" });

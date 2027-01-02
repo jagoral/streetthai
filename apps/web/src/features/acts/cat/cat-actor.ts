@@ -3,11 +3,20 @@ import { channels, standing, type Pose } from "./cat-pose.ts";
 import { asText } from "./matrix.ts";
 import { Springs, step, type Cue, type Look } from "./springs.ts";
 
+export interface CatActorOptions {
+  /** Both elbows go up with a raised arm, as in a shrug. Without it only the right one does. */
+  readonly bendsBoth?: boolean;
+}
+
 /**
  * The cat, which acts what it is told. A new act takes over its body where it is, with the speed that it has, so it may
  * begin at any moment. Draw it with `CatBehind`, `CatHead` and `CatArms` in one SVG element.
  */
 export class CatActor {
+  constructor({ bendsBoth = false }: CatActorOptions = {}) {
+    this.#body = new CatBody(this.#springs, bendsBoth ? ["left", "right"] : ["right"]);
+  }
+
   /** Begins an act. What is left of the last one is dropped. */
   play(cues: readonly Cue[]): void {
     this.#time = 0;
@@ -116,7 +125,7 @@ export class CatActor {
   }
 
   readonly #springs = new Springs(channels, standing);
-  readonly #body = new CatBody(this.#springs);
+  readonly #body: CatBody;
   #drawing: Element | undefined;
   #found: ReadonlyMap<string, Element> = new Map();
   #cues: readonly Cue[] = [];

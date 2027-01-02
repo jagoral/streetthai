@@ -213,7 +213,7 @@ test("rule 28: the date of a copy stays when newer days come, and nobody reads t
 
 test("before the first talk the page leads to it, and can open a copy", async () => {
   const app = await mountDays(where.days);
-  await expect.element(page.getByRole("heading", { name: "What did you do today?" })).toBeVisible();
+  await expect.element(page.getByRole("heading", { name: "No days here yet." })).toBeVisible();
   await expect.element(button("Open a copy")).toBeVisible();
   await expect.element(page.getByText("In all")).not.toBeInTheDocument();
   await link("Go to the first talk").click();

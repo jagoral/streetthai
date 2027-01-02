@@ -18,8 +18,9 @@ export type Side = "left" | "right";
  * and ears and tail come late.
  */
 export class CatBody {
-  constructor(springs: Springs) {
+  constructor(springs: Springs, bending: readonly Side[]) {
     this.#springs = springs;
+    this.#elbows = new Map(bending.map((side) => [side, 1]));
   }
 
   /** The ear twitches once. */
@@ -45,8 +46,9 @@ export class CatBody {
       speed("lean") * 0.09 + speed("rootX") * 0.12 + speed("hipX") * 0.2 + speed("yaw") * 0.8;
     let goal = at("tail") - softly(pulled, 26);
     for (const piece of this.#tail) goal = piece.follow(goal);
-    const wanted = this.#wantedBend();
-    this.#bend += (wanted - this.#bend) * step * 22;
+    for (const [side, bend] of this.#elbows) {
+      this.#elbows.set(side, bend + (this.#wantedBend(side) - bend) * step * 22);
+    }
   }
 
   get isStill(): boolean {
@@ -66,7 +68,7 @@ export class CatBody {
       part.at = at;
       part.speed = 0;
     }
-    this.#bend = this.#wantedBend();
+    for (const side of this.#elbows.keys()) this.#elbows.set(side, this.#wantedBend(side));
   }
 
   parts(): PartsNow {
@@ -195,9 +197,9 @@ export class CatBody {
     return { shoulder, ahead, length, paw };
   }
 
-  /** The right elbow hangs under an arm that is down, and over one that is raised. */
-  #wantedBend(): number {
-    return between(-1, (this.#reach("right").ahead.y - 0.3) * 2.6, 1);
+  /** An elbow hangs under an arm that is down, and over one that is raised. */
+  #wantedBend(side: Side): number {
+    return between(-1, (this.#reach(side).ahead.y - 0.3) * 2.6, 1);
   }
 
   #arm(moves: Map<string, Matrix>, side: Side): Point {
@@ -206,7 +208,7 @@ export class CatBody {
     const [upper, lower] = [9 * stretch, 8 * stretch];
     const cos = between(-1, (upper ** 2 + length ** 2 - lower ** 2) / (2 * upper * length), 1);
     const along = upper * cos;
-    const bend = side === "right" ? -this.#bend : 1;
+    const bend = (this.#elbows.get(side) ?? 1) * (side === "right" ? -1 : 1);
     const out = upper * Math.sqrt(1 - cos ** 2) * bend;
     const elbow = {
       x: shoulder.x + ahead.x * along - ahead.y * out,
@@ -237,10 +239,11 @@ export class CatBody {
   }
 
   readonly #springs: Springs;
+  /** How far each elbow that can bend to both sides hangs, from -1 to 1. */
+  readonly #elbows: Map<Side, number>;
   readonly #earLeft = new Hanging(30, 0.36);
   readonly #earRight = new Hanging(26, 0.36);
   readonly #tail = tail.map((_, at) => new Hanging(17 - at * 0.6, 0.6));
-  #bend = 1;
 }
 
 interface FaceTurn {
