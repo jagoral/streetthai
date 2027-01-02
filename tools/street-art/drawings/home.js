@@ -60,7 +60,8 @@ const key = (front, back) =>
 const catAt = (drawing) => at(171, 199, 1.62, drawing);
 const emptyTable = (k, stopsAt) =>
   room(k.blue, 92.5, [87, 104, 54]) +
-  at(
+  part(
+    "cat-at-table",
     -9.95,
     -9.68,
     0.5377,
