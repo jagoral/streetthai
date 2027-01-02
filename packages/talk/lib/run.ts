@@ -14,7 +14,7 @@ import type { Answer, LineId } from "./lines.ts";
 import { mostLettersOfOwnWord, pick, type Does, type Move } from "./moment.ts";
 import { startingLarge } from "./letters.ts";
 import type { Look, PersonId } from "./people.ts";
-import type { Fact, TalkRecord } from "./record.ts";
+import { withFact, type NewFact, type TalkRecord } from "./record.ts";
 import type { WordOf } from "./script.ts";
 import {
   clipKey,
@@ -792,19 +792,8 @@ function noteLine(stage: Stage, line: LineId, result: CheckResult): Stage {
   return note(stage, { kind: "line", line, result });
 }
 
-type NewFact = Fact extends infer One
-  ? One extends Fact
-    ? Omit<One, "id" | "day">
-    : never
-  : never;
-
 function note(stage: Stage, fact: NewFact, day: Day = stage.day): Stage {
   return { ...stage, record: withFact(stage.record, fact, day) };
-}
-
-function withFact(record: TalkRecord, fact: NewFact, day: Day): TalkRecord {
-  const count = record.count + 1;
-  return { ...record, count, owed: [...record.owed, { ...fact, id: count, day }] };
 }
 
 function withNext(stage: Stage, first: readonly Planned[]): Stage {
