@@ -1,0 +1,30 @@
+{
+  "name": "@streetthai/talk",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./street": "./street.ts",
+    "./write": "./write.ts"
+  },
+  "scripts": {
+    "typecheck": "bun check",
+    "lint": "oxlint --deny-warnings",
+    "fmt": "bun fmt",
+    "fmt:check": "bun fmt --check",
+    "simulate": "bun tests/simulate.ts"
+  },
+  "dependencies": {
+    "@streetthai/content": "workspace:*",
+    "@streetthai/progress": "workspace:*",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@streetthai/config": "workspace:*",
+    "@types/node": "catalog:",
+    "fast-check": "catalog:",
+    "oxlint": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

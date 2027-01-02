@@ -1,0 +1,182 @@
+import { linesToRecord, talkLineMeanings } from "@streetthai/content/talk-lines";
+import { describe, expect, test } from "vitest";
+import { linesIn, startOneMore, type LineId, type TalkLibrary } from "../index.ts";
+import { street } from "../street.ts";
+import {
+  isForEverybody,
+  published,
+  publishedLibrary,
+  remembering,
+  withCoreLines,
+} from "./real-library.ts";
+import { chanceOf, memoryOf, of, play, recordBefore, visit, voicesOf, worldOf } from "./world.ts";
+
+const named = linesIn(street);
+const ids = [...new Set(named.map(({ line }) => line))];
+const own = [...new Set(named.flatMap(({ line, by }) => (by === "learner" ? [line] : [])))];
+
+const today = remembering(publishedLibrary());
+const free = remembering(publishedLibrary(isForEverybody));
+const coreAndFree = remembering(withCoreLines(publishedLibrary(isForEverybody)));
+
+const toldWith = (library: TalkLibrary): readonly number[] =>
+  street.evenings.flatMap(({ evening }) => {
+    const world = worldOf({ evening, library, memory: memoryOf({ hello: 1 }) });
+    const { record } = visit({ record: recordBefore(evening), world });
+    return record.owed.some(({ kind }) => kind === "evening") ? [evening] : [];
+  });
+
+const heldWith = (library: TalkLibrary): readonly string[] => {
+  const steps = Object.fromEntries(own.map((line) => [line, 3]));
+  return street.bigTalks.flatMap(({ id, evening }) => {
+    const held = new Set(street.bigTalks.flatMap((one) => (one.id === id ? [] : [one.id])));
+    const world = worldOf({ evening: evening + 1, held, library, memory: memoryOf(steps) });
+    const record = recordBefore(evening + 1);
+    const talk = play(startOneMore({ record, world, minutes: 3, random: chanceOf(0.5) }));
+    return talk.record.owed.some((fact) => fact.kind === "big-talk" && fact.talk === id)
+      ? [id]
+      : [];
+  });
+};
+
+describe("every line of every script", () => {
+  test("is in the library, or on the list of lines that are still to be recorded", () => {
+    const nowhere = ids.filter((id) => !(id in talkLineMeanings) && !(id in linesToRecord));
+    expect(ids.length).toBeGreaterThan(300);
+    expect(nowhere).toEqual([]);
+  });
+
+  test("has a voice for whoever says it, once it is published", () => {
+    const silent = named.filter(({ line, voice }) => {
+      const recorded = (["female", "male"] as const).filter((one) => published.find(line, one));
+      const needed = voice === undefined ? (["female", "male"] as const) : [voice];
+      return recorded.length > 0 && !needed.every((one) => recorded.includes(one));
+    });
+    expect(silent).toEqual([]);
+  });
+
+  test("is known as a question when the Learner asks with it", () => {
+    const asked = own.filter((line) => today.isQuestion(line));
+    expect(asked).toEqual(expect.arrayContaining(["eaten-yet", "and-you"]));
+    expect(["hello", "im-good#1", "not-spicy"].some((line) => asked.includes(line))).toBe(false);
+  });
+
+  test("says bpâa or lung only when somebody else says it", () => {
+    const calls = own.filter((line) =>
+      (published.find(line, "female")?.spoken.syllables ?? []).some(({ soundSpelling }) =>
+        ["bpâa", "lung"].includes(soundSpelling),
+      ),
+    );
+    expect(calls).toEqual([]);
+  });
+
+  test("is free of allergies", () => {
+    const meanings: Readonly<Record<LineId, string>> = { ...talkLineMeanings, ...linesToRecord };
+    expect(ids.filter((id) => /allerg/i.test(`${id} ${meanings[id] ?? ""}`))).toEqual([]);
+  });
+});
+
+describe("with the lines that are published today", () => {
+  test("the whole story can be told, and every Big Talk can be held", () => {
+    expect(toldWith(today)).toEqual(street.evenings.map(({ evening }) => evening));
+    expect(heldWith(today)).toEqual(street.bigTalks.map(({ id }) => id));
+  });
+
+  test("the whole story can be told without the Thailand Pass, too", () => {
+    expect(toldWith(free)).toEqual(street.evenings.map(({ evening }) => evening));
+  });
+
+  test("four Big Talks wait for the Core Words where nobody has the Pass, and then all can be held", () => {
+    const waiting = street.bigTalks.filter(({ id }) => !heldWith(free).includes(id));
+    expect(waiting.map(({ id }) => id)).toEqual([
+      "ride-in-the-rain",
+      "air-con-is-broken",
+      "you-are-late",
+      "dinner-at-ploys-home",
+    ]);
+    expect(heldWith(coreAndFree)).toEqual(street.bigTalks.map(({ id }) => id));
+  });
+
+  test("every question about the day has more than one true answer, with and without the Pass", () => {
+    const questions = [today, free, coreAndFree].flatMap((library) =>
+      street.evenings.flatMap(({ evening }) =>
+        ([1, 3, 6] as const).flatMap((minutes) => {
+          const world = worldOf({ evening, library, memory: memoryOf({ hello: 1 }) });
+          return of(visit({ minutes, record: recordBefore(evening), world }), "your-day");
+        }),
+      ),
+    );
+    const only = questions.filter(
+      (one) => one.own === undefined && one.pictures.length + one.sentences.length < 2,
+    );
+    expect(questions.length).toBeGreaterThan(100);
+    expect(new Set(only.map(({ questionId }) => questionId))).toEqual(new Set());
+  });
+
+  test("no visit without the Pass plays a line of the Pass", () => {
+    const sold = street.evenings.flatMap(({ evening }) => {
+      const world = worldOf({ evening, library: free, memory: memoryOf({ hello: 1 }) });
+      const played = visit({ minutes: 6, record: recordBefore(evening), world });
+      const clips = [
+        ...voicesOf(played),
+        ...of(played, "grow"),
+        ...of(played, "line"),
+        ...of(played, "say-after"),
+      ].flatMap(({ clip }) => clip ?? []);
+      return clips.filter(({ line, voice }) => published.find(line, voice)?.access === "pass");
+    });
+    expect(sold).toEqual([]);
+  });
+});
+
+describe("the scripts", () => {
+  test("give each Evening, talk, question and errand an id of its own", () => {
+    const lists = [
+      street.evenings.map(({ evening }) => evening),
+      street.bigTalks.map(({ id }) => id),
+      street.smallTalks.map(({ id }) => id),
+      street.dayQuestions.map(({ id }) => id),
+      street.errands.map(({ id }) => id),
+      ids.filter((id) => id in street.beliefs),
+    ];
+    for (const list of lists) expect(new Set<unknown>(list).size).toBe(list.length);
+    expect(street.evenings.map(({ evening }) => evening)).toEqual(
+      Array.from({ length: 17 }, (_, index) => index + 1),
+    );
+  });
+
+  test("an Evening that is written whole has one place for its Big Talk, and no other Evening has one", () => {
+    const places = street.evenings.flatMap((one) =>
+      "whole" in one
+        ? [
+            [
+              one.evening,
+              one.whole.filter((turn) => typeof turn === "object" && turn.type === "big-talk-here")
+                .length,
+            ],
+          ]
+        : [],
+    );
+    const talks = street.bigTalks.map(({ evening }) => evening);
+    expect(places.length).toBeGreaterThan(4);
+    expect(places).toEqual(
+      places.map(([evening = 0]) => [evening, talks.includes(evening) ? 1 : 0]),
+    );
+  });
+
+  test("nobody asks how it is going when the answer is a place", () => {
+    const places = street.dayQuestions.filter(({ list }) => list === "days");
+    const ride = street.errands.flatMap(({ id, news }) => (id === "ride" ? [news] : []));
+    const asked = [...places, ...ride].map(({ asks }) => JSON.stringify(asks));
+    expect(asked).toHaveLength(3);
+    expect(asked.filter((asks) => asks.includes('"hows-it-going"'))).toEqual([]);
+  });
+
+  test("no belief is the Learner's own line, and only whoever serves can be nearly right", () => {
+    for (const [line, beliefs] of Object.entries(street.beliefs)) {
+      expect(beliefs.map((belief) => belief.line)).not.toContain(line);
+    }
+    const near = Object.entries(street.beliefs).filter(([, all]) => all.some((one) => one.near));
+    expect(near.map(([line]) => line)).toEqual(["have-this-one"]);
+  });
+});

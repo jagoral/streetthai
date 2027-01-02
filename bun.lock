@@ -197,6 +197,22 @@
         "vitest": "catalog:",
       },
     },
+    "packages/talk": {
+      "name": "@streetthai/talk",
+      "dependencies": {
+        "@streetthai/content": "workspace:*",
+        "@streetthai/progress": "workspace:*",
+        "zod": "catalog:",
+      },
+      "devDependencies": {
+        "@streetthai/config": "workspace:*",
+        "@types/node": "catalog:",
+        "fast-check": "catalog:",
+        "oxlint": "catalog:",
+        "typescript": "catalog:",
+        "vitest": "catalog:",
+      },
+    },
     "packages/ui": {
       "name": "@streetthai/ui",
       "devDependencies": {
@@ -779,6 +795,8 @@
     "@streetthai/logging": ["@streetthai/logging@workspace:packages/logging"],
 
     "@streetthai/progress": ["@streetthai/progress@workspace:packages/progress"],
+
+    "@streetthai/talk": ["@streetthai/talk@workspace:packages/talk"],
 
     "@streetthai/tests": ["@streetthai/tests@workspace:tests"],
 
