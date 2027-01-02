@@ -44,7 +44,7 @@
   "apps/web/tests/finished.test.tsx": 10.7,
   "apps/web/tests/first-visit-in-app.test.tsx": 8,
   "apps/web/tests/first-visit-sizes.test.tsx": 5,
-  "apps/web/tests/first-visit.test.tsx": 9,
+  "apps/web/tests/first-visit.test.tsx": 20,
   "apps/web/tests/first-word.test.tsx": 0.5,
   "apps/web/tests/focus-return.browser.test.ts": 0,
   "apps/web/tests/focus-ring.test.tsx": 0.5,
