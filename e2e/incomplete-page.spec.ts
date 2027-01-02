@@ -196,7 +196,7 @@ test("a tap on Start of Today before the app runs opens the first visit of someb
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await startedBefore(page);
-  await startEarly(page);
+  await startEarly(page, "Start");
   await expect(page).toHaveURL("/new/start");
   await expect(page.getByRole("button", { name: "Spicy soup" })).toBeVisible();
 });
@@ -254,7 +254,7 @@ for (const [size, viewport] of [
     await page.addInitScript(() =>
       localStorage.setItem("streetthai.talks-done.v1", '["evening:1"]'),
     );
-    await startEarly(page);
+    await startEarly(page, "Start the talk");
     await expect(page).toHaveURL("/new/talk");
     await expect(page.getByRole("button", { name: "Leave the talk" })).toBeVisible();
   });
@@ -446,11 +446,11 @@ async function startedBefore(page: Page): Promise<void> {
   });
 }
 
-/** Opens *Today* on a slow line and presses Start while the page is only HTML. */
-async function startEarly(page: Page): Promise<void> {
+/** Opens *Today* on a slow line and presses its large button while the page is only HTML. */
+async function startEarly(page: Page, name: string): Promise<void> {
   const letGo = await holdApp(page);
   await page.goto("/new", { waitUntil: "commit" });
-  await page.getByRole("button", { name: "Start", exact: true }).click({ force: true });
+  await page.getByRole("button", { name, exact: true }).click({ force: true });
   await expect(page.locator("html")).not.toHaveAttribute("data-hydrated", "true");
   await letGo();
 }
