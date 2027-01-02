@@ -887,6 +887,80 @@ html[data-act-alone] {
   }
 }
 
+/* A word of a line that can be pressed. A page has dozens of them, so its look has one short name. */
+@utility word-press {
+  @apply block min-h-11 min-w-11 touch-control text-left transition-[scale] duration-120 ease-settle active:scale-96 motion-reduce:active:scale-100;
+}
+
+/* The parts of one line in a list, which a page repeats up to a hundred times. */
+@utility line-box {
+  @apply flex items-center gap-3.5 py-1.5 wrap-anywhere;
+}
+
+@utility line-sides {
+  @apply flex min-w-0 flex-1 flex-wrap items-center gap-x-3.5;
+}
+
+@utility line-main {
+  @apply min-w-0 flex-[1_1_8em] text-ui-md lg:text-ui-lead;
+}
+
+@utility line-english {
+  @apply text-ui-md font-medium lg:text-ui-lead;
+}
+
+@utility line-end {
+  @apply inline-block max-w-full;
+}
+
+@utility line-arrow {
+  @apply ml-1 inline-block size-4.5 align-[-0.2em] opacity-75;
+}
+
+@utility line-words {
+  @apply flex min-h-11 min-w-0 flex-col justify-center gap-px py-0.5;
+}
+
+@utility line-press {
+  @apply touch-control rounded-xl transition-opacity duration-120 ease-settle active:opacity-60;
+}
+
+/** The colour of a row, in `--row`, reaches past both of its sides. Only the paint does, and the row stays in its list. */
+@utility row-reaches-* {
+  background-color: var(--row, transparent);
+  box-shadow:
+    --spacing(--value(integer) * -1) 0 var(--row, transparent),
+    --spacing(--value(integer)) 0 var(--row, transparent);
+  transition:
+    background-color 120ms var(--ease-settle),
+    box-shadow 120ms var(--ease-settle);
+}
+
+@utility sounds-row {
+  @apply flex flex-wrap gap-x-[0.28em] font-sound text-ui-lead font-semibold text-muted-foreground *:min-w-0;
+}
+
+@utility play-key {
+  @apply flex size-11 shrink-0 items-center justify-center rounded-full text-card-foreground touch-control transition-[scale,background-color] duration-120 ease-settle active:bg-tab-pill disabled:opacity-40 forced-colors:border;
+}
+
+@utility play-key-plain {
+  @apply bg-card hover:bg-muted;
+}
+
+@utility play-key-press {
+  @apply active:scale-96 motion-reduce:active:scale-100;
+}
+
+@utility quiet-pill {
+  @apply flex min-h-11 min-w-16 shrink-0 items-center justify-center rounded-full bg-muted px-3.5 text-ui-note font-medium touch-control transition-[scale,background-color] duration-120 ease-settle active:scale-96 active:bg-secondary motion-reduce:active:scale-100 forced-colors:border;
+}
+
+/* How a word and its meaning fade. */
+@utility word-fade {
+  @apply transition-opacity duration-120 ease-linear;
+}
+
 /** A link or a row that acts as a control: holding it selects no text and opens no link preview. */
 @utility touch-control {
   -webkit-touch-callout: none;
@@ -926,7 +1000,7 @@ html[data-act-alone] {
   padding-left: calc(--spacing(--value(integer)) + env(safe-area-inset-left, 0px));
 }
 
-/* The one of Home and the landing page that is painted. The HTML of `/` holds both. */
+/* The one of *Today* and the landing page that is painted. The HTML of `/` holds both. */
 html[data-hydrated="false"] {
   &[data-landing] [data-first="home"],
   &:not([data-landing]) [data-first="landing"] {
@@ -1370,7 +1444,7 @@ html[data-hydrated="false"]:has([data-early][data-pressed]) body::after {
   }
 
   @media (width < 1024px) {
-    html:has([data-learner-shell]) {
+    html:has([data-learner-shell] [data-slot="tab-bar"]) {
       scroll-padding-bottom: var(--tab-clear);
     }
 

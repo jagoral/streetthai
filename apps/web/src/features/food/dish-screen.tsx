@@ -16,7 +16,7 @@ import { AddToOrder } from "./add-to-order.tsx";
 import { changeNote } from "./change-note.ts";
 import { dishWayBack, type DishSearch } from "./dish-way-back.ts";
 import type { FoodMemoryStore } from "./food-memory.ts";
-import { foodToday, type FoodPlace } from "./food-place.ts";
+import { toDishes } from "./food-place.ts";
 import { useHowItStays } from "./how-it-stays.ts";
 import { LivingPlate } from "./living-plate.tsx";
 import { NewLineBelow } from "./new-line-below.tsx";
@@ -45,8 +45,6 @@ export interface DishScreenProps {
   food: FoodMemoryStore;
   /** Where the dish was opened. Back leads there. */
   search?: DishSearch;
-  /** Where the menu is that Back leads to when the dish was opened there. */
-  place?: FoodPlace | undefined;
   /** Hears that Back leads away. */
   onBack?: () => void;
 }
@@ -66,11 +64,10 @@ export function DishScreen({
   motion,
   food,
   search = {},
-  place = foodToday,
   onBack,
 }: DishScreenProps) {
   const { slug, kind, note } = dish;
-  const back = useWayBack(dishWayBack(search, place.menu));
+  const back = useWayBack(dishWayBack(search, toDishes));
   const said = useDishOrder({ dish, changes, short }, voice, food);
   const { chosen, lines } = said;
   const playbackRate = useSlower(slower) ? slowerRate : 1;
@@ -122,7 +119,7 @@ export function DishScreen({
   return (
     <ScreenFrame
       slot="dish-page"
-      className={cn(place.showsOrderFirst === true && "says-order-first")}
+      className="says-order-first"
       headerClassName="dish-cloth contents"
       header={
         <>

@@ -313,7 +313,7 @@ test("the next visit after a bad run asks the other answers, and the missed ones
   await expect.element(heading("You got all three after another try")).toHaveFocus();
   const started = audio.started.length;
   await expect
-    .element(page.getByRole("link", { name: "Go to your next phrase" }))
+    .element(page.getByRole("link", { name: "Go to Today" }))
     .toHaveAttribute("href", "/");
   await expect.element(page.getByRole("button", { name: "More answers" })).not.toBeInTheDocument();
   await page.getByRole("link", { name: "Done" }).click();
@@ -389,7 +389,7 @@ test("a Learner who met too few phrases reads what to do first, and can go there
   mountAnswers({ source: { met: cardsOf(["takeaway"]), starters: cardsOf(askedIds) } });
   await expect.element(page.getByText(/^You say something, a Thai person answers/)).toBeVisible();
   await expect
-    .element(page.getByRole("link", { name: "Go to your next phrase" }))
+    .element(page.getByRole("link", { name: "Go to Today" }))
     .toHaveAttribute("href", "/");
   await expect.element(page.getByRole("link", { name: "Close" })).toHaveAttribute("href", "/");
 });

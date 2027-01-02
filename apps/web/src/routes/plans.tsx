@@ -1,3 +1,4 @@
+import { where } from "../features/three-places/where.ts";
 import {
   createFileRoute,
   redirect,
@@ -19,8 +20,10 @@ import {
 import { useListName, useSimpleBehind } from "../features/saved/use-list-name.ts";
 import { useReturnToRow } from "../features/phrases/also-say.tsx";
 import { SavedProvider, useSavedHere } from "../features/saved/use-saved.tsx";
-import { usePlaces } from "../features/topics/places.ts";
 import { topicsList } from "../features/topics/topic-words.ts";
+import { LearnerLinesProvider } from "../features/lines/use-learner-lines.tsx";
+import { placeOfTopic } from "../features/phrases-place/place-of-topic.ts";
+import { PlacesPane } from "../features/phrases-place/places-pane.tsx";
 import { passName } from "../features/paywall/pass-name.ts";
 import { pageTitle } from "../lib/page-title.ts";
 
@@ -87,18 +90,8 @@ function PaywallPage() {
 function Paywall() {
   const { phrase } = Route.useLoaderData();
   const { topic: wantedTopic, set: setId } = Route.useSearch();
-  const {
-    content,
-    db,
-    billingApi,
-    paddle,
-    payments,
-    clock,
-    access,
-    places,
-    stage,
-    clickSoundsSetting,
-  } = Route.useRouteContext();
+  const { content, db, billingApi, paddle, payments, clock, access, stage, clickSoundsSetting } =
+    Route.useRouteContext();
   const { history } = useRouter();
   const navigate = useNavigate();
   const visit = useLocation({ select: ({ state }) => state.key });
@@ -110,12 +103,13 @@ function Paywall() {
   const topicId = phrase?.topicId ?? wantedTopic ?? set?.topicId;
   const found = content.topics.find(({ id }) => id === topicId);
   const topic = found && { ...found, title: set?.title ?? found.title };
+  const openRow = saved.list === "saved" ? "saved" : placeOfTopic(topicId)?.id;
   const foundIn = foundInList(saved.list);
   const origin =
     simple !== undefined
       ? ({ to: "/phrases/$id", params: { id: simple.id }, search: simple.search } as const)
       : saved.list === "saved"
-        ? ({ to: "/saved" } as const)
+        ? ({ to: where.lines, search: { show: "saved" } } as const)
         : foundIn !== undefined
           ? ({ to: wayToFound(foundIn).link.to } as const)
           : topic === undefined
@@ -140,9 +134,12 @@ function Paywall() {
       clock={clock}
       counts={countOffer(content)}
       phrase={phrase}
-      topics={content.topics}
+      listOfPhrases={(isResting) => (
+        <LearnerLinesProvider>
+          <PlacesPane openId={openRow} waiting={isResting} />
+        </LearnerLinesProvider>
+      )}
       sets={content.wordSets}
-      places={usePlaces(places)}
       set={set}
       topic={topic}
       accessStore={access}

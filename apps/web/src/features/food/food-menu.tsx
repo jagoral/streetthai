@@ -10,7 +10,7 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
-import { NavGlyph, navItems } from "../../components/nav-items.tsx";
+import { NavGlyph } from "../../components/nav-items.tsx";
 import { ToThePlaces } from "../../components/to-the-places.tsx";
 import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
 import { hiddenUnderHeadForFood } from "../../components/device-marks.tsx";
@@ -21,7 +21,7 @@ import { dishListName } from "./dish-list-name.ts";
 import { dishGroups, inMenuOrder, type DishGroup } from "./dish-groups.ts";
 import { DishPlate, isWithoutPicture } from "./dish-plate.tsx";
 import { orderInWords, plateIn, useFoodMemory, type FoodMemoryStore } from "./food-memory.ts";
-import { foodToday, type FoodPlace } from "./food-place.ts";
+import { toDishes, wayToDish, type WayToDish } from "./food-place.ts";
 import type { OrderedPlate } from "./ordered-plate.ts";
 import { LivingPlate } from "./living-plate.tsx";
 import { livingPlateFiles } from "./pictures/files.ts";
@@ -44,7 +44,7 @@ export interface FoodMenuProps {
   memory: StageMemory;
   /** Keeps the taste buttons, and what the Learner asks for. */
   food: FoodMemoryStore;
-  place?: FoodPlace | undefined;
+  wayTo?: WayToDish;
   /** The way back over the title, for a menu that opens from another page. */
   back?: ReactNode;
 }
@@ -58,7 +58,7 @@ export function FoodMenu({
   dishes,
   memory,
   food,
-  place: { menu: here, wayTo } = foodToday,
+  wayTo = wayToDish,
   back = <ToThePlaces className="-ml-3" />,
 }: FoodMenuProps) {
   const settled = useHydrated();
@@ -126,7 +126,7 @@ export function FoodMenu({
           tabIndex={-1}
           className="flex min-h-13 items-center text-ui-xl outline-none lg:min-h-0 lg:text-[3.5rem] lg:leading-15 lg:tracking-[-0.035em] grand:text-[4.75rem] grand:leading-20.5"
         >
-          {here.name}
+          {toDishes.name}
         </h1>
         {dishes.length > 0 && (
           <p className="pb-2 text-ui-lead text-pretty lg:pt-1 lg:pb-0 lg:text-ui-lead-lg grand:text-[1.4375rem] grand:leading-7.75">
@@ -137,7 +137,8 @@ export function FoodMenu({
       {dishes.length === 0 ? (
         <div className="flex min-h-[60dvh] flex-col items-center justify-center gap-4">
           <NavGlyph strokeWidth={2} className="size-18 text-muted-foreground">
-            {navItems.find(({ to }) => to === "/food")?.outline}
+            <path d="M3 11h18a9 9 0 0 1-18 0z" />
+            <path d="M9 3v4M13 2v5M17 4l-3 4" />
           </NavGlyph>
           <p className="text-ui-xl">No dishes yet.</p>
         </div>
@@ -241,7 +242,7 @@ interface ChosenDishesProps {
   readonly chosen: readonly TasteChoice[];
   readonly count: number;
   readonly littleSpicy: readonly Dish[];
-  readonly wayTo: FoodPlace["wayTo"];
+  readonly wayTo: WayToDish;
   readonly onClear: () => void;
   readonly children: ReactNode;
 }
@@ -284,7 +285,7 @@ interface LittleSpicyProps {
   readonly dishes: readonly Dish[];
   /** Whether the list is of spicy dishes, for which these are not spicy enough. */
   readonly isOnly: boolean;
-  readonly wayTo: FoodPlace["wayTo"];
+  readonly wayTo: WayToDish;
 }
 
 /** Names the dishes that are missing from the list, so that nobody looks for them in vain. */

@@ -36,7 +36,7 @@ export interface Surroundings {
 /**
  * Changes to a new version of the app at a calm moment. Once a new version has taken over, the next tap from
  * one tab to another loads that tab anew, from the new version. Every other move leaves something that is
- * only in memory: the place in a list, the sound that a click asked for, how the first conversation ended.
+ * only in memory: the place in a list, the sound that a click asked for, how far a talk is.
  *
  * A file of the open version that is gone brings the change at once, because the page needs it to go on. An
  * open window and a text field hold that back, unless the Learner has moved on from it.

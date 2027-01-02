@@ -2,7 +2,7 @@ import { numberWords, type PriceItem } from "@streetthai/content";
 import { useEffect, useId, useMemo, useRef, type MouseEvent } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { ClipPlayback } from "../../audio/use-clip-playback.ts";
-import { ClipError } from "../../components/play-button.tsx";
+import { ClipError } from "../../components/clip-error.tsx";
 import { PlaySurface } from "../../components/play-surface.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";

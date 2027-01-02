@@ -89,7 +89,7 @@ export interface FindIn {
  * "taxi". When nothing has `text` as it stands, its words are looked for one by one.
  * "Yes" and "no" alone find first the phrase that is this answer.
  * A Topic is found by its title and by the titles of its Scenes, whatever else is found.
- * A dish is found by what it is, never by what is in it. A taste leads to Food, with that choice made there.
+ * A dish is found by what it is, never by what is in it. A taste leads to Dishes, with that choice made there.
  * Only when nothing has the text in English, a well-known Thai word in Latin letters is found, such as "aroy".
  */
 export function findWords(where: FindIn, text: string): Found | undefined {
@@ -113,7 +113,7 @@ export function countFound(found: FoundParts): string {
     ...count(topics, "topic"),
     ...count(phrases, "phrase"),
     ...count(dishes, "dish", "dishes"),
-    ...(leadsToFood ? ["all dishes in Food"] : []),
+    ...(leadsToFood ? ["all dishes"] : []),
     ...(taste === undefined ? [] : [chosenTitle(taste.chosen, taste.dishes.length)]),
   ].join(", ");
 }

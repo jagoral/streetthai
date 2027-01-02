@@ -47,7 +47,7 @@ export function passLines({ pass, passAnswered }: OfferCounts): readonly PassLin
 
 /** Everything that needs no Pass, as one sentence. */
 export function alwaysFree(counts: OfferCounts): string {
-  const { free, dishes, hasPrices, hasAnswers, hasSoundIntro, hasFirstConversation } = counts;
+  const { free, dishes, hasPrices, hasAnswers, hasSoundIntro } = counts;
   const parts = [
     counted(free.phrases, "phrase with its replies", "phrases with their replies"),
     counted(free.wordSets, "set of words", "sets of words"),
@@ -56,7 +56,7 @@ export function alwaysFree(counts: OfferCounts): string {
     hasPrices ? `“${pricesTitle}”` : undefined,
     hasAnswers ? `“${answersTitle}” with the free phrases` : undefined,
     hasSoundIntro ? `“${soundsTitle}”` : undefined,
-    hasFirstConversation ? "the first conversation" : undefined,
+    "your daily talk",
   ].filter((part) => part !== undefined);
   return `${inOneLine.format(parts)}.`;
 }

@@ -15,6 +15,7 @@ import { startFiles } from "./src/code-files.ts";
 import { writePlatesInPage } from "./src/features/food/plates-in-page.ts";
 import { where } from "./src/features/three-places/where.ts";
 import { preloadLanding } from "./src/preload-landing.ts";
+import { preloadShared } from "./src/preload-shared.ts";
 import { preloadToday } from "./src/preload-today.ts";
 import { keepAddresses } from "./src/keep-addresses.ts";
 import { noServerFunctions } from "./src/no-server-functions.ts";
@@ -32,16 +33,13 @@ const dishes = await catalog.listDishes();
 const appShell = "phrases/app-shell";
 
 /**
- * Routes prerendered to static HTML, which the service worker precaches except for `pagesLeftOut`:
- * the root tabs, the Settings screens, one page per Topic, one Phrase Card per phrase, one page per
- * Build-up, the list of Word Sets and one page per set, the Sound
- * Spelling intro, the choice of the polite word, and the First Conversation when they are complete, Saved, and one dish page per dish this
- * build loads, the price drill, the phrases from earlier days, the three places with the daily talk, the first
- * visit and one page per Phrase Place, and the legal pages.
+ * Routes prerendered to static HTML, which the service worker precaches except for `pagesLeftOut`: the three places with
+ * their pages, the daily talk and the first visit, the Settings screens, one page per Topic, phrase, Build-up, Word Set,
+ * dish and Phrase Place, the Sound Spelling intro, the drinks stall, the price and answer drills, and the legal pages.
  */
 export const prerenderedRoutes: readonly string[] = [
-  "/",
-  "/phrases",
+  where.today,
+  where.phrases,
   `/${appShell}`,
   ...topics.map(({ id }) => `/topics/${id}`),
   ...phrases.map(({ id }) => `/phrases/${id}`),
@@ -49,11 +47,8 @@ export const prerenderedRoutes: readonly string[] = [
   ...(wordSets.length === 0 ? [] : ["/phrases/words"]),
   ...wordSets.map(({ id }) => `/phrases/words/${id}`),
   ...(catalog.hasSoundIntro ? ["/sounds"] : []),
-  "/polite-word",
-  ...(catalog.hasFirstConversation ? ["/hello"] : []),
   ...(catalog.hasStallTalk ? ["/stall"] : []),
-  "/saved",
-  "/food",
+  where.dishes,
   ...dishes.map(({ slug }) => `/food/${slug}`),
   "/settings",
   "/settings/account",
@@ -62,8 +57,6 @@ export const prerenderedRoutes: readonly string[] = [
   "/settings/help",
   "/prices",
   "/answers",
-  "/earlier",
-  where.today,
   where.talk,
   where.start,
   where.days,
@@ -71,7 +64,6 @@ export const prerenderedRoutes: readonly string[] = [
   where.month,
   where.held,
   where.people,
-  where.phrases,
   ...phrasePlaces
     .filter(({ id }) => id !== "words")
     .map(({ id }) => where.place.replace("$id", id)),
@@ -108,22 +100,34 @@ const phrasePages = new RegExp(
   `^(?:${[...prerenderedRoutes, ...replyAddresses].filter((route) => /^\/phrases\/./.test(route)).join("|")})/?(?:\\?|$)`,
 );
 
-/**
- * The pages behind Phrases under `/new`, which have no HTML of their own until they take the place of those of today. So
- * the phone stores none for them, and `appShell` stands in for each that this version knows.
- */
-const pagesBehindPhrases = new RegExp(
-  `^(?:${where.dishes}|${[
-    [
-      where.phrase,
-      phrases.flatMap(({ id, replies }) => (replies > 0 ? [id, `${id}/replies`] : [id])),
-    ] as const,
-    [where.dish, dishes.map(({ slug }) => slug)] as const,
-    [where.topic, topics.map(({ id }) => id)] as const,
-  ]
-    .map(([route, ids]) => `${route.replace(/\$\w+$/, "")}(?:${ids.join("|")})`)
-    .join("|")})/?(?:\\?|$)`,
-);
+/** The addresses of before, which lead on. They have no HTML, so the worker answers them as the server does. */
+const addressesOfBefore = /^\/(?:hello|earlier|polite-word|saved|new(?:\/[^?]*)?)\/?(?:\?|$)/;
+
+interface Asked {
+  readonly request: Pick<Request, "mode">;
+  readonly url: URL;
+}
+
+/** Runs in the worker, which gets only its text: whether somebody opens one of `addressesOfBefore`. */
+export function isNavigationBefore({ request, url }: Asked): boolean {
+  return (
+    request.mode === "navigate" &&
+    /^\/(?:hello|earlier|polite-word|saved|new(?:\/.*)?)\/?$/.test(url.pathname)
+  );
+}
+
+/** Runs in the worker, which gets only its text: what `leadOn` does in the routes of these addresses. */
+export async function leadOnInWorker({ url }: Pick<Asked, "url">): Promise<Response> {
+  const isFromNew = /^\/new(\/|$)/.test(url.pathname);
+  const isSaved = !isFromNew && url.pathname.startsWith("/saved");
+  if (isSaved) url.searchParams.set("show", "saved");
+  const path = isFromNew
+    ? url.pathname.replace(/^\/new\/*/, "/")
+    : isSaved
+      ? "/phrases/lines"
+      : "/";
+  return Response.redirect(`${url.origin}${path}${url.search}`, 307);
+}
 
 /**
  * Gives the app the mode whose content was checked above. Vite also reads env files, which this config
@@ -143,9 +147,8 @@ export const tanstackStartOptions = {
     /** The build finds every address without a parameter, also those that lead elsewhere without their words. */
     filter: ({ path }) =>
       (path !== "/sounds" || catalog.hasSoundIntro) &&
-      (path !== "/hello" || catalog.hasFirstConversation) &&
       (path !== "/stall" || catalog.hasStallTalk) &&
-      !pagesBehindPhrases.test(path) &&
+      !addressesOfBefore.test(path) &&
       (!/^\/phrases\/words\/?$/.test(path) || wordSets.length > 0),
   },
   pages: prerenderedRoutes.map((path) => ({ path })),
@@ -180,7 +183,13 @@ export const pwaOptions = {
     globPatterns: ["**/*.{js,css,html,png,svg,woff2,mp3}"],
     globIgnores: [sharePicture.file],
     navigateFallback: appShell,
-    navigateFallbackAllowlist: [phrasePages, pagesBehindPhrases],
+    navigateFallbackAllowlist: [phrasePages],
+    runtimeCaching: [
+      {
+        urlPattern: isNavigationBefore,
+        handler: leadOnInWorker,
+      },
+    ],
     ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^list$/, /^set$/, /^from$/, /^show$/],
     clientsClaim: true,
     skipWaiting: true,
@@ -217,11 +226,6 @@ export function indexingRules(mode: BuildMode) {
   return mode === "live" ? {} : { "/**": { headers: { "x-robots-tag": "noindex, nofollow" } } };
 }
 
-/** The three places are in no list of a search engine, also of a live build, until they take over the addresses of today. */
-export const placesRule = {
-  [`${where.today}/**`]: { headers: { "x-robots-tag": "noindex, nofollow" } },
-};
-
 /** Files whose address stays the same when they change. The other answers are in `cache-answers.ts`. */
 export const picturesWithoutHash: readonly string[] = [
   "/apple-touch-icon.png",
@@ -244,7 +248,6 @@ export const nitroOptions = {
   preset: "bun",
   routeRules: {
     ...indexingRules(BUILD_MODE),
-    ...placesRule,
     ...Object.fromEntries(prerenderedRoutes.map((path) => [path, { prerender: true }])),
     ...Object.fromEntries(picturesWithoutHash.map((path) => [path, keptForADay])),
   },
@@ -257,6 +260,7 @@ export const nitroOptions = {
       shortenPages(nitroPublicDir);
       preloadLanding(nitroPublicDir);
       preloadToday(nitroPublicDir);
+      preloadShared(nitroPublicDir);
       keepAddresses(nitroPublicDir);
       await pwaApi.generateSW();
       await writePrecacheBundles(nitroPublicDir);
@@ -284,12 +288,12 @@ const pwaApi = findPwaApi(pwaPlugins);
 
 /**
  * A page names dozens of files, so a piece of code that screens share has no other name than
- * its hash. A screen, a file of content, the code of the database, the landing page, the parts for the old phrases and what
+ * its hash. A screen, a file of content, the code of the database, the landing page and what
  * *Today* asks for early keep their names, because a page asks for few of them. Every page starts with the names of all files, and a hash does not
  * compress, so it has 7 characters in place of 8.
  */
 function shortName({ facadeModuleId }: ChunkPlace): string {
-  return /\/src\/(?:content|routes)\/|\/packages\/db\/|\/storage-dexie\/|\/old-lines\/(?:day-on-home|old-phrase-stage)\.|\/landing\/landing-here\.|\/today\/today-open\.|\/talk-page\/daily-talk\.|\/content\/lib\/talk-lines\./.test(
+  return /\/src\/(?:content|routes)\/|\/packages\/db\/|\/storage-dexie\/|\/landing\/landing-here\.|\/today\/today-open\.|\/talk-page\/daily-talk\.|\/content\/lib\/talk-lines\./.test(
     facadeModuleId ?? "",
   )
     ? "assets/[name]-[hash:7].js"

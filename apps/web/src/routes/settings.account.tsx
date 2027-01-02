@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { CopyInSettings } from "../features/my-days/copy-in-settings.tsx";
 import { AccountScreen } from "../features/settings/account-screen.tsx";
 import { AccountStage } from "../features/settings/account-stage.tsx";
 import { useSavedView } from "../features/saved/use-saved.tsx";
@@ -35,6 +36,7 @@ function AccountPage() {
           leftProgress={progressSync?.left}
           unclaimed={progressSync?.unclaimed}
           cannotReadSaved={cannotReadSaved}
+          copy={<CopyInSettings />}
         />
       }
     />

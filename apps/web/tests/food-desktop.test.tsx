@@ -70,7 +70,7 @@ test("every order breaks into the dish and how many plates, the same in Sound Sp
 
 test("the menu shows every dish once by kind, and the star of each kind first and largest", async () => {
   mount("/food");
-  await expect.element(page.getByRole("heading", { level: 1, name: "Food" })).toBeVisible();
+  await expect.element(page.getByRole("heading", { level: 1, name: "Dishes" })).toBeVisible();
   const groups = dishGroups(dishes);
   const titles = page.getByRole("heading", { level: 2 }).elements();
   expect(titles.map(({ textContent }) => textContent)).toEqual(groups.map(({ title }) => title));

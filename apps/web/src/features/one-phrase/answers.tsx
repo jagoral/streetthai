@@ -99,11 +99,11 @@ function Answer({
       data-slot="reply-row"
       data-line={id}
       className={cn(
-        "transition-colors duration-120 ease-settle",
+        "rounded-[1.375rem]",
         isCard
-          ? "rounded-[1.375rem] bg-card px-4 py-2 text-card-foreground"
-          : "-mx-3 rounded-[1.375rem] px-3",
-        isLarge && "bg-tab-pill",
+          ? "bg-card px-4 py-2 text-card-foreground transition-colors duration-120 ease-settle"
+          : "row-reaches-3",
+        isLarge && (isCard ? "bg-tab-pill" : "[--row:var(--tab-pill)]"),
       )}
     >
       <div

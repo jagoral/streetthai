@@ -67,7 +67,7 @@ export function ListenSign() {
 export function LettersSign() {
   return (
     <RowSign>
-      <span className="grid w-7 grid-cols-2 text-center font-sound text-[0.8125rem]/3.75 font-semibold">
+      <span className="grid w-max min-w-7 grid-cols-2 text-center font-sound text-[0.8125rem]/3.75 font-semibold">
         {Object.keys(vowelHelp).map((letter) => (
           <span key={letter}>{letter}</span>
         ))}

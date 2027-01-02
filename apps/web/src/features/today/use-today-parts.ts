@@ -28,8 +28,8 @@ export function useTodayParts(
     content.loadTalkLines([]).catch(() => undefined);
     content.loadLists().catch(() => undefined);
     const drawings = scene.files.map((name) => loadParts(firstFiles[name] ?? ""));
-    Promise.all([import("./today-open.tsx"), openTalk(), Promise.allSettled(drawings)]).then(
-      ([{ TodayOpen }, dailyTalk]) => isCurrent && setParts({ TodayOpen, dailyTalk }),
+    Promise.all([loadTodayOpen(), openTalk(), Promise.allSettled(drawings)]).then(
+      ([TodayOpen, dailyTalk]) => isCurrent && setParts({ TodayOpen, dailyTalk }),
       (reason: unknown) => isCurrent && setError(reason),
     );
     return () => {
@@ -39,3 +39,6 @@ export function useTodayParts(
   if (error !== undefined) throw error;
   return parts;
 }
+
+// PLATFORM: vite@8 resolves an import to nothing when the app has taken its `vite:preloadError`. This fails then.
+const loadTodayOpen = async () => (await import("./today-open.tsx")).TodayOpen;

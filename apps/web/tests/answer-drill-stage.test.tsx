@@ -229,7 +229,7 @@ test("Enter tries again and then leads to the next phrase, but not right after t
   await expect.element(heading("You got all three. One of them needed another try.")).toHaveFocus();
   motion.advance();
   motion.advance(500);
-  await expect.element(page.getByRole("link", { name: /^Go to your next phrase/ })).toBeVisible();
+  await expect.element(page.getByRole("link", { name: /^Go to Today/ })).toBeVisible();
   pressAtOnce("Enter");
   await expect.poll(() => mounted.routes.router.state.location.pathname).toBe("/");
 });

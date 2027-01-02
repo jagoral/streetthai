@@ -55,6 +55,7 @@ export function SettingsHome({
           leftProgress={view.leftProgress}
           unclaimed={view.unclaimed}
           cannotReadSaved={cannotReadSaved}
+          copy={view.copy}
         />
       }
     />

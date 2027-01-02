@@ -1,4 +1,5 @@
 import { collectConsoleProblems } from "./console-problems.ts";
+import { goToPloy, soupsTitle } from "./first-steps.ts";
 import { expect, test } from "./network-guard.ts";
 import { say, tap, waitForTalksOnPhone } from "./talk-by-hand.ts";
 
@@ -13,16 +14,10 @@ test("somebody new holds their first talk in Thai, without a signal from Ploy's 
   const isAt = (step: string) =>
     expect(page.locator(`[data-slot="first-visit"][data-step="${step}"]`)).toBeVisible();
   await page.clock.install();
-  await page.goto("/new/start");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Which soup would you eat?");
+  await page.goto("/start");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(soupsTitle);
   await expect(page.getByRole("navigation")).toHaveCount(0);
-  await tap(button("Spicy soup"));
-  await tap(button("Listen to them"));
-  await tap(button("Not spicy"));
-  await tap(page.getByRole("button", { name: "Spicy", exact: true }));
-  await tap(button("Hear what she asks you"));
-  await tap(button(/^pèt/));
-  await tap(button("Meet somebody to talk to"));
+  await goToPloy(page);
   await isAt("before-talk");
 
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
@@ -60,7 +55,7 @@ test("somebody new holds their first talk in Thai, without a signal from Ploy's 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Done for now.");
   await expect(page.getByText("You said these today:")).toBeVisible();
   await expect(page.getByText("Saved on this phone.")).toBeVisible();
-  expect(new URL(page.url()).pathname).toBe("/new");
+  expect(new URL(page.url()).pathname).toBe("/");
   await page.getByRole("link", { name: "Your banana. Now in My days." }).click();
   await expect(page.getByText("Thank you.").first()).toBeVisible();
   expect(problems).toEqual([]);

@@ -24,7 +24,7 @@ export interface WayBack {
 
 /**
  * The page of the three places that led here, or `undefined` when none did. It is known again after a way back from a
- * deeper page, until the Learner opens Phrases of today. The server cannot know it, so the first render says nothing.
+ * deeper page. The server cannot know it, so the first render says nothing.
  */
 export function useCameFrom(): CameFrom | undefined {
   const places = placesBehind(useRouter());
@@ -32,7 +32,7 @@ export function useCameFrom(): CameFrom | undefined {
   return useHydrated() ? places.get(path) : undefined;
 }
 
-/** The page of the three places that the Learner left last, until they open Phrases of today. */
+/** The page of the three places that the Learner left last. */
 export function useLastPlace(): CameFrom | undefined {
   const places = placesBehind(useRouter());
   const own = useCameFrom();
@@ -40,14 +40,9 @@ export function useLastPlace(): CameFrom | undefined {
   return own ?? (isHydrated ? [...places.values()].at(-1) : undefined);
 }
 
-/**
- * Where the way back of this page leads: to the page of the three places that led here, otherwise as `usual` says. A
- * page that leads to Phrases of today leads to the last of the three places instead, when the Learner came from there.
- */
+/** Where the way back of this page leads: to the page of the three places that led here, otherwise as `usual` says. */
 export function useWayBack(usual: WayBack): WayBack {
-  const own = useCameFrom();
-  const last = useLastPlace();
-  const from = own ?? (usual.link.to === "/phrases" ? last : undefined);
+  const from = useCameFrom();
   return from === undefined ? usual : wayTo(from);
 }
 
@@ -105,19 +100,16 @@ export function useOwnHash(): string {
   return useHydrated() ? (now ?? last) : "";
 }
 
-/** Forgets the three places, so that the pages of today lead back to each other again. */
-export function forgetPlaces(router: AnyRouter): void {
-  placesBehind(router).clear();
-}
-
 function placesBehind(router: AnyRouter): Map<string, CameFrom> {
   const known = behind.get(router);
   if (known !== undefined) return known;
   const places = new Map<string, CameFrom>();
   behind.set(router, places);
-  const keep = ({ pathname, state }: Destination) => {
-    if (state.cameFrom === undefined) return;
+  const keep = ({ pathname, search, state }: Destination) => {
+    const saysWhereFrom = state.isWayBack !== true && listsInAddress.some((name) => name in search);
+    if (state.cameFrom === undefined && !saysWhereFrom) return;
     places.delete(trimmed(pathname));
+    if (state.cameFrom === undefined) return;
     places.set(trimmed(pathname), state.cameFrom);
   };
   keep(router.state.location);
@@ -125,11 +117,14 @@ function placesBehind(router: AnyRouter): Map<string, CameFrom> {
   return places;
 }
 
+/** What an address says about the list that led to it. It counts for more than an earlier visit of the same page. */
+const listsInAddress = ["list", "set", "simple"];
 const behind = new WeakMap<AnyRouter, Map<string, CameFrom>>();
 
 interface Destination {
   readonly pathname: string;
-  readonly state: { readonly cameFrom?: CameFrom | undefined };
+  readonly search: object;
+  readonly state: { readonly cameFrom?: CameFrom | undefined; readonly isWayBack?: boolean };
 }
 
 function trimmed(path: string): string {

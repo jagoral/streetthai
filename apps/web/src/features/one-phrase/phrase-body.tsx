@@ -1,6 +1,6 @@
 import type { TopicPhrase } from "@streetthai/content";
 import type { ReactNode } from "react";
-import { ClipError } from "../../components/play-button.tsx";
+import { ClipError } from "../../components/clip-error.tsx";
 import { cn } from "../../lib/utils.ts";
 import { useOwnHint } from "../about-you/own-words.ts";
 import { useHighPoliteNote } from "../learner/high-polite-note.ts";

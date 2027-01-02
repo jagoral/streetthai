@@ -24,10 +24,11 @@ on:
       - apps/web/src/lib/when-shown.ts
       - apps/web/src/router.tsx
       - apps/web/src/routes/__root.tsx
-      - apps/web/src/routes/phrases.$id.tsx
-      - apps/web/src/routes/saved.tsx
+      - apps/web/src/routes/_places.index.tsx
+      - apps/web/src/routes/_places.phrases.$id.tsx
+      - apps/web/src/routes/_places.phrases.lines.tsx
       - apps/web/src/routes/settings.account.tsx
-      - apps/web/src/routes/_tabs/settings.tsx
+      - apps/web/src/routes/settings.index.tsx
       - apps/web/drizzle/**
       - apps/web/src/billing/**
       - apps/web/src/features/account/**
@@ -52,8 +53,9 @@ on:
       - apps/web/tests/talk.sync.verify.test.ts
       - apps/web/tests/two-devices-server.ts
       - e2e/fake-checkout.ts
-      - e2e/first-phrase.ts
+      - e2e/first-steps.ts
       - e2e/network-guard.ts
+      - e2e/talk-by-hand.ts
       - e2e/two-devices/**
       - playwright.two-devices.config.ts
       - vitest.config.ts
@@ -84,10 +86,11 @@ on:
       - apps/web/src/lib/when-shown.ts
       - apps/web/src/router.tsx
       - apps/web/src/routes/__root.tsx
-      - apps/web/src/routes/phrases.$id.tsx
-      - apps/web/src/routes/saved.tsx
+      - apps/web/src/routes/_places.index.tsx
+      - apps/web/src/routes/_places.phrases.$id.tsx
+      - apps/web/src/routes/_places.phrases.lines.tsx
       - apps/web/src/routes/settings.account.tsx
-      - apps/web/src/routes/_tabs/settings.tsx
+      - apps/web/src/routes/settings.index.tsx
       - apps/web/drizzle/**
       - apps/web/src/billing/**
       - apps/web/src/features/account/**
@@ -112,8 +115,9 @@ on:
       - apps/web/tests/talk.sync.verify.test.ts
       - apps/web/tests/two-devices-server.ts
       - e2e/fake-checkout.ts
-      - e2e/first-phrase.ts
+      - e2e/first-steps.ts
       - e2e/network-guard.ts
+      - e2e/talk-by-hand.ts
       - e2e/two-devices/**
       - playwright.two-devices.config.ts
       - vitest.config.ts

@@ -18,8 +18,10 @@ afterEach(async () => {
 });
 
 test.each([
-  ["/", "/settings", false],
-  ["/settings", "/phrases", false],
+  ["/", "/phrases", false],
+  ["/days", "/", false],
+  ["/", "/settings", ["push"]],
+  ["/settings", "/phrases", ["pop"]],
   ["/settings", "/settings/help", ["push"]],
   ["/settings/help", "/settings", ["pop"]],
   ["/settings/help", "/privacy", ["push"]],
@@ -30,7 +32,7 @@ test.each([
   ["/phrases/hello/replies", "/topics/food", ["pop", "carry"]],
   ["/phrases/hello/replies", "/phrases/thanks", false],
   ["/phrases/hello", "/phrases/thanks", false],
-  ["/phrases/hello", "/saved", ["pop"]],
+  ["/phrases/hello", "/phrases/lines", ["pop"]],
   ["/topics/food", "/phrases/build/want", ["push"]],
   ["/phrases/build/want", "/topics/food", ["pop", "carry"]],
   ["/phrases/build/want/replies", "/topics/food", ["pop", "carry"]],
@@ -54,13 +56,15 @@ test.each([
   ["/plans", "/terms", ["push"]],
   ["/terms", "/plans", ["pop"]],
   ["/", "/sounds", ["push"]],
-  ["/", "/hello", ["push"]],
-  ["/hello", "/topics/introducing-yourself", ["pop"]],
+  ["/", "/start", ["push"]],
+  ["/", "/talk", ["push"]],
+  ["/talk", "/", ["pop"]],
+  ["/food", "/food/pad-thai", ["push"]],
   ["/phrases/hello", "/sounds", ["push"]],
   ["/sounds", "/phrases/hello", ["pop"]],
   ["/settings/help", "/sounds", ["push"]],
-  ["/new/phrases/hello/replies", "/new/phrases/places/first", ["pop"]],
-  ["/new/phrases/hello/replies", "/new/phrases/thanks", false],
+  ["/phrases/hello/replies", "/phrases/places/first", ["pop"]],
+  ["/phrases/hello/replies", "/phrases/thanks", false],
 ] as const)("from %s to %s the types are %j", (from, to, types) => {
   expect(screenChangeTypes(from, to)).toEqual(types);
 });
@@ -111,10 +115,10 @@ test("after a swipe that the browser has animated, only the next change moves ag
   expect(typesOf(change)).toEqual(["push"]);
 });
 
-test("a way back slides the screen out, also to a Word Set, which lies deeper than a phrase of the three places", async () => {
+test("a way back slides the screen out, also to a page that lies deeper", async () => {
   await setMotion("no-preference");
-  const fromLocation = { pathname: "/new/phrases/how-much" };
-  const toLocation = { pathname: "/phrases/words/numbers" };
+  const fromLocation = { pathname: "/phrases/how-much" };
+  const toLocation = { pathname: "/prices" };
   const change = createScreenChange(window);
   expect(change?.types({ fromLocation, toLocation })).toEqual(["push"]);
   const back = { ...toLocation, state: { isWayBack: true } };

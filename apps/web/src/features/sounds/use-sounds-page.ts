@@ -20,13 +20,13 @@ export interface SoundsPage {
   /** Keeps the open screen in the address, without a new entry in the history. */
   readonly keepScreen: (screen: number) => void;
   /**
-   * Goes back to where the intro was opened, or to Home when its address was opened directly. It works once,
+   * Goes back to where the intro was opened, or to *Today* when its address was opened directly. It works once,
    * because the intro stays on the screen until a slow page has loaded.
    */
   readonly close: () => void;
   /**
-   * Closes it after its last screen, so that Home no longer offers it. Home still does when a link opened the
-   * last screen and the Learner saw no other.
+   * Closes it after its last screen and remembers that the Learner has seen it, unless a link opened the last screen
+   * and they saw no other.
    */
   readonly finish: () => void;
 }

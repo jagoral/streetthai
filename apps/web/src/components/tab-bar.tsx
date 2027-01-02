@@ -1,4 +1,4 @@
-import { Link, useChildMatches, useLocation } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { useSpring, useTransform, useVelocity } from "motion/react";
 import { useCallback, useEffect, useRef, useState, type ReactNode, type Ref } from "react";
 import { isRendered } from "../lib/is-rendered.ts";
@@ -8,7 +8,7 @@ import type { ScreenChange } from "../lib/screen-change.ts";
 import { travelSpring, travelStretch } from "../lib/travel.ts";
 import { useLiveStyle } from "../lib/use-live-style.ts";
 import { cn } from "../lib/utils.ts";
-import { NavGlyph, navItems, useCurrentNavIndex, type NavItem } from "./nav-items.tsx";
+import { NavGlyph, type NavItem } from "./nav-items.tsx";
 
 export interface TabBarProps {
   items: readonly NavItem[];
@@ -69,21 +69,6 @@ export function TabBar({ items, current, onTap, change }: TabBarProps) {
       </div>
     </nav>
   );
-}
-
-/**
- * The tab of today that the lens marks. It answers a tap on a tab at once. When a screen without the bar opens, it
- * stays, so the bar leaves with its own tab still marked.
- */
-export function useTabIndex(): number {
-  const owner = useCurrentNavIndex();
-  const ahead = indexOfTab(useLocation({ select: ({ pathname }) => pathname }));
-  const here = indexOfTab(useChildMatches({ select: ([match]) => match?.fullPath }));
-  return [ahead, here].find((index) => index >= 0) ?? owner;
-}
-
-function indexOfTab(path: string | undefined): number {
-  return navItems.findIndex(({ to }) => to === path);
 }
 
 interface TabAct {

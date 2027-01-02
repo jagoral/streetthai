@@ -2,7 +2,7 @@ import { Dialog } from "@base-ui/react/dialog";
 import { useRef, type ReactElement } from "react";
 import type { ClipPlayback } from "../audio/use-clip-playback.ts";
 import { CloseIcon } from "../components/close-icon.tsx";
-import { ClipError } from "../components/play-button.tsx";
+import { ClipError } from "../components/clip-error.tsx";
 import { KeyHint } from "./stage-controls.tsx";
 import { useStageWindow, type StageWindow } from "./stage-window.ts";
 

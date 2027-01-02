@@ -30,7 +30,9 @@ test("the index route renders the installable app shell in the stored theme afte
       background: getComputedStyle(document.body).backgroundColor,
     })),
   ).toEqual({ colorScheme: "dark", background: rgb(designTokens.dark.color.background) });
-  await expect(page.getByRole("heading", { level: 1, name: "StreetThai" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 1, name: /would like to say hello/ }),
+  ).toBeVisible();
 
   await expect(page.locator('meta[name="viewport"]')).toHaveAttribute(
     "content",

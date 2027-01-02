@@ -91,8 +91,8 @@ export function TodayView({
   useEffect(() => {
     if (isReady) beginWaiting();
   }, [isReady]);
-  const press = useEffectEvent(({ key, target }: KeyboardEvent) => {
-    if (key === "Enter" && isOnPage(target)) start(large);
+  const press = useEffectEvent(({ key, target, defaultPrevented }: KeyboardEvent) => {
+    if (key === "Enter" && !defaultPrevented && isOnPage(target)) start(large);
   });
   useEffect(() => {
     const listening = new AbortController();

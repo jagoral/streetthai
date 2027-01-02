@@ -5,10 +5,10 @@ import { useLayoutEffect } from "react";
 import { useHere } from "../../lib/came-from.tsx";
 import { foodMemoryOf } from "../food/food-memory.ts";
 import { FoodMenu, showFocusedDish } from "../food/food-menu.tsx";
+import { lastDish, toDishes, wayToDish } from "../food/food-place.ts";
 import { WayBack } from "../three-places/place-parts.tsx";
 import { usePlaceOnPage } from "../three-places/use-place-on-page.ts";
 import { where } from "../three-places/where.ts";
-import { dishes, lastDish } from "./dishes.ts";
 
 export interface DishesPageProps {
   menu: readonly Dish[];
@@ -18,7 +18,7 @@ export interface DishesPageProps {
 export function DishesPage({ menu }: DishesPageProps) {
   const { food, stage } = useRouteContext({ from: "__root__" });
   const router = useRouter();
-  const here = useHere(dishes.menu.name);
+  const here = useHere(toDishes.name);
   usePlaceOnPage();
   useLayoutEffect(() => {
     const last = stage.lastOpen.get(lastDish);
@@ -31,7 +31,7 @@ export function DishesPage({ menu }: DishesPageProps) {
       dishes={menu}
       memory={stage}
       food={foodMemoryOf(food)}
-      place={{ ...dishes, wayTo: (slug) => ({ ...dishes.wayTo(slug), state: here }) }}
+      wayTo={(slug) => ({ ...wayToDish(slug), state: here })}
       back={<WayBack to={toEatAndDrink} />}
     />
   );

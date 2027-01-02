@@ -9,54 +9,56 @@ test("a tap without a signal keeps the open page and its place, and works once t
   context,
 }) => {
   await open(page, "/phrases");
-  const topic = page.locator('a[href^="/topics/"]').last();
-  await topic.scrollIntoViewIfNeeded();
-  const place = await page.evaluate(() => window.scrollY);
-  expect(place).toBeGreaterThan(0);
+  const place = page.locator('a[href^="/phrases/places/"]').last();
+  await place.scrollIntoViewIfNeeded();
+  const scrolled = await page.evaluate(() => window.scrollY);
+  expect(scrolled).toBeGreaterThan(0);
 
   await context.setOffline(true);
-  await tapInVain(page, () => topic.click());
+  await tapInVain(page, () => place.click());
   await expect(page).toHaveURL("/phrases");
   await expect(page.getByRole("heading", { level: 1, name: "Phrases" })).toBeVisible();
-  expect(await page.evaluate(() => window.scrollY)).toBe(place);
+  expect(await page.evaluate(() => window.scrollY)).toBe(scrolled);
 
   await context.setOffline(false);
-  await openTopic(page, topic);
-  await expect(page).toHaveURL(/\/topics\//);
+  await openPlace(page, place);
+  await expect(page).toHaveURL(/\/phrases\/places\//);
   await page.goBack();
   await expect(page).toHaveURL("/phrases");
 });
 
-test("the arrow of a phrase keeps the Topic open without a signal, and the way back works", async ({
+test("the arrow of a phrase keeps the place open without a signal, and the way back works", async ({
   page,
   context,
 }) => {
   await open(page, "/phrases");
-  await openTopic(page, page.locator('a[href="/topics/greetings"]'));
-  await expect(page).toHaveURL("/topics/greetings");
-  const phrase = page.locator('a[href^="/phrases/"]:visible').first();
+  await openPlace(page, page.locator('a[href="/phrases/places/first"]'));
+  await expect(page).toHaveURL("/phrases/places/first");
+  const phrase = page.locator('a[href^="/phrases/"]:not([href*="/places/"]):visible').first();
   await expect(phrase).toBeVisible();
   await context.setOffline(true);
   await tapInVain(page, () => phrase.click());
-  await expect(page).toHaveURL("/topics/greetings");
+  await expect(page).toHaveURL("/phrases/places/first");
   await expect(phrase).toBeVisible();
   await page.goBack();
   await expect(page).toHaveURL("/phrases");
   await expect(page.getByRole("heading", { level: 1, name: "Phrases" })).toBeVisible();
   await page.goForward();
-  await expect(page).toHaveURL("/topics/greetings");
+  await expect(page).toHaveURL("/phrases/places/first");
   await expect(phrase).toBeVisible();
 });
 
 test("a screen whose code a new release replaced loads the page anew, once", async ({ page }) => {
   await open(page, "/phrases");
-  await page.route(/\/assets\/topics\._id-.*\.js/, (route) => route.fulfill({ status: 404 }));
+  await page.route(/\/assets\/_places\.phrases\.places\._id-.*\.js/, (route) =>
+    route.fulfill({ status: 404 }),
+  );
   let loads = 0;
   page.on("request", (request) => {
     if (request.isNavigationRequest()) loads += 1;
   });
-  await page.locator('a[href^="/topics/"]').first().click();
-  await expect(page).toHaveURL(/\/topics\//);
+  await page.locator('a[href^="/phrases/places/"]').first().click();
+  await expect(page).toHaveURL(/\/phrases\/places\//);
   await expect.poll(() => loads).toBe(1);
   await page.waitForLoadState("networkidle");
   expect(loads).toBe(1);
@@ -65,35 +67,35 @@ test("a screen whose code a new release replaced loads the page anew, once", asy
 test("the latest tap wins, and the way back leaves a screen that still loads", async ({ page }) => {
   await open(page, "/phrases");
   const held = Promise.withResolvers<void>();
-  await page.route(/\/assets\/topics\._id-.*\.js/, async (route) => {
+  await page.route(/\/assets\/_places\.phrases\.places\._id-.*\.js/, async (route) => {
     await held.promise;
     await route.fallback();
   });
   const nav = page.getByRole("navigation", { name: "Main" });
-  await nav.getByRole("link", { name: "Food" }).click();
-  await expect(page).toHaveURL("/food");
+  await nav.getByRole("link", { name: "My days" }).click();
+  await expect(page).toHaveURL("/days");
   await nav.getByRole("link", { name: "Phrases" }).click();
   await expect(page).toHaveURL("/phrases");
 
-  const asked = page.waitForRequest(/\/assets\/topics\._id-/);
-  const topic = page.locator('a[href^="/topics/"]').first();
-  await topic.click();
+  const asked = page.waitForRequest(/\/assets\/_places\.phrases\.places\._id-/);
+  const place = page.locator('a[href^="/phrases/places/"]').first();
+  await place.click();
   await asked;
   await page.goBack();
   await expect(page).toHaveURL("/phrases");
-  await nav.getByRole("link", { name: "Settings" }).click();
-  await expect(page).toHaveURL("/settings");
+  await nav.getByRole("link", { name: "Today" }).click();
+  await expect(page).toHaveURL("/");
 
-  const loaded = page.waitForResponse(/\/assets\/topics\._id-/);
+  const loaded = page.waitForResponse(/\/assets\/_places\.phrases\.places\._id-/);
   held.resolve();
   await (await loaded).finished();
   await nav.getByRole("link", { name: "Phrases" }).click();
-  await topic.click();
-  await expect(page).toHaveURL(/\/topics\//);
+  await place.click();
+  await expect(page).toHaveURL(/\/phrases\/places\//);
   await page.goBack();
   await expect(page).toHaveURL("/phrases");
   await page.goBack();
-  await expect(page).toHaveURL("/settings");
+  await expect(page).toHaveURL("/");
   await page.goBack();
   await expect(page).toHaveURL("/phrases");
 });
@@ -103,18 +105,22 @@ test("a tap held without a signal gives way to a later tap and to the way back",
 }) => {
   await open(page, "/phrases");
   const nav = page.getByRole("navigation", { name: "Main" });
-  await nav.getByRole("link", { name: "Food" }).click();
-  await expect(page).toHaveURL("/food");
+  await nav.getByRole("link", { name: "My days" }).click();
+  await expect(page).toHaveURL("/days");
   await nav.getByRole("link", { name: "Phrases" }).click();
   await expect(page).toHaveURL("/phrases");
-  const topic = page.locator('a[href^="/topics/"]').first();
+  const place = page.locator('a[href^="/phrases/places/"]').first();
   const words = page.locator('a[href="/phrases/words"]').first();
 
-  const release = await holdWhileOffline(page, /\/assets\/topics\._id-.*\.js/, () => topic.click());
-  await nav.getByRole("link", { name: "Settings" }).click();
-  await expect(page).toHaveURL("/settings");
+  const release = await holdWhileOffline(
+    page,
+    /\/assets\/_places\.phrases\.places\._id-.*\.js/,
+    () => place.click(),
+  );
+  await nav.getByRole("link", { name: "Today" }).click();
+  await expect(page).toHaveURL("/");
   await release();
-  await expect(page).toHaveURL("/settings");
+  await expect(page).toHaveURL("/");
 
   await nav.getByRole("link", { name: "Phrases" }).click();
   await expect(page).toHaveURL("/phrases");
@@ -122,9 +128,9 @@ test("a tap held without a signal gives way to a later tap and to the way back",
     words.click(),
   );
   await page.goBack();
-  await expect(page).toHaveURL("/settings");
+  await expect(page).toHaveURL("/");
   await releaseWords();
-  await expect(page).toHaveURL("/settings");
+  await expect(page).toHaveURL("/");
 });
 
 test("a sound that plays goes on when a tap without a signal opens nothing", async ({
@@ -140,11 +146,13 @@ test("a sound that plays goes on when a tap without a signal opens nothing", asy
       return play.call(this);
     };
   });
-  await open(page, "/topics/greetings");
+  await open(page, "/phrases/places/first");
   await page.waitForLoadState("networkidle");
   await context.setOffline(true);
   await page.getByRole("button", { name: /^Play/ }).first().click();
-  await tapInVain(page, () => page.locator('a[href^="/phrases/"]:visible').first().click());
+  await tapInVain(page, () =>
+    page.locator('a[href^="/phrases/"]:not([href*="/places/"]):visible').first().click(),
+  );
   await expect.poll(() => page.evaluate(() => Reflect.get(window, "heard"))).toEqual(["ended"]);
 });
 
@@ -154,13 +162,13 @@ async function open(page: Page, path: string): Promise<void> {
 }
 
 /**
- * Taps a Topic in the list and waits for its own title. The address changes a moment before the list goes, and
- * the list has links to phrases and words too.
+ * Taps a place in the list and waits for its own title. The address changes a moment before the list goes, and
+ * the list has links to lines and words too.
  */
-async function openTopic(page: Page, topic: Locator): Promise<void> {
-  const [title = ""] = (await topic.getAttribute("aria-label"))?.split(", ") ?? [];
+async function openPlace(page: Page, place: Locator): Promise<void> {
+  const [title = ""] = (await place.getAttribute("aria-label"))?.split(", ") ?? [];
   expect(title).not.toBe("");
-  await topic.click();
+  await place.click();
   await expect(page.getByRole("heading", { level: 1, name: title, exact: true })).toBeVisible();
 }
 

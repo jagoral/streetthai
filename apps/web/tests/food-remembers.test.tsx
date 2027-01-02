@@ -35,8 +35,8 @@ test("what was chosen in one dish stands under it on Food, and in no other dish,
   await expect.element(whatButtonsDo()).toBeVisible();
   await wish("Less oil").click();
   await expect.element(whatStays()).toBeVisible();
-  await page.getByRole("link", { name: "Back to Food" }).click();
-  await expect.element(page.getByRole("heading", { name: "Food", level: 1 })).toBeVisible();
+  await page.getByRole("link", { name: "Back to Dishes" }).click();
+  await expect.element(page.getByRole("heading", { name: "Dishes", level: 1 })).toBeVisible();
   expect(cardOf("pad-kra-pao")).toContain("You ask for: less oil");
   expect(cardOf("khao-pad")).not.toContain("You ask for");
   await pressButton(dish("Khao pad"));

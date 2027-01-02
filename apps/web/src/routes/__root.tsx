@@ -34,12 +34,11 @@ import type { SessionStore } from "../billing/session-store.ts";
 import { useLearnerSession } from "../billing/use-entitlement.ts";
 import type { ClaimQuestionProps } from "../features/account/claim-question.tsx";
 import type { EndedSessionProps } from "../features/account/ended-session.tsx";
-import { RailAccount } from "../features/account/rail-account.tsx";
 import { landingPhrases } from "../features/landing/landing-content.ts";
 import { landingPaths } from "../features/landing/landing-marks.tsx";
 import { startOnWayToLearn } from "../features/landing/way-to-learn.ts";
-import { useOwnWords } from "../features/conversation/own-words.ts";
-import type { ConversationStore } from "../features/conversation/conversation-store.ts";
+import { useOwnWords } from "../features/about-you/own-words.ts";
+import type { ConversationStore } from "../features/about-you/conversation-store.ts";
 import type { LateDailyTalk } from "../features/talk-page/late-daily-talk.ts";
 import { useLearner } from "../features/learner/use-learner-voice.ts";
 import type { FirstSave } from "../features/saved/first-save.ts";
@@ -48,7 +47,7 @@ import type { HighPoliteNote } from "../features/learner/high-polite-note.ts";
 import type { SoundsMark } from "../features/sounds/sounds-mark.ts";
 import type { MissedStore } from "../features/answer-drill/missed-store.ts";
 import type { DaysPhone } from "../features/my-days/days-phone.ts";
-import type { MetDaysStore } from "../features/old-lines/met-days.ts";
+import type { MetDaysStore } from "../features/met-days/met-days.ts";
 import type { PlaceStore } from "../features/topics/places.ts";
 import type { FocusReturn } from "../lib/focus-return.ts";
 import type { MeaningsSetting } from "../features/phrases/meanings-setting.ts";
@@ -58,10 +57,8 @@ import type { EnglishFirst } from "../features/words/english-first.ts";
 import { hasExchange } from "../lib/area-switch.ts";
 import type { AreaStorage } from "../lib/area.ts";
 import type { ListScroll } from "../lib/list-scroll.ts";
-import { useLastPlace } from "../lib/came-from.tsx";
 import { shownPath } from "../lib/shown-path.ts";
 import { PlacesRail } from "../features/three-places/places-rail.tsx";
-import { isInPlaces } from "../features/three-places/where.ts";
 import type { OpenWords } from "../features/words/open-words.ts";
 import { phoneTextScript } from "../lib/phone-text.ts";
 import { loadingScript } from "../lib/watch-loading.ts";
@@ -147,13 +144,6 @@ function useIsBeforeStart(): boolean {
   return !hasStarted && landingPaths.has(path) && landingPhrases(content).first !== undefined;
 }
 
-/** Whether the Learner came here from the three places. Learn and the tab Phrases never belong to them. */
-function useIsFromPlaces(): boolean {
-  const from = useLastPlace();
-  const path = useRouterState({ select: shownPath });
-  return from !== undefined && path !== "/" && path !== "/phrases";
-}
-
 /** Reads the marks of the device again when another tab changes them, or the browser's Back shows this page. */
 function refreshWhenBack(page: Window, refresh: () => void): () => void {
   const listening = new AbortController();
@@ -230,19 +220,13 @@ function RootComponent() {
       matches.some(
         ({ routeId }) =>
           routeId === "/sounds" ||
-          routeId === "/hello" ||
-          routeId === "/polite-word" ||
-          routeId === "/new_/talk" ||
-          routeId === "/new_/start" ||
-          isInPlaces(routeId),
+          routeId === "/talk" ||
+          routeId === "/start" ||
+          routeId === "/_places",
       ),
   });
   return (
-    <AppFrame
-      isWhole={isWhole}
-      rail={useIsFromPlaces() ? <PlacesRail /> : undefined}
-      foot={<RailAccount connection={db} billingApi={billingApi} clock={clock} />}
-    >
+    <AppFrame isWhole={isWhole} rail={<PlacesRail />}>
       <Outlet />
       {ClaimQuestion !== undefined && isHydrated && !isPaying && progressSync !== undefined && (
         <ClaimQuestion

@@ -166,11 +166,7 @@ export async function heldFirstVisit(
   return phone;
 }
 
-export function openToday(
-  phone: TalkPhone,
-  path = "/new",
-  setup: AppSetup = {},
-): Promise<MountedApp> {
+export function openToday(phone: TalkPhone, path = "/", setup: AppSetup = {}): Promise<MountedApp> {
   const { clips, signal } = phone.open();
   phone.local.set(politeWordKey, "ka");
   return mountApp(path, {

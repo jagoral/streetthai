@@ -404,7 +404,7 @@ test.each([
     await expect.poll(address).toBe("/food/pad-kra-pao");
     await expect.element(change("chicken")).toBeVisible();
     await expect.element(egg).toHaveAttribute("aria-pressed", "true");
-    await page.getByRole("link", { name: "Back to Food" }).click();
+    await page.getByRole("link", { name: "Back to Dishes" }).click();
     await expect.poll(address).toBe("/food");
     await page.getByRole("link", { name: /^Pad kra pao/ }).click();
     await expect.element(change("chicken")).toBeVisible();

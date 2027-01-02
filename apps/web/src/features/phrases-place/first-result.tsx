@@ -1,7 +1,8 @@
 import { useRouteContext } from "@tanstack/react-router";
 import { useSlower } from "../../audio/slower-store.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
-import { ClipError, PlayButton } from "../../components/play-button.tsx";
+import { ClipError } from "../../components/clip-error.tsx";
+import { PlayButton } from "../../components/play-button.tsx";
 import { slowerRate } from "../../components/slower-toggle.tsx";
 import { slowerThatPlays } from "../../components/slower-that-plays.ts";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";

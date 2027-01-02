@@ -6,7 +6,7 @@ import { knownScenes, scenes, sceneToShow, type FirstScene } from "./first-scene
 import { heights } from "./today-heights.ts";
 
 /**
- * The HTML of *Today* is the page of somebody quite new. For everybody else the script in front of it hides it, and the one
+ * The HTML of *Today* is the page of somebody who has started and has learned nothing yet. Beside the landing page neither runs. For everybody else the script in front of it hides it, and the one
  * behind it puts their own scene there, both before the first paint.
  */
 export function SceneMark() {
@@ -83,7 +83,10 @@ const partsOfPage: PartsOfPage = {
   from: scenes.newHere,
 };
 
-/** Leaves the scene at the document, for the script behind the page and for the one that asks for its code. */
-export const sceneScript = `try{document.scene=(${sceneToShow})(function(k){return localStorage.getItem((localStorage.getItem(${JSON.stringify(areaKey)})||"")+k)},new Date(),${JSON.stringify(knownScenes)},!navigator.onLine);if(document.scene)document.documentElement.dataset.today=""}catch(e){}`;
+/** Whether the HTML of `/` shows the landing page and not *Today*. `LandingMarks` runs first and knows it. */
+const isLanding = `("landing"in document.documentElement.dataset)`;
 
-export const shownScript = `try{(${showScene})(document.scene,${JSON.stringify(partsOfPage)})}catch(e){}delete document.documentElement.dataset.today`;
+/** Leaves the scene at the document, for the script behind the page and for the one that asks for its code. */
+export const sceneScript = `if(!${isLanding})try{document.scene=(${sceneToShow})(function(k){return localStorage.getItem((localStorage.getItem(${JSON.stringify(areaKey)})||"")+k)},new Date(),${JSON.stringify(knownScenes)},!navigator.onLine);if(document.scene)document.documentElement.dataset.today=""}catch(e){}`;
+
+export const shownScript = `if(!${isLanding})try{(${showScene})(document.scene,${JSON.stringify(partsOfPage)})}catch(e){}delete document.documentElement.dataset.today`;

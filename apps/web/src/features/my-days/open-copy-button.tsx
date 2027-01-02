@@ -1,16 +1,21 @@
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 import type { OpenedCopy } from "../days/diary.ts";
 import { openCopyName } from "./days-words.ts";
 import { useMyDays } from "./my-days.ts";
 
 export interface OpenCopyButtonProps {
   className: string;
-  /** The days of the file are in the diary now. */
-  onOpened?: () => void;
+  /** A file was read, and the bar of *My days* says what came of it. */
+  onRead?: (opened: OpenedCopy) => void;
+  children?: ReactNode;
 }
 
 /** Reads a file of "Keep a copy" into the diary. The bar says what came of it. */
-export function OpenCopyButton({ className, onOpened }: OpenCopyButtonProps) {
+export function OpenCopyButton({
+  className,
+  onRead,
+  children = openCopyName,
+}: OpenCopyButtonProps) {
   const { diary, news } = useMyDays();
   const field = useRef<HTMLInputElement>(null);
 
@@ -19,13 +24,13 @@ export function OpenCopyButton({ className, onOpened }: OpenCopyButtonProps) {
     const text = await file.text().catch(() => "");
     const opened = diary.openCopy(text);
     news.tell({ words: wordsOf(opened) });
-    if (opened.isOpen) onOpened?.();
+    onRead?.(opened);
   }
 
   return (
     <>
       <button type="button" onClick={() => field.current?.click()} className={className}>
-        {openCopyName}
+        {children}
       </button>
       <input
         ref={field}

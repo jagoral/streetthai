@@ -13,7 +13,7 @@ useAppPage("days-page-test", [390, 844]);
 
 const main = page.getByRole("main");
 const title = (name: string) => page.getByRole("heading", { name, level: 1, exact: true });
-const button = (name: string) => page.getByRole("button", { name, exact: true });
+const button = (name: string | RegExp) => page.getByRole("button", { name, exact: true });
 const link = (name: string | RegExp) => page.getByRole("link", { name });
 
 /** What the rows of the diary say to a screen reader, from the newest to the oldest. */
@@ -325,6 +325,15 @@ test("a file that is no copy changes nothing and says so", async () => {
   await openCopy(new File(["<h1>Holiday</h1>"], "holiday.html", { type: "text/html" }));
   await expect.element(page.getByText("This is no copy of My days.")).toBeVisible();
   expect(app.kept()).toBe("[]");
+});
+
+test("Settings has the same button, and My days then says what came of it", async () => {
+  const app = await mountDays("/settings");
+  app.clock.hold();
+  await expect.element(button(/^Open a copy/)).toBeVisible();
+  await openCopy(new File(["<h1>Holiday</h1>"], "holiday.html", { type: "text/html" }));
+  await expect.element(page.getByText("This is no copy of My days.")).toBeVisible();
+  expect(app.address()).toBe("/days");
 });
 
 test.each([

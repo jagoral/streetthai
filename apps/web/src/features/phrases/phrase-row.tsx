@@ -5,7 +5,7 @@ import { memo, useId, useLayoutEffect, useRef, useState } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { Chevron } from "../../components/chevron.tsx";
-import { ClipError } from "../../components/play-button.tsx";
+import { ClipError } from "../../components/clip-error.tsx";
 import { LockIcon } from "../../components/lock-icon.tsx";
 import { PlaySurface } from "../../components/play-surface.tsx";
 import { ToneSyllables, phraseGaps } from "../../components/tone-syllables.tsx";

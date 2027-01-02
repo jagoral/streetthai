@@ -57,6 +57,7 @@ await Promise.all([
   catalog.loadLists(),
   import("../src/features/acts/mango-table.tsx"),
   import("../src/features/acts/bag-on-desk.tsx"),
+  import("../src/features/acts/bags-at-door.tsx"),
   import("../src/features/acts/place-thing.tsx"),
   import("../src/features/acts/walking-gecko.tsx"),
   import("../src/features/words/moving/evening-words.tsx"),

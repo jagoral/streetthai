@@ -1,7 +1,8 @@
 import type { OrderChange, ShortOrder, Voice } from "@streetthai/content";
 import { useEffect, useRef, useState, type Ref } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
-import { ClipError, PlayButton } from "../../components/play-button.tsx";
+import { ClipError } from "../../components/clip-error.tsx";
+import { PlayButton } from "../../components/play-button.tsx";
 import { prefersReducedMotion } from "../../lib/reduced-motion.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";

@@ -16,12 +16,7 @@ const dish = first(await content.listDishes());
 
 /** Every page of the app, with an address of it and its name. A new page needs a line here and a title. */
 const pages: Readonly<Record<string, readonly [address: string, name: string]>> = {
-  "/phrases": ["/phrases", "Phrases"],
-  "/food": ["/food", "Food"],
-  "/settings": ["/settings", "Settings"],
-  "/topics/$id": [`/topics/${topic.id}`, topic.title],
-  "/phrases/$id": [`/phrases/${phrase.id}`, phrase.meaning.replace(/\.$/, "")],
-  "/phrases/$id/replies": [`/phrases/${phrase.id}/replies`, phrase.meaning.replace(/\.$/, "")],
+  "/settings/": ["/settings", "Settings"],
   "/phrases/build/$id": [
     `/phrases/build/${buildUp.id}`,
     `Build a sentence with “${buildUp.meaning}”`,
@@ -32,52 +27,51 @@ const pages: Readonly<Record<string, readonly [address: string, name: string]>> 
   ],
   "/phrases/words/": ["/phrases/words", "Words"],
   "/phrases/words/$id": [`/phrases/words/${set.id}`, set.title],
-  "/food/$slug": [`/food/${dish.slug}`, dish.name],
-  "/saved": ["/saved", "Saved"],
   "/prices": ["/prices", "Listen to prices"],
   "/answers": ["/answers", "Listen to answers"],
-  "/earlier": ["/earlier", "Phrases from earlier days"],
   "/sounds": ["/sounds", "How to read the sounds"],
-  "/polite-word": ["/polite-word", "Choose your polite word"],
-  "/hello": ["/hello", "Introduction: your first conversation"],
   "/stall": ["/stall", "Talk at the drinks stall"],
   "/plans": ["/plans", "Thailand Pass"],
   "/settings/account": ["/settings/account", "Account"],
   "/settings/help": ["/settings/help", "Help and legal"],
   "/settings/pass": ["/settings/pass", "Thailand Pass"],
   "/settings/polite": ["/settings/polite", "Polite word"],
-  "/new/": ["/new", "Today"],
-  "/new/days/": ["/new/days", "My days"],
-  "/new/days/told": ["/new/days/told", "One day"],
-  "/new/days/hear": ["/new/days/hear", "Hear a month"],
-  "/new/days/held": ["/new/days/held", "A whole talk"],
-  "/new/days/people": ["/new/days/people", "Real people you heard"],
-  "/new/start": ["/new/start", "Your first talk"],
-  "/new/talk": ["/new/talk", "Daily talk"],
-  "/new/phrases/": ["/new/phrases", "Phrases"],
-  "/new/phrases/places/$id": ["/new/phrases/places/help", "Help"],
-  "/new/phrases/practise": ["/new/phrases/practise", "Listen and practise"],
-  "/new/phrases/lines": ["/new/phrases/lines", "Your lines"],
-  "/new/phrases/$id": [`/new/phrases/${phrase.id}`, phrase.meaning.replace(/\.$/, "")],
-  "/new/phrases/$id/replies": [
-    `/new/phrases/${phrase.id}/replies`,
-    phrase.meaning.replace(/\.$/, ""),
-  ],
-  "/new/food/": ["/new/food", "Dishes"],
-  "/new/food/$slug": [`/new/food/${dish.slug}`, dish.name],
-  "/new/topics/$id": [`/new/topics/${topic.id}`, topic.title],
+  "/days/": ["/days", "My days"],
+  "/days/told": ["/days/told", "One day"],
+  "/days/hear": ["/days/hear", "Hear a month"],
+  "/days/held": ["/days/held", "A whole talk"],
+  "/days/people": ["/days/people", "Real people you heard"],
+  "/start": ["/start", "Your first talk"],
+  "/talk": ["/talk", "Daily talk"],
+  "/phrases/": ["/phrases", "Phrases"],
+  "/phrases/places/$id": ["/phrases/places/help", "Help"],
+  "/phrases/practise": ["/phrases/practise", "Listen and practise"],
+  "/phrases/lines": ["/phrases/lines", "Your lines"],
+  "/phrases/$id": [`/phrases/${phrase.id}`, phrase.meaning.replace(/\.$/, "")],
+  "/phrases/$id/replies": [`/phrases/${phrase.id}/replies`, phrase.meaning.replace(/\.$/, "")],
+  "/food/": ["/food", "Dishes"],
+  "/food/$slug": [`/food/${dish.slug}`, dish.name],
+  "/topics/$id": [`/topics/${topic.id}`, topic.title],
   "/privacy": ["/privacy", "Privacy Policy"],
   "/refund": ["/refund", "Refund Policy"],
   "/terms": ["/terms", "Terms of Service"],
 };
 
-/** Home is also the landing page, whose link people send to a friend, so it has only the name of the app. */
+/** *Today* is also the landing page, whose link people send to a friend, so it has only the name of the app. */
 const homeAndLanding = "/";
 
-const frames = ["__root__", "/_tabs", "/new"];
+const frames = ["__root__", "/_places"];
 
-/** Addresses that show no page: the API, and the frame that leads to the real address. */
-const withoutPage = ["/api/$", "/phrases/app-shell"];
+/** Addresses that show no page: the API, the frame that leads to the real address, and the addresses of before, which lead on. */
+const withoutPage = [
+  "/api/$",
+  "/phrases/app-shell",
+  "/hello",
+  "/earlier",
+  "/polite-word",
+  "/saved",
+  "/new/$",
+];
 
 test("every page has an address and a name here", () => {
   const { routesById } = createRouter({ routeTree, context: routerContext(content) });
@@ -93,7 +87,7 @@ test.each(Object.entries(pages))("%s has its own title", async (_path, [address,
   expect(await titleAt(address)).toBe(`${name} · StreetThai`);
 });
 
-test("Home has only the name of the app", async () => {
+test("Today has only the name of the app", async () => {
   expect(await titleAt(homeAndLanding)).toBe("StreetThai");
 });
 

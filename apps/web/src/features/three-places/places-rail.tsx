@@ -4,7 +4,7 @@ import { RailTab, SideRail } from "../../components/side-rail.tsx";
 import { useLastPlace } from "../../lib/came-from.tsx";
 import { RailAccount } from "../account/rail-account.tsx";
 import { placeItems } from "./place-items.tsx";
-import { placeOf, where } from "./where.ts";
+import { placeOf } from "./where.ts";
 
 /**
  * The rail of the three places on a laptop, with the account and Settings at its foot. It stands beside their pages, and
@@ -18,12 +18,11 @@ export function PlacesRail() {
   const last = useLastPlace();
   const current = isInSettings ? -1 : placeOf(path);
   const name = placeItems[current]?.label ?? "";
-  const fromHere = { cameFrom: isInSettings ? last : { name, href } };
+  const fromHere = { cameFrom: current < 0 ? last : { name, href } };
   return (
     <SideRail
       items={placeItems}
       current={current}
-      home={where.today}
       foot={
         <div className="flex flex-col gap-2">
           <RailAccount connection={db} billingApi={billingApi} clock={clock} state={fromHere} />

@@ -3,19 +3,12 @@ import { politeWordKey, startedKey } from "../../db/learner-voice-store.ts";
 import { areaKey, readInArea } from "../../lib/area.ts";
 
 /** The pages that have no rail and no tab bar until somebody has pressed Start. */
-export const landingPaths: ReadonlySet<string> = new Set([
-  "/",
-  "/polite-word",
-  "/hello",
-  "/terms",
-  "/privacy",
-  "/refund",
-]);
+export const landingPaths: ReadonlySet<string> = new Set(["/", "/terms", "/privacy", "/refund"]);
 
 /**
- * The HTML of `/` holds Home and the landing page. This decides which one is painted:
+ * The HTML of `/` holds *Today* and the landing page. This decides which one is painted:
  *
- * - Start was pressed: Home. A polite word is chosen: the landing page.
+ * - Start was pressed: *Today*. A polite word is chosen: the landing page.
  * - The device has used an older version: nothing, for at most 1 s, until the app knows more.
  *
  * It also remembers the last press on a control that waits for the app (`data-early`).
@@ -27,17 +20,6 @@ export function LandingMarks() {
 /** For a legal page: brings back the rail for somebody who has pressed Start. */
 export function StartedMark() {
   return import.meta.env.SSR && <ScriptOnce>{startedMark}</ScriptOnce>;
-}
-
-/** What `WordlessMark` runs before the first paint. */
-export const wordlessScript = `try{if(!${readInArea(startedKey)}&&!${readInArea(politeWordKey)})location.replace("/")}catch(e){}`;
-
-/**
- * For a page that speaks as the Learner: leads somebody new to the landing page before anything is painted,
- * because that asks for the polite word. A direct link would have them speak as a man without asking.
- */
-export function WordlessMark() {
-  return import.meta.env.SSR && <ScriptOnce>{wordlessScript}</ScriptOnce>;
 }
 
 /** Whether Start was pressed before the app ran. It also takes the mark of the press away. */

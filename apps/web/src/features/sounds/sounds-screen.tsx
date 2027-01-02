@@ -6,7 +6,7 @@ import type { SlowerStore } from "../../audio/slower-store.ts";
 import { soundStarts as appSoundStarts, type SoundStart } from "../../audio/sound-start.ts";
 import { iconButtonClassName } from "../../components/action-class.ts";
 import { CloseIcon } from "../../components/close-icon.tsx";
-import { ClipError } from "../../components/play-button.tsx";
+import { ClipError } from "../../components/clip-error.tsx";
 import { ScreenFrame } from "../../components/screen-frame.tsx";
 import { slowerThatPlays } from "../../components/slower-that-plays.ts";
 import { cn } from "../../lib/utils.ts";

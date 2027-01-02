@@ -36,7 +36,6 @@ export interface OfferCounts {
   readonly hasPrices: boolean;
   readonly hasAnswers: boolean;
   readonly hasSoundIntro: boolean;
-  readonly hasFirstConversation: boolean;
 }
 
 /** The only price StreetThai sells (ADR-0012), such as "$9.99". It is taken each month. */
@@ -81,7 +80,6 @@ export function countOffer(catalog: ContentCatalog): OfferCounts {
     hasPrices: catalog.priceCount > 0,
     hasAnswers: hasAnswers(catalog.phrases),
     hasSoundIntro: catalog.hasSoundIntro,
-    hasFirstConversation: catalog.hasFirstConversation,
   };
 }
 

@@ -1,29 +1,14 @@
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { soundsMarkKey } from "../src/features/sounds/sounds-mark.ts";
+
 import { mountApp, useAppPage, type MountedApp } from "./app-harness.tsx";
 import { buildUpCatalog } from "./build-up-library.ts";
 
 const content = buildUpCatalog;
-const title = "How to read the sounds";
+
 const way = page.getByRole("link", { name: /How to read the sounds/ });
-const again = page.getByText(/is in Settings, under/);
-const hide = page.getByRole("button", { name: `Hide “${title}”` });
-const start = page.getByRole("link", { name: /^Start: / });
 
 useAppPage("sounds-pages-test", [390, 844]);
-
-test("the row on Home opens the intro, the cross on it closes it, and the row takes the focus back", async () => {
-  const local = new Map<string, string>();
-  const app = await mountApp("/", { content, local });
-  expect((await seen(way)).textContent).toContain("ʉ ɛ ɔ ə");
-  click(way.element());
-  await opened("Tone changes meaning");
-  expect(app.address()).toBe("/sounds");
-  click(await seen(page.getByRole("button", { name: "Close" })));
-  await expect.element(way).toHaveFocus();
-  expect(local.has(soundsMarkKey), "it was not finished").toBe(false);
-});
 
 test("Close pressed twice goes back once", async () => {
   const app = await mountApp("/", { content });
@@ -36,95 +21,9 @@ test("Close pressed twice goes back once", async () => {
   expect(app.address()).toBe("/settings/help");
 });
 
-test("on a phone held sideways the row stands beside Start, and both over the tab bar", async () => {
-  await page.viewport(800, 360);
-  await mountApp("/", { content });
-  const row = await seen(way);
-  const act = (await seen(start)).getBoundingClientRect();
-  const bar = page.getByRole("navigation", { name: "Main" }).element().getBoundingClientRect();
-  expect(row.getBoundingClientRect().right).toBeLessThan(act.left);
-  expect(act.bottom).toBeLessThan(bar.top);
-});
-
-test("the cross of the row takes it away for good, and the focus goes to Start", async () => {
-  const local = new Map<string, string>();
-  await mountApp("/", { content, local });
-  click(await seen(hide));
-  await expect.element(start).toHaveFocus();
-  expect(way.elements()).toEqual([]);
-  await expect
-    .element(
-      page.getByRole("status").filter({ hasText: "“How to read the sounds” is in Settings" }),
-    )
-    .toHaveTextContent("“How to read the sounds” is in Settings, under “Help and legal”.");
-  expect(local.has(soundsMarkKey)).toBe(true);
-});
-
-test.each([
-  [390, 844],
-  [320, 568],
-])(
-  "at %i x %i the sentence takes the room of the row on two lines, and nothing moves",
-  async (width, height) => {
-    await page.viewport(width, height);
-    await mountApp("/", { content });
-    const cross = await seen(hide);
-    const row = cross.parentElement?.getBoundingClientRect();
-    const strokes = strokeBox();
-    click(cross);
-    const note = (await seen(again)).closest("p");
-    const words = note?.querySelector("span");
-    expect(note?.getBoundingClientRect()).toEqual(row);
-    expect(strokeBox()).toEqual(strokes);
-    expect(words?.getBoundingClientRect().height).toBeLessThanOrEqual(40);
-  },
-);
-
-test("the sentence stays until the Learner leaves Home, and does not come back", async () => {
-  const app = await mountApp("/", { content });
-  click(await seen(hide));
-  await seen(again);
-  await app.router.navigate({ to: "/food" });
-  await expect.poll(app.address).toBe("/food");
-  await app.router.navigate({ to: "/" });
-  await seen(start);
-  expect([way.elements(), again.elements()]).toEqual([[], []]);
-});
-
-test("on the smallest phone the row leaves Start in sight above the tab bar", async () => {
-  await page.viewport(320, 568);
-  await mountApp("/", { content });
-  await seen(way);
-  const bar = 12 + 60;
-  expect((await seen(start)).getBoundingClientRect().bottom).toBeLessThanOrEqual(568 - bar - 16);
-});
-
-test("Done takes the row away, and Home gives the focus to Start", async () => {
-  const local = new Map<string, string>();
-  const app = await mountApp("/", { content, local });
-  click(await seen(way));
-  await opened("Tone changes meaning");
-  await app.router.navigate({ to: "/sounds", hash: "4", replace: true });
-  await opened("Four new vowel letters");
-  await seen(page.getByRole("button", { name: "Done" }));
-  await expect.poll(() => document.querySelector('[data-may-end="true"]')).not.toBeNull();
-  press("Done");
-  await expect.poll(app.address).toBe("/");
-  await expect.element(start).toHaveFocus();
-  expect([way.elements(), local.has(soundsMarkKey)]).toEqual([[], true]);
-  await seen(again);
-});
-
-test("a device that has the mark shows no row", async () => {
-  await mountApp("/", { content, local: new Map([[soundsMarkKey, "done"]]) });
-  await seen(start);
-  expect([way.elements(), again.elements()]).toEqual([[], []]);
-});
-
-test("today's library shows no way in, and the address leads to Home", async () => {
+test("today's library shows no way in, and the address leads to Today", async () => {
   const app = await mountApp("/sounds");
-  await seen(start);
-  expect(app.address()).toBe("/");
+  await expect.poll(app.address).toBe("/");
   expect(way.elements()).toEqual([]);
   await app.router.navigate({ to: "/settings/help" });
   await seen(page.getByRole("heading", { name: "Help and legal" }));
@@ -151,29 +50,15 @@ test("the sheet More has it after Word meanings, and its button takes the focus 
   await expect.element(more).toHaveFocus();
 });
 
-test.for(["/", "/phrases/how-much", "/settings/help"])(
-  "on a desktop %s leads to it, and Esc leads back",
-  async (address) => {
-    await page.viewport(1440, 900);
-    const app = await mountApp(address, { content });
-    click(await seen(way));
-    await opened("Tone changes meaning");
-    expect(document.querySelector('nav[aria-label="Main"]')).toBeNull();
-    await userEvent.keyboard("{Escape}");
-    await expect.poll(app.address).toBe(address);
-    await expect.element(way).toHaveFocus();
-  },
-);
-
-test("on a narrow desktop the Tip opens with the link in it", async () => {
-  await page.viewport(1100, 800);
-  await mountApp("/phrases/how-much", { content });
-  const tip = page.getByRole("button", { name: "Tip" });
-  click(await seen(tip));
+test.for(["/settings/help"])("on a desktop %s leads to it, and Esc leads back", async (address) => {
+  await page.viewport(1440, 900);
+  const app = await mountApp(address, { content });
   click(await seen(way));
   await opened("Tone changes meaning");
+  expect(document.querySelector('nav[aria-label="Main"]')).toBeNull();
   await userEvent.keyboard("{Escape}");
-  await expect.element(tip).toHaveFocus();
+  await expect.poll(app.address).toBe(address);
+  await expect.element(way).toHaveFocus();
 });
 
 test("the address keeps the screen, and a wrong one leads to the nearest", async () => {
@@ -218,8 +103,4 @@ function press(name: string): void {
 
 function click(element: Element): void {
   if (element instanceof HTMLElement) element.click();
-}
-
-function strokeBox(): DOMRect | undefined {
-  return document.querySelector('[data-slot="path-stroke"]')?.getBoundingClientRect();
 }

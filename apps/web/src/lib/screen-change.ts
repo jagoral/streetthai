@@ -1,6 +1,5 @@
 import type { HistoryState } from "@tanstack/react-router";
-import { navItems } from "../components/nav-items.tsx";
-import { depthInPlaces, isInPlaces } from "../features/three-places/where.ts";
+import { depthInPlaces, isInPlaces, where } from "../features/three-places/where.ts";
 import { landWithPlate, leaveWithPlate, settlePlate } from "./plate-travel.ts";
 import { prefersReducedMotion } from "./reduced-motion.ts";
 import { landWithTune, leaveWithTune, settleTune } from "./tune-travel.ts";
@@ -89,14 +88,13 @@ export function movesOnPhone(): boolean {
 
 /** The view transition types between two paths, or `false` where the screen changes at once. */
 export function screenChangeTypes(from: string, to: string): string[] | false {
-  if (trimmed(to) === "/earlier" && depthOf(from) === 2) return ["push"];
   const step = depthOf(to) - depthOf(from);
   if (step === 0) return false;
   const becomesStart = step < 0 && isPhrase(from) && (to === "/" || to.startsWith("/topics/"));
   return [step > 0 ? "push" : "pop", ...(becomesStart ? ["carry"] : [])];
 }
 
-/** Whether the path is one of the root tabs, and not a page that opens from one. */
+/** Whether the path is one of the three places, and not a page that opens from one. */
 export function isTab(path: string): boolean {
   return tabs.includes(trimmed(path));
 }
@@ -108,14 +106,14 @@ function hasAct(): boolean {
   );
 }
 
-/** Whether the path is a phrase, one from earlier days, or a Build-up, which ends in one, also with a reply large. */
+/** Whether the path is a phrase or a Build-up, which ends in one, also with a reply large. */
 function isPhrase(path: string): boolean {
-  return (
-    path === "/earlier" || /^\/phrases\/(?!words(?:\/|$))(build\/)?[^/]+(\/replies)?$/.test(path)
+  return /^\/phrases\/(?!(?:words|lines|places|practise)(?:\/|$))(build\/)?[^/]+(\/replies)?$/.test(
+    path,
   );
 }
 
-const tabs: readonly string[] = navItems.map(({ to }) => to);
+const tabs: readonly string[] = [where.today, where.days, where.phrases];
 
 function phoneTypes({ fromLocation, toLocation }: Navigation): string[] | false {
   settleTune();
@@ -135,17 +133,16 @@ function phoneTypes({ fromLocation, toLocation }: Navigation): string[] | false 
   return [...types, "tune", ...(to === "/" ? ["home"] : [])];
 }
 
-/** How many screens lie under this one. A Word Set lies between its list and the phrase it ends on, and Listen to prices over the set that leads there, with Listen to answers beside it. The phrases from earlier days lead on to the next one. The Paywall, the intro, the first conversation and the legal pages open from any other. */
+/** How many screens lie under this one. A Word Set lies between its list and the phrase it ends on, and Listen to prices over the set that leads there, with Listen to answers beside it. The Paywall, the intro and the legal pages open from any other. */
 function depthOf(path: string): number {
   const at = trimmed(path);
   if (isInPlaces(at)) return depthInPlaces(at);
-  if (isTab(at)) return 0;
-  if (at.startsWith("/phrases/words/")) return 1.5;
+  if (at === "/phrases/words") return depthInPlaces(where.practise);
+  if (at.startsWith("/phrases/words/")) return -0.3;
+  if (isPhrase(at)) return -0.2;
+  if (at === "/settings") return 0.5;
   if (at === "/prices" || at === "/answers" || at === "/stall") return 1.75;
-  if (at === "/earlier") return 1.9;
-  if (isPhrase(at)) return 2;
-  if (at === "/polite-word") return 3;
-  if (at === "/plans" || at === "/sounds" || at === "/hello") return 4;
+  if (at === "/plans" || at === "/sounds") return 4;
   if (/^\/(privacy|terms|refund)$/.test(at)) return 5;
   return 1;
 }

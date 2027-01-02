@@ -23,7 +23,6 @@ const all: OfferCounts = {
   hasPrices: true,
   hasAnswers: true,
   hasSoundIntro: true,
-  hasFirstConversation: true,
 };
 
 test("the frozen pack offers 34 phrases, all with replies, beside 15 free phrases", () => {
@@ -36,7 +35,6 @@ test("the frozen pack offers 34 phrases, all with replies, beside 15 free phrase
     hasPrices: true,
     hasAnswers: true,
     hasSoundIntro: false,
-    hasFirstConversation: false,
   });
 });
 
@@ -75,7 +73,7 @@ test("the offer says all of it, and names only what is there", () => {
     "20 more sets of words, and 5 more sentences to build",
   ]);
   expect(alwaysFree(all)).toBe(
-    "54 phrases with their replies, 7 sets of words, 3 sentences to build, 30 dishes, “Listen to prices”, “Listen to answers” with the free phrases, “How to read the sounds” and the first conversation.",
+    "54 phrases with their replies, 7 sets of words, 3 sentences to build, 30 dishes, “Listen to prices”, “Listen to answers” with the free phrases, “How to read the sounds” and your daily talk.",
   );
   const few: OfferCounts = {
     ...all,
@@ -85,11 +83,10 @@ test("the offer says all of it, and names only what is there", () => {
     hasPrices: false,
     hasAnswers: false,
     hasSoundIntro: false,
-    hasFirstConversation: false,
   };
   expect(passLines(few).at(-1)?.text).toBe("1 more sentence to build");
   expect(passLines({ ...few, pass: { phrases: 1, wordSets: 0, buildUps: 0 } })).toHaveLength(3);
-  expect(alwaysFree(few)).toBe("1 phrase with its replies and 1 set of words.");
+  expect(alwaysFree(few)).toBe("1 phrase with its replies, 1 set of words and your daily talk.");
 });
 
 test("the offer leads with three things to say, and with the Topic that led there", () => {

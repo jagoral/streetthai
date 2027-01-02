@@ -1,5 +1,7 @@
 import { createContentCatalog, type PhraseAccess, type VendorLine } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
+import { linesInTips } from "@streetthai/content/phrase-pages";
+import { placeFinder, phrasePlaces, type PhrasePlaceId } from "@streetthai/content/phrase-places";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { Script } from "node:vm";
@@ -112,28 +114,35 @@ const textOfLargeZod = "Invalid input: expected";
 /** An id in an address, or in the data that the page hands to the app. */
 const idInPage = /(?:phrases\/|phrase=|\bid:")([a-z0-9-]+)/g;
 
-/** The row of a phrase on a phone, and the one on a desktop. */
-const phraseInTopicPage = /<li data-slot="phrase-row".*?<\/li>|<li><a data-practice="".*?<\/li>/gs;
+/** The row of a phrase, which stands once for a phone and once for a desktop. */
+const phraseInTopicPage = /<li data-slot="line-row".*?<\/li>/gs;
 
-/** The cards that the page hands to the app. */
-const cardsInTopicPage = /cards:(?:\$R\[\d+\]=)?\[.*?(?=<\/script>)/gs;
+/** The lines that the page hands to the app. */
+const cardsInTopicPage = /brought:(?:\$R\[\d+\]=)?\[.*?(?=<\/script>)/gs;
 
 const { phrases, topics, wordSets, hasSoundIntro, fullerVersion, getPhrase, loadLists } =
   createContentCatalog("internal", committedLibrary);
 const { wordSets: wholeSets } = await loadLists();
+const placeOf = placeFinder({ phrases, wordSets: wholeSets });
 const buildUps = topics.flatMap(({ scenes }) => scenes.flatMap((scene) => scene.buildUps));
 const pages = phrases.map(({ id, access }) => {
   const route = `phrases/${id}`;
   return { id, access, route, html: builtFile(route).toString("utf8") };
 });
 
-test("a phrase page names no phrase outside its own Topic, except its fuller version", () => {
+test("a phrase page names no phrase outside its own Topic and its own place, except its simpler and fuller version and its tip", () => {
   const topicOf = new Map(phrases.map(({ id, topicId }) => [id, topicId]));
   const problems = pages.flatMap(({ id, route, html }) => {
     const named = new Set([...html.matchAll(idInPage)].map(([, name]) => name));
-    const fuller = fullerVersion(id)?.id;
+    const own = new Set([
+      id,
+      fullerVersion(id)?.id,
+      linesInTips[id],
+      ...simpleOf(id),
+      ...besideIn(placeOf(id)),
+    ]);
     const extra = phrases.filter(
-      (other) => named.has(other.id) && other.topicId !== topicOf.get(id) && other.id !== fuller,
+      (other) => named.has(other.id) && other.topicId !== topicOf.get(id) && !own.has(other.id),
     );
     return extra.length === 0 ? [] : [`${route}: ${extra.map((other) => other.id)}`];
   });
@@ -148,7 +157,9 @@ test("the page of a free simple phrase has the English of its fuller version, an
   expect(pairs.filter(({ fuller }) => fuller.access === "pass")).not.toEqual([]);
   const problems = await Promise.all(
     pairs.map(async ({ id, access, route, html, fuller }) => {
-      const own = new Set((await linesOf(id)).flatMap(thaiOf));
+      const inTip = linesInTips[id];
+      const shown = [id, ...(inTip === undefined ? [] : [inTip])];
+      const own = new Set((await Promise.all(shown.map(linesOf))).flat().flatMap(thaiOf));
       const secrets = fuller.access === "pass" ? (await linesOf(fuller.id)).flatMap(thaiOf) : [];
       const told = secrets.filter((secret) => !own.has(secret) && html.includes(secret));
       return [
@@ -269,14 +280,14 @@ test("only the landing page asks for its own code, which stays under its ceiling
   expect(bytes).toBeLessThanOrEqual(mostLandingCode);
 });
 
-test("Home loads the small edition of Zod, because the other one is 17 kB larger", () => {
+test("The first page loads the small edition of Zod, because the other one is 17 kB larger", () => {
   const html = builtFile("/").toString("utf8");
   const scripts = new Set([...html.matchAll(scriptInPage)].flatMap(([, url]) => url ?? []));
   const large = [...scripts].filter((url) => builtFile(url).includes(textOfLargeZod));
   expect(large).toEqual([]);
 });
 
-test("Home has the titles of the legal pages, and not their texts, before it can be used", () => {
+test("The first page has the titles of the legal pages, and not their texts, before it can be used", () => {
   const html = builtFile("/").toString("utf8");
   const scripts = new Set([...html.matchAll(scriptInPage)].flatMap(([, url]) => url ?? []));
   const code = [...scripts].map((url) => builtFile(url).toString("utf8")).join("");
@@ -381,7 +392,7 @@ test("no page has a script in its head, where it would hold back the code files 
   expect(heads.filter(({ scripts }) => scripts > 0)).toEqual([]);
 });
 
-test("Home loads no window for signing in, and none of the code of dialogs, before it can be used", () => {
+test("The first page loads no window for signing in, and none of the code of dialogs, before it can be used", () => {
   const html = builtFile("/").toString("utf8");
   const scripts = new Set([...html.matchAll(scriptInPage)].flatMap(([, url]) => url ?? []));
   const code = [...scripts].map((url) => builtFile(url).toString("utf8")).join("");
@@ -425,6 +436,18 @@ function noteLargest(title: string, sizes: readonly PageSize[], limit: number): 
   console.log(
     `::${level} title=${title}::${route} has ${bytes} bytes of ${limit}, room for ${room} more.${advice}`,
   );
+}
+
+/** The phrases that this one is the fuller version of. */
+function simpleOf(id: string): readonly string[] {
+  return phrases.filter((other) => fullerVersion(other.id)?.id === id).map((other) => other.id);
+}
+
+/** The lines that stand beside a phrase of this place: those of its list, and all that have their home there. */
+function besideIn(place: PhrasePlaceId | undefined): readonly string[] {
+  const listed = phrasePlaces.find(({ id }) => id === place)?.groups ?? [];
+  const atHome = phrases.filter(({ id }) => placeOf(id) === place);
+  return [...listed.flatMap((group) => group.phrases), ...atHome.map(({ id }) => id)];
 }
 
 /** Every line of a phrase, with those of its replies. */

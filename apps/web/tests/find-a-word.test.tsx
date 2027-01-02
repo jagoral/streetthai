@@ -1,5 +1,6 @@
 import { createContentCatalog, type ContentCatalog } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
+import { phrasePlace } from "@streetthai/content/phrase-places";
 import { useState } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
@@ -110,7 +111,7 @@ test("nothing found says so, and Clear and Escape bring the list back", async ()
 });
 
 test.each([390, 1280])(
-  "at %i px a dish, the menu and a taste each lead to Food, and Back leads to what was looked for",
+  "at %i px a dish, the menu and a taste each lead to Dishes, and Back leads to what was looked for",
   async (width) => {
     await page.viewport(width, 844);
     const app = await open({ content: withDishes });
@@ -122,14 +123,14 @@ test.each([390, 1280])(
     await expect.element(field()).toHaveValue("khao soi");
     await expect.element(dish).toHaveFocus();
 
-    const all = page.getByRole("link", { name: `All dishes, ${frozenDishes.length} in Food` });
+    const all = page.getByRole("link", { name: `All dishes, ${frozenDishes.length} dishes` });
     await field().fill("coconut");
     await expect.element(page.getByText("1 word", { exact: true })).toBeInTheDocument();
     await expect.element(all).not.toBeInTheDocument();
     await field().fill("menu");
     await expect.element(all).toBeVisible();
     expect(headings()[0]).toBe("Dishes");
-    await expect.element(page.getByText("all dishes in Food", { exact: true })).toBeInTheDocument();
+    await expect.element(page.getByText("all dishes", { exact: true })).toBeInTheDocument();
     await pressButton(all);
     await expect.poll(app.address).toBe("/food");
     await expect.element(all).not.toBeInTheDocument();
@@ -137,7 +138,7 @@ test.each([390, 1280])(
     await expect.element(all).toHaveFocus();
 
     await field().fill("not spicy");
-    const row = page.getByRole("link", { name: /^Not spicy, \d+ dishes in Food$/ });
+    const row = page.getByRole("link", { name: /^Not spicy, \d+ dishes$/ });
     await expect.element(row).toBeVisible();
     expect(headings()[0]).toBe("Dishes");
     const warning = page.getByText(notEverything, { exact: true });
@@ -222,8 +223,8 @@ test("on a small phone with large text the line about allergies stands in full o
 });
 
 test.each([
-  ["spicy food", /^Spicy, \d+ dishes in Food$/, ["spicy"]],
-  ["menu", /^All dishes, \d+ in Food$/, []],
+  ["spicy food", /^Spicy, \d+ dishes$/, ["spicy"]],
+  ["menu", /^All dishes, \d+ dishes$/, []],
 ])(
   "for this visit the search for %s wins over the remembered taste, and does not change it",
   async (searched, name, pressed) => {
@@ -288,7 +289,7 @@ test("what was looked for is still there on the way back from a set, and gone af
   await expect.element(field()).toHaveValue("col");
   await expect.element(page.getByRole("link", { name: "Colours, 10 words" })).toHaveFocus();
   const title = page.getByRole("heading", { level: 1, name: "Words", exact: true });
-  const words = page.getByRole("link", { name: /^Words/ });
+  const words = page.getByRole("link", { name: new RegExp(`^${phrasePlace("words").title}`) });
   await pressButton(page.getByRole("link", { name: "Back to Phrases" }));
   await expect.poll(app.address).toBe("/phrases");
   await pressButton(words);
@@ -385,7 +386,7 @@ test("only Thai that came late fades in, not a row that comes back with a letter
 
 const twoOfUs = "There are two of us, Greetings and small talk";
 
-test("a phrase is found, opens large, moves no place, and Back and Done lead to what was looked for", async () => {
+test("a phrase is found, opens large, moves no place, and Back leads to what was looked for", async () => {
   const local = new Map([[placesKey, JSON.stringify({ opened: [], recent: [] })]]);
   const app = await open({ content: manySetsCatalog, local });
   const found = page.getByRole("link", { name: twoOfUs });
@@ -393,29 +394,20 @@ test("a phrase is found, opens large, moves no place, and Back and Done lead to 
   await expect.element(page.getByRole("status")).toHaveTextContent("1 phrase");
   expect(headings()).toEqual(["Phrases"]);
   await found.click();
-  await expect.element(page.getByRole("button", { name: "Play your line" })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: /^Play: / }).first()).toBeVisible();
   expect(local.get(placesKey)).not.toContain("table-for-two");
   expect(app.address()).toBe("/phrases/table-for-two?list=words");
-  await expect.element(page.getByRole("link", { name: /^Next/ })).not.toBeInTheDocument();
   await pressButton(page.getByRole("link", { name: "Back to Words" }));
   await expect.element(field()).toHaveValue("two of");
   await expect.element(found).toHaveFocus();
-  await pressButton(found);
-  await page.getByRole("link", { name: /^Done/ }).click();
-  await expect.element(found).toHaveFocus();
-  await expect.element(field()).toHaveValue("two of");
   expect(app.address()).toBe("/phrases/words");
 });
 
-test.each([
-  [390, "/phrases"],
-  [1280, "/phrases"],
-  [390, "/phrases/words"],
-])(
-  "at %i px “tones” in %s leads to How to read the sounds and back, and a Thai word in Latin letters to its phrase",
-  async (width, path) => {
+test.each([390, 1280])(
+  "at %i px “tones” leads to How to read the sounds and back, and a Thai word in Latin letters to its phrase",
+  async (width) => {
     await page.viewport(width, 844);
-    const app = await mountApp(path, { content: wholeLibrary });
+    const app = await mountApp("/phrases/words", { content: wholeLibrary });
     await field().fill("tones");
     const sounds = page.getByRole("link", { name: "How to read the sounds, 1 min" });
     await pressButton(sounds);
@@ -426,7 +418,7 @@ test.each([
     await expect.element(sounds).toHaveFocus();
 
     await field().fill("sawatdee krap");
-    await expect.element(page.getByRole("status")).toHaveTextContent("1 phrase");
+    await expect.element(page.getByText("1 phrase", { exact: true })).toBeInTheDocument();
     expect(headings().slice(0, 1)).toEqual(["Phrases"]);
     expect(document.body.textContent).not.toMatch(/sawatdee/i);
     await pressButton(page.getByRole("link", { name: /^Hello!, / }));
@@ -438,9 +430,9 @@ test.each([390, 1280])(
   "at %i px “prices” leads to Listen to prices, and Close to the search",
   async (width) => {
     await page.viewport(width, 844);
-    const app = await mountApp("/phrases", { content: wholeLibrary });
+    const app = await mountApp("/phrases/words", { content: wholeLibrary });
     await field().fill("prices");
-    const prices = page.getByRole("link", { name: /^Listen to prices/ });
+    const prices = page.getByRole("link", { name: /^Listen to prices, / });
     await prices.click();
     await expect.poll(app.address).toMatch(/^\/prices\?list=/);
     await page.getByRole("link", { name: "Close" }).click();
@@ -448,19 +440,6 @@ test.each([390, 1280])(
     await expect.element(prices).toHaveFocus();
   },
 );
-
-test("on a desktop the Topic of a found phrase does not take the place of the one that was open", async () => {
-  await page.viewport(1280, 800);
-  const app = await mountApp("/topics/first-days", { content: wholeLibrary });
-  const topic = page.getByRole("heading", { level: 2, name: "First days" });
-  await expect.element(topic.first()).toBeVisible();
-  await app.router.navigate({ to: "/phrases" });
-  await field().fill("sawatdee");
-  await page.getByRole("link", { name: /^Hello!, / }).click();
-  await expect.poll(app.address).toMatch(/^\/phrases\/hello/);
-  await app.router.navigate({ to: "/phrases" });
-  await expect.element(topic.first()).toBeVisible();
-});
 
 test("a locked phrase or word opens the Thailand Pass page, and Back and Close give the focus to it", async () => {
   const app = await open({ content: manySetsCatalog });
@@ -542,16 +521,11 @@ test("an open phrase stands over locked words, and one line says what the lock m
   expect(headings()).toEqual(["Phrases", "Words"]);
 });
 
-test.each([
-  [390, "/phrases"],
-  [1280, "/phrases"],
-  [390, "/phrases/words"],
-  [1280, "/phrases/words"],
-])(
-  "at %i px a title in %s finds its Topic first, locked too, and Back leads to what was looked for",
-  async (width, path) => {
+test.each([390, 1280])(
+  "at %i px a title finds its Topic first, locked too, and Back leads to what was looked for",
+  async (width) => {
     await page.viewport(width, 844);
-    const app = await mountApp(path, { content: manySetsCatalog });
+    const app = await mountApp("/phrases/words", { content: manySetsCatalog });
     await field().fill(" FRUIT ");
     const topic = page.getByRole("link", { name: /^Fruit, \d+ phrases?, locked$/ });
     await expect.element(topic).toBeVisible();
@@ -584,23 +558,6 @@ test("with the Pass a found Topic has no lock, Back on its page leads to the sea
     page.getByRole("link", { name: `${scene.title}, ${scene.topic}`, exact: true }),
   );
   await expect.poll(app.address).toBe("/topics/fruit");
-});
-
-test("on a desktop a found phrase plays beside its Topic, and Escape leads back to the search", async () => {
-  await page.viewport(1280, 800);
-  const { audio, address } = await open({ content: manySetsCatalog });
-  await field().fill("two of");
-  await userEvent.keyboard("{Enter}");
-  const found = page.getByRole("link", { name: twoOfUs });
-  await expect.element(found).toHaveFocus();
-  await userEvent.keyboard("{Enter}");
-  await expect.poll(address).toBe("/phrases/table-for-two?list=words");
-  await expect.poll(() => audio.started).toHaveLength(1);
-  await expect.element(page.getByRole("link", { name: "Back to your search" })).toBeVisible();
-  await userEvent.keyboard("{Escape}");
-  await expect.poll(address).toBe("/phrases/words");
-  await expect.element(field()).toHaveValue("two of");
-  await expect.element(found).toHaveFocus();
 });
 
 test("with fewer than 20 sets there is no field", async () => {

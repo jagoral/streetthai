@@ -4,7 +4,7 @@ import { expect, test } from "./network-guard.ts";
 test.use({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
 
 for (const { address, back } of [
-  { address: "/phrases/how-much?list=saved", back: "Back to Saved" },
+  { address: "/phrases/how-much?list=topic", back: "Back to First words" },
   { address: "/phrases/how-much?set=numbers", back: "Back to Numbers" },
   { address: "/phrases/thank-you-so-much?simple=thank-you", back: "Back to Thank you" },
 ]) {

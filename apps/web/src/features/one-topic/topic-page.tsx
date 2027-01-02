@@ -1,10 +1,10 @@
 import { phraseGate, type TopicSummary } from "@streetthai/content";
-import { phrasePlaces } from "@streetthai/content/phrase-places";
 import { useHydrated, useNavigate } from "@tanstack/react-router";
 import { useWayBack, type WayBack as Way } from "../../lib/came-from.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import { useKeysInPage } from "../lines/three-keys.tsx";
 import type { StoredLine } from "../lines/row-line.ts";
+import { placeOfTopic } from "../phrases-place/place-of-topic.ts";
 import { PhrasesDesktop } from "../phrases-place/phrases-desktop.tsx";
 import { toPhrases } from "../phrases-place/to-phrases.ts";
 import { usePhrasesPlace, type PhrasesPlace } from "../phrases-place/use-phrases-place.ts";
@@ -72,7 +72,7 @@ export function TopicOnDesktop({ topic, brought }: TopicPageProps) {
   return (
     <PhrasesDesktop
       place={place}
-      openId={placeOf(topic)?.id}
+      openId={placeOfTopic(topic.id)?.id}
       title={topic.title}
       hasVoice
       head={
@@ -125,13 +125,8 @@ function useNewLines(
     .filter((id) => !lines.taught.has(id));
 }
 
-/** The place whose door leads to the Topic. The three free Topics have none, because their lines stand in the places. */
-function placeOf({ id }: TopicSummary) {
-  return phrasePlaces.find(({ topics }) => topics.includes(id));
-}
-
 function wayToPlaceOf(topic: TopicSummary): Way {
-  const place = placeOf(topic);
+  const place = placeOfTopic(topic.id);
   if (place === undefined) return toPhrases;
   return { name: place.title, link: { to: where.place, params: { id: place.id } } };
 }

@@ -76,7 +76,7 @@ function Answers({ onClose }: Answering) {
           {copying.state === "making" ? "Making your copy…" : hand}
         </button>
       )}
-      <OpenCopyButton className={answerClassName} onOpened={onClose} />
+      <OpenCopyButton className={answerClassName} onRead={({ isOpen }) => isOpen && onClose()} />
     </>
   );
 }

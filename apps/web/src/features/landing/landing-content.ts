@@ -4,8 +4,6 @@ import type { ContentCatalog, PhraseSummary, TopicPhrase } from "@streetthai/con
 export interface LandingContent {
   readonly phrase: TopicPhrase;
   readonly freePhrases: number;
-  /** Whether Start opens the first conversation, and not Home. */
-  readonly hasConversation: boolean;
 }
 
 export interface LandingPhrases {
@@ -19,9 +17,7 @@ export async function loadLandingContent(
 ): Promise<LandingContent | undefined> {
   const { first, freePhrases } = landingPhrases(catalog);
   const phrase = first && (await catalog.getPhrase(first.id));
-  return phrase === undefined
-    ? undefined
-    : { phrase, freePhrases, hasConversation: catalog.hasFirstConversation };
+  return phrase === undefined ? undefined : { phrase, freePhrases };
 }
 
 /** The first phrase of "First words", or of the first free Topic until that one is there. */

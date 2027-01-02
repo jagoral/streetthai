@@ -9,7 +9,7 @@ import {
   type Response,
   type Route,
 } from "@playwright/test";
-import { landingTitle } from "../first-phrase.ts";
+import { landingTitle } from "../first-steps.ts";
 import { guardNetwork, type NetworkGuard } from "../network-guard.ts";
 
 /** The widths of a phone and of a laptop, which show two different layouts. */
@@ -163,11 +163,11 @@ export class Device {
     return { stopped, letGo: () => this.page.unroute(scripts, stop) };
   }
 
-  /** The phrases in Saved after the app was opened again. */
+  /** The saved phrases after the app was opened again. */
   async expectSaved(...phraseIds: readonly string[]): Promise<void> {
     await this.visit("/saved");
     if (phraseIds.length === 0) {
-      await expect(this.page.getByText("Nothing saved yet.")).toBeVisible();
+      await expect(this.page.getByText("Nothing saved yet", { exact: true })).toBeVisible();
       return;
     }
     const rows = this.page.locator('a[href*="list=saved"]');
@@ -181,6 +181,18 @@ export class Device {
         ].toSorted();
       })
       .toEqual(phraseIds.toSorted());
+  }
+
+  /** What an older version of the app has left of somebody who opened these phrases. */
+  async openedBefore(...phraseIds: readonly string[]): Promise<void> {
+    await this.load("/privacy");
+    await this.page.evaluate((opened) => {
+      const area = localStorage.getItem("streetthai.area.v1") ?? "";
+      localStorage.setItem(
+        `${area}streetthai.places.v2`,
+        JSON.stringify({ opened, recent: opened }),
+      );
+    }, phraseIds);
   }
 
   /** The phrases that count as opened here. */
@@ -332,6 +344,11 @@ export class Device {
       const area = localStorage.getItem("streetthai.area.v1") ?? "";
       return localStorage.getItem(`${area}streetthai.polite-word.v1`)?.replace("*", "");
     });
+  }
+
+  /** *Today* of somebody who has held no talk yet. */
+  get today(): Locator {
+    return this.page.getByRole("heading", { level: 1, name: /would like to say hello/ });
   }
 
   /** The landing page of somebody who has learned nothing here. */

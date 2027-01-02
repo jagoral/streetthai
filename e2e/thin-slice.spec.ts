@@ -1,14 +1,13 @@
-import firstDays from "../src/content/packs/first-days.json" with { type: "json" };
+import greetings from "../src/content/packs/greetings.json" with { type: "json" };
 import { expect, test } from "./network-guard.ts";
 
 test.use({ serviceWorkers: "block" });
 
-test("a learner goes from Home to Phrases, hears a phrase of the open Topic with a click, stops it on its row and Play starts it again", async ({
+test("a learner goes from Today to Phrases, opens a place, hears a line on its row and again on its own page", async ({
   page,
 }) => {
-  const card = firstDays.phrases.find(({ id }) => id === "can-i-pay-by-card");
-  if (card === undefined) throw new Error("the committed pack lacks the first phrase of the list");
-  const title = card.meaning.replace(/\.$/, "");
+  const card = greetings.phrases.find(({ id }) => id === "how-much");
+  if (card === undefined) throw new Error("the committed pack lacks the phrase about the price");
   const clipUrl = card.lines.male.clip.url;
   await page.addInitScript(() => {
     const started: StartedClip[] = [];
@@ -52,12 +51,13 @@ test("a learner goes from Home to Phrases, hears a phrase of the open Topic with
     .getByRole("link", { name: "Phrases" })
     .click();
   await expect(page.getByRole("heading", { level: 1, name: "Phrases" })).toBeVisible();
-  await page.getByRole("link", { name: /^First days, / }).click();
-  await page.getByRole("link", { name: title, exact: true }).click();
-  await expect(page.getByRole("heading", { level: 2, name: title, exact: true })).toBeVisible();
+  await page.getByRole("link", { name: "Buy and pay" }).click();
+  const play = page.getByRole("button", { name: `Play: ${card.meaning}` });
+  await play.click();
   await expect.poll(startedClips).toEqual([{ src: clipUrl, outcome: "playing" }]);
-  await page.getByRole("link", { name: `${title}, open` }).click();
-  await page.getByRole("button", { name: `Play: ${card.meaning}`, pressed: false }).click();
+  await page.getByRole("link", { name: `${card.meaning} Open` }).click();
+  await expect(page.getByRole("heading", { level: 2, name: card.meaning })).toBeVisible();
+  await play.and(page.locator('[aria-pressed="false"]')).click();
 
   await expect.poll(startedClips).toEqual([
     { src: clipUrl, outcome: "playing" },

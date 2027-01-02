@@ -2,7 +2,7 @@ import type { SpokenLine, TopicSummary, Voice } from "@streetthai/content";
 import type { ReactNode } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useClipPlayback, type ClipPlayback } from "../../audio/use-clip-playback.ts";
-import { ClipError } from "../../components/play-button.tsx";
+import { ClipError } from "../../components/clip-error.tsx";
 import { asTitle } from "../../lib/as-title.ts";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";

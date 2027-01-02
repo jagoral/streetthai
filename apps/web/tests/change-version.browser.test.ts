@@ -16,8 +16,8 @@ afterEach(() => {
 });
 
 test.each([
-  ["Phrases to Settings", "/phrases", "/settings"],
-  ["Home to Food", "/", "/food"],
+  ["Phrases to Today", "/phrases", "/"],
+  ["Today to My days", "/", "/days"],
 ])("a new version opens with the tap from %s, at the address it leads to", (_name, from, to) => {
   const app = openAt(from);
   app.takeOver();
@@ -29,8 +29,8 @@ test.each([
 test.each([
   ["a Topic opens from the list, whose place is only in memory", "/phrases", "/topics/greetings"],
   ["a click opens a phrase that plays at once", "/topics/greetings", "/phrases/hello"],
-  ["Start opens the first conversation", "/", "/hello"],
-  ["the first conversation leads Home", "/hello", "/"],
+  ["Start opens the talk", "/", "/talk"],
+  ["the talk leads to Today", "/talk", "/"],
   ["Next leads to the next phrase", "/phrases/hello", "/phrases/thank-you"],
   ["the arrow leads back to a list", "/topics/greetings", "/phrases"],
   ["only the search changes", "/phrases", "/phrases?set=numbers"],
@@ -45,22 +45,22 @@ test("a new version waits while a clip sounds, and opens with the next tab", () 
   const app = openAt("/phrases");
   app.takeOver();
   app.isSounding = true;
-  app.history.push("/food");
+  app.history.push("/days");
   expect(app.loads).toEqual([]);
   app.isSounding = false;
-  app.history.push("/settings");
-  expect(app.loads).toEqual(["/settings"]);
+  app.history.push("/");
+  expect(app.loads).toEqual(["/"]);
 });
 
 test("a new version waits while a window is open", () => {
   const app = openAt("/phrases");
   app.takeOver();
   const dialog = openWindow();
-  app.history.push("/food");
+  app.history.push("/days");
   expect(app.loads).toEqual([]);
   dialog.remove();
-  app.history.push("/settings");
-  expect(app.loads).toEqual(["/settings"]);
+  app.history.push("/");
+  expect(app.loads).toEqual(["/"]);
 });
 
 test("a file that is gone brings the new version at once, and changes nothing without one", () => {
@@ -120,18 +120,18 @@ test("a window that opens after such a move is safe again", () => {
 
 test("without a new version no move loads the page anew", () => {
   const app = openAt("/phrases");
-  app.history.push("/settings");
+  app.history.push("/days");
   expect(app.loads).toEqual([]);
 });
 
 test("the version that the page came with is not a new one", () => {
   const app = openAt("/phrases");
   changeWorker();
-  app.history.push("/settings");
+  app.history.push("/days");
   expect(app.loads).toEqual([]);
   changeWorker();
-  app.history.push("/food");
-  expect(app.loads).toEqual(["/food"]);
+  app.history.push("/");
+  expect(app.loads).toEqual(["/"]);
 });
 
 test("the part for an untouched page learns what waits and what is in use, and can load the page", async () => {

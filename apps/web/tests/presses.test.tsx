@@ -11,6 +11,8 @@ import { watchPresses } from "../src/audio/presses.ts";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
 import { putThaiFirst } from "../src/audio/thai-first.ts";
 import { AppFrame } from "../src/components/app-shell.tsx";
+import { SideRail } from "../src/components/side-rail.tsx";
+import { placeItems } from "../src/features/three-places/place-items.tsx";
 import { DishDesktop } from "../src/features/food/dish-desktop.tsx";
 import { FoodMenu } from "../src/features/food/food-menu.tsx";
 import { HomeStage } from "../src/features/home/home-stage.tsx";
@@ -112,14 +114,14 @@ test("a practice button sounds under Enter and Space, not under the mouse, a hel
 test("the rail, other buttons, typing and Tab are silent, by mouse and by key", async () => {
   const { sounds } = watch();
   mountScreen(() => (
-    <AppFrame>
+    <AppFrame rail={<SideRail items={placeItems} current={-1} />}>
       <button type="button">Save</button>
       <input aria-label="Email" />
     </AppFrame>
   ));
   await page.getByRole("button", { name: "Save" }).click();
   await userEvent.keyboard("{Enter} {Tab}me {Enter}");
-  await page.getByRole("link", { name: "Food" }).click();
+  await page.getByRole("link", { name: "Phrases" }).click();
   await userEvent.keyboard("{Enter}");
   expect(sounds.heard).toEqual([]);
   expect(sounds.prepared).toBeGreaterThan(0);

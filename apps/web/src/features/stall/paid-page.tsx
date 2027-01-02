@@ -1,7 +1,7 @@
 import type { ConversationCard } from "@streetthai/content";
 import { useState } from "react";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
-import { ClipError } from "../../components/play-button.tsx";
+import { ClipError } from "../../components/clip-error.tsx";
 import { SpelledLine } from "../../components/spelled-line.tsx";
 import { useLateEnter } from "../price-drill/use-late-enter.ts";
 import { PlayGlyph } from "../steps/step-player.tsx";

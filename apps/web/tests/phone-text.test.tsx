@@ -20,7 +20,6 @@ test.each([
   "/settings/help",
   "/plans",
   "/prices",
-  "/hello",
   "/stall",
   "/sounds",
 ])("with the text of the phone at 130%, %s holds its words", async (path) => {
@@ -33,40 +32,12 @@ test.each([
   expect(textWithTouchingLines(main)).toEqual([]);
 });
 
-test.each(["/hello#1", "/hello#2", "/hello#3"])(
-  "with larger text, %s keeps the meanings on the screen of a small phone",
-  async (path) => {
-    await page.viewport(320, 568);
-    growText(1.3);
-    await mountApp(path, { content: todaysCatalog });
-    const main = page.getByRole("main").element();
-    await settle(main);
-    await expect.poll(() => wordsOutside(main)).toEqual([]);
-  },
-);
-
-test.each([1, 1.3])(
-  "at %s times the text size a Phrase Card has room for its meanings",
-  async (scale) => {
-    growText(scale);
-    await mountApp("/phrases/no-chili", { content: todaysCatalog });
-    const main = page.getByRole("main").element();
-    await settle(main);
-    const line = main.querySelector('[data-slot="card-strokes"] .tone-line');
-    if (line === null) throw new Error("the card has no line");
-    const meanings = [...line.querySelectorAll('span[class*="whitespace-nowrap"]')];
-    expect(meanings).toHaveLength(3);
-    const lowest = Math.max(...meanings.map((meaning) => boxOf(meaning).bottom));
-    expect(lowest).toBeLessThanOrEqual(boxOf(line).bottom + 0.5);
-  },
-);
-
 test.each([360, 320])("at %spx and 130% the tab bar still names every tab", async (width) => {
   await page.viewport(width, 740);
   growText(1.3);
   await mountApp("/food", { content: todaysCatalog });
   const bar = page.getByRole("navigation", { name: "Main" });
-  for (const name of ["Learn", "Phrases", "Food", "Settings"]) {
+  for (const name of ["Today", "My days", "Phrases"]) {
     const words = bar.getByRole("link", { name }).getByText(name).element();
     expect(boxOf(words).width).toBeGreaterThan(20);
     expect(words.scrollWidth).toBeLessThanOrEqual(words.clientWidth);

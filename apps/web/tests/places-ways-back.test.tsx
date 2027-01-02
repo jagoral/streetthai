@@ -96,7 +96,6 @@ test("rule 24: the gear opens Settings, which leads back to the place by its nam
   const app = await mountPlaces(where.days);
   await page.getByRole("link", { name: "Settings" }).click();
   await expect.element(title("Settings")).toBeVisible();
-  await expect.element(barOfToday()).not.toBeVisible();
   await page.getByRole("link", { name: "Help", exact: false }).first().click();
   await page.getByRole("link", { name: "Back to Settings" }).click();
   await page.getByRole("link", { name: "Back to My days" }).click();
@@ -104,21 +103,12 @@ test("rule 24: the gear opens Settings, which leads back to the place by its nam
   await expect.element(page.getByRole("link", { name: "Settings" })).toHaveFocus();
 });
 
-test("who never saw the three places has no way back to them, and the bar of today", async () => {
-  const app = await mountPlaces("/phrases");
-  await page.getByRole("link", { name: /^First words/ }).click();
-  await expect.element(page.getByRole("link", { name: "Back to Phrases" })).toBeVisible();
-  await page.getByRole("link", { name: "Back to Phrases" }).click();
-  await expect.poll(app.address).toBe("/phrases");
-  await page.getByRole("link", { name: "Settings" }).click();
+test("Settings opened by its address leads to Today", async () => {
+  const app = await mountPlaces("/settings");
   await expect.element(title("Settings")).toBeVisible();
-  await expect.element(barOfToday()).toBeVisible();
-  await expect.element(page.getByRole("link", { name: /^Back to/ })).not.toBeInTheDocument();
+  await page.getByRole("link", { name: "Back to Today" }).click();
+  await expect.poll(app.address).toBe(where.today);
 });
-
-function barOfToday() {
-  return page.getByRole("navigation", { name: "Main", includeHidden: true }).last();
-}
 
 function title(name: string) {
   return page.getByRole("heading", { level: 1, name, exact: true });

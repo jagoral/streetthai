@@ -13,10 +13,12 @@ test("on a phone a locked Topic leads to the Paywall, and starting the free days
 
   await page.goto("/phrases/hello");
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+  await page.getByRole("button", { name: "Save phrase" }).click();
   await page.getByRole("link", { name: "Back to First words" }).click();
   await page.getByRole("link", { name: "Back to Phrases" }).click();
 
-  await page.getByRole("link", { name: /^Paying and shopping, .*, locked$/ }).click();
+  await page.getByRole("link", { name: "Buy and pay" }).click();
+  await page.getByRole("link", { name: /^Paying and shopping, \d+ phrases/ }).click();
   await page.getByRole("link", { name: "See the Thailand Pass" }).click();
 
   const title = page.getByRole("heading", { level: 1, name: "Thailand Pass" });
@@ -51,14 +53,14 @@ test("on a phone a locked Topic leads to the Paywall, and starting the free days
   await page.getByRole("button", { name: "Open Paying and shopping" }).click();
 
   await expect(question.getByText("“Hello!”")).toBeVisible();
-  const openLocked = { name: `Open: ${locked.meaning}` };
+  const openLocked = { name: `${locked.meaning} Open` };
   await expect(page.getByRole("link", { ...openLocked, includeHidden: true })).toBeAttached();
   await question.getByRole("button", { name: "Yes, it is mine" }).click();
   await page.getByRole("button", { name: "Put it into my account" }).click();
 
   await expect(page.getByRole("heading", { level: 1, name: "Paying and shopping" })).toBeVisible();
   await expect(page.getByRole("link", openLocked)).toBeAttached();
-  await page.getByRole("link", { name: "Back to Phrases" }).click();
+  await page.getByRole("link", { name: "Back to Buy and pay" }).click();
   await expect(
     page.getByRole("link", { name: /^Paying and shopping, \d+ phrases$/ }),
   ).toBeVisible();

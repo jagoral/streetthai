@@ -46,7 +46,7 @@ async function isOpen(name: TodayName): Promise<MountedApp> {
 /** Taps Start while the words of the talks are still on their way. */
 async function tapTooEarly(phone: TalkPhone) {
   const { promise: words, resolve: letRead } = Promise.withResolvers<void>();
-  const app = await openToday(phone, "/new", {
+  const app = await openToday(phone, "/", {
     content: {
       ...wholeLibrary,
       loadTalkLines: async (ids) => {
@@ -75,19 +75,19 @@ test("a length is only chosen, one button starts the talk with it, and the next 
   await expect.element(page.getByRole("group", { name: "How long do you have?" })).toBeVisible();
   await expect.element(lengthOf("3 minutes")).toBeChecked();
   await lengthOf("1 minute").click();
-  expect(app.address()).toBe("/new");
+  expect(app.address()).toBe("/");
   await expect.element(lengthOf("1 minute")).toBeChecked();
   await userEvent.keyboard("{Enter}");
-  await expect.poll(app.address).toBe("/new/talk");
+  await expect.poll(app.address).toBe("/talk");
   expect(phone.local.get(talkLengthKey)).toBe("1");
   expect(JSON.parse(phone.local.get(talkRecordKey) ?? "{}")).toMatchObject({
     visit: { minutes: 1, evening: 4 },
   });
   await button("Leave the talk").click();
   await expect.poll(state).toBe("left");
-  expect(app.address()).toBe("/new");
+  expect(app.address()).toBe("/");
   await button("Begin again").click();
-  await expect.poll(app.address).toBe("/new/talk");
+  await expect.poll(app.address).toBe("/talk");
   expect(JSON.parse(phone.local.get(talkRecordKey) ?? "{}")).toMatchObject({
     visit: { minutes: 1, evening: 4 },
   });
@@ -145,29 +145,29 @@ test.each([4, 6])(
 test("the picture does the same as the large button", async () => {
   const app = await isOpen("left");
   today()?.querySelector<HTMLButtonElement>('[data-slot="today-picture"]')?.click();
-  await expect.poll(app.address).toBe("/new/talk");
+  await expect.poll(app.address).toBe("/talk");
 });
 
 test("Back after a talk does not open the talk again", async () => {
-  const app = await openToday(phoneBefore({ evening: 4 }), "/new", { before: ["/new/days"] });
+  const app = await openToday(phoneBefore({ evening: 4 }), "/", { before: ["/days"] });
   await button("Start the talk").click();
-  await expect.poll(app.address).toBe("/new/talk");
+  await expect.poll(app.address).toBe("/talk");
   await button("Leave the talk").click();
   await expect.poll(state).toBe("left");
   app.router.history.back();
-  await expect.poll(app.address).not.toBe("/new/talk");
+  await expect.poll(app.address).not.toBe("/talk");
 });
 
 test("who opens the address of the talk without one comes to Today", async () => {
-  const app = await openToday(phoneBefore({ evening: 4 }), "/new/talk");
+  const app = await openToday(phoneBefore({ evening: 4 }), "/talk");
   await expect.poll(state).toBe("before");
-  expect(app.address()).toBe("/new");
+  expect(app.address()).toBe("/");
 });
 
 test("the picture of today opens that day, and the way back leads to Today", async () => {
   const app = await isOpen("done");
   await page.getByRole("link", { name: /Now in My days$/ }).click();
-  await expect.poll(app.address).toMatch(/^\/new\/days\/told#2027-01-02/);
+  await expect.poll(app.address).toMatch(/^\/days\/told#2027-01-02/);
   await page.getByRole("link", { name: "Back to Today" }).click();
   await expect.poll(state).toBe("done");
 });
@@ -175,7 +175,7 @@ test("the picture of today opens that day, and the way back leads to Today", asy
 test("after a whole talk the way leads to it in My days", async () => {
   const app = await isOpen("done-whole-talk");
   await page.getByRole("link", { name: "See it in My days" }).click();
-  await expect.poll(app.address).toMatch(/^\/new\/days\/held#2027-01-02\.lunch-with-ploy/);
+  await expect.poll(app.address).toMatch(/^\/days\/held#2027-01-02\.lunch-with-ploy/);
 });
 
 test("the errand plays its line, and Show holds it out", async () => {
@@ -187,15 +187,15 @@ test("the errand plays its line, and Show holds it out", async () => {
 });
 
 test("the page opens as the server sent it, without an error", async () => {
-  await openToday(await phones.before(), "/new", { isFromServer: true });
+  await openToday(await phones.before(), "/", { isFromServer: true });
   await expect.poll(state).toBe("before");
 });
 
 test("a tap on Start before the phone has read its data begins the talk once it has", async () => {
   const { app, letRead } = await tapTooEarly(phoneBefore({ evening: 4 }));
-  expect(app.address()).toBe("/new");
+  expect(app.address()).toBe("/");
   letRead();
-  await expect.poll(app.address).toBe("/new/talk");
+  await expect.poll(app.address).toBe("/talk");
 });
 
 test("the same tap begins no second talk on a day that had one", async () => {
@@ -203,14 +203,14 @@ test("the same tap begins no second talk on a day that had one", async () => {
   letRead();
   await expect.element(button("One more talk now")).toBeVisible();
   expect(isWaiting()).toBe("false");
-  expect(app.address()).toBe("/new");
+  expect(app.address()).toBe("/");
 });
 
 test("whoever taps nothing before the phone has read its data stays on Today", async () => {
   const app = await openToday(phoneBefore({ evening: 4 }));
   await expect.poll(isWaiting).toBe("false");
   expect(start()?.textContent).toContain("Start the talk");
-  expect(app.address()).toBe("/new");
+  expect(app.address()).toBe("/");
 });
 
 test("the talk of today brings the line that the Learner chose with “Learn it next”", async () => {
@@ -218,7 +218,7 @@ test("the talk of today brings the line that the Learner chose with “Learn it 
   phone.local.set(learnNextKey, JSON.stringify({ taken: ["wifi-password"] }));
   const app = await openToday(phone);
   await button("Start the talk").click();
-  await expect.poll(app.address).toBe("/new/talk");
+  await expect.poll(app.address).toBe("/talk");
   await expect.element(button("Leave the talk")).toBeVisible();
   expect(phone.local.get(talkRecordKey)).toContain("wifi-password");
 });
@@ -233,7 +233,7 @@ test("after a long time one minute is chosen, which nothing keeps, and another t
     ?.click();
   start()?.click();
   start()?.click();
-  await expect.poll(app.address).toBe("/new/talk");
+  await expect.poll(app.address).toBe("/talk");
   expect(JSON.parse(phone.local.get(talkRecordKey) ?? "{}")).toMatchObject({
     visit: { minutes: 6, evening: 8 },
   });
@@ -242,7 +242,7 @@ test("after a long time one minute is chosen, which nothing keeps, and another t
 test("Enter starts the talk while nothing else has the focus", async () => {
   const app = await isOpen("before");
   await userEvent.keyboard("{Enter}");
-  await expect.poll(app.address).toBe("/new/talk");
+  await expect.poll(app.address).toBe("/talk");
 });
 
 test("the button that one sees gets the tap, in the very moment in which it can be pressed", async () => {
@@ -260,7 +260,7 @@ test("the button that one sees gets the tap, in the very moment in which it can 
     look();
   });
   expect(await tapped).toBeInstanceOf(HTMLButtonElement);
-  await expect.poll(app.address).toBe("/new/talk");
+  await expect.poll(app.address).toBe("/talk");
 });
 
 test("the lines behind the one of today stand in a sheet, each with its use", async () => {

@@ -55,16 +55,12 @@ _Avoid_: buffer, cache window, offline grace
 
 ## Places in the App
 
-**Learn**:
-The first tab. It holds the **Steps of Today** and leads the **Learner** through them, and teaches nothing outside them.
-_Avoid_: Home, dashboard, lesson tab
-
-**Steps of Today**:
-What the **Learner** does on one day, in this order: some phrases from earlier days, and the new phrases of one **Scene**. They stand under the heading "Today", and the day ends when both are done. More phrases from earlier days are an offer after that.
-_Avoid_: plan, goals, tasks, streak, lesson
+**Today**:
+The first place in the app. It shows one picture, says what waits this evening, and its one button starts the talk. Afterwards it says what the **Learner** can say now.
+_Avoid_: Home, Learn, dashboard, lesson tab
 
 **Phrases**:
-The tab where the **Learner** looks something up: the **Topics**, the **Word Sets**, the prices, the answers and the phrases of the **Memory Bank**.
+The place where the **Learner** looks something up: **Your Lines**, the **Phrase Places** with their **Topics** and dishes, the **Word Sets**, and the exercises by ear.
 _Avoid_: library, catalog, courses
 
 **Phrase Place**:
@@ -114,7 +110,7 @@ The English meaning of one word of a **Phrase Card**, a **Reply Variant**, a **B
 _Avoid_: gloss, word gloss, breakdown
 
 **First Conversation**:
-The first meeting with a neighbour, Bee, made of lines the free **Topics** "First words" and "Getting to know people" already have: the **Learner** says hello, their name, their country and their work.
+The first meeting with a neighbour, Bee, in the older app. Nobody can open it any more. What a **Learner** said there, with their name, country and work, still counts.
 _Avoid_: onboarding, tutorial, role-play, dialogue
 
 **First Visit**:

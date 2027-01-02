@@ -1,3 +1,4 @@
+import { where } from "../three-places/where.ts";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { cn } from "../../lib/utils.ts";
@@ -8,8 +9,7 @@ import { pillLook, PriceScreenFrame } from "../price-drill/price-question-screen
 import type { PricesExit } from "../price-drill/prices-search.ts";
 import { TopicPicture } from "../topics/topic-picture.tsx";
 import { stagePill, stageQuiet, stageTitle } from "./answer-end-stage.tsx";
-import { answersPicture, answersTitle, opensLater } from "./answers-words.ts";
-import { useWayOn } from "./use-way-on.ts";
+import { answersPicture, answersTitle, opensLater, toToday } from "./answers-words.ts";
 
 export interface AnswersLaterProps {
   exit: PricesExit;
@@ -19,14 +19,13 @@ export interface AnswersLaterProps {
 
 /** Listen to answers on a phone while the Learner met too few phrases: what it is, and the way on. */
 export function AnswersLater({ exit, met }: AnswersLaterProps) {
-  const wayOn = useWayOn();
   return (
     <PriceScreenFrame
       exit={exit}
       footer={
         <div className="pb-1.5">
-          <Link to={wayOn.to} className={pillLook}>
-            {wayOn.words}
+          <Link to={where.today} className={pillLook}>
+            {toToday}
           </Link>
         </div>
       }
@@ -52,10 +51,9 @@ export interface AnswersLaterStageProps extends AnswersLaterProps {
 /** The same on a desktop: the picture beside the words, in the middle of the stage. */
 export function AnswersLaterStage({ exit, met, onClose }: AnswersLaterStageProps) {
   const navigate = useNavigate();
-  const wayOn = useWayOn();
   const title = useRef<HTMLHeadingElement>(null);
   useEffect(() => title.current?.focus({ preventScroll: true }), []);
-  useStageKeys({ Escape: onClose, Enter: () => void navigate({ to: wayOn.to }) });
+  useStageKeys({ Escape: onClose, Enter: () => void navigate({ to: where.today }) });
   return (
     <main className="flex h-dvh overflow-y-auto bg-background px-10 py-12 text-foreground snug:px-14 grand:px-22">
       <div className="m-auto flex items-center gap-12 roomy:gap-16">
@@ -73,11 +71,11 @@ export function AnswersLaterStage({ exit, met, onClose }: AnswersLaterStageProps
           </p>
           <div className="flex flex-wrap items-center gap-4 pt-9">
             <Link
-              to={wayOn.to}
+              to={where.today}
               aria-keyshortcuts="Enter"
               className={cn(stagePill, "w-auto px-8 snug:w-auto roomy:w-auto grand:w-auto")}
             >
-              {wayOn.words}
+              {toToday}
               <KeyHint>Enter</KeyHint>
             </Link>
             <ExitLink exit={exit} aria-keyshortcuts="Escape" className={cn(stageQuiet, "gap-2.5")}>

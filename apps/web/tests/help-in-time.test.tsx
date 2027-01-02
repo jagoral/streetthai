@@ -1,7 +1,7 @@
 import { createContentCatalog } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { describe, expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
+import { page } from "vitest/browser";
 import { mountApp, useAppPage, type AppSetup, type MountedApp } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
 import {
@@ -56,14 +56,6 @@ describe("the Topic about help", () => {
     await expect.element(heading("First days")).toBeVisible();
     await expect.element(heading("Call for help")).not.toBeInTheDocument();
   });
-
-  test("on a laptop a click opens one and plays it", async () => {
-    await page.viewport(1280, 800);
-    const app = await open("/topics/health");
-    await page.getByRole("link", { name: "Please call an ambulance!" }).click();
-    await expect.poll(app.address).toBe("/phrases/call-an-ambulance");
-    await expect.poll(() => app.audio.started.length).toBe(1);
-  });
 });
 
 test.each(["/", "/phrases", "/topics/health"])(
@@ -80,58 +72,8 @@ test.each(["/", "/phrases", "/topics/health"])(
   },
 );
 
-describe.each([390, 1280])("the field on Phrases at %i px", (width) => {
-  test("finds the free phrase first, and Back leads to what was found", async () => {
-    await page.viewport(width, 844);
-    const app = await open("/phrases");
-    await field().fill("help");
-    const phrase = page.getByRole("link", { name: /^Please help me!, First days/ });
-    await expect.element(phrase).toBeVisible();
-    expect(document.querySelector("main section h2")?.textContent).toBe("Phrases");
-    await phrase.click();
-    await expect.poll(app.address).toBe("/phrases/help-me?list=phrases");
-    await page
-      .getByRole("link", {
-        name: width === 1280 ? "Back to your search" : "Back to Phrases",
-        exact: true,
-      })
-      .click();
-    await expect.poll(app.address).toBe("/phrases");
-    await expect.element(field()).toHaveValue("help");
-    await expect.element(phrase).toHaveFocus();
-    await page.getByRole("button", { name: "Clear" }).click();
-    await expect.element(page.getByRole("link", { name: /^First days/ })).toBeVisible();
-  });
-});
-
-test("after another tab Phrases shows all Topics again", async () => {
-  await open("/phrases");
-  await field().fill("help");
-  await expect.element(page.getByRole("link", { name: /^Please help me!/ })).toBeVisible();
-  await page.getByRole("link", { name: "Learn" }).click();
-  await page.getByRole("link", { name: "Phrases" }).click();
-  await expect.element(field()).toHaveValue("");
-});
-
-test("on a laptop Down goes from the field through the results, and Escape leads back to it", async () => {
-  await page.viewport(1280, 800);
-  const app = await open("/phrases");
-  await field().fill("ambulance");
-  await userEvent.keyboard("{ArrowDown}");
-  await expect
-    .element(page.getByRole("link", { name: /^Please call an ambulance!/ }))
-    .toHaveFocus();
-  expect(app.address()).toBe("/phrases");
-  await userEvent.keyboard("{Escape}");
-  await expect.element(field()).toHaveFocus();
-});
-
 function open(path: string, setup: AppSetup = {}): Promise<MountedApp> {
   return mountApp(path, { content, ...setup });
-}
-
-function field() {
-  return page.getByRole("searchbox");
 }
 
 function heading(name: string) {

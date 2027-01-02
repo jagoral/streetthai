@@ -47,7 +47,7 @@ export function LinkRow({
           onOpen?.();
         }}
         aria-label={words.filter((part) => part !== undefined).join(", ")}
-        className="-mx-2 flex min-h-15 items-center gap-3.5 rounded-2xl px-2 py-1.5 touch-control transition-colors duration-120 ease-settle wrap-anywhere hover:bg-muted active:bg-tab-pill active:duration-0"
+        className="flex min-h-15 items-center gap-3.5 rounded-2xl py-1.5 touch-control row-reaches-2 wrap-anywhere hover:[--row:var(--muted)] active:[--row:var(--tab-pill)] active:duration-0"
       >
         {picture}
         <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3">

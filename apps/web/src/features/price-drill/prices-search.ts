@@ -2,7 +2,7 @@ import type { LinkProps } from "@tanstack/react-router";
 import type { LeftList } from "../../stage/stage-memory.ts";
 import { originSearch, wayToFound, type FoundIn, type SetSearch } from "../saved/list-search.ts";
 
-/** The part of the address of Listen to prices that keeps where it was opened, unless it was on Learn. */
+/** The part of the address of Listen to prices that keeps where it was opened, where one of these did. */
 export interface PricesSearch extends SetSearch {
   /** The id of the Word Set that led there. `from` then says where the set was opened. */
   set?: string;

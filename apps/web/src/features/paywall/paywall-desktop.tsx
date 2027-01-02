@@ -1,5 +1,5 @@
 import type { PhraseCard, TopicSummary, WordSetSummary } from "@streetthai/content";
-import { Suspense, useState } from "react";
+import { Suspense, useState, type ReactNode } from "react";
 import type { ClickSoundsSetting } from "../../audio/click-sounds-setting.ts";
 import { useAccess, type AccessStore } from "../../billing/access-store.ts";
 import type { BillingApiClient } from "../../billing/api-client.ts";
@@ -10,12 +10,8 @@ import { ListPane, ListStage } from "../../stage/list-stage.tsx";
 import { StageFrame, StageHeading, headingTop } from "../../stage/stage-frame.tsx";
 import { createStageMemory, type StageMemory } from "../../stage/stage-memory.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
-import { useLearnerVoice } from "../learner/use-learner-voice.ts";
-import { SavedPane } from "../saved/saved-pane.tsx";
 import type { PhraseSave, SavedHere } from "../saved/use-saved.tsx";
 import { SettingsPane } from "../settings/settings-pane.tsx";
-import type { Places } from "../topics/places.ts";
-import { TopicsPane } from "../topics/topics-pane.tsx";
 import { WordsPane } from "../words/words-pane.tsx";
 import { OfferStage } from "./offer-stage.tsx";
 import type { OfferLead } from "./offer-lead.ts";
@@ -30,9 +26,9 @@ export interface PaywallDesktopFrameProps {
   accessStore: AccessStore;
   memory: StageMemory;
   clickSoundsSetting: ClickSoundsSetting;
-  topics: readonly TopicSummary[];
   sets: readonly WordSetSummary[];
-  places: Places;
+  /** The list of Phrases, which stands beside the offer of a locked phrase or Topic. It rests while a payment runs. */
+  listOfPhrases: (isResting: boolean) => ReactNode;
   /** The locked Word Set that led here. */
   set?: WordSetSummary | undefined;
   topic?: TopicSummary | undefined;
@@ -95,29 +91,16 @@ function OfferPane({
   clock,
   memory,
   clickSoundsSetting,
-  topics,
   sets,
-  places,
+  listOfPhrases,
   set,
   topic,
   phrase,
-  saved,
   access,
   waiting,
   onClose,
 }: OfferPaneProps) {
-  const voice = useLearnerVoice(connection);
-  if (phrase !== undefined && saved?.list === "saved") {
-    return (
-      <SavedPane
-        saved={saved}
-        openId={phrase.id}
-        access={access}
-        memory={memory}
-        waiting={waiting}
-      />
-    );
-  }
+  if (phrase !== undefined) return listOfPhrases(waiting);
   if (set !== undefined) {
     return (
       <WordsPane
@@ -130,22 +113,7 @@ function OfferPane({
       />
     );
   }
-  if (topic !== undefined) {
-    return (
-      <TopicsPane
-        topics={topics}
-        openId={topic.id}
-        voice={voice}
-        access={access}
-        memory={memory}
-        savedCount={saved?.rows?.length}
-        sets={sets}
-        places={places}
-        onReopen={onClose}
-        waiting={waiting}
-      />
-    );
-  }
+  if (topic !== undefined) return listOfPhrases(waiting);
   return (
     <Suspense
       fallback={

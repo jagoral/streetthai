@@ -13,7 +13,9 @@ test("after one load the service worker controls the page and serves the shell o
   await page.reload();
 
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
-  await expect(page.getByRole("heading", { level: 1, name: "StreetThai" })).toBeVisible();
-  await expect(page.getByRole("button", { name: /^Play: / })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 1, name: /would like to say hello/ }),
+  ).toBeVisible();
+  await expect(page.getByRole("button", { name: "Start", exact: true })).toBeVisible();
   expect(await page.evaluate(() => navigator.serviceWorker.controller?.state)).toBe("activated");
 });

@@ -30,7 +30,7 @@ export function PlacesFrame({ children }: PlacesFrameProps) {
       <div
         data-learner-shell=""
         data-places=""
-        className="group/shell [--tab-glass:var(--card)] lg:pl-24 lg:[--tab-clear:--spacing(8)] dark:[--tab-glass:#2b2b2d]"
+        className="group/shell [--tab-glass:var(--card)] lg:pl-24 lg:[--tab-clear:--spacing(8)] landing:pl-0 landing:[--tab-clear:0px] dark:[--tab-glass:#2b2b2d]"
       >
         <div className="overflow-x-clip">
           <div ref={screen} data-slot="tab-screen">

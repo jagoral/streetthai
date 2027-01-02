@@ -191,7 +191,7 @@ export function FoundWords({
           way={{ to: "/food" }}
           name="food"
           title={chosenName(taste.chosen)}
-          from={`${taste.dishes.length} ${taste.dishes.length === 1 ? "dish" : "dishes"} in Food`}
+          from={`${taste.dishes.length} ${taste.dishes.length === 1 ? "dish" : "dishes"}`}
           picture={taste.dishes.slice(0, 1).map(({ slug }) => (
             <DishPicture key={slug} slug={slug} />
           ))}
@@ -219,7 +219,7 @@ export function FoundWords({
             way={{ to: "/food" }}
             name="food"
             title="All dishes"
-            from={`${found.allDishes.length} in Food`}
+            from={`${found.allDishes.length} dishes`}
             picture={<DishPicture slug={firstDish.slug} />}
             isLocked={false}
             focusReturn={focusReturn}

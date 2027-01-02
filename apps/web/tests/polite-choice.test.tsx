@@ -3,6 +3,7 @@ import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { politeWordKey } from "../src/db/learner-voice-store.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
+import { buildUpCatalog } from "./build-up-library.ts";
 import type { PageSize } from "./screen-checks.ts";
 
 const phone: PageSize = [390, 844];
@@ -17,7 +18,7 @@ test.each([
   "on %s a tap sounds, saves and marks the word at once, and the card closes later",
   async (_, size) => {
     await page.viewport(...size);
-    const { audio, local, sleeps } = await open("/phrases/less-sweet");
+    const { audio, local, sleeps } = await open("/phrases/build/can");
     await expect.element(card("female")).toHaveAttribute("aria-pressed", "false");
     await expect.element(card("male")).toHaveAttribute("aria-pressed", "false");
 
@@ -35,7 +36,7 @@ test.each([
 );
 
 test("a tap on the other word changes the choice, and its own time begins", async () => {
-  const { audio, local, sleeps } = await open("/phrases/less-sweet");
+  const { audio, local, sleeps } = await open("/phrases/build/can");
   await card("female").click();
   await card("male").click();
   await expect.element(card("male")).toHaveAttribute("aria-pressed", "true");
@@ -52,7 +53,7 @@ test("a tap on the other word changes the choice, and its own time begins", asyn
 });
 
 test("without the sound, as without a signal, it is chosen and the card closes", async () => {
-  const { audio, local, sleeps } = await open("/phrases/less-sweet");
+  const { audio, local, sleeps } = await open("/phrases/build/can");
   audio.playPart = () => {};
   await card("female").click();
   await expect.element(card("female")).toHaveAttribute("aria-pressed", "true");
@@ -70,7 +71,7 @@ interface Sleep {
 /** Opens the page for somebody without a polite word. The time that the card stays ends when the test says so. */
 async function open(path: string) {
   const local = new Map<string, string>();
-  const app = await mountApp(path, { isNew: true, local });
+  const app = await mountApp(path, { content: buildUpCatalog, isNew: true, local });
   await expect.element(question()).toBeVisible();
   const sleeps: Sleep[] = [];
   app.clock.sleep = (ms) => {

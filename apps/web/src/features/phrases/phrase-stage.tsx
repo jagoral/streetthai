@@ -7,7 +7,8 @@ import { useSlower, type SlowerStore } from "../../audio/slower-store.ts";
 import { useHasFailed, useHeard } from "../../audio/use-heard.ts";
 import { useRepliesAhead } from "../../audio/use-clips-ahead.ts";
 import { useClipPlayback, type ClipPlayback } from "../../audio/use-clip-playback.ts";
-import { ClipError, PlayButton } from "../../components/play-button.tsx";
+import { ClipError } from "../../components/clip-error.tsx";
+import { PlayButton } from "../../components/play-button.tsx";
 import { SaidAfterSound } from "../../components/said-after-sound.tsx";
 import { slowerRate } from "../../components/slower-toggle.tsx";
 import {

@@ -14,8 +14,10 @@ test("Today asks for its code and all that this needs, each file once, after the
     ["today-open-1.js", "part.js"],
     (name) => code.get(name) ?? "",
   );
-  expect(html).toContain('if(document.scene)["today-open-1.js","part.js","deep.js"]');
-  const order = ["document.scene=1", "if(document.scene)", "<main"].map((part) =>
+  expect(html).toContain(
+    'if(document.scene&&!("landing"in document.documentElement.dataset))["today-open-1.js","part.js","deep.js"]',
+  );
+  const order = ["document.scene=1", "if(document.scene&&", "<main"].map((part) =>
     html.indexOf(part),
   );
   expect(order).toEqual(order.toSorted((one, other) => one - other));

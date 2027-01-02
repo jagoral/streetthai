@@ -42,7 +42,7 @@ export function PhraseOnDesktop({ loaded, search }: PhraseOnDesktopProps) {
   const { card } = loaded;
   const { focusReturn } = useRouteContext({ from: "__root__" });
   const place = usePhrasesPlace();
-  const { way, groups, search: besideSearch } = useLineList(card, search, place);
+  const { way, scrolled, groups, search: besideSearch } = useLineList(card, search, place);
   const [sound, setSound] = useState<StageSound>(silent);
   useEffect(() => {
     focusReturn.follow("lines", card.id);
@@ -52,6 +52,7 @@ export function PhraseOnDesktop({ loaded, search }: PhraseOnDesktopProps) {
       list={
         <LinesPane
           back={way}
+          scrolled={scrolled}
           groups={groups.map(({ title, phrases }) => ({
             title,
             rows: phrases.map(({ id, meaning }) => ({

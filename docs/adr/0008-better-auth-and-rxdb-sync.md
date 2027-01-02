@@ -39,7 +39,7 @@ The server stores only the SHA-256 of the handoff ID, and a claim deletes the ro
 
 The rules are pure functions in [`@streetthai/progress`](../../packages/progress/index.ts). The route and the device call the same ones. Without an account all progress stays on the device.
 
-RxDB's replication protocol is not used. In it one side of a conflict wins, but progress made on two devices must be added together. Most of the progress is also not in RxDB: Learn needs it before the database opens, so it is in `localStorage`.
+RxDB's replication protocol is not used. In it one side of a conflict wins, but progress made on two devices must be added together. Most of the progress is also not in RxDB: *Today* needs it before the database opens, so it is in `localStorage`.
 
 | Kind | Rule when two devices differ |
 | :-- | :-- |
@@ -184,7 +184,7 @@ The **Diary** holds what the **Learner** told about their own days, for *My Days
 - **The day begins at 4 in the morning** by the clock of the phone ([`learnerDay`](../../apps/web/src/features/days/learner-day.ts)). The **Checks** that *My Days* notes go by it too, and `met-days` still counts from midnight.
 - **A told day counts as learned.** With two people on one phone, whoever signs in would otherwise read what the other one did. So the question about an area without an owner also comes when nothing else than a day is there. A "yes" adds each day that is not there yet.
 - **After a "no" the days are parted like the rest.** The record of an area cannot hold them, so each time it is written, `streetthai.days-noted.v1` says up to which day the app knew whose they are. Older days go to the owner, and newer ones into the area of nobody.
-- **The address of a day names it only behind the `#`** (`/new/days/told#2026-11-28`, in [`day-address.ts`](../../apps/web/src/features/days/day-address.ts)). A browser sends that part to no server, so no log says on which days somebody told something. A month and a whole talk do the same.
+- **The address of a day names it only behind the `#`** (`/days/told#2026-11-28`, in [`day-address.ts`](../../apps/web/src/features/days/day-address.ts)). A browser sends that part to no server, so no log says on which days somebody told something. A month and a whole talk do the same.
 - **A day that is said again counts as a return of its line** ([`day-return.ts`](../../apps/web/src/features/days/day-return.ts)), once a day, and as `unsure` when the first word stood there. To open or to hear it counts nothing.
 - **A sign-out deletes no day.** Nothing else holds them, so the area waits on the phone, unseen, until its owner signs in there again. Only the removal in Settings, which somebody confirms, deletes it.
 - **A copy is read as text.** The file is a page with its own rule against every script and every request, and the entries stand in it once more as JSON. The app takes only that part, reads it with the parser of the Diary, and shows it as text.

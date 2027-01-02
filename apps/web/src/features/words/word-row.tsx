@@ -4,7 +4,7 @@ import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useClipPlayback } from "../../audio/use-clip-playback.ts";
 import { CloseIcon } from "../../components/close-icon.tsx";
 import { useVoiced } from "../../components/device-marks.tsx";
-import { ClipError } from "../../components/play-button.tsx";
+import { ClipError } from "../../components/clip-error.tsx";
 import { ToneSyllables } from "../../components/tone-syllables.tsx";
 import { cn } from "../../lib/utils.ts";
 import type { RideMotion } from "../../ride/ride-motion.ts";
@@ -321,7 +321,7 @@ function YourTurn({ isOn }: YourTurnProps) {
       aria-hidden="true"
       data-slot="your-turn"
       className={cn(
-        "word-lanes-turn text-ui-sm whitespace-nowrap",
+        "word-lanes-turn min-w-0 text-ui-sm text-balance",
         isOn ? "transition-opacity duration-140 ease-settle" : "invisible opacity-0",
       )}
     >

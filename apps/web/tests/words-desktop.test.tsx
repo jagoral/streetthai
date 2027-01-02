@@ -1,10 +1,11 @@
+import { phrasePlace } from "@streetthai/content/phrase-places";
 import type { ContentCatalog } from "@streetthai/content";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { ClipPlaybackError } from "../src/audio/audio-player.ts";
 import { mountApp, useAppPage, type AppSetup, type MountedApp } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
-import { buildUpCatalog } from "./build-up-library.ts";
+
 import { boxOf, expectNoOverlap, expectReadable, pressButton, settle } from "./screen-checks.ts";
 import {
   catalogOf,
@@ -19,6 +20,8 @@ const withPass: AppSetup = {
   signedInAs: learner,
   serve: (server) => server.passUntil(daysAfter(30)),
 };
+
+const toWords = page.getByRole("link", { name: new RegExp(`^${phrasePlace("words").title}`) });
 
 useAppPage("words-desktop-test", [1280, 800]);
 
@@ -35,7 +38,7 @@ test("Words opens the first set beside all others, and a click opens another at 
 
 test("Up and Down in the list go from set to set in silence and add no step to Back", async () => {
   const app = await open("/phrases", withPass);
-  await pressButton(link("Words. 4 sets"));
+  await toWords.click();
   await expect.element(link("Numbers, 14 words, open")).toHaveFocus();
   await userEvent.keyboard("{ArrowDown}{ArrowDown}");
   await expect.poll(app.address).toBe("/phrases/words/fruits");
@@ -58,68 +61,12 @@ test("Enter on the row of another set opens that set, and plays nothing", async 
 
 test.each(["Escape", "the arrow"])("%s leads back to Phrases and to its row", async (way) => {
   const app = await open("/phrases");
-  await pressButton(link("Words. 4 sets, 1 free"));
+  await pressButton(toWords);
   await expect.element(heading("Numbers")).toBeVisible();
   if (way === "Escape") await userEvent.keyboard("{Escape}");
   else await pressButton(link("Back to Phrases"));
   await expect.poll(app.address).toBe("/phrases");
-  await expect.element(link("Words. 4 sets, 1 free")).toHaveFocus();
-});
-
-test("a Topic has its sets after its Scenes, and Back leads to the Topic, also from the phrase", async () => {
-  const { id, title } = topicOf("numbers");
-  const app = await open(`/topics/${id}`);
-  const numbers = link("Numbers, 14 words");
-  await expect.element(numbers).toBeVisible();
-  expect(headings(3).at(-1)).toBe("Words");
-  await pressButton(numbers);
-  await pressButton(closingRow());
-  await expect.element(link("Back to Numbers")).toBeVisible();
-  await userEvent.keyboard("{Escape}");
-  await expect.element(closingRow()).toHaveFocus();
-  await pressButton(link(`Back to ${title}`));
-  await expect.poll(app.address).toBe(`/topics/${id}`);
-  await expect.element(numbers).toHaveFocus();
-});
-
-test.each([1280, 1440])(
-  "at %i px no title of a Topic stands higher than its first Scene, and no two boxes touch",
-  async (width) => {
-    await page.viewport(width, 900);
-    const [first, second] = buildUpCatalog.topics.flatMap(({ scenes }) => scenes);
-    const topic = buildUpCatalog.topics.find(({ id }) => id === "first-days");
-    if (topic === undefined || first === undefined || second === undefined) {
-      throw new Error("the fixture has too few Scenes");
-    }
-    const content: ContentCatalog = {
-      ...buildUpCatalog,
-      topics: [{ ...topic, scenes: [first, second] }],
-      wordSets: wordSetCatalog.wordSets.map((set) => ({ ...set, topicId: topic.id })),
-    };
-    await open("/topics/first-days", { content });
-    await expect.element(link("Numbers, 14 words")).toBeVisible();
-    expect(headings(3)).toEqual([first.title, second.title, "Words"]);
-    const tops = page
-      .getByRole("heading", { level: 3 })
-      .elements()
-      .map((title) => boxOf(title).top);
-    expect(tops[1], "both Scenes start at one height").toBe(tops[0]);
-    expect(Math.min(...tops)).toBe(tops[0]);
-    const boxes = [...document.querySelectorAll('[data-slot="build-up-row"] a')].map(boxOf);
-    const [left, right] = [boxes[0], boxes.at(-1)];
-    if (left === undefined || right === undefined) throw new Error("the page has no boxes");
-    expect(right.left - left.right).toBeGreaterThanOrEqual(12);
-  },
-);
-
-test("where the sets of a Topic stand under its Scenes, its head leads down to them", async () => {
-  await page.viewport(1280, 500);
-  await open(`/topics/${topicOf("numbers").id}`);
-  const words = page.getByRole("heading", { level: 3, name: "Words" });
-  await expect.element(words).not.toBeInViewport();
-  await page.getByRole("button", { name: /^\d+ word sets?$/ }).click();
-  await expect.element(words).toBeInViewport({ ratio: 1 });
-  await expect.element(words).toHaveFocus();
+  await expect.element(toWords).toHaveFocus();
 });
 
 test("an app without sets shows no way in", async () => {
@@ -201,7 +148,7 @@ test("the title and the button stay while more words scroll between them", async
   expect(boxOf(closingRow().element()).bottom).toBeLessThan(window.innerHeight);
 });
 
-test.each(["/phrases/words/numbers", "topic"])(
+test.each(["/phrases/words/numbers"])(
   "on %s nothing shows beside the bar that covers the rows",
   async (path) => {
     const { id } = topicOf("numbers");

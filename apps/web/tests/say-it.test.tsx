@@ -276,7 +276,7 @@ test("on a laptop a wish that is added or taken out leaves the Learner in place,
   await userEvent.keyboard("{Escape}");
   await expect.element(button("Learn to say it")).toHaveFocus();
   await userEvent.keyboard("{Escape}");
-  await expect.element(page.getByRole("heading", { level: 1, name: "Food" })).toBeVisible();
+  await expect.element(page.getByRole("heading", { level: 1, name: "Dishes" })).toBeVisible();
 });
 
 test.each([
