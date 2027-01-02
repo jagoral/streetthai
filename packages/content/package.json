@@ -10,6 +10,7 @@
     "./lists": "./lists.ts",
     "./not-or-question": "./not-or-question.ts",
     "./order-lines": "./order-lines.ts",
+    "./phrase-pages": "./phrase-pages.ts",
     "./phrase-places": "./phrase-places.ts",
     "./replies": "./replies.ts",
     "./talk-lines": "./talk-lines.ts",
