@@ -9,6 +9,7 @@ import type { Voice } from "@streetthai/content";
 import { useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { onTestFinished } from "vitest";
+import { createConversationStore } from "../src/features/conversation/conversation-store.ts";
 import { knownBefore } from "../src/features/first-visit/known-before.ts";
 import { SoupsPage } from "../src/features/first-visit/soups-page.tsx";
 import { idsOfVisit, visitLines } from "../src/features/first-visit/visit-lines.ts";
@@ -48,8 +49,12 @@ function Start({ visit, learned, first }: StartProps) {
     [phone, polite, talk],
   );
   const [before] = useState(() => ({
+    ...knownBefore({
+      taught: learned ?? new Set(),
+      memory: talk.lineMemory.read(),
+      conversation: createConversationStore(phone.openStorage),
+    }),
     hasLearned: learned !== undefined,
-    knows: knownBefore(learned ?? new Set(), talk.lineMemory.read()),
   }));
   return (
     <>
