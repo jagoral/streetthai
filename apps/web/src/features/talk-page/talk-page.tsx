@@ -11,6 +11,7 @@ import {
 } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
+import { actsWithMango } from "../acts/acts.ts";
 import { useTable } from "../acts/use-acting.ts";
 import { Place } from "../daily-talk/place.tsx";
 import { SoundSheet } from "../daily-talk/sound-sheet.tsx";
@@ -23,7 +24,6 @@ import { AgainBody } from "./again-body.tsx";
 import { shotOf, type Shot } from "./camera.ts";
 import { ChoiceBody } from "./choice-body.tsx";
 import { DayBody } from "./day-body.tsx";
-import { lineActs } from "./line-acts.ts";
 import { LineBody } from "./line-body.tsx";
 import { EnvelopeCard } from "./night.tsx";
 import {
@@ -256,8 +256,8 @@ function RunningTalk({
     voice,
     story,
     shot,
-    actingOf(line) {
-      const acts = shot.hasTable ? lineActs[line] : undefined;
+    actingOf(id, line) {
+      const acts = shot.hasTable ? actsWithMango(id, line) : undefined;
       return acts && { acts, tell: table.tell };
     },
     speaking: neverSpeaks ? "never" : visit.canTalk ? "aloud" : "quietly",
@@ -295,14 +295,14 @@ function RunningTalk({
     >
       <TalkScreen
         ground={shot.ground}
-        isDark={isNight && !hasMoreContrast}
+        isNight={isNight && !hasMoreContrast}
         {...(moves !== undefined && { moves })}
       >
         <Place
           picture={shot.picture}
           view={shot.view}
           tells={tells}
-          isDark={isNight}
+          isNight={isNight}
           inside={
             shot.hasTable && (
               <Suspense>
@@ -314,7 +314,6 @@ function RunningTalk({
           {shows === "envelope" && <EnvelopeCard told={moment.told} />}
           {bar(step)}
         </Place>
-        {moves === "goes-dark" && <p className="sr-only">It is dark now.</p>}
         <TalkNowProvider value={talkNow}>{body()}</TalkNowProvider>
       </TalkScreen>
     </div>

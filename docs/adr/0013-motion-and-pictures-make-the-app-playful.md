@@ -22,11 +22,22 @@ A **Moving Picture** teaches only when a newcomer names the word from the drawin
 
 ## Objects and animals, never drawn people
 
-People drawn in code get necks, hands and smiles wrong, so objects or animals tell the scene ([the drawing rules](../../tools/topic-art/README.md)). The mood is bright: a dark scene reads as frightening and not as an adventure.
+People drawn in code get necks, hands and smiles wrong, so objects or animals tell the scene ([the drawing rules](../../tools/topic-art/README.md)). The mood is bright: a dark scene reads as frightening and not as an adventure. So the one night of the story, when the power is out, is a deep blue page in both themes, never a black one. A candle and a headlight light its pictures, and the lamp in them is off.
 
 ## The words of the Learner's line act on their own table
 
-When the app says the Learner's line, each word does what it says while it sounds: on "like" a cat hugs the mango, and on "a lot" more of them fall. A tap on a word does it again. The act of each word is written down for each line, because the same word is a joke about mangoes and none about health.
+When the app says the Learner's line, each word does what it says while it sounds: on "like" a cat hugs the mango, and on "a lot" more of them fall. A tap on a word does it again. What acts is written down for each line, because the same word is a joke about mangoes and none about health.
+
+[`who-acts.ts`](../../packages/talk/lib/data/who-acts.ts) has the 45 lines at which a small word is acted or a thing of the picture moves, and [`nobody-acts.ts`](../../packages/talk/lib/data/nobody-acts.ts) the other 697 with the reason. The first yes decides:
+
+1. Illness, pain, what somebody can't eat, danger, an emergency, prayer, death, the King: nobody.
+2. What a person feels, or how they are: nobody, except that the Learner likes or doesn't want a thing.
+3. Who somebody is, and what they did: nobody. A thing may move, such as a wave at "I went to the sea".
+4. A thing in the picture that the line is about: the thing.
+5. A small word that means here what its picture shows: that word. "Not" is "I don't want it" and never "it isn't so".
+6. None of these, or any doubt: nobody.
+
+Two readers decided about all 742 lines without seeing each other's answers, and where they disagreed about a word, nobody acts. A test fails for a line that nobody has decided about, and for one that acts although its English speaks of health, feelings or people. For a new line, `bun run propose-acts` in `packages/talk` proposes an answer, and somebody reads it. A page shows a word only where its picture is drawn, and only on the Learner's own wall or in *Phrases*.
 
 What stands in the picture is always the end of a movement ([`acts.ts`](../../apps/web/src/features/acts/acts.ts)), and only the last act may still be on its way to it. So a tap or Play ends whatever moves, nobody waits for a picture, and less motion shows the same picture without the way there.
 

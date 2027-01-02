@@ -9,7 +9,7 @@ import {
   type StreetThing,
 } from "../street-pictures/street-picture.tsx";
 import { cameraStyle, geckoRatio, type PlaceView } from "./place-view.ts";
-import { cameraTime } from "./talk-classes.ts";
+import { cameraTime, nightClassName } from "./talk-classes.ts";
 
 export type PlacePicture =
   | StreetScene[StreetSceneName]
@@ -45,8 +45,8 @@ export interface PlaceProps {
   tells?: string | undefined;
   /** Puts the drawing into the page, where its parts can move. */
   isMovable?: boolean;
-  /** Shows the picture at night in both themes. */
-  isDark?: boolean;
+  /** It is night on the picture, and on what stands on it, in both themes. */
+  isNight?: boolean;
   /** What stands in the picture and moves with its camera, in the coordinates of the picture. */
   inside?: ReactNode;
   /** What stands on the picture, such as a `TalkBar`. */
@@ -63,7 +63,7 @@ export function Place({
   view,
   tells,
   isMovable = false,
-  isDark = false,
+  isNight = false,
   inside,
   children,
 }: PlaceProps) {
@@ -82,7 +82,7 @@ export function Place({
       data-slot="place"
       className={cn(
         "relative min-h-24 shrink-[1000] grow-0 overflow-hidden [container-type:size]",
-        isDark && "dark",
+        isNight && nightClassName,
       )}
       style={{ flexBasis: `${(view.height / phoneHeight) * 100}%` }}
     >

@@ -1,8 +1,21 @@
-/** What a word of a line does in a picture: one meaning has one picture, whatever the line is about. */
-export type Act = "like" | "a-lot" | "nod";
+import type { WordLine } from "@streetthai/content";
+import { actsOfWords, whoActsIn, type WordAct } from "@streetthai/talk/acts";
+
+/** What a word of a line does on the table: one meaning has one picture, whatever the line is about. */
+export type Act = Extract<WordAct, (typeof actsOnTable)[number]>;
+
+const actsOnTable = ["like", "a-lot", "nod"] as const satisfies readonly WordAct[];
 
 /** For each word of a line what it does, and nothing for a word that only sounds. */
 export type LineActs = readonly (Act | undefined)[];
+
+/** What the words of the Learner's line do with the mango on their table, and nothing for a line about anything else. */
+export function actsWithMango(id: string, line: WordLine): LineActs | undefined {
+  const who = whoActsIn(id);
+  if (who?.with !== "mango") return undefined;
+  const acts = actsOfWords(line, who).map((act) => actsOnTable.find((one) => one === act));
+  return acts.some((act) => act !== undefined && act !== "nod") ? acts : undefined;
+}
 
 /** What stands on the Learner's table. It is always the end of what moves, so to stop a movement is to show this. */
 export interface TablePose {

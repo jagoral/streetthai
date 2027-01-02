@@ -26,6 +26,16 @@ const COLOURS = {
     foam1: "#dde3ea",
     foam2: "#b9c3d2",
     band: "#e05f86",
+    night: "#1f3070",
+    wax: "#fffaf0",
+    wax1: "#ecd3c0",
+    flame: "#fffdf2",
+    flame1: "#ffd27a",
+    glow: "#ffe6b8",
+    bulb: "#8fb0b4",
+    bulb1: "#c3d8d6",
+    socket: "#14204a",
+    wall: "#4d8682",
   },
   dark: {
     shade: "#03121d",
@@ -46,6 +56,16 @@ const COLOURS = {
     foam1: "#c4cdd8",
     foam2: "#8d9cb2",
     band: "#d9567c",
+    night: "#1c2b66",
+    wax: "#fff6e4",
+    wax1: "#e3bfae",
+    flame: "#fffbe8",
+    flame1: "#ffcf73",
+    glow: "#ffe2ae",
+    bulb: "#8baaae",
+    bulb1: "#bcd2d0",
+    socket: "#121c42",
+    wall: "#4c8480",
   },
 };
 
@@ -180,15 +200,58 @@ const threeFans = (_, theme) =>
     .map(([hue, x, y, k]) => at(x, y, fan(theme, hue, hue === "purple"), ` scale(${k})`))
     .join("");
 
+// ---- late in the evening the power is out. The night lies over the whole scene, but not where something still shines
+const night = (C, opacity, hole) =>
+  P(`M0 0H164V112H0Z${hole}`, C.night, ` fill-rule="evenodd" opacity="${opacity}"`);
+const round = (x, y, r, high = r) =>
+  `M${x - r} ${y}a${r} ${high} 0 1 0 ${2 * r} 0a${r} ${high} 0 1 0 ${-2 * r} 0Z`;
+const candle = (C) =>
+  part(
+    "candle",
+    P("M-5.500 0Q0 -2.600 5.500 0Q0 3 -5.500 0Z", C.glow) +
+      P("M-2.200 -12Q0 -13 2.200 -12V-.3Q0 .8 -2.200 -.3Z", C.wax) +
+      P("M.700 -12.500Q1.600 -12.400 2.200 -12V-.3Q1.500 .100 .700 .2Z", C.wax1) +
+      P("M-2.200 -12Q-2.800 -8.500 -2.200 -6.500Q-1.300 -8 -1.300 -12.400Z", C.wax1) +
+      part(
+        "flame",
+        P("M0 -20.500C2.800 -16.500 2.400 -12.800 0 -12.800S-2.800 -16.500 0 -20.500Z", C.flame1) +
+          P("M0 -17.500C1.300 -15.500 1.200 -13.300 0 -13.300S-1.300 -15.500 0 -17.500Z", C.flame),
+      ),
+  );
+const byCandle = (C) =>
+  night(C, 0.4, round(64, 46, 84, 64)) +
+  night(C, 0.42, round(64, 46, 63, 46)) +
+  P(round(64, 42.5, 8), C.glow, ' opacity=".45"') +
+  at(64, 59, candle(C));
+// His lamp is dead, and the headlight finds the stripes of the vest
+const byHeadlight = (C) =>
+  P(round(60, 38, 12.2), C.wall) +
+  part(
+    "lamp",
+    P(round(60, 37, 4.8), C.bulb) +
+      P("M57 35.500Q58 33.500 60 33.400L59.600 35Q58.500 35.200 57 35.500Z", C.bulb1) +
+      P("M59.550 25H60.450V28H62.700L63.200 33H56.800L57.300 28H59.550Z", C.socket),
+  ) +
+  night(C, 0.36, "M0 -6L96 18A34 34 0 1 1 96 74L0 108Z") +
+  night(C, 0.3, "M0 8L102 27A22 22 0 1 1 102 63L0 92Z") +
+  part(
+    "headlight",
+    P(
+      "M105.800 41.500L114 38Q116.700 43.500 115.500 52L110 52.700Q106.800 48 105.800 41.500Z",
+      C.flame,
+    ),
+  );
+
 const THINGS = {
   "ride/motorbike": {
     box: (C) => onStool(tied(C), C),
     "box-open": (C, theme) => onStool(open(C, theme), C),
     "box-with-ticket": (C) => onStool(tied(C, ticket(C)), C),
     "box-in-basket": inBasket,
+    "power-out": byHeadlight,
   },
   "ride/traffic": { "food-box": foodBox },
-  "stall/dinner": { pies, "empty-chair": emptyChair },
+  "stall/dinner": { pies, "empty-chair": emptyChair, "power-out": byCandle },
   "stall/closed": { "three-fans": threeFans },
   "trips/bus-station": {
     bus: (C, theme) => bus(theme),

@@ -180,6 +180,7 @@ import rideMotorbikeTileBox from "./ride-motorbike-tile-box.svg?url&no-inline";
 import rideMotorbikeTileBoxInBasket from "./ride-motorbike-tile-box-in-basket.svg?url&no-inline";
 import rideMotorbikeTileBoxOpen from "./ride-motorbike-tile-box-open.svg?url&no-inline";
 import rideMotorbikeTileBoxWithTicket from "./ride-motorbike-tile-box-with-ticket.svg?url&no-inline";
+import rideMotorbikeTilePowerOut from "./ride-motorbike-tile-power-out.svg?url&no-inline";
 import rideMotorbikeWide from "./ride-motorbike-wide.svg?url&no-inline";
 import rideRainRideTile from "./ride-rain-ride-tile.svg?url&no-inline";
 import rideRainRideWide from "./ride-rain-ride-wide.svg?url&no-inline";
@@ -192,6 +193,7 @@ import stallClosedWide from "./stall-closed-wide.svg?url&no-inline";
 import stallDinnerTile from "./stall-dinner-tile.svg?url&no-inline";
 import stallDinnerTileEmptyChair from "./stall-dinner-tile-empty-chair.svg?url&no-inline";
 import stallDinnerTilePies from "./stall-dinner-tile-pies.svg?url&no-inline";
+import stallDinnerTilePowerOut from "./stall-dinner-tile-power-out.svg?url&no-inline";
 import stallDinnerWide from "./stall-dinner-wide.svg?url&no-inline";
 import stallRainTile from "./stall-rain-tile.svg?url&no-inline";
 import stallRainWide from "./stall-rain-wide.svg?url&no-inline";
@@ -645,6 +647,7 @@ export const streetThingFiles = {
     "box-open": rideMotorbikeTileBoxOpen,
     "box-with-ticket": rideMotorbikeTileBoxWithTicket,
     "box-in-basket": rideMotorbikeTileBoxInBasket,
+    "power-out": rideMotorbikeTilePowerOut,
   },
   "ride/traffic": {
     "food-box": rideTrafficTileFoodBox,
@@ -652,6 +655,7 @@ export const streetThingFiles = {
   "stall/dinner": {
     pies: stallDinnerTilePies,
     "empty-chair": stallDinnerTileEmptyChair,
+    "power-out": stallDinnerTilePowerOut,
   },
   "stall/closed": {
     "three-fans": stallClosedTileThreeFans,
