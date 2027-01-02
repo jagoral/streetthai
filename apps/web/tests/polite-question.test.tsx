@@ -8,6 +8,9 @@ import { buildUpCatalog } from "./build-up-library.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
 import { expectNoHorizontalOverflow, framesPassed, type PageSize } from "./screen-checks.ts";
 
+/** The page of a dish loads what can follow its order late. A test doesn't wait for that. */
+await frozenCatalog.getOrderChanges("");
+
 const phone: PageSize = [390, 844];
 const laptop: PageSize = [1280, 800];
 const [dish] = (await frozenCatalog.loadLists()).dishes;

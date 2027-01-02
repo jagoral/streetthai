@@ -10,6 +10,9 @@ import {
   expectTargets,
   settle,
 } from "./screen-checks.ts";
+import { libraryIsThere } from "./library-there.ts";
+
+await libraryIsThere();
 
 const content = createContentCatalog("user-testing", committedLibrary);
 
