@@ -1,6 +1,8 @@
 import { useNavigate, useRouter } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useSyncExternalStore } from "react";
 import { useTalk, type TalkSource } from "../talk-page/use-talk.ts";
+import type { DiaryEntry } from "../days/diary-entry.ts";
+import { useDiaryNow } from "../days/use-diary.ts";
 import { Place } from "../daily-talk/place.tsx";
 import { where } from "../three-places/where.ts";
 import { ErrandCard } from "./errand-card.tsx";
@@ -24,7 +26,7 @@ export function TodayPage({ isSoundMissing, ...source }: TodayPageProps) {
   useEffect(() => void router.preloadRoute({ to: where.talk }), [router]);
   const { diary, length } = source.dailyTalk;
   const minutes = useSyncExternalStore(length.subscribe, length.read, length.read);
-  const { entries } = useSyncExternalStore(diary.subscribe, diary.read, diary.read);
+  const entries = useDiaryNow(diary)?.entries ?? nothingTold;
   const look = useMemo(
     () => talk && lookOf(talk, { length: minutes, entries }),
     [entries, minutes, talk],
@@ -62,3 +64,5 @@ export function TodayPage({ isSoundMissing, ...source }: TodayPageProps) {
     />
   );
 }
+
+const nothingTold: readonly DiaryEntry[] = [];

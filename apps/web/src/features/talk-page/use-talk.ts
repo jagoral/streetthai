@@ -22,7 +22,7 @@ import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
 import type { LocalDay } from "../old-lines/met-days.ts";
-import { useToday } from "../old-lines/use-today.ts";
+import { useLearnerDay } from "../days/use-diary.ts";
 import { changeTalk } from "./change-talk.ts";
 import type { DailyTalk } from "./daily-talk.ts";
 import {
@@ -84,7 +84,7 @@ export function useTalk(source: TalkSource): Talk | undefined {
   const record = useSyncExternalStore(store.subscribe, store.read, store.read);
   const isSilent = useDeviceSwitch(switches.neverSpeak);
   const onPhone = useOnPhone(dailyTalk);
-  const day = useToday(diary);
+  const day = useLearnerDay(diary);
   const [texts, setTexts] = useState<TalkTexts>();
   const [error, setError] = useState<unknown>();
   const learner = useMemo<LearnerNow>(
