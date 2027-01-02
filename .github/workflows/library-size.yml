@@ -35,7 +35,7 @@ permissions:
 
 jobs:
   static:
-    name: "Every phrase: types, lint, build, bun test and flows"
+    name: "Every phrase: types, lint, build, bun test and flows, part 1 of 2"
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -69,7 +69,7 @@ jobs:
           bun tools/bun/suite-budget.ts --test-name-pattern
           '^(?!.*(exactly these everyday phrases are free|the words that open Listen to prices say only twenty and only sixty|Learners have every item from before the map|has a complete list for the native speaker|has the AI approvals that today.s rules would make)).*$'
       - run: bun x vitest run --project node
-      - run: bun run test:e2e
+      - run: bun run test:e2e --shard=1/2
         env:
           E2E_PROJECT: chromium
       - run: |
@@ -79,7 +79,7 @@ jobs:
           test "$took" -le 120
 
   hydration:
-    name: "Every phrase: hydration in the development build"
+    name: "Every phrase: hydration in the development build, and flows, part 2 of 2"
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -109,6 +109,11 @@ jobs:
       - run: bun run test:e2e
         env:
           E2E_PROJECT: chromium-dev
+      # The build is a step of its own, so that the flows have their whole 60 seconds.
+      - run: bun x turbo run build --filter=@streetthai/web
+      - run: bun run test:e2e --shard=2/2
+        env:
+          E2E_PROJECT: chromium
 
   # Vitest fails a part that takes over 90 s (`tools/vitest/suite-budget-reporter.ts`), as in ci.yml.
   # A draft leaves these out, because each push would take three more machines. "Ready for review" starts them.

@@ -26,19 +26,21 @@ export interface BodyTextProps {
 export interface AppFrameProps {
   /** The foot of the desktop rail. */
   foot?: ReactNode;
+  /** What stands in the place of the rail of today. */
+  rail?: ReactNode;
   /** Whether the open screen fills the window, without the rail. */
   isWhole?: boolean;
   children: ReactNode;
 }
 
 /** The frame of the whole app: from 1024px every screen but a whole one stands right of the rail. */
-export function AppFrame({ foot, isWhole = false, children }: AppFrameProps) {
+export function AppFrame({ foot, rail, isWhole = false, children }: AppFrameProps) {
   const current = useCurrentNavIndex();
   useEffect(() => watchPointerFocus(document), []);
   return (
     <>
       <StatusBarGround />
-      {!isWhole && <SideRail items={navItems} current={current} foot={foot} />}
+      {!isWhole && (rail ?? <SideRail items={navItems} current={current} foot={foot} />)}
       <div className={isWhole ? undefined : "lg:pl-24 landing:pl-0"}>{children}</div>
     </>
   );

@@ -190,6 +190,44 @@ for (const [button, address, viewport] of [
   });
 }
 
+test("a tap on Start of Today before the app runs opens the first visit of somebody who has held no talk yet", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await startedBefore(page);
+  await startEarly(page);
+  await expect(page).toHaveURL("/new/start");
+  await expect(page.getByRole("button", { name: "Spicy soup" })).toBeVisible();
+});
+
+test.describe("for somebody new", () => {
+  test.use({ isNew: true });
+
+  test("a tap on a soup before the app runs begins the first visit with that soup, aloud", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const letGo = await holdApp(page);
+    await page.goto("/new/start", { waitUntil: "commit" });
+    const played = page.evaluate(
+      () =>
+        new Promise<string>((resolve) => {
+          const { play: start } = HTMLMediaElement.prototype;
+          HTMLMediaElement.prototype.play = function playAndTell(this: HTMLMediaElement) {
+            if (!this.src.startsWith("data:")) resolve(this.src);
+            return start.call(this);
+          };
+        }),
+    );
+    await page.getByRole("button", { name: "Soup that is not spicy" }).click();
+    await expect(page.locator("html")).not.toHaveAttribute("data-hydrated", "true");
+    await letGo();
+    expect(await played).toMatch(/^(blob|http)/);
+    await expect(page.locator('[data-slot="first-visit"] [data-soup="mild"]')).toBeVisible();
+    await expect(page.getByRole("button", { name: "Spicy soup" })).toHaveCount(0);
+  });
+});
+
 for (const [size, viewport] of [
   ["phone", { width: 390, height: 844 }],
   ["laptop", { width: 1280, height: 800 }],
@@ -199,11 +237,10 @@ for (const [size, viewport] of [
   }) => {
     await page.setViewportSize(viewport);
     await startedBefore(page);
-    const letGo = await holdApp(page);
-    await page.goto("/new", { waitUntil: "commit" });
-    await page.getByRole("button", { name: "Start", exact: true }).click({ force: true });
-    await expect(page.locator("html")).not.toHaveAttribute("data-hydrated", "true");
-    await letGo();
+    await page.addInitScript(() =>
+      localStorage.setItem("streetthai.talks-done.v1", '["evening:1"]'),
+    );
+    await startEarly(page);
     await expect(page).toHaveURL("/new/talk");
     await expect(page.getByRole("button", { name: "Leave the talk" })).toBeVisible();
   });
@@ -393,6 +430,15 @@ async function startedBefore(page: Page): Promise<void> {
     localStorage.setItem("streetthai.started.v1", "1");
     localStorage.setItem("streetthai.polite-word.v1", "krap");
   });
+}
+
+/** Opens *Today* on a slow line and presses Start while the page is only HTML. */
+async function startEarly(page: Page): Promise<void> {
+  const letGo = await holdApp(page);
+  await page.goto("/new", { waitUntil: "commit" });
+  await page.getByRole("button", { name: "Start", exact: true }).click({ force: true });
+  await expect(page.locator("html")).not.toHaveAttribute("data-hydrated", "true");
+  await letGo();
 }
 
 /** Holds the scripts of the app back, as a slow line does, until the returned function is called. */

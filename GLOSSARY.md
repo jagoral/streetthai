@@ -117,6 +117,10 @@ _Avoid_: gloss, word gloss, breakdown
 The first meeting with a neighbour, Bee, made of lines the free **Topics** "First words" and "Getting to know people" already have: the **Learner** says hello, their name, their country and their work.
 _Avoid_: onboarding, tutorial, role-play, dialogue
 
+**First Visit**:
+The first talk of somebody who has held none: two soups teach them the first words by ear, they get three lines ready at their desk, and hold a whole talk in Thai with a colleague, Ploy. At home a woman on the stairs asks them two questions. It is their **Evening** 1, and somebody who learned here before the talks gets only what is new to them.
+_Avoid_: onboarding, tutorial, intro
+
 **Talk at the Drinks Stall**:
 A short talk with a seller, made of recorded **Phrase Cards** and **Reply Variants** alone: the **Learner** orders a drink, asks the price, pays and says thank you, and decides some of the lines, such as the drink, a wish for it and how to pay. The seller answers what they decided. A **visit** is one talk from the order to the end, and the next visit is another talk.
 _Avoid_: role-play, dialogue, scenario, stall lesson

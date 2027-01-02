@@ -7,6 +7,12 @@ import { frozenCatalog } from "./frozen-pack.ts";
 import { courseUpTo, learnedToday } from "./home-source.ts";
 import { pressAtOnce } from "./screen-checks.ts";
 
+/** Home loads the program of today late. A test doesn't wait for that. */
+await Promise.all([
+  import("../src/features/old-lines/day-on-home.tsx"),
+  import("../src/features/old-lines/old-phrase-stage.tsx"),
+]);
+
 useAppPage("home-key-late", [1280, 800]);
 
 test("Space on a phrase whose card is missing works from the moment that the program of today has built the page again", async () => {

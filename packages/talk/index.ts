@@ -13,6 +13,7 @@ export {
   type TalkToday,
   type WorldBeforeLines,
 } from "./lib/ahead.ts";
+export { afterFirstVisit, type FirstVisitHeld } from "./lib/first-visit.ts";
 export {
   talkLibrary,
   type Dish,

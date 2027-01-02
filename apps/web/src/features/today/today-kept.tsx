@@ -42,6 +42,24 @@ export function HeldToday({ held, entries }: HeldTodayProps) {
   );
 }
 
+export interface KeptThingProps {
+  entry: DiaryEntry;
+  entries: readonly DiaryEntry[];
+}
+
+/** The banana of the first evening, which stands on the picture over it. */
+export function KeptThing({ entry, entries }: KeptThingProps) {
+  return (
+    <WayIn
+      entry={entry}
+      entries={entries}
+      className="absolute bottom-3 left-[max(16px,env(safe-area-inset-left,0px))] flex min-h-11 items-center rounded-2xl bg-card px-3.5 py-2 text-ui-sm font-medium text-card-foreground touch-control transition-[scale] duration-120 ease-settle active:scale-96 motion-reduce:active:scale-100"
+    >
+      Your banana. Now in My days.
+    </WayIn>
+  );
+}
+
 interface WayInProps {
   entry: DiaryEntry;
   entries: readonly DiaryEntry[];

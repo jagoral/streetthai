@@ -30,6 +30,7 @@ import { Route as TabsSettingsRouteImport } from './routes/_tabs/settings'
 import { Route as ApiSplatRouteImport } from './routes/api/$'
 import { Route as FoodSlugRouteImport } from './routes/food.$slug'
 import { Route as NewIndexRouteImport } from './routes/new.index'
+import { Route as NewStartRouteImport } from './routes/new_.start'
 import { Route as NewTalkRouteImport } from './routes/new_.talk'
 import { Route as PhrasesIdRouteImport } from './routes/phrases.$id'
 import { Route as PhrasesAppShellRouteImport } from './routes/phrases.app-shell'
@@ -161,6 +162,11 @@ const NewIndexRoute = NewIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => NewRoute,
+} as any)
+const NewStartRoute = NewStartRouteImport.update({
+  id: '/new_/start',
+  path: '/new/start',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const NewTalkRoute = NewTalkRouteImport.update({
   id: '/new_/talk',
@@ -318,6 +324,7 @@ export interface FileRoutesByFullPath {
   '/settings': typeof TabsSettingsRoute
   '/api/$': typeof ApiSplatRoute
   '/food/$slug': typeof FoodSlugRoute
+  '/new/start': typeof NewStartRoute
   '/new/talk': typeof NewTalkRoute
   '/phrases/$id': typeof PhrasesIdRouteWithChildren
   '/phrases/app-shell': typeof PhrasesAppShellRoute
@@ -365,6 +372,7 @@ export interface FileRoutesByTo {
   '/settings': typeof TabsSettingsRoute
   '/api/$': typeof ApiSplatRoute
   '/food/$slug': typeof FoodSlugRoute
+  '/new/start': typeof NewStartRoute
   '/new/talk': typeof NewTalkRoute
   '/phrases/$id': typeof PhrasesIdRouteWithChildren
   '/phrases/app-shell': typeof PhrasesAppShellRoute
@@ -416,6 +424,7 @@ export interface FileRoutesById {
   '/_tabs/settings': typeof TabsSettingsRoute
   '/api/$': typeof ApiSplatRoute
   '/food/$slug': typeof FoodSlugRoute
+  '/new_/start': typeof NewStartRoute
   '/new_/talk': typeof NewTalkRoute
   '/phrases/$id': typeof PhrasesIdRouteWithChildren
   '/phrases/app-shell': typeof PhrasesAppShellRoute
@@ -468,6 +477,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/api/$'
     | '/food/$slug'
+    | '/new/start'
     | '/new/talk'
     | '/phrases/$id'
     | '/phrases/app-shell'
@@ -515,6 +525,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/api/$'
     | '/food/$slug'
+    | '/new/start'
     | '/new/talk'
     | '/phrases/$id'
     | '/phrases/app-shell'
@@ -565,6 +576,7 @@ export interface FileRouteTypes {
     | '/_tabs/settings'
     | '/api/$'
     | '/food/$slug'
+    | '/new_/start'
     | '/new_/talk'
     | '/phrases/$id'
     | '/phrases/app-shell'
@@ -613,6 +625,7 @@ export interface RootRouteChildren {
   MarketingTermsRoute: typeof MarketingTermsRoute
   ApiSplatRoute: typeof ApiSplatRoute
   FoodSlugRoute: typeof FoodSlugRoute
+  NewStartRoute: typeof NewStartRoute
   NewTalkRoute: typeof NewTalkRoute
   PhrasesIdRoute: typeof PhrasesIdRouteWithChildren
   PhrasesAppShellRoute: typeof PhrasesAppShellRoute
@@ -774,6 +787,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/new/'
       preLoaderRoute: typeof NewIndexRouteImport
       parentRoute: typeof NewRoute
+    }
+    '/new_/start': {
+      id: '/new_/start'
+      path: '/new/start'
+      fullPath: '/new/start'
+      preLoaderRoute: typeof NewStartRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/new_/talk': {
       id: '/new_/talk'
@@ -1072,6 +1092,7 @@ const rootRouteChildren: RootRouteChildren = {
   MarketingTermsRoute: MarketingTermsRoute,
   ApiSplatRoute: ApiSplatRoute,
   FoodSlugRoute: FoodSlugRoute,
+  NewStartRoute: NewStartRoute,
   NewTalkRoute: NewTalkRoute,
   PhrasesIdRoute: PhrasesIdRouteWithChildren,
   PhrasesAppShellRoute: PhrasesAppShellRoute,

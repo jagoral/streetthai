@@ -15,6 +15,7 @@ import { useLinePicture } from "../acts/use-line-picture.ts";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { SayEvent } from "../daily-talk/hold-to-say.tsx";
 import { lineOfWords } from "../daily-talk/line-part.ts";
+import { LetterNote } from "../daily-talk/letter-note.tsx";
 import { NewLine } from "../daily-talk/new-line.tsx";
 import { QuietButton } from "../daily-talk/quiet-button.tsx";
 import { answerEdge, heardType } from "../daily-talk/talk-classes.ts";
@@ -52,8 +53,19 @@ export function TurnBody({ turn, after }: TurnBodyProps) {
 }
 
 function LineTurn({ turn, after }: TurnBodyProps) {
-  const { talk, voice, story, speaking, onCanTalk, send, onHeard, actingOf, picturedIn, moved } =
-    useTalkNow();
+  const {
+    talk,
+    voice,
+    lettersTold,
+    story,
+    speaking,
+    onCanTalk,
+    send,
+    onHeard,
+    actingOf,
+    picturedIn,
+    moved,
+  } = useTalkNow();
   const clip = clipOf(turn, talk.voice);
   const { line, meaning } = lineOf(talk, clip, turn.means);
   const [phase, setPhase] = useState<"ready" | "speaking">("ready");
@@ -256,6 +268,7 @@ function LineTurn({ turn, after }: TurnBodyProps) {
             {dots()}
           </LinesToChoose>
         )}
+        {turn.kind === "grow" && <LetterNote line={line} told={lettersTold} />}
       </TalkGround>
       <TalkFoot
         form="turn"

@@ -52,6 +52,7 @@ const pages: Readonly<Record<string, readonly [address: string, name: string]>> 
   "/new/days/hear": ["/new/days/hear", "Hear a month"],
   "/new/days/held": ["/new/days/held", "A whole talk"],
   "/new/days/people": ["/new/days/people", "Real people you heard"],
+  "/new/start": ["/new/start", "Your first talk"],
   "/new/talk": ["/new/talk", "Daily talk"],
   "/new/phrases/": ["/new/phrases", "Phrases"],
   "/new/phrases/places/$id": ["/new/phrases/places/help", "Help"],

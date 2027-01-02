@@ -1,9 +1,7 @@
 import type { Minutes } from "@streetthai/talk";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
-import { expect, onTestFinished } from "vitest";
-import { ClipPlaybackError, type ClipEnd, type PlayOptions } from "../src/audio/audio-player.ts";
+import { onTestFinished } from "vitest";
 import type { DailyTalk } from "../src/features/talk-page/daily-talk.ts";
 import {
   TalkPage,
@@ -12,22 +10,8 @@ import {
 } from "../src/features/talk-page/talk-page.tsx";
 import { useTalk, type TalkSource } from "../src/features/talk-page/use-talk.ts";
 import { lookOf } from "../src/features/today/today-look.ts";
-import { FakeAudioPlayer } from "./fake-audio-player.ts";
-import { FakeRideMotion } from "./fake-ride-motion.ts";
+import { TalkInHand } from "./talk-in-hand.ts";
 import { catalog, daysBefore, TalkPhone } from "./talk-phone.ts";
-
-/** Says each clip in no time, or answers as a phone does on which no clip loads. */
-export class QuickVoices extends FakeAudioPlayer {
-  /** `never` loads no clip, and `by hand` waits for `finish()`. */
-  clips: "at once" | "never" | "by hand" = "at once";
-
-  override async play(url: string, options?: PlayOptions): Promise<ClipEnd> {
-    const playing = super.play(url, options);
-    if (this.clips === "never") this.fail(new ClipPlaybackError(url));
-    if (this.clips === "at once") this.finish();
-    return playing;
-  }
-}
 
 export interface TalkPageSetup {
   phone?: TalkPhone;
@@ -63,7 +47,16 @@ export const linesOfFirstWeeks: readonly string[] = [
   "eaten-already",
 ];
 
-await Promise.all([catalog.loadTalkLines(linesOfFirstWeeks), catalog.loadLists()]);
+/** The talk loads its pictures and the things on its table late. A test doesn't wait for that. */
+await Promise.all([
+  catalog.loadTalkLines(linesOfFirstWeeks),
+  catalog.loadLists(),
+  import("../src/features/acts/mango-table.tsx"),
+  import("../src/features/acts/bag-on-desk.tsx"),
+  import("../src/features/acts/place-thing.tsx"),
+  import("../src/features/acts/walking-gecko.tsx"),
+  import("../src/features/words/moving/evening-words.tsx"),
+]);
 
 /** The talk, and before and after it the words and the buttons of *Today*, whose page has tests of its own. */
 function StartAndTalk(props: Omit<TalkPageProps, "onLeave">) {
@@ -117,12 +110,9 @@ function Start({ isSoundMissing, onOpen, ...source }: StartProps) {
 }
 
 /** The whole page of the Daily Talk, as a person uses it. */
-export class OpenTalk {
-  readonly audio = new QuickVoices();
-  readonly clock: FakeRideMotion;
+export class OpenTalk extends TalkInHand {
   readonly phone: TalkPhone;
   readonly talk: DailyTalk;
-  readonly container = document.createElement("div");
   /** What the line memory got, as "hello passed". */
   readonly results: string[] = [];
   private readonly root = createRoot(this.container);
@@ -137,7 +127,7 @@ export class OpenTalk {
     content = catalog,
     hasMotion = false,
   }: TalkPageSetup = {}) {
-    this.clock = new FakeRideMotion(!hasMotion);
+    super(hasMotion);
     this.phone = phone;
     if (phone.open().talksDone.nextEvening() < evening) {
       phone.finished(evening - 1);
@@ -173,6 +163,10 @@ export class OpenTalk {
     onTestFinished(() => this.close());
   }
 
+  protected step(): unknown {
+    return this.talk.store.read().visit?.at;
+  }
+
   /** The app is closed. What is stored stays. */
   close(): void {
     this.root.unmount();
@@ -184,93 +178,7 @@ export class OpenTalk {
     await this.press(minutes === 1 ? /1 minute$/ : new RegExp(`${minutes} minutes$`));
   }
 
-  /** The words of the screen, without those that only a screen reader has. */
-  words(): string {
-    return this.container.querySelector("main")?.innerText.replaceAll(/\s+/g, " ") ?? "";
+  protected render(): void {
+    this.root.render(this.shown);
   }
-
-  buttons(): readonly HTMLButtonElement[] {
-    return [...this.container.querySelectorAll<HTMLButtonElement>("main button")].filter(
-      (one) => one.closest("[inert]") === null && one.checkVisibility({ visibilityProperty: true }),
-    );
-  }
-
-  button(name: string | RegExp): HTMLButtonElement | undefined {
-    return this.buttons().find((one) =>
-      typeof name === "string" ? nameOf(one) === name : name.test(nameOf(one)),
-    );
-  }
-
-  async press(name: string | RegExp): Promise<void> {
-    await this.until(() => this.button(name) !== undefined);
-    this.button(name)?.click();
-    await this.settle();
-  }
-
-  /** Speaks for a time in ms: taps, speaks and taps. */
-  async speak(ms = 4000): Promise<void> {
-    await this.until(() => this.button(/^Speak/) !== undefined);
-    this.button(/^Speak/)?.click();
-    await this.until(() => this.button("Done") !== undefined);
-    this.pass(ms);
-    await this.press("Done");
-  }
-
-  /**
-   * Lets time pass, with a frame each 50 ms. React starts to count a moment after the page shows what it counts, so it
-   * catches up before the first frame and after each one. Throws when nothing counts.
-   */
-  pass(ms: number): void {
-    this.catchUp();
-    if (!this.clock.running) throw new Error("nothing counts the time that should pass");
-    this.letPass(ms);
-  }
-
-  /** Lets every voice end and every wait of the page be over. */
-  async settle(): Promise<void> {
-    let before: string | undefined;
-    for (let same = 0; same < 2;) {
-      await turnOfTheBrowser();
-      this.letPass(400);
-      const now = `${this.audio.started.length} ${this.container.innerHTML.length} ${this.talk.store.read().visit?.at}`;
-      same = now === before ? same + 1 : 0;
-      before = now;
-    }
-  }
-
-  async until(isSo: () => boolean): Promise<void> {
-    await expectSoon(() => {
-      this.letPass(50);
-      return isSo();
-    });
-  }
-
-  private letPass(ms: number): void {
-    this.catchUp();
-    for (let left = ms; left > 0; left -= 50) {
-      this.clock.advance(Math.min(50, left));
-      this.catchUp();
-    }
-  }
-
-  private catchUp(): void {
-    flushSync(() => this.root.render(this.shown));
-  }
-}
-
-async function expectSoon(isSo: () => boolean): Promise<void> {
-  await expect.poll(isSo, { interval: 1 }).toBe(true);
-}
-
-export function nameOf(button: HTMLElement): string {
-  return (button.ariaLabel ?? button.innerText).replaceAll(/\s+/g, " ").trim();
-}
-
-function turnOfTheBrowser(): Promise<void> {
-  return new Promise((resolve) => {
-    const { port1, port2 } = new MessageChannel();
-    port1.addEventListener("message", () => resolve(), { once: true });
-    port1.start();
-    port2.postMessage(undefined);
-  });
 }

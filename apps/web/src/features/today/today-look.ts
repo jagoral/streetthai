@@ -1,4 +1,5 @@
 import { pictureOf, sceneAt, sceneOfBigTalk, wall, type StoryNow } from "../talk-page/scenes.ts";
+import { view } from "../daily-talk/place-view.ts";
 import type { Talk } from "../talk-page/use-talk.ts";
 import type { Trouble } from "../acts/gecko-trouble.ts";
 import { wallView } from "./gecko-at-first.tsx";
@@ -6,7 +7,7 @@ import { todayShown, type TodayNow, type TodayShown } from "./today-state.ts";
 import type { PlacePicture } from "../daily-talk/place.tsx";
 
 /** What *Today* shows for this talk: its words, and the picture of what they are about. */
-export function lookOf(talk: Talk, now: Pick<TodayNow, "length" | "entries">) {
+export function lookOf(talk: Talk, now: Pick<TodayNow, "length" | "entries" | "first">) {
   const { today, moment, nextEvening, day, lines, voice } = talk;
   const shown = todayShown({
     ...now,
@@ -18,6 +19,8 @@ export function lookOf(talk: Talk, now: Pick<TodayNow, "length" | "entries">) {
     signal: talk.hasSignal ? "there" : talk.canTellStory() ? "none-needed" : "story-missing",
     meaningOf: (clip) => lines.find(clip.line, clip.voice)?.meaning,
   });
+  const ofFirst = firstPicture(shown);
+  if (ofFirst !== undefined) return { shown, trouble: undefined, ...ofFirst };
   const story: StoryNow = { evening: nextEvening, isRunning: false };
   const talkShown =
     shown.held?.talk ??
@@ -57,9 +60,16 @@ export const tellsOfTrouble: Readonly<Record<Trouble, string>> = {
   "moth-in-bag": "A moth lives in the bag on the gecko's tail.",
 };
 
-/** It happens as his Evening ends, and it has gone on when the next one comes. He waits for whoever was away. */
-function troubleOn({ is }: Pick<TodayShown, "is">, nextEvening: number): Trouble | undefined {
-  if (nextEvening !== 5 || is === "done-whole-talk") return undefined;
+/**
+ * It happens as his Evening ends, and it has gone on when the next one comes. He waits for whoever was away, and the
+ * first visit never shows it.
+ */
+export function troubleOn(
+  { is, large, firstDone }: Pick<TodayShown, "is" | "large" | "firstDone">,
+  nextEvening: number,
+): Trouble | undefined {
+  const isFirstVisit = large.goesTo === "first visit" || firstDone !== undefined;
+  if (isFirstVisit || nextEvening !== 5 || is === "done-whole-talk") return undefined;
   return is === "done" ? "empty-bag" : "moth-in-bag";
 }
 
@@ -68,3 +78,16 @@ function withTrouble(picture: PlacePicture, trouble: Trouble): PlacePicture {
   const gecko = trouble === "empty-bag" ? "asks" : picture.gecko;
   return { gecko, things: [...(picture.things ?? []), trouble] };
 }
+
+/** Ploy's desk stands for a talk with her, and her bananas for what came of it. */
+function firstPicture({ is, onWall }: TodayShown) {
+  if (is === "first-visit-done") {
+    return { picture: desk, view: view(1.9, 0.62, 0.9, wallView.height), ground: "desk" } as const;
+  }
+  const isAtDesk = is === "from-old-app" || (is === "first-visit-left" && !onWall);
+  return isAtDesk
+    ? ({ picture: desk, view: view(1.35, 0.66, 0.36, wallView.height), ground: "desk" } as const)
+    : undefined;
+}
+
+const desk = { street: "ploy/desk" } as const;

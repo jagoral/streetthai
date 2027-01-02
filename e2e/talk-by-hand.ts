@@ -18,14 +18,14 @@ export async function say(page: Page, beforeLettingGo?: () => Promise<void>): Pr
 }
 
 /**
- * Waits on *Today* until the phone has every recording of the next talks. Without a signal the talk is planned with
+ * Waits on *Today*, or in the first visit, until the phone has every recording of the next talks. Without a signal the talk is planned with
  * what the phone has, so it gets shorter when the signal goes before that. A network that rests proves nothing here,
  * because recordings wait for their turn in the app, and each is stored after it came.
  */
 export async function waitForTalksOnPhone(page: Page): Promise<void> {
-  const today = page.locator('[data-slot="today"]');
+  const saysHowMany = page.locator("[data-recordings-ahead]");
   await expect(async () => {
-    const needed = Number(await today.getAttribute("data-recordings-ahead"));
+    const needed = Number(await saysHowMany.getAttribute("data-recordings-ahead"));
     expect(needed, "recordings that the next talks need").toBeGreaterThan(0);
     expect(await page.evaluate(neededOnPhone), "those on the phone").toBe(needed);
   }).toPass();

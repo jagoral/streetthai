@@ -8,15 +8,24 @@ export interface VoiceWaveProps {
   isPlaying: boolean;
   clipTime: () => ClipReading | undefined;
   clock: TalkClock;
+  /** The first syllable of a word that stands out, and the one after its last. */
+  marked?: MarkedWord | undefined;
+}
+
+interface MarkedWord {
+  readonly from: number;
+  readonly to: number;
 }
 
 /**
  * The sound of a line that somebody else said, as bars that fill while it plays. It shows where the voice speaks and
  * pauses and nothing of its tones, so it gives nothing away.
  */
-export function VoiceWave({ line, isPlaying, clipTime, clock }: VoiceWaveProps) {
+export function VoiceWave({ line, isPlaying, clipTime, clock, marked }: VoiceWaveProps) {
   const { bars, width } = useMemo(() => waveOf(line), [line]);
   const filled = useRef<SVGPathElement>(null);
+  const { starts, ends, length } = line.clip?.timing ?? {};
+  const [from, to] = [starts?.[marked?.from ?? -1], ends?.[(marked?.to ?? 0) - 1]];
 
   useEffect(() => {
     const path = filled.current;
@@ -48,6 +57,16 @@ export function VoiceWave({ line, isPlaying, clipTime, clock }: VoiceWaveProps) 
       strokeLinecap="round"
     >
       <path d={bars} className="stroke-input" />
+      {from !== undefined && to !== undefined && length !== undefined && (
+        <path
+          d={bars}
+          data-slot="wave-marked"
+          className="stroke-foreground"
+          style={{
+            clipPath: `inset(-1px ${(1 - to / length) * 100}% -1px ${(from / length) * 100}%)`,
+          }}
+        />
+      )}
       <path ref={filled} d={bars} data-slot="wave-filled" className="stroke-foreground" />
     </svg>
   );

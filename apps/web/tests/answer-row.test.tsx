@@ -19,6 +19,9 @@ import {
   expectNoOverlap,
   pressButton,
 } from "./screen-checks.ts";
+import { libraryIsThere } from "./library-there.ts";
+
+await libraryIsThere();
 
 useAppPage("answer-row", [360, 640]);
 

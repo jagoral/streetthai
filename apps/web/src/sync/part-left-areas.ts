@@ -10,7 +10,7 @@ import {
   toPartKey,
   type AreaStorage,
 } from "../lib/area.ts";
-import { beforeLearning } from "../lib/area-owners.ts";
+import { goesAlong } from "../lib/area-owners.ts";
 import type { InTurn } from "../lib/in-turn.ts";
 import { copyDays, hasDaysIn, hasNewDaysIn } from "./days-of-areas.ts";
 import { inArea } from "./delete-old-areas.ts";
@@ -84,7 +84,7 @@ async function part(options: PartOptions, prefix: string): Promise<void> {
   let ofTheOwner: string | undefined;
   if (!isConfirmed(kept) || hasDaysIn(all, prefix)) {
     ofTheOwner = beginArea(options, owner);
-    for (const name of beforeLearning) {
+    for (const name of goesAlong) {
       const value = all.getItem(prefix + name);
       if (value !== null) all.setItem(ofTheOwner + name, value);
     }

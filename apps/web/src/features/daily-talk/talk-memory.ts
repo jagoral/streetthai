@@ -4,6 +4,7 @@ import type { SettingStorage } from "../../lib/device-switch.ts";
 import { createDiary, type Diary } from "../days/diary.ts";
 import type { MetDaysStore } from "../old-lines/met-days.ts";
 import { createLineMemory, type LineMemory } from "./line-memory.ts";
+import { createLettersTold, type LettersTold } from "./letters-told.ts";
 import { createTalkSwitches, type TalkSwitches } from "./talk-switches.ts";
 import { createTalksDone, type TalksDone } from "./talks-done.ts";
 
@@ -13,6 +14,7 @@ export interface TalkMemory {
   readonly lineMemory: LineMemory;
   readonly talksDone: TalksDone;
   readonly switches: TalkSwitches;
+  readonly lettersTold: LettersTold;
 }
 
 export interface TalkMemoryOptions {
@@ -38,6 +40,7 @@ export function createTalkMemory({
     lineMemory: createLineMemory(openStorage, { read, daysAway, today: diary.today }),
     talksDone: createTalksDone(openStorage),
     switches: createTalkSwitches(openDeviceStorage),
+    lettersTold: createLettersTold(openDeviceStorage),
   };
 }
 

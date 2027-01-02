@@ -8,8 +8,9 @@ import { ExitLink } from "../price-drill/exit-link.tsx";
 import { useLateEnter } from "../price-drill/use-late-enter.ts";
 import type { AnswerEndProps } from "./answer-end-screen.tsx";
 import { answersToHear, countsOf, lineOf, missedAnswers } from "./answer-run.ts";
-import { endNote, endTitle, moreAnswers, toNextPhrase } from "./answers-words.ts";
+import { endNote, endTitle, moreAnswers } from "./answers-words.ts";
 import { keepOnDoubleTap, MissedAnswers, RunBars, unlessDoubleTap } from "./missed-answers.tsx";
+import { useWayOn } from "./use-way-on.ts";
 
 export interface AnswerEndStageProps extends AnswerEndProps {
   /** Leaves as `exit` does, for Escape. */
@@ -30,6 +31,7 @@ export function AnswerEndStage({
   motion = browserMotion,
 }: AnswerEndStageProps) {
   const navigate = useNavigate();
+  const wayOn = useWayOn();
   const titleId = useId();
   const title = useRef<HTMLHeadingElement>(null);
   const missed = missedAnswers(run);
@@ -39,7 +41,7 @@ export function AnswerEndStage({
   const note = endNote(counts);
 
   useEffect(() => title.current?.focus({ preventScroll: true }), []);
-  const enter = !isUnderstood ? onRetry : (onAgain ?? (() => void navigate({ to: "/" })));
+  const enter = !isUnderstood ? onRetry : (onAgain ?? (() => void navigate({ to: wayOn.to })));
   useStageKeys({ Escape: onClose, Enter: enter }, useLateEnter(motion));
 
   return (
@@ -101,12 +103,12 @@ export function AnswerEndStage({
         )}
         {isUnderstood && onAgain === undefined && (
           <Link
-            to="/"
+            to={wayOn.to}
             onClick={keepOnDoubleTap}
             aria-keyshortcuts="Enter"
             className={cn(stagePill, "w-auto px-8 snug:w-auto roomy:w-auto grand:w-auto")}
           >
-            {toNextPhrase}
+            {wayOn.words}
             <KeyHint>Enter</KeyHint>
           </Link>
         )}

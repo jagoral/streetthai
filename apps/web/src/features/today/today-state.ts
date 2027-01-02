@@ -12,6 +12,7 @@ import { anotherTalk } from "./another-talk.ts";
 import type { DiaryDay, DiaryEntry, TalkHeld } from "../days/diary-entry.ts";
 import type { LocalDay } from "../old-lines/met-days.ts";
 import type { HowToBegin } from "../talk-page/use-talk.ts";
+import { firstShown, type FirstDone, type FirstNow } from "./first-today.ts";
 
 /** All that decides what *Today* shows. */
 export interface TodayNow {
@@ -31,9 +32,15 @@ export interface TodayNow {
   readonly meaningOf: (clip: Clip) => string | undefined;
   /** The voice of the Learner's own lines. */
   readonly voice: Clip["voice"];
+  /** The first visit, and what somebody brought from before it. */
+  readonly first?: FirstNow | undefined;
 }
 
 export type TodayName =
+  | "new"
+  | "from-old-app"
+  | "first-visit-left"
+  | "first-visit-done"
   | "before"
   | "big-talk-soon"
   | "big-talk-ready"
@@ -69,6 +76,10 @@ export interface TodayShown {
   readonly told?: DiaryDay;
   /** The whole talk that they held today. */
   readonly held?: DiaryEntry & TalkHeld;
+  /** What the first visit left behind. */
+  readonly firstDone?: FirstDone;
+  /** It tells where everything from before is now. */
+  readonly saysWhere?: true;
 }
 
 export interface TodayButton {
@@ -79,6 +90,8 @@ export interface TodayButton {
   readonly how: HowToBegin;
   /** The Learner chose this length, so the large button has it next time. */
   readonly keepsLength?: true;
+  /** It leads to the first visit and not to a talk. */
+  readonly goesTo?: "first visit";
   /** It goes on where the Learner left. */
   readonly goesOn?: true;
 }
@@ -89,6 +102,8 @@ export function todayShown(now: TodayNow): TodayShown {
   const left = today.left ?? today.oneMoreLeft;
   if (left !== undefined) return leftInTheMiddle(now, left);
   const told = now.entries.filter(({ day }) => day === now.day);
+  const first = firstShown(now);
+  if (first !== undefined) return first;
   const held = told.find((entry): entry is DiaryEntry & TalkHeld => entry.kind === "talk");
   if (held !== undefined) return afterWholeTalk(now, held);
   if (today.state === "done") {
@@ -253,7 +268,7 @@ function minutesIn(minutes: number): string {
 
 const lengths: readonly Minutes[] = [1, 3, 6];
 
-const firstQuestion = "Somebody on your street would like to say hello.";
+export const firstQuestion = "Somebody on your street would like to say hello.";
 
 const placeNames: Readonly<Record<Place, string>> = {
   desk: "at Ploy’s desk",

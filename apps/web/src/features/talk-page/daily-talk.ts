@@ -6,6 +6,7 @@ import {
   type TalkMemory,
   type TalkMemoryOptions,
 } from "../daily-talk/talk-memory.ts";
+import { createFirstVisitStore, type FirstVisitStore } from "../first-visit/first-visit-store.ts";
 import { createTalkLength, type TalkLength } from "../today/talk-length.ts";
 import { createLearnNext } from "../lines/learn-next.ts";
 import { createTalkStore, type TalkStore } from "./talk-store.ts";
@@ -13,6 +14,7 @@ import { createTalkStore, type TalkStore } from "./talk-store.ts";
 /** Everything that the Daily Talk keeps and asks of the phone. The composition root makes one. */
 export interface DailyTalk extends TalkMemory {
   readonly store: TalkStore;
+  readonly firstVisit: FirstVisitStore;
   readonly length: TalkLength;
   /** The lines behind "Learn it next", the next one first, as they are now. Another tab can have changed them. */
   readonly learnNow: () => readonly string[];
@@ -50,6 +52,7 @@ export function createDailyTalk(
   return {
     ...memory,
     store,
+    firstVisit: createFirstVisitStore({ openStorage, hearOtherTabs }),
     learnNow,
     length: createTalkLength(options.openDeviceStorage),
     clips,

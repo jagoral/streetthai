@@ -2,6 +2,7 @@ import type { WordLine } from "@streetthai/content";
 import type { PicturedWord } from "@streetthai/content/word-pictures";
 import type { Clip, Move } from "@streetthai/talk";
 import { createContext, use } from "react";
+import type { LettersTold } from "../daily-talk/letters-told.ts";
 import type { SaidBefore } from "../daily-talk/speaker-card.tsx";
 import type { TurnFoot } from "../daily-talk/talk-foot.tsx";
 import type { TalkVoice } from "../daily-talk/talk-voice.ts";
@@ -18,6 +19,7 @@ import type { Talk } from "./use-talk.ts";
 export interface TalkNow {
   readonly talk: Talk;
   readonly voice: TalkVoice;
+  readonly lettersTold: LettersTold;
   /** Somebody is speaking now, or the Learner hears a line. */
   readonly isVoiceHeard: boolean;
   readonly story: StoryNow;

@@ -1,6 +1,7 @@
 import { momentNow, type Moment } from "@streetthai/talk";
 import { expect } from "vitest";
-import { nameOf, type OpenTalk } from "./talk-page-harness.tsx";
+import { type OpenTalk } from "./talk-page-harness.tsx";
+import { nameOf } from "./talk-in-hand.ts";
 
 /** One screen that somebody saw, as they saw it. */
 export interface ScreenSeen {

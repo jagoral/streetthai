@@ -16,6 +16,9 @@ import { openToday, phoneBefore, phones } from "./today-phone.ts";
 useAppPage("today-sizes-test", [390, 844]);
 
 const names: readonly TodayName[] = [
+  "new",
+  "from-old-app",
+  "first-visit-left",
   "before",
   "big-talk-ready",
   "left",
