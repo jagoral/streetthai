@@ -21,6 +21,8 @@ It hears nothing and says so. Three things count together: the help they took, w
 | Say a new line, or one that the voice said first after a week away, or misunderstand a voice | `unsure` |
 | Take the whole line, or the English and then say it once more, or let a mistake about themselves pass | `failed` |
 | Say nothing, or too little twice, or nod where the other one was right | `unsaid` |
+| Choose the line that fits out of two, without help | `passed` for whoever never wants to speak, `unsaid` after "I can't talk here" |
+| Choose the line that doesn't fit | `failed` |
 
 - **Somebody is nearly right, or believes something wrong.** A cook serves the dish with one other word, and one time in three it is the right one. About the Learner themselves nobody can say a line back, because Thai leaves out the "I", so somebody asks what shows their mistake: "What did you have?" to whoever has eaten nothing. Both are data in [`street.ts`](../../packages/talk/street.ts), and [`checks.ts`](../../packages/talk/lib/checks.ts) holds every rule about them.
 - **A tap on a word counts nothing.** In the picture the word does what it says, so people tap for fun. Only “Say it once more” tells that a word was hard.
@@ -29,6 +31,9 @@ It hears nothing and says so. Three things count together: the help they took, w
 - **What people have wrong was chosen by AI readers,** and no Thai person has read it yet.
 - **No choice between voices in a talk.** It tested the ear of somebody who wanted to speak.
 - **Whoever never wants to be asked to speak counts by what they do.** No line of theirs is `unsaid`, or all would come back every day. Whoever finds the right line without help has `passed` it, and so has whoever nods where the other one was right. So their course is as long as that of everybody else.
+- **Whoever doesn't speak chooses between two lines,** because reading their own line shows nothing about what they remember. That goes for the setting and for "I can't talk here". Both lines stand there by their sounds, and each can be heard first. The second one is what somebody mixed up with theirs, or an answer that the story rules out, such as "I've eaten already." for somebody with a loud stomach. Where the English stands there, it can also be another line that one says to this person in this place. All of this is data in [`second-lines.ts`](../../packages/talk/lib/data/second-lines.ts). It is always a line that they know, and never one that means nearly the same. Without one they read their own line as before, because a choice that nobody would take checks nothing.
+- **No second line comes again in the same visit or the next one.** The record keeps in which visit each one last stood there (`stoodBeside`), and the one that rested longest comes first. Without this rule 86% of the visits of three minutes showed one of them twice.
+- **Nothing says "wrong".** After the other line the page says the one that fits, and the story goes on as if they had said it. An answer of the other person to the wrong line would need new texts and recordings for every pair.
 
 ## A written Evening says where lines come back, and the plan finds the reason
 
@@ -40,7 +45,7 @@ An Evening is written out whole, in one, three and six minutes, and `returnsHere
 
 Nobody asks the same question twice in a visit, or one that the story asks itself: the second line waits for the next visit. So does a line that an Evening doesn't fit, such as "I'm hungry!" after the soup, which its script names in `notTonight`. Due lines that the story brings by itself count towards the three of a visit of three minutes, or the six of one of six. With nine lines due, or after a week away, the Evening has a form without new lines. Three kinds of new lines still come: one that the next Big Talks need, one that the story can't do without, and one that the Learner asked for with "Learn it now". A Big Talk waits after a week away, because the first visit back is the short one.
 
-A sentence may have a short form, `orBriefly`, for a phone on which the page would scroll. One minute always takes the short form.
+A sentence may have a short form, `orBriefly`, for a phone on which the page would scroll. One minute always takes the short form, and so does every page less than 700 px high and narrower than 1024 px. Somebody who speaks to their own family (`toFamily`) leaves out the polite word, in writing and in the sound. A recording without measured times stays whole.
 
 ## The next Big Talks get their lines in time
 

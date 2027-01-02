@@ -193,6 +193,7 @@ export interface PlannedPlate {
 
 export interface ServedLine extends NearLine {
   readonly steps: KnownLine["steps"];
+  readonly other?: OtherLine;
 }
 
 export interface PlannedServed {
@@ -248,6 +249,12 @@ export interface Check {
   readonly belief: PlannedBelief | null;
   readonly means: string | null;
   readonly either: RightLines | null;
+  readonly other?: OtherLine;
+}
+
+export interface OtherLine {
+  readonly line: LineId;
+  readonly isFirst: boolean;
 }
 
 export interface PlannedBelief {
@@ -402,6 +409,7 @@ export interface CheckState {
   readonly hasNodded: boolean;
   readonly help: Help;
   readonly missedWord: number | null;
+  readonly tookOther?: true;
 }
 
 export type Help = "none" | "meaning" | "read" | "whole";
@@ -444,6 +452,8 @@ export interface StreetMemory {
   readonly visits: number;
   readonly met: readonly LineId[];
   readonly shown: Readonly<Record<string, number>>;
+  /** The visit in which each line last stood beside the line of the Learner, as the second one to choose from. */
+  readonly stoodBeside: Readonly<Record<LineId, number>>;
   readonly today: NewToday;
   readonly between: DayBetween | null;
 }
@@ -472,6 +482,7 @@ export const emptyStreet: StreetMemory = {
   visits: 0,
   met: [],
   shown: {},
+  stoodBeside: {},
   today: { day: null, lines: [] },
   between: null,
 };

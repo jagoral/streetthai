@@ -65,6 +65,10 @@ export const ownLinesOfStory = readOnce((story: StoryScript): readonly LineId[] 
   ownLinesIn(turnsOfStory(story)).flatMap(linesOf),
 );
 
+export const ownLinesOfScripts = readOnce((scripts: Scripts): readonly LineId[] => [
+  ...new Set(linesIn(scripts).flatMap(({ line, by }) => (by === "learner" ? [line] : []))),
+]);
+
 export const peopleIn = readOnce((turns: Turns): readonly PersonId[] =>
   turns.flatMap(linesInTurn).flatMap(({ by }) => (by === "learner" ? [] : [by])),
 );
@@ -75,14 +79,16 @@ export function voicesIn(turns: Turns): readonly LineId[] {
 
 export const ownLinesIn = readOnce(readOwnLines);
 
-function readOnce<Script extends object, Found>(
+export function readOnce<Script extends object, Found>(
   read: (unchanging: Script) => readonly Found[],
 ): (unchanging: Script) => readonly Found[] {
   const found = new WeakMap<Script, readonly Found[]>();
   return (unchanging) => {
-    const known = found.get(unchanging) ?? read(unchanging);
-    found.set(unchanging, known);
-    return known;
+    const known = found.get(unchanging);
+    if (known !== undefined) return known;
+    const now = read(unchanging);
+    found.set(unchanging, now);
+    return now;
   };
 }
 

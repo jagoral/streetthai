@@ -1,8 +1,9 @@
-import type { Told, ToldOwnWord } from "@streetthai/talk";
+import type { Told, ToldOwnWord, ToldVoice } from "@streetthai/talk";
 import { useActAfterVoice } from "../acts/use-act-after-voice.ts";
 import { SpeakerCard } from "../daily-talk/speaker-card.tsx";
 import { lineType } from "../daily-talk/talk-classes.ts";
 import type { LineEnd } from "../daily-talk/use-line-voice.ts";
+import { asToFamily } from "./family-line.ts";
 import { shownSpeaker } from "./scenes.ts";
 import { lineOf, useTalkNow } from "./talk-now.ts";
 import { startingLarge } from "../daily-talk/talk-text.ts";
@@ -32,7 +33,16 @@ export function HeardCard({
   isSilentAtFirst = false,
   onHeard,
 }: HeardCardProps) {
-  const { talk, voice, story, shot, firstCardAt, answeringTo, onHeard: tellPage } = useTalkNow();
+  const {
+    talk,
+    voice,
+    isVoiceHeard,
+    story,
+    shot,
+    firstCardAt,
+    answeringTo,
+    onHeard: tellPage,
+  } = useTalkNow();
   const voices = voicesOf(told);
   const last = voices.at(-1);
   const ownWord = told.find((one) => one.is === "own-word");
@@ -40,18 +50,23 @@ export function HeardCard({
     answering: last && answeringTo(last.clip.line),
     voice,
     isHushed,
+    isVoiceHeard,
   });
   if (last === undefined) {
     return ownWord === undefined ? null : <SilentCard said={ownWord} />;
   }
+  const lineSaid = ({ clip, means, isToFamily }: ToldVoice) => {
+    const whole = lineOf(talk, clip, means);
+    return isToFamily ? { ...whole, line: asToFamily(whole.line) } : whole;
+  };
   const speaker = shownSpeaker(last.who, story);
   const slowerPlease = talk.lines.find("core-slower-please", talk.voice);
   return (
     <SpeakerCard
-      {...lineOf(talk, last.clip, last.means)}
+      {...lineSaid(last)}
       speaker={{ ...speaker, ...(shot.direction.speaker && { name: shot.direction.speaker }) }}
       others={quotedBefore(told).map((clip) => lineOf(talk, clip).line)}
-      before={voices.slice(0, -1).map(({ clip, means }) => lineOf(talk, clip, means))}
+      before={voices.slice(0, -1).map(lineSaid)}
       voice={after.voice}
       isInEnglish={voices.every(({ showsMeaning }) => showsMeaning)}
       isFirstOfVisit={at === firstCardAt}

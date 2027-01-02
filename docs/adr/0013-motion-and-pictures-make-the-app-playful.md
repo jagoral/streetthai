@@ -37,13 +37,17 @@ When the app says the Learner's line, each word does what it says while it sound
 5. A small word that means here what its picture shows: that word. "Not" is "I don't want it" and never "it isn't so".
 6. None of these, or any doubt: nobody.
 
-Two readers decided about all 742 lines without seeing each other's answers, and where they disagreed about a word, nobody acts. A test fails for a line that nobody has decided about, and for one that acts although its English speaks of health, feelings or people. For a new line, `bun run propose-acts` in `packages/talk` proposes an answer, and somebody reads it. A page shows a word only where its picture is drawn, and only on the Learner's own wall or in *Phrases*.
+Two readers decided about all 742 lines without seeing each other's answers, and where they disagreed about a word, nobody acts. A test fails for a line that nobody has decided about, and for one that acts although its English speaks of health, feelings or people. For a new line, `bun run propose-acts` in `packages/talk` proposes an answer, and somebody reads it. A page acts a word only where its picture is drawn, and an animal does it only on the Learner's own wall or in *Phrases*.
 
 What stands in the picture is always the end of a movement ([`acts.ts`](../../apps/web/src/features/acts/acts.ts)), and only the last act may still be on its way to it. So a tap or Play ends whatever moves, nobody waits for a picture, and less motion shows the same picture without the way there.
 
+**The Moving Picture of a line stands beside it where nobody acts in the place.** It stands on "It sounds like this", moves once with its word, and again with a tap. A line without that page has its picture in the place of the buttons, from the moment when the Learner has said it, so it never gives an answer away. That screen waits for what still moves, at most 0.8 seconds longer, and a tap goes on at once. By itself the same picture moves once in a visit. [`line-pictures.ts`](../../packages/talk/lib/data/line-pictures.ts) has the 97 lines at which it may stand, and [`lines-without-picture.ts`](../../packages/talk/lib/data/lines-without-picture.ts) the other 87 with the reason: health, how another person is, family and country, a picture about something else, and an elephant. It would stand for the Learner or for a guest, so "I like listening to music" has no picture until another animal wears the headphones. A test fails for a line that nobody has decided about.
+
+**A new line begins with that word, alone and large.** The line grows around it about a second later. Speaking or "Slower" brings the line at once, and nothing waits for the picture to load. A line without such a picture grows as before, and "not yet" and "already" never come first, because nobody names them from their picture.
+
 **Somebody speaks, and then one word.** Nothing moves under a voice. A moment after it one word of the line is acted, once: after "I hear you don't like mango?" the cat sends the mango back. A voice that starts again ends the movement at once, and whoever speaks before it finds it done. With less motion the picture stands there from the start.
 
-**No animal stands where the Learner speaks to somebody,** because it is taken for that person. The one exception is the cat on the Learner's own table in their own room. It never stands at a place that belongs to a named person.
+**No animal stands where the Learner speaks to somebody,** because it is taken for that person. The one exception is the cat on the Learner's own table in their own room. It never stands at a place that belongs to a named person. There one thing acts after the voice, on the upper edge of their card: an umbrella opens, or ice falls into a glass. "Not yet" and "already" need an animal, so nothing happens there. Where the words leave only a strip of the picture, nothing stands in it.
 
 ## A picture of the street holds both themes in one file
 

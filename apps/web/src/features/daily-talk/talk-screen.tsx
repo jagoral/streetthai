@@ -90,11 +90,13 @@ export interface GroundTextProps {
   size: "line" | "question";
   /** What stands at the end of the line, such as Play. */
   beside?: ReactNode;
+  /** Stands here instead for now. The large words keep their place, so nothing moves when they come. */
+  before?: string | undefined;
   children: string;
 }
 
 /** The large words of a screen, which are its title. */
-export function GroundText({ over, size, beside, children }: GroundTextProps) {
+export function GroundText({ over, size, beside, before, children }: GroundTextProps) {
   const isLong = children.length > mostLettersInLargeLine;
   return (
     <div>
@@ -116,7 +118,14 @@ export function GroundText({ over, size, beside, children }: GroundTextProps) {
             size === "question" ? questionType : isLong ? heardType : lineType,
           )}
         >
-          {children}
+          {before === undefined ? (
+            children
+          ) : (
+            <span className="grid *:col-start-1 *:row-start-1">
+              <span className="invisible">{children}</span>
+              <span>{before}</span>
+            </span>
+          )}
         </h1>
         {beside}
       </div>

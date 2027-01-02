@@ -8,10 +8,12 @@ import {
   useRef,
   useState,
   type MouseEvent,
+  type PointerEvent,
 } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
-import { actsWithMango, answerWithMango } from "../acts/acts.ts";
+import { pictureBeside } from "@streetthai/talk/acts";
+import { actsWithMango, answerWithMango, thingAfter, type ThingAct } from "../acts/acts.ts";
 import { useTable } from "../acts/use-acting.ts";
 import { Place } from "../daily-talk/place.tsx";
 import { SoundSheet } from "../daily-talk/sound-sheet.tsx";
@@ -38,8 +40,8 @@ import { TalkNowProvider, type TalkNow } from "./talk-now.ts";
 import { StoryBody } from "./story-body.tsx";
 import { TurnBody, type Turn } from "./turn-body.tsx";
 import { inSentence } from "../daily-talk/talk-text.ts";
-import { voicesOf } from "./turn-words.ts";
-import { useMoreContrast } from "./use-more-contrast.ts";
+import { inFewWords, voicesOf } from "./turn-words.ts";
+import { useLowPhone, useMoreContrast } from "./use-media.ts";
 import { useOwnPress } from "./use-own-press.ts";
 import { useTalk, type Talk, type TalkSource } from "./use-talk.ts";
 import { WholeTalkBody } from "./whole-talk-body.tsx";
@@ -93,9 +95,24 @@ interface OpenPageProps extends Pick<TalkPageProps, "talkAgain" | "onLeave"> {
   switches: TalkSource["dailyTalk"]["switches"];
 }
 
+const betweenFastTaps = 400;
+
 const MangoTable = lazy(async () => ({
   default: (await import("../acts/mango-table.tsx")).MangoTable,
 }));
+
+const loadPlaceThing = async () => ({
+  default: (await import("../acts/place-thing.tsx")).PlaceThing,
+});
+
+const PlaceThing = lazy(loadPlaceThing);
+
+/** What somebody's line has brought into the picture of this moment. */
+interface ThingInPlace {
+  readonly at: number;
+  readonly act: ThingAct;
+  readonly moves: boolean;
+}
 
 interface VisitOnPage {
   readonly isOpen: boolean;
@@ -226,14 +243,20 @@ function RunningTalk({
   const story: StoryNow = { evening, isRunning: moment.evening !== undefined };
   const neverSpeaks = useDeviceSwitch(switches.neverSpeak);
   const hasMoreContrast = useMoreContrast();
+  const isLow = useLowPhone();
   const [turn, setTurn] = useState<Turn>();
   const [shot, setShot] = useState<Shot>(() => shotOf(moment, story, undefined, false));
   const [firstCardAt, setFirstCardAt] = useState<number>();
   const [wholeTalk, setWholeTalk] = useState<string>();
   const [plays, setPlays] = useState({ at, taps: 0 });
   const table = useTable();
+  const [moved] = useState(() => new Set<string>());
+  const tappedOn = useRef<number>(undefined);
+  const [thing, setThing] = useState<ThingInPlace>();
+  useEffect(() => {
+    loadPlaceThing().catch(() => undefined);
+  }, []);
   const middle = useRef<HTMLDivElement>(null);
-  const { onPointerDownCapture, isStray } = useOwnPress();
 
   if (
     isTurn(moment) &&
@@ -249,25 +272,52 @@ function RunningTalk({
   const screen = `${at}-${isTurn(moment) ? helpOf(moment) : ""}-${wholeTalk ?? ""}-${isSilentPhone}`;
   const isHeardFirst = !voice.isOff && voicesOf(moment.told).length > 0 && !isSilentPhone;
   const isStillTheTurn = shownTurn !== undefined && shownTurn !== moment;
+  const { onPointerDownCapture, isStray } = useOwnPress(
+    isStillTheTurn ? undefined : screen,
+    voice.clock,
+  );
   const { focus, focusWords } = useScreenFocus(middle, screen, !isHeardFirst && !isStillTheTurn);
 
   const talkNow: TalkNow = {
     talk,
     voice,
+    isVoiceHeard,
     story,
     shot,
     actingOf(id, line) {
       const acts = shot.hasTable ? actsWithMango(id, line) : undefined;
       return acts && { acts, tell: table.tell };
     },
+    picturedIn(id, line) {
+      const isActed = shot.hasTable && actsWithMango(id, line) !== undefined;
+      return isActed ? undefined : pictureBeside(id, line);
+    },
     answeringTo(id) {
-      const act = shot.hasTable ? answerWithMango(id) : undefined;
-      return act && { act, tell: table.tell };
+      if (shot.hasTable) {
+        const act = answerWithMango(id);
+        return (
+          act && {
+            act: () => table.tell({ type: "answer", act }),
+            rest: () => table.tell({ type: "rest" }),
+          }
+        );
+      }
+      const act = thingAfter(id);
+      if (act === undefined || (act === "bag-comes" && hasBag(shot))) return undefined;
+      return {
+        act: () => setThing({ at, act, moves: true }),
+        rest: () => setThing((now) => now && { ...now, moves: false }),
+      };
     },
     speaking: neverSpeaks ? "never" : visit.canTalk ? "aloud" : "quietly",
     onCanTalk: (canTalk) => onChange({ canTalk }),
     firstCardAt,
+    moved,
     send: talk.send,
+    goOnByTap(move) {
+      tappedOn.current = voice.clock.now();
+      talk.send(move);
+    },
     focusWords,
     onHeard: (end) => {
       if (end !== undefined) onHeard(end);
@@ -275,13 +325,30 @@ function RunningTalk({
     },
   };
 
+  function isSecondTap(event: MouseEvent): boolean {
+    const isSecond =
+      tappedOn.current !== undefined &&
+      voice.clock.now() - tappedOn.current < betweenFastTaps &&
+      (event.type !== "click" || event.detail > 0);
+    if (isSecond) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    return isSecond;
+  }
+
+  function press(event: PointerEvent) {
+    if (!isSecondTap(event)) onPointerDownCapture(event);
+  }
+
   function click(event: MouseEvent) {
-    if (!isStray(event)) countPlays(event);
+    if (!isSecondTap(event) && !isStray(event)) countPlays(event);
   }
 
   function countPlays({ target }: MouseEvent) {
     const play = target instanceof Element ? target.closest('[aria-label="Play"]') : null;
-    if (play === null || play.getAttribute("aria-pressed") === "true") return;
+    if (play === null || play.closest('[data-slot="lines-to-choose"]') !== null) return;
+    if (play.getAttribute("aria-pressed") === "true") return;
     setPlays((now) => ({ at, taps: now.at === at ? now.taps + 1 : 1 }));
   }
 
@@ -294,7 +361,7 @@ function RunningTalk({
       data-screen={screen}
       data-voice={isVoiceHeard ? "speaks" : "rests"}
       className="contents"
-      onPointerDownCapture={onPointerDownCapture}
+      onPointerDownCapture={press}
       onClickCapture={click}
     >
       <TalkScreen
@@ -315,6 +382,11 @@ function RunningTalk({
             )
           }
         >
+          {thing?.at === at && (
+            <Suspense>
+              <PlaceThing act={thing.act} moves={thing.moves} isOnRight={shot.pointsTo < 0.5} />
+            </Suspense>
+          )}
           {shows === "envelope" && <EnvelopeCard told={moment.told} />}
           {bar(step)}
         </Place>
@@ -346,20 +418,21 @@ function RunningTalk({
       return (
         <TurnBody
           key={shownTurn.at}
-          turn={shownTurn}
+          turn={isLow ? inFewWords(shownTurn) : shownTurn}
           after={moment.kind === "line" ? moment : undefined}
         />
       );
     }
-    switch (moment.kind) {
+    const screenNow = isLow ? inFewWords(moment) : moment;
+    switch (screenNow.kind) {
       case "story":
-        return <StoryBody key={at} moment={moment} onHearWhole={setWholeTalk} />;
+        return <StoryBody key={at} moment={screenNow} onHearWhole={setWholeTalk} />;
       case "line":
-        return <LineBody key={at} moment={moment} />;
+        return <LineBody key={at} moment={screenNow} />;
       case "choice":
-        return <ChoiceBody key={at} moment={moment} />;
+        return <ChoiceBody key={at} moment={screenNow} />;
       case "your-day":
-        return <DayBody key={at} moment={moment} />;
+        return <DayBody key={at} moment={screenNow} />;
       default:
         return null;
     }
@@ -394,6 +467,11 @@ function useScreenFocus(
 interface ScreenFocus {
   readonly focus: () => void;
   readonly focusWords: () => void;
+}
+
+/** The bag that the line is about stands there already. */
+function hasBag({ picture }: Shot): boolean {
+  return picture.things?.some((thing) => thing === "bag") === true;
 }
 
 function isTurn(moment: Moment): moment is Turn {

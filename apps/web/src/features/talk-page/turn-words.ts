@@ -1,4 +1,4 @@
-import type { Clip, Speaker, Told, ToldVoice } from "@streetthai/talk";
+import type { Clip, Moment, Speaker, Told, ToldVoice } from "@streetthai/talk";
 
 /** The sentences of a story screen: some small ones, the large one, and what follows from it. */
 export interface StoryWords {
@@ -7,6 +7,13 @@ export interface StoryWords {
   readonly after: readonly string[];
   /** Facts about Thailand, which are no part of the story. */
   readonly notes: readonly string[];
+}
+
+/** The screen with the short form of each sentence that has one. */
+export function inFewWords<Shown extends Moment>(moment: Shown): Shown {
+  return moment.told.some(hasShortForm)
+    ? { ...moment, told: moment.told.map(inItsShortForm) }
+    : moment;
 }
 
 export function sentencesOf(told: readonly Told[]): readonly string[] {
@@ -57,4 +64,12 @@ export function labelsOfPair({ pronoun }: Pick<Speaker, "pronoun">, isPlate: boo
   return isPlate
     ? { theirs: `${who} brought`, own: "You ordered" }
     : { theirs: `${who} said`, own: "You meant" };
+}
+
+function hasShortForm(one: Told): boolean {
+  return one.is === "sentence" && one.brief !== undefined;
+}
+
+function inItsShortForm(one: Told): Told {
+  return one.is === "sentence" && one.brief !== undefined ? { ...one, text: one.brief } : one;
 }

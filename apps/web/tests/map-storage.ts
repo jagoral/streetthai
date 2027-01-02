@@ -6,7 +6,14 @@ export function mapStorage(local = new Map<string, string>()): NoteStorage {
     getItem: (key) => local.get(key) ?? null,
     setItem: (key, value) => void local.set(key, value),
     removeItem: (key) => void local.delete(key),
-    key: (index) => [...local.keys()][index] ?? null,
+    key(index) {
+      let place = 0;
+      for (const key of local.keys()) {
+        if (place === index) return key;
+        place += 1;
+      }
+      return null;
+    },
     get length() {
       return local.size;
     },

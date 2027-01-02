@@ -60,25 +60,53 @@ function isPolite({ spoken }: HeardLine): boolean {
 }
 
 function soundsWithoutPoliteWord({ spoken }: HeardLine): readonly string[] {
-  return lineWords(spoken)
+  return soundsOf(spoken).sounds;
+}
+
+function lettersWithoutTones({ spoken }: HeardLine): readonly string[] {
+  return soundsOf(spoken).letters;
+}
+
+interface Sounds {
+  readonly sounds: readonly string[];
+  /** Its letters without the marks of the tones. */
+  readonly letters: readonly string[];
+}
+
+const known = new WeakMap<WordedLine, Sounds>();
+
+function soundsOf(spoken: WordedLine): Sounds {
+  const before = known.get(spoken);
+  if (before !== undefined) return before;
+  const now = readSounds(spoken);
+  known.set(spoken, now);
+  return now;
+}
+
+function readSounds(spoken: WordedLine): Sounds {
+  const sounds = lineWords(spoken)
     .filter(({ isParticle }) => !isParticle)
     .flatMap(({ syllables }) => syllables.map(({ soundSpelling }) => soundSpelling));
+  return {
+    sounds,
+    letters: [
+      ...sounds
+        .join(" ")
+        .normalize("NFD")
+        .replaceAll(/\p{Mn}/gu, ""),
+    ],
+  };
 }
 
-function lettersWithoutTones(line: HeardLine): string {
-  return soundsWithoutPoliteWord(line)
-    .join(" ")
-    .normalize("NFD")
-    .replaceAll(/\p{Mn}/gu, "");
-}
-
-function editDistance(from: string, to: string): number {
+function editDistance(from: readonly string[], to: readonly string[]): number {
   let row = Array.from({ length: to.length + 1 }, (_, index) => index);
-  for (const [index, letter] of [...from].entries()) {
-    const next = [index + 1];
-    for (const [place, other] of [...to].entries()) {
-      const changed = (row[place] ?? 0) + (letter === other ? 0 : 1);
-      next.push(Math.min(changed, (row[place + 1] ?? 0) + 1, (next[place] ?? 0) + 1));
+  for (const [index, letter] of from.entries()) {
+    let last = index + 1;
+    const next = [last];
+    for (let place = 0; place < to.length; place += 1) {
+      const changed = (row[place] ?? 0) + (letter === to[place] ? 0 : 1);
+      last = Math.min(changed, (row[place + 1] ?? 0) + 1, last + 1);
+      next.push(last);
     }
     row = next;
   }
