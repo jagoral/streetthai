@@ -113,7 +113,7 @@ describe("the reason for a line that is due", () => {
       ["im-sleepy", "door", "golf", "Golf: are-you-tired"],
     ]);
     expect(dueAt("order-khao-pad").turns).toEqual([
-      ["order-khao-pad", "door", "golf", "Golf: eaten-already#1"],
+      ["order-khao-pad", "door", "golf", "There is sauce on your shirt.", "Golf: eaten-already#1"],
     ]);
   });
 
@@ -125,10 +125,10 @@ describe("the reason for a line that is due", () => {
         "no-bag",
         "market",
         "seller",
-        "For a moment you are somewhere else on your street.",
+        "Earlier today, at the market.",
         "She reaches for a plastic bag.",
       ],
-      ["stop-here", "motorbike", "driver", "You see your door."],
+      ["stop-here", "motorbike", "driver", "Yesterday, with the driver.", "You see your door."],
     ]);
     expect(last).toMatchObject({ place: "door", things: ["suitcase"] });
   });
@@ -153,7 +153,7 @@ describe("the reason for a line that is due", () => {
 
   test("is only that somebody listens, where no exchange has the line", () => {
     expect(dueAt("congratulations").turns).toEqual([
-      ["congratulations", "door", "golf", "Golf has a moment, and he listens."],
+      ["congratulations", "door", "golf", "Golf asks what you are learning."],
     ]);
   });
 });

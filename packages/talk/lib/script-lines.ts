@@ -1,9 +1,10 @@
 import type { Voice } from "@streetthai/content";
-import type { LineId } from "./lines.ts";
+import type { AnswerList, LineId } from "./lines.ts";
 import { voiceOf, type PersonId } from "./people.ts";
 import {
   isLineOf,
   linesOf,
+  momentKinds,
   says,
   type DayAnswer,
   type DayQuestion,
@@ -53,7 +54,7 @@ export function linesIn(scripts: Scripts): readonly NamedLine[] {
         ...Object.values(scripts.anywhere),
         ...Object.values(scripts.aboutPictures).map((around) => around("")),
       ]
-        .flatMap((around) => around(speak))
+        .flatMap((around) => momentKinds.flatMap((moment) => around(speak, moment) ?? []))
         .flatMap(linesInTurn)
         .filter(({ line }) => line !== ""),
     ),
@@ -71,6 +72,19 @@ export const ownLinesOfScripts = readOnce((scripts: Scripts): readonly LineId[] 
 
 export const peopleIn = readOnce((turns: Turns): readonly PersonId[] =>
   turns.flatMap(linesInTurn).flatMap(({ by }) => (by === "learner" ? [] : [by])),
+);
+
+export const allLinesIn = readOnce((turns: Turns): readonly NamedLine[] =>
+  turns.flatMap(linesInTurn),
+);
+
+/** The lists of pictures that answer these questions about the day. */
+export const listsIn = readOnce((turns: Turns): readonly AnswerList[] =>
+  turns.flatMap((turn) => {
+    if (typeof turn === "string") return [];
+    const question = turn.type === "asked-again" ? turn.of : turn;
+    return question.type === "day-question" && question.list !== undefined ? [question.list] : [];
+  }),
 );
 
 export function voicesIn(turns: Turns): readonly LineId[] {

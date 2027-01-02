@@ -349,6 +349,8 @@ export interface WholeStory extends StoryBase {
   readonly whole: Written;
   /** What the Learner wouldn't say on this Evening. When these are due, they wait for the next one. */
   readonly notTonight?: readonly LineId[];
+  /** What this Evening tells by itself, such as "dish". No line that is due says anything about it. */
+  readonly tellsOf?: readonly string[];
   readonly opens: OpenQuestion | "nothing";
 }
 
@@ -479,6 +481,8 @@ export interface Belief {
   readonly believes: string;
   /** One sentence before it, where the line alone doesn't show why they say it. */
   readonly situation?: string;
+  /** The only kinds of moments in which somebody would say it. Left out: all. */
+  readonly fits?: readonly MomentKind[];
   /** They speak for the Learner or serve them, and get one word wrong. */
   readonly near?: Near;
 }
@@ -498,6 +502,14 @@ export interface SameOrder {
 }
 
 /** Why the Learner says something to somebody. `words` fit before every line, wherever that person is. */
+/** The way to an exchange at another place, in the middle of a story: it was earlier. */
+export interface LookBack {
+  /** "This morning, on the stairs." A place without one is never looked back to. */
+  readonly to: Partial<Readonly<Record<Place, string>>>;
+  /** After it. */
+  readonly back: string;
+}
+
 export interface LeadIn {
   readonly place: Place;
   readonly to: PersonId;
@@ -506,8 +518,25 @@ export interface LeadIn {
 
 export type Speak = (lines: Lines | LineOf, instead?: string) => Says;
 
-/** An exchange that fits wherever somebody stands, and whoever it is. */
-export type Anywhere = (says: Speak) => Turns;
+/**
+ * An exchange with whoever is there. `undefined` where nobody would say it in this kind of moment: nobody asks at a red
+ * light whether you would like to try some.
+ */
+export type Anywhere = (says: Speak, moment: MomentKind) => Turns | undefined;
+
+export const momentKinds = [
+  "at home",
+  "at work",
+  "at the stall",
+  "at a table",
+  "on the way",
+  "on a ride",
+] as const;
+
+export type MomentKind = (typeof momentKinds)[number];
+
+/** "meal: eaten". Two claims about the same thing that say something else never stand in one visit. */
+export type Claim = `${string}: ${string}`;
 
 /** Something that comes next in the Learner's real life, and what the street wants to know about it afterwards. */
 export interface Errand {
@@ -581,8 +610,10 @@ export interface Scripts {
   readonly anywhere: Readonly<Record<LineId, Anywhere>>;
   /** The same for a line that answers with a picture. */
   readonly aboutPictures: Readonly<Record<AnswerList, (line: LineId) => Anywhere>>;
-  /** Before exchanges at other places, in the middle of a story. */
-  readonly elsewhere: string;
+  /** What a line says about the Learner or the weather, such as "spice: none". */
+  readonly claims: Readonly<Record<LineId, readonly Claim[]>>;
+  readonly kindOfMoment: Readonly<Record<Place, MomentKind>>;
+  readonly lookBack: LookBack;
   /** New lines in the order in which they come, once the next Big Talks have theirs. */
   readonly course: readonly Lines[];
   /** These don't come back before the Evening that stands beside them, however long they are due. */

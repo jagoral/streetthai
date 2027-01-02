@@ -83,12 +83,12 @@ test("after the line that doesn't fit, the one that does stands there, and no wo
   expect(talk.results).toContain(`${line} failed`);
 });
 
-test("who can't talk here chooses, too, and their line stays unsaid", async () => {
+test("who can't talk here chooses, too, and the right line counts as for whoever never speaks", async () => {
   const talk = await cannotTalkHere();
   const { line } = turnOf(talk);
   await choose(talk, "fits");
   await walkToTheEnd(talk);
-  expect(talk.results).toContain(`${line} unsaid`);
+  expect(talk.results).toContain(`${line} passed`);
 });
 
 test("“I can talk now” brings “Speak” back in the place of the two lines", async () => {
