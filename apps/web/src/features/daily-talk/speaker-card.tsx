@@ -49,6 +49,8 @@ export interface SpeakerCardProps {
    * A voice that did not come leaves the same behind.
    */
   reveals?: "english" | "writing";
+  /** On a low phone with answers under it: no picture, and the small buttons stand in the row of the voice. */
+  isSmall?: boolean;
   /** Called each time the voice is over, also when it did not load, so that the talk never waits for it. */
   onHeard?: (end: LineEnd) => void;
 }
@@ -78,6 +80,7 @@ function OpenCard({
   isWaiting = false,
   slowerPlease,
   reveals = "english",
+  isSmall = false,
   onHeard = ignore,
 }: SpeakerCardProps) {
   const all = [...before.map((one) => one.line), line];
@@ -120,12 +123,29 @@ function OpenCard({
 
   useStageKeys({ p: voice.isOff ? undefined : play });
 
+  const revealButton = hasMore && (
+    <button type="button" onClick={() => setHasAsked(true)} className={chipClassName}>
+      {!onlyWrites ? "In English" : isOpen ? "In Thai" : "Show it"}
+    </button>
+  );
+  const name = (
+    <p className="flex flex-wrap gap-x-2 text-ui-note">
+      <span className="min-w-0 font-medium wrap-anywhere">{speaker.name}</span>
+      <span className="text-muted-foreground">
+        {isFirstOfVisit && line.clip?.source === "preview" ? "AI voice" : speaker.role}
+      </span>
+    </p>
+  );
+
   return (
     <section
       tabIndex={-1}
       aria-label={speaker.name}
       data-slot="speaker-card"
-      className="relative mx-3 rounded-[26px] bg-card p-3.5 text-card-foreground outline-none [--background:var(--card)]"
+      className={cn(
+        "relative mx-3 rounded-[26px] bg-card p-3.5 text-card-foreground outline-none [--background:var(--card)]",
+        isSmall && "py-2",
+      )}
     >
       <svg
         aria-hidden="true"
@@ -135,17 +155,13 @@ function OpenCard({
       >
         <path d="M0 15C3 12 5 7 7 1Q9 -1 10 1C14 8 20 14 30 15Z" />
       </svg>
-      <div className="flex items-center gap-3">
-        {speaker.picture !== undefined && (
+      {isSmall && name}
+      <div className={cn("flex items-center", isSmall ? "gap-2" : "gap-3")}>
+        {!isSmall && speaker.picture !== undefined && (
           <StreetPicture name={speaker.picture} format="round-56" className="size-12" />
         )}
         <div className="min-w-0 flex-1">
-          <p className="flex flex-wrap gap-x-2 text-ui-note">
-            <span className="min-w-0 font-medium wrap-anywhere">{speaker.name}</span>
-            <span className="text-muted-foreground">
-              {isFirstOfVisit && line.clip?.source === "preview" ? "AI voice" : speaker.role}
-            </span>
-          </p>
+          {!isSmall && name}
           {said.hasFailed && <NoSound />}
           {isWritten ? (
             <div className="pt-1">
@@ -165,6 +181,17 @@ function OpenCard({
             )
           )}
         </div>
+        {isSmall && revealButton}
+        {isSmall && canSlow && (
+          <button
+            type="button"
+            aria-label="Slower, please"
+            onClick={saySlower}
+            className={cn(chipClassName, "size-11 shrink-0 px-0")}
+          >
+            <TalkIcon name="slower" className="size-5" />
+          </button>
+        )}
         {!voice.isOff && <LinePlay isPlaying={said.isPlaying} onPress={play} surface="card" />}
       </div>
       {isOpen && (
@@ -181,13 +208,9 @@ function OpenCard({
           {[...before.map((one) => one.meaning), meaning].join(" ")}
         </p>
       )}
-      {(hasMore || canSlow) && (
+      {!isSmall && (hasMore || canSlow) && (
         <div className="flex flex-wrap gap-2 pt-3">
-          {hasMore && (
-            <button type="button" onClick={() => setHasAsked(true)} className={chipClassName}>
-              {!onlyWrites ? "In English" : isOpen ? "In Thai" : "Show it"}
-            </button>
-          )}
+          {revealButton}
           {canSlow && (
             <button type="button" onClick={saySlower} className={chipClassName}>
               <TalkIcon name="slower" className="size-5" />

@@ -58,16 +58,49 @@ export interface TalkGroundProps {
 /** The middle of a talk. What was heard stands on the card, and what the Learner says stands under it. */
 export function TalkGround({ card, screen, children }: TalkGroundProps) {
   const hasCard = Boolean(card);
+  return (
+    <ScrollingMiddle
+      screen={screen}
+      className={cn(
+        "z-10 lg:mx-auto lg:w-full lg:max-w-125",
+        hasCard && "-mt-11.5 compact:-mt-9.5 lg:mt-0",
+      )}
+      scrollerClassName={cn(hasCard && "pt-4 lg:pt-16")}
+    >
+      {hasCard && <div className="shrink-0 lg:mt-auto">{card}</div>}
+      <div
+        key={screen}
+        data-slot="talk-ground"
+        className={cn(
+          "my-auto flex shrink-0 animate-meaning-in flex-col [animation-duration:160ms] gap-2.5 px-6 pt-5 pb-4 compact:gap-2 compact:pt-3 compact:pb-3",
+          hasCard && "lg:mt-0 lg:pt-8",
+        )}
+      >
+        {children}
+      </div>
+    </ScrollingMiddle>
+  );
+}
+
+export interface ScrollingMiddleProps {
+  /** The name of what stands here. Another one looks anew whether words are hidden. */
+  screen?: string | undefined;
+  className?: string;
+  scrollerClassName?: string;
+  children: ReactNode;
+}
+
+/** The part of a screen that scrolls when it has to. While words are out of sight below, an arrow says so and brings them. */
+export function ScrollingMiddle({
+  screen,
+  className,
+  scrollerClassName,
+  children,
+}: ScrollingMiddleProps) {
   const scroller = useRef<HTMLDivElement>(null);
   const hasMore = useHasMore(scroller, screen);
   return (
-    <div
-      className={cn(
-        "relative z-10 flex min-h-0 flex-1 basis-auto flex-col",
-        "lg:mx-auto lg:w-full lg:max-w-125",
-        hasCard && "-mt-11.5 compact:-mt-9.5 lg:mt-0",
-      )}
-    >
+    <div className={cn("relative flex min-h-0 flex-1 basis-auto flex-col", className)}>
       <div
         ref={scroller}
         data-slot="talk-middle"
@@ -77,20 +110,10 @@ export function TalkGround({ card, screen, children }: TalkGroundProps) {
           hasMore
             ? "[mask-image:linear-gradient(to_top,transparent_12px,black_60px)]"
             : "[mask-image:linear-gradient(to_top,transparent,black_12px)]",
-          hasCard && "pt-4 lg:pt-16",
+          scrollerClassName,
         )}
       >
-        {hasCard && <div className="shrink-0 lg:mt-auto">{card}</div>}
-        <div
-          key={screen}
-          data-slot="talk-ground"
-          className={cn(
-            "my-auto flex shrink-0 animate-meaning-in flex-col [animation-duration:160ms] gap-2.5 px-6 pt-5 pb-4 compact:gap-2 compact:pt-3 compact:pb-3",
-            hasCard && "lg:mt-0 lg:pt-8",
-          )}
-        >
-          {children}
-        </div>
+        {children}
       </div>
       {hasMore && (
         <button

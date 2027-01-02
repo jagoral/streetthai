@@ -62,7 +62,7 @@ export function AnswerCards({
               isTapped || place !== undefined ? "bg-secondary" : "bg-card",
               stands === "beside"
                 ? "flex-col justify-between compact:py-2"
-                : "text-left compact:py-2",
+                : "text-left compact:py-1.5",
               isMany && "gap-2 rounded-2xl px-2",
             )}
           >

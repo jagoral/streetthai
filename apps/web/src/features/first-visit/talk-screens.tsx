@@ -328,11 +328,11 @@ function howMuchWasNew(visit: FirstVisit): string {
     "thank-you",
   ];
   const count = inTalk.filter((line) => visit.fresh.includes(line)).length;
-  if (count === 0) return "You knew every line.";
+  if (count === 0) return "You had seen every line before.";
   if (count === inTalk.length) return "Every line was new.";
   return count === 1
-    ? "One line was new. The rest you knew already."
-    : `${numbers[count] ?? count} lines were new. The rest you knew already.`;
+    ? "One line was new. The rest you had seen before."
+    : `${numbers[count] ?? count} lines were new. The rest you had seen before.`;
 }
 
 const numbers = ["No", "One", "Two", "Three", "Four", "Five"] as const;
@@ -373,6 +373,11 @@ export function OnTheStairs() {
           </div>
           <SoupPicture soup={soup} className="mt-1 h-14 w-17 shrink-0 rounded-[18px]" />
         </div>
+      }
+      shortBefore={
+        <p className="text-ui-lead text-pretty text-muted-foreground">
+          A woman you don't know comes up the stairs. She points at your soup and asks.
+        </p>
       }
       asks="Answer her."
       showsMeaning={false}
@@ -520,9 +525,7 @@ export function WasItGood() {
       note={
         <>
           {good && <ThaiWord word={good} />} is “good”.{" "}
-          {knowsVery
-            ? "To say yes, say her word again, and “very”."
-            : "Say her word again, and then:"}
+          {knowsVery ? "To say yes, say her word again, and “very”." : "Say it, and add:"}
           {!knowsVery && very && <WordToHear said={spicyAnswer} word={very} meaning="“very”" />}
         </>
       }

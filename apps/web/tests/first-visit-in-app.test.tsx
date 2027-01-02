@@ -77,7 +77,7 @@ test("who tapped a soup on a new phone and then signs in finds what they know", 
   await expect.element(page.getByText(/Your 2 phrases came along/)).toBeVisible();
   await button("Talk to Ploy").click();
   await expect.element(title("Your first day at work. Ploy sits beside you.")).toBeVisible();
-  await expect.element(page.getByText("You know it").first()).toBeVisible();
+  await expect.element(page.getByText("Seen before").first()).toBeVisible();
   expect(phone.open().firstVisit.read()).toMatchObject({ from: "old-app" });
 });
 
