@@ -6,9 +6,10 @@ import { useAppPage } from "./app-harness.tsx";
 import { mountPlaces } from "./places-device.ts";
 
 useAppPage("places-ways-back-test", [390, 844]);
+import { firstQuestion } from "../src/features/today/new-here.ts";
 
 const addresses = [
-  [where.today, "Today"],
+  [where.today, firstQuestion],
   [where.days, "My days"],
   [where.phrases, "Phrases"],
   [where.practise, "Listen and practise"],

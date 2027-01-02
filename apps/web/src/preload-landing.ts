@@ -21,22 +21,28 @@ export function preloadLanding(publicDir: string): void {
  * A file that does not come is asked for once more as a script, because `watch-loading.ts` helps a page that lacks a script.
  */
 export function withLandingPreload(html: string, file: string, code: string): string {
-  const needed = [...code.matchAll(importedFile)].map(([, name]) => name);
+  const needed = [...code.matchAll(importedFile)].flatMap(([, name]) => name ?? []);
   const later = [file, ...new Set(needed)].filter(
     (name) => !html.includes(`href="/assets/${name}"`),
   );
   const at = html.indexOf(landingInHtml);
   if (at < 0) throw new LandingFileError("the landing page in the HTML");
-  const script = `<script>if("landing" in document.documentElement.dataset)${JSON.stringify(later)}.forEach(function(f){var l=document.createElement("link");l.rel="modulepreload";l.fetchPriority="low";l.href="/assets/"+f;l.onerror=function(){var s=document.createElement("script");s.type="module";s.src=l.href;document.head.append(s)};document.head.append(l)});document.currentScript.remove()</script>`;
+  const script = preloadScript('"landing" in document.documentElement.dataset', later);
   const marks = html.indexOf(endOfScript, html.lastIndexOf(marksScript, at)) + endOfScript.length;
   return `${html.slice(0, marks)}${script}${html.slice(marks)}`;
+}
+
+/** Asks for these files when `condition` holds as the page is read. They wait for the code that the page starts with. */
+export function preloadScript(condition: string, files: readonly string[]): string {
+  return `<script>if(${condition})${JSON.stringify(files)}.forEach(function(f){var l=document.createElement("link");l.rel="modulepreload";l.fetchPriority="low";l.href="/assets/"+f;l.onerror=function(){var s=document.createElement("script");s.type="module";s.src=l.href;document.head.append(s)};document.head.append(l)});document.currentScript.remove()</script>`;
 }
 
 const landingFile = /^landing-here-.+\.js$/;
 const landingInHtml = 'data-first="landing"';
 const marksScript = "delete d.landing";
 const endOfScript = "</script>";
-const importedFile = /(?:from|import)\s*"\.\/([^"]+\.js)"/g;
+/** Each file that the code of another one needs at once. */
+export const importedFile = /(?:from|import)\s*"\.\/([^"]+\.js)"/g;
 
 /** Thrown when the build has changed so that somebody new would wait longer for the landing page. */
 class LandingFileError extends Error {

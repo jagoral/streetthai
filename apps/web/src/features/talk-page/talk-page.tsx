@@ -16,6 +16,7 @@ import { TalkScreen } from "../daily-talk/talk-screen.tsx";
 import { useTalkVoice, type TalkVoice } from "../daily-talk/talk-voice.ts";
 import type { LineEnd } from "../daily-talk/use-line-voice.ts";
 import { actingParts, useActingParts, type PartLoaders } from "./acting-parts.ts";
+import { useKeptScenes } from "../today/use-kept-scenes.ts";
 import { AgainBody } from "./again-body.tsx";
 import { geckoTurn, shotOf, type Shot } from "./camera.ts";
 import { ChoiceBody } from "./choice-body.tsx";
@@ -68,6 +69,7 @@ export function TalkPage({
   ...source
 }: TalkPageProps) {
   const talk = useTalk(source);
+  useKeptScenes(source.dailyTalk, talk);
   const [sounds, setSounds] = useState(0);
   const count = useCallback((isSounding: boolean) => {
     setSounds((now) => now + (isSounding ? 1 : -1));

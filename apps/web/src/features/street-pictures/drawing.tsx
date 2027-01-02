@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { cn } from "../../lib/utils.ts";
 
 export interface DrawingProps {
@@ -61,24 +61,49 @@ function Shapes({ file, isMovable }: Pick<DrawingProps, "file" | "isMovable">) {
 }
 
 function useParts(file: string | undefined): string | undefined {
-  const [lastLoaded, setLastLoaded] = useState<string>();
+  const [first] = useState(file);
+  const readyAtOnce = useSyncExternalStore(
+    never,
+    () => ready.get(first ?? ""),
+    () => undefined,
+  );
+  const [last, setLast] = useState<LoadedParts>();
   useEffect(() => {
     if (file === undefined) return;
     let isWanted = true;
     loadParts(file).then(
-      (loaded) => isWanted && setLastLoaded(loaded),
-      () => isWanted && setLastLoaded(undefined),
+      (parts) => isWanted && setLast({ parts }),
+      () => isWanted && setLast({ parts: undefined }),
     );
     return () => {
       isWanted = false;
     };
   }, [file]);
-  return file === undefined ? undefined : lastLoaded;
+  if (file === undefined) return undefined;
+  return last === undefined ? readyAtOnce : last.parts;
 }
 
-async function loadParts(file: string): Promise<string | undefined> {
+interface LoadedParts {
+  /** Missing when the drawing did not come. */
+  readonly parts: string | undefined;
+}
+
+/** The parts of a movable drawing. Once they are loaded, it has them from its first moment. */
+export async function loadParts(file: string): Promise<string | undefined> {
   const response = await fetch(file);
-  const [, symbol] = symbolInFile.exec(await response.text()) ?? [];
+  const parts = partsIn(await response.text());
+  if (parts !== undefined) ready.set(file, parts);
+  return parts;
+}
+
+/** What the server sends has its drawing from the file, also in the first render of the browser. */
+const never = () => () => undefined;
+
+const ready = new Map<string, string>();
+
+/** What a file draws, for an element that has the size of the file. */
+export function partsIn(text: string): string | undefined {
+  const [, symbol] = symbolInFile.exec(text) ?? [];
   return symbol === undefined ? undefined : `<svg ${symbol}</svg>`;
 }
 

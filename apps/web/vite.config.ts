@@ -15,6 +15,7 @@ import { startFiles } from "./src/code-files.ts";
 import { writePlatesInPage } from "./src/features/food/plates-in-page.ts";
 import { where } from "./src/features/three-places/where.ts";
 import { preloadLanding } from "./src/preload-landing.ts";
+import { preloadToday } from "./src/preload-today.ts";
 import { keepAddresses } from "./src/keep-addresses.ts";
 import { noServerFunctions } from "./src/no-server-functions.ts";
 import { writePrecacheBundles } from "./src/service-worker/write-bundles.ts";
@@ -255,6 +256,7 @@ export const nitroOptions = {
       writeSharedLinks(nitroPublicDir, sharedLinks(catalog), BUILD_MODE);
       shortenPages(nitroPublicDir);
       preloadLanding(nitroPublicDir);
+      preloadToday(nitroPublicDir);
       keepAddresses(nitroPublicDir);
       await pwaApi.generateSW();
       await writePrecacheBundles(nitroPublicDir);
@@ -282,12 +284,12 @@ const pwaApi = findPwaApi(pwaPlugins);
 
 /**
  * A page names dozens of files, so a piece of code that screens share has no other name than
- * its hash. A screen, a file of content, the code of the database, the landing page and the parts for the old phrases keep
- * their names, because a page asks for few of them. Every page starts with the names of all files, and a hash does not
+ * its hash. A screen, a file of content, the code of the database, the landing page, the parts for the old phrases and what
+ * *Today* asks for early keep their names, because a page asks for few of them. Every page starts with the names of all files, and a hash does not
  * compress, so it has 7 characters in place of 8.
  */
 function shortName({ facadeModuleId }: ChunkPlace): string {
-  return /\/src\/(?:content|routes)\/|\/packages\/db\/|\/storage-dexie\/|\/old-lines\/(?:day-on-home|old-phrase-stage)\.|\/landing\/landing-here\./.test(
+  return /\/src\/(?:content|routes)\/|\/packages\/db\/|\/storage-dexie\/|\/old-lines\/(?:day-on-home|old-phrase-stage)\.|\/landing\/landing-here\.|\/today\/today-open\.|\/talk-page\/daily-talk\.|\/content\/lib\/talk-lines\./.test(
     facadeModuleId ?? "",
   )
     ? "assets/[name]-[hash:7].js"

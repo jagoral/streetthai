@@ -36,9 +36,11 @@ export function LengthChoice({ chosen, onChoose }: LengthChoiceProps) {
 /** Keeps the place while the phone reads which length was chosen last. */
 export function LengthsToCome() {
   return (
-    <div aria-hidden="true">
-      <span className="mb-2 block h-6 w-1/2 rounded-full bg-muted" />
-      <span className="block min-h-13 rounded-3xl bg-muted" />
+    <div aria-hidden="true" className="hidden group-data-[waits~=asks]/today:block">
+      <span className="mb-2 flex h-6 items-center">
+        <span className="h-3.5 w-1/2 rounded-full bg-foreground/12" />
+      </span>
+      <span className={cn(answerEdge, "block min-h-13 rounded-3xl bg-card")} />
     </div>
   );
 }
