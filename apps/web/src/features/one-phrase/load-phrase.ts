@@ -3,6 +3,7 @@ import { linesInTips } from "@streetthai/content/phrase-pages";
 import { notFound, redirect } from "@tanstack/react-router";
 import { asTitle } from "../../lib/as-title.ts";
 import { withoutName } from "../conversation/own-words.ts";
+import { isAtReplies } from "../phrases/use-at-replies.ts";
 import { where } from "../three-places/where.ts";
 import { readPhraseSearch } from "./phrase-search.parse.ts";
 
@@ -18,16 +19,21 @@ export interface LoadedPhrase {
 /** As much of that line as the tip needs, so that a page carries no more. */
 export type TipLine = Pick<TopicPhrase, "id" | "lines">;
 
+export interface AskedAddress {
+  readonly pathname: string;
+  readonly search: Record<string, unknown>;
+}
+
 /** An address with an older id of a phrase leads on to its id of today. */
 export async function loadPhrase(
   content: ContentCatalog,
   asked: string,
-  search: Record<string, unknown>,
+  { pathname, search }: AskedAddress,
 ): Promise<LoadedPhrase> {
   const id = content.currentId(asked);
   if (id !== asked) {
     throw redirect({
-      to: where.phrase,
+      to: isAtReplies(pathname) ? where.replies : where.phrase,
       params: { id },
       search: readPhraseSearch(search),
       replace: true,
