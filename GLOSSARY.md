@@ -12,6 +12,7 @@ classDiagram
     ThailandPass ..> Entitlement : grants monthly, renews until cancelled
     FreeTrial ..> ThailandPass : its first 7 days
     Learner "1" *-- "1" MemoryBank : owns
+    Learner "1" *-- "1" Diary : tells
     MemoryBank "1" *-- "*" PhraseCard : saves
     Topic "1" *-- "1" StudioPack : ships as
     Topic "1" *-- "*" Scene : tells
@@ -65,6 +66,10 @@ _Avoid_: plan, goals, tasks, streak, lesson
 **Phrases**:
 The tab where the **Learner** looks something up: the **Topics**, the **Word Sets**, the prices, the answers and the phrases of the **Memory Bank**.
 _Avoid_: library, catalog, courses
+
+**My Days**:
+The place in the app that shows the **Diary** of the **Learner**: their own days in their own answers, the real people they heard and the **Big Talks** they held. A day without an entry is never shown or counted.
+_Avoid_: calendar, history, streak, journal, statistics
 
 ## Curated Content & Safety
 
@@ -127,6 +132,10 @@ _Avoid_: lesson, episode, session
 **Big Talk**:
 A talk that the **Learner** holds from memory, with the lines of several **Evenings**.
 _Avoid_: exam, test, final
+
+**Diary**:
+All that the **Learner** told about their own life in the **Evenings**, each thing with its date. It stays on the phone where it was told, and only a file that the **Learner** keeps holds it a second time. A day in it begins at 4 in the morning.
+_Avoid_: log, feed, timeline, memories
 
 **Build-up**:
 A short path from one Thai verb, a word at a time, to a full **Phrase Card**.

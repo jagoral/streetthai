@@ -25,7 +25,7 @@
     - apps/web/src/lib/ended-area.ts: SessionEnds = endAndHide, which the exchange and the request about the Pass call.
         noteLast of own-progress.ts is the note there, and followEnd changes the pointer a moment later. While a payment is
         open it waits. RemoveHidden = remove of apps/web/src/sync/left-progress.ts.
-    - apps/web/src/sync/delete-old-areas.ts: Delete = deleteOldAreas. The code keeps a hidden area until somebody removes it.
+    - apps/web/src/sync/delete-old-areas.ts: Delete = deleteOldAreas. The code keeps a hidden area until somebody removes it, and one with a told day, which no account holds, until its owner is back.
     - apps/web/src/sync/area-hold.ts: tabArea, as other tabs see it
     - apps/web/src/features/account/claim-dialog.tsx: SayYes and Claim are the tap in ConfirmSheet. The yes before it writes
         nothing, so a stop between the two is a stop before the step. An answer that is refused, because another tab has

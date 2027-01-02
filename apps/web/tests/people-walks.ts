@@ -12,6 +12,8 @@ import { missedKey, createMissedStore } from "../src/features/answer-drill/misse
 import { parseMissed } from "../src/features/answer-drill/missed-store.parse.ts";
 import { keptLines, lineChecksKey } from "../src/features/daily-talk/kept-lines.ts";
 import { createLineMemory } from "../src/features/daily-talk/line-memory.ts";
+import { dayKeyPrefix } from "../src/features/days/diary-keys.ts";
+import { createDiary } from "../src/features/days/diary.ts";
 import { parsePlaces } from "../src/features/topics/places.parse.ts";
 import { createPlaceStore, placesKey } from "../src/features/topics/places.ts";
 import {
@@ -31,7 +33,9 @@ import { enterArea, leaveArea, type SharedBrowser } from "../src/lib/area-owners
 import { endAndHide, endedAreas, followEnd, startEmpty } from "../src/lib/ended-area.ts";
 import { recordKey } from "../src/sync/area-record.ts";
 import { createSync } from "../src/sync/create-sync.ts";
+import { notedUntil } from "../src/sync/days-of-areas.ts";
 import type { OldDatabase } from "../src/sync/delete-old-areas.ts";
+import { dayTold } from "./diary-samples.ts";
 import { fakeLocks } from "./exchange-walks.ts";
 import { mapStorage } from "./map-storage.ts";
 import { ProgressServer } from "./progress-server.ts";
@@ -43,13 +47,15 @@ type Actor = Person | "guest";
 
 /**
  * One browser that two people and a guest use, in a tab with this version and one from before the areas. It knows who
- * really learned what: phrases that were opened, lines that were checked, and answers that were missed. The saves have
- * walks of their own.
+ * really learned what: phrases that were opened, lines that were checked, answers that were missed, and days that were
+ * told. The saves have walks of their own.
  */
-class Household {
+export class Household {
   readonly local = new Map<string, string>();
   readonly all = mapStorage(this.local);
   readonly servers = { ann: new ProgressServer(), bo: new ProgressServer() };
+  /** Everything that any tab has sent: the address, the headers and the body of each request. */
+  readonly sent: string[] = [];
   readonly author = new Map<string, Actor>();
   readonly givenUp = new Set<string>();
   /**
@@ -103,6 +109,7 @@ class Household {
       today: () => today,
       daysAway: () => undefined,
     });
+    const diary = createDiary(area.openStorage, { now: () => new Date(`${today}T19:00:00`) });
     const openDatabase = async (name: string): Promise<OldDatabase> => {
       this.#lastOpened = name;
       return { memoryBank: emptyBank, close: async () => {} };
@@ -119,8 +126,11 @@ class Household {
       emptyDatabase: async () => {},
       copyPass: async () => {},
       openLocks: () => ({ request, query: async () => ({}) }),
-      fetch: async (_, init) =>
-        this.#answer(new Headers(init?.headers).get("authorization") ?? "", String(init?.body)),
+      fetch: async (address, init) => {
+        const headers = new Headers(init?.headers);
+        this.sent.push([String(address), ...headers, String(init?.body)].join("\n"));
+        return this.#answer(headers.get("authorization") ?? "", String(init?.body));
+      },
       sleep: () => new Promise(() => {}),
       surroundings: { onSight: () => {}, onSignal: () => {}, onTap: () => {} },
       now: () => 0,
@@ -137,7 +147,7 @@ class Household {
         endSession: (token) => endAndHide(browser, session, token, sync.noteLast),
       },
     });
-    return { area, session, browser, places, missed, lines, sync, billing };
+    return { area, session, browser, places, missed, lines, diary, sync, billing };
   }
 
   #answer(authorization: string, body: string): Response {
@@ -209,6 +219,9 @@ class Household {
     },
     "be checked on a line": async (actor) => {
       this.tab.lines.record(this.#learnHere(actor, "line"), "passed");
+    },
+    "tell a day": async (actor) => {
+      this.tab.diary.tell(dayTold(today, { line: this.#learnHere(actor, "day") }));
     },
     "sign in": async (actor) => {
       if (actor === "guest" || this.tab.session.read() !== null || !this.hasSignal) return;
@@ -329,7 +342,7 @@ class Household {
       ...this.givenUp,
     ]);
     const hidden = [...this.author].flatMap(([id, author]) =>
-      author === person && !id.startsWith("answer-") && !known.has(id) ? id : [],
+      author === person && !/^(?:answer|day)-/.test(id) && !known.has(id) ? id : [],
     );
     this.#blame(`${person} is not asked about what they learned`, hidden);
   }
@@ -341,7 +354,18 @@ class Household {
       ...(parsePlaces(storage.getItem(placesKey))?.opened ?? []),
       ...missed.map(([phraseId]) => phraseId),
       ...keptLines(storage.getItem(lineChecksKey)).keys(),
+      ...this.#daysIn(prefix).map(({ id }) => id),
     ];
+  }
+
+  #daysIn(prefix: string) {
+    const openStorage = () => storageBehind(this.all, prefix);
+    const { entries } = createDiary(openStorage, { now: () => new Date(0) }).read();
+    return entries.flatMap((entry) =>
+      entry.kind === "day" && entry.line !== undefined
+        ? { id: entry.line, isNoted: entry.toldAt <= notedUntil(openStorage()) }
+        : [],
+    );
   }
 
   #heldBy(person: Person): readonly string[] {
@@ -373,9 +397,10 @@ class Household {
     this.#checkNobodySees();
     const prefixes = new Set(
       [...this.local.keys()].flatMap((key) =>
-        [placesKey, missedKey, lineChecksKey].flatMap((end) =>
-          key.endsWith(end) ? key.slice(0, -end.length) : [],
-        ),
+        [placesKey, missedKey, lineChecksKey, dayKeyPrefix].flatMap((name) => {
+          const start = key.indexOf(name);
+          return start === -1 ? [] : key.slice(0, start);
+        }),
       ),
     );
     for (const prefix of prefixes)
@@ -418,6 +443,8 @@ class Household {
     if (storage.getItem(removedKey) !== null) return false;
     const owner = storage.getItem(ownerKey) ?? storage.getItem(offeredToKey);
     if (owner === null || owner === `id-of-${author}`) return true;
+    if (this.#daysIn(prefix).some((day) => day.id === id && !day.isNoted)) return true;
+    if (id.startsWith("day-")) return false;
     const known = parseDeviceRecord(storage.getItem(recordKey))?.entries.values() ?? [];
     return ![...known].some((entry) => "id" in entry && entry.id === id);
   }
@@ -493,7 +520,14 @@ export async function walkOneHousehold(numRuns: number, seed: number) {
   const visit = record({
     actor,
     first: constantFrom("sign in", "sign in", "sign in in the old tab"),
-    second: constantFrom("learn", "be checked on a line", "miss an answer", "answer", "answer"),
+    second: constantFrom(
+      "learn",
+      "be checked on a line",
+      "tell a day",
+      "miss an answer",
+      "answer",
+      "answer",
+    ),
     end: constantFrom(
       "start",
       "sign out",
