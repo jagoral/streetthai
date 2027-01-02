@@ -1,7 +1,17 @@
 import { lineWords, type Voice, type WordLine } from "@streetthai/content";
 import type { ChoiceOption, Clip, LineMoment, Move, MomentOf } from "@streetthai/talk";
-import { useEffect, useEffectEvent, useMemo, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useEffectEvent,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { cn } from "../../lib/utils.ts";
+import { LinePictureView } from "../acts/line-picture.tsx";
+import { useLinePicture } from "../acts/use-line-picture.ts";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import type { SayEvent } from "../daily-talk/hold-to-say.tsx";
 import { lineOfWords } from "../daily-talk/line-part.ts";
@@ -40,8 +50,19 @@ export function TurnBody({ turn, after }: TurnBodyProps) {
 }
 
 function LineTurn({ turn, after }: TurnBodyProps) {
-  const { talk, voice, story, speaking, onCanTalk, send, onHeard, actingOf, picturedIn } =
-    useTalkNow();
+  const {
+    talk,
+    voice,
+    story,
+    speaking,
+    onCanTalk,
+    send,
+    onHeard,
+    actingOf,
+    picturedIn,
+    moved,
+    goOnByTap,
+  } = useTalkNow();
   const clip = clipOf(turn, talk.voice);
   const { line, meaning } = lineOf(talk, clip, turn.means);
   const [phase, setPhase] = useState<"ready" | "speaking">("ready");
@@ -61,10 +82,27 @@ function LineTurn({ turn, after }: TurnBodyProps) {
   const syllables = line.syllables.length;
   const hasSounded = end !== undefined && !end.hasFailed && !voice.isOff;
   const pause = hasSounded ? pauseAfterVoice : Math.max(1500, syllables * 300);
-  useAfter(voice.clock, isOver && end !== undefined ? pause : undefined, () => {
-    if (waiting !== undefined) send(waiting);
-    else if (after !== undefined) send(after.goOn);
+  const next = waiting ?? after?.goOn;
+  const pictured = isOver && missed === undefined ? picturedIn(clip.line, line) : undefined;
+  const [syllable, setSyllable] = useState<number>();
+  const [isLate, setIsLate] = useState(false);
+  const picture = useLinePicture({
+    word: isLate ? undefined : picturedIn(clip.line, line),
+    motion: voice.clock,
+    syllable,
+    moved,
   });
+  if (isOver && picture.status === "loading" && !isLate) setIsLate(true);
+  const hasPicture = pictured !== undefined && picture.status === "there";
+  const foot = useRef<HTMLDivElement>(null);
+  const [wait, setWait] = useState(0);
+  useLayoutEffect(() => {
+    if (end === undefined || !hasPicture || !picture.hasMoved || foot.current === null) return;
+    setWait(Math.min(longestWait, Math.max(0, timeLeft(foot.current) - pause)));
+  }, [end, hasPicture, pause, picture.hasMoved]);
+  const canGoOn = next !== undefined && end !== undefined;
+  useAfter(voice.clock, canGoOn ? pause + wait : undefined, () => next && send(next));
+  useTapAnywhere(canGoOn && hasPicture, () => next && goOnByTap(next));
 
   const sendWhatWaits = useEffectEvent(() => {
     if (waiting !== undefined) send(waiting);
@@ -156,6 +194,7 @@ function LineTurn({ turn, after }: TurnBodyProps) {
             over={words.over}
             voice={helped === "read" ? { ...voice, isOff: true } : voice}
             comes={turn.kind === "grow" ? "grows" : "stands"}
+            moved={moved}
             first={turn.kind === "grow" ? picturedIn(clip.line, line) : undefined}
             isHushed={isSpeaking || isOver}
             slowerTaps={slowerTaps}
@@ -183,8 +222,10 @@ function LineTurn({ turn, after }: TurnBodyProps) {
           voice={voice}
           missed={missed}
           acting={actingOf(clip.line, line)}
+          onSyllable={setSyllable}
           onHeard={(heard) => {
             onHeard(heard);
+            picture.reach();
             setEnd(heard);
           }}
         >
@@ -207,6 +248,18 @@ function LineTurn({ turn, after }: TurnBodyProps) {
         help={helpOf(turn, standsThere)}
         wasTooShort={turn.isSecondTry}
         isOver={isOver}
+        instead={
+          hasPicture ? (
+            <div ref={foot}>
+              <LinePictureView
+                picture={picture}
+                word={pictured}
+                timing={line.clip?.timing}
+                className="w-56 lg:w-64"
+              />
+            </div>
+          ) : undefined
+        }
         hasHint={turn.explainsButton}
         clock={voice.clock}
         onEvent={act}
@@ -384,3 +437,31 @@ function saysWhoHears({ explainsButton, step }: Turn, { evening, isRunning }: St
 const sayIt = "Say:";
 
 const pauseAfterVoice = 350;
+
+/** How much longer a screen stays for its picture, in ms. */
+const longestWait = 800;
+
+/** How long the movements in an element still take, in ms. */
+function timeLeft(element: HTMLElement): number {
+  return Math.max(
+    0,
+    ...element.getAnimations({ subtree: true }).map(({ effect, currentTime }) => {
+      const end = Number(effect?.getComputedTiming().endTime ?? 0);
+      return Number.isFinite(end) ? end - Number(currentTime ?? 0) : 0;
+    }),
+  );
+}
+
+/** A tap that hits no button, or Enter, while `isOn`. */
+function useTapAnywhere(isOn: boolean, act: () => void): void {
+  const onTap = useEffectEvent(({ target }: globalThis.MouseEvent) => {
+    if (target instanceof Element && target.closest('button, [role="dialog"]') === null) act();
+  });
+  useEffect(() => {
+    if (!isOn) return;
+    const tap = (event: globalThis.MouseEvent) => onTap(event);
+    document.addEventListener("click", tap);
+    return () => document.removeEventListener("click", tap);
+  }, [isOn]);
+  useStageKeys({ Enter: isOn ? act : undefined });
+}
