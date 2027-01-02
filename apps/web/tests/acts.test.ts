@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import {
   actsWithMango,
+  answerWithMango,
   afterTableEvent,
   emptyTable,
   type TableEvent,
@@ -64,4 +65,20 @@ test("only a line about the mango acts on the table, the same in both voices", a
   ];
   const nobody = [undefined, undefined];
   expect(acting).toEqual([[loved, loved], [liked, liked], nobody, nobody, nobody]);
+});
+
+test("“not” sends the mango back, where it lies until the cat is told to like it", () => {
+  const sentBack = after({ type: "answer", act: "not" });
+  expect(sentBack).toMatchObject({ refusals: 1, likes: 0, moving: "not" });
+  expect(after({ type: "answer", act: "not" }, { type: "rest" })).toEqual({
+    ...sentBack,
+    moving: undefined,
+  });
+  const then = after({ type: "answer", act: "not" }, { type: "begin" });
+  expect(then).toMatchObject({ refusals: 1, moving: undefined });
+});
+
+test("only a line of somebody else about the mango is answered, with its one word", () => {
+  const ids = ["dont-you-like-mango", "yes-i-have#1", "not-spicy", "its-raining", "what-a-pity"];
+  expect(ids.map(answerWithMango)).toEqual(["not", undefined, undefined, undefined, undefined]);
 });

@@ -11,7 +11,7 @@ import {
 } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
-import { actsWithMango } from "../acts/acts.ts";
+import { actsWithMango, answerWithMango } from "../acts/acts.ts";
 import { useTable } from "../acts/use-acting.ts";
 import { Place } from "../daily-talk/place.tsx";
 import type { LettersTold } from "../daily-talk/letters-told.ts";
@@ -274,6 +274,10 @@ function RunningTalk({
     actingOf(id, line) {
       const acts = shot.hasTable ? actsWithMango(id, line) : undefined;
       return acts && { acts, tell: table.tell };
+    },
+    answeringTo(id) {
+      const act = shot.hasTable ? answerWithMango(id) : undefined;
+      return act && { act, tell: table.tell };
     },
     speaking: neverSpeaks ? "never" : visit.canTalk ? "aloud" : "quietly",
     onCanTalk: (canTalk) => onChange({ canTalk }),

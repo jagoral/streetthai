@@ -6,6 +6,7 @@ import type { SaidBefore } from "../daily-talk/speaker-card.tsx";
 import type { TurnFoot } from "../daily-talk/talk-foot.tsx";
 import type { TalkVoice } from "../daily-talk/talk-voice.ts";
 import type { LineEnd } from "../daily-talk/use-line-voice.ts";
+import type { Answering } from "../acts/use-act-after-voice.ts";
 import type { Acting } from "../acts/use-acting.ts";
 import type { Shot } from "./camera.ts";
 import type { StoryNow } from "./scenes.ts";
@@ -21,6 +22,8 @@ export interface TalkNow {
   readonly shot: Shot;
   /** What the words of a line do in the picture that stands there now, and nothing where no word does anything. */
   readonly actingOf: (id: string, line: WordLine) => Acting | undefined;
+  /** The word of somebody else's line that is acted there after their voice. */
+  readonly answeringTo: (id: string) => Answering | undefined;
   readonly speaking: TurnFoot["speaking"];
   readonly onCanTalk: (canTalk: boolean) => void;
   /** The moment whose card says "AI voice". */

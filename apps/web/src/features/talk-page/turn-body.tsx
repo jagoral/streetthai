@@ -21,7 +21,7 @@ import { rowsOfLines } from "./stage-directions.ts";
 import { lineOf, useTalkNow } from "./talk-now.ts";
 import { startingLarge } from "../daily-talk/talk-text.ts";
 import { sentencesOf, withAsked } from "./turn-words.ts";
-import { useAfter } from "./use-after.ts";
+import { useAfter } from "../daily-talk/use-after.ts";
 
 export type Turn = MomentOf<"grow" | "say-after" | "speak">;
 

@@ -168,6 +168,7 @@
   "apps/web/tests/stay-without-signal.browser.test.ts": 0,
   "apps/web/tests/step-by-step.test.tsx": 3,
   "apps/web/tests/street-pictures.test.tsx": 3.1,
+  "apps/web/tests/talk-answers.test.tsx": 1.5,
   "apps/web/tests/talk-any-way.test.tsx": 11.0,
   "apps/web/tests/talk-breaks.test.tsx": 1.4,
   "apps/web/tests/talk-harness.test.tsx": 0.1,

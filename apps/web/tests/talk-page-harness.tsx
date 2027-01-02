@@ -22,6 +22,8 @@ export interface TalkPageSetup {
   /** What somebody can say from memory. */
   knows?: readonly string[];
   random?: () => number;
+  /** The lines that are published, where a test needs others. */
+  content?: TalkPageProps["content"];
 }
 
 /** Everything that the first evenings teach. */
@@ -109,6 +111,7 @@ export class OpenTalk extends TalkInHand {
     daysAway = 1,
     knows = linesOfFirstWeeks,
     random = () => 0.5,
+    content = catalog,
   }: TalkPageSetup = {}) {
     super();
     this.phone = phone;
@@ -133,7 +136,7 @@ export class OpenTalk extends TalkInHand {
     this.root.render(
       <StartAndTalk
         dailyTalk={this.talk}
-        content={catalog}
+        content={content}
         audio={this.audio}
         clock={this.clock}
         voice={phone.voice}
