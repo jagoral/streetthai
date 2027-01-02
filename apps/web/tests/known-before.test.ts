@@ -20,9 +20,6 @@ const clock = { now: () => new Date("2027-01-02T19:00:00") };
 
 /** The phone of somebody, which refuses every change. */
 function knownOn(local: Map<string, string>): KnownBefore {
-  const refuse = () => {
-    throw new Error("Nothing that is stored may change.");
-  };
   const openStorage = () => ({ ...mapStorage(local), setItem: refuse, removeItem: refuse });
   const metDays = createMetDaysStore(openStorage, clock);
   const { taught } = createLearnerLines({
@@ -88,3 +85,7 @@ test("a name or a country alone is no line", () => {
   const known = afterBee((store) => store.keep({ ...noChoices, name: "Alex", country: "from-uk" }));
   expect(known.hasLearned).toBe(false);
 });
+
+function refuse(): never {
+  throw new Error("Nothing that is stored may change.");
+}
