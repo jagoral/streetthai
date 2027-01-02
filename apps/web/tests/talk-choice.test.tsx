@@ -8,6 +8,7 @@ import {
   expectTargets,
   expectWordsWhole,
 } from "./screen-checks.ts";
+import { iSaidIt } from "../src/features/daily-talk/said-button.tsx";
 import { holdAnimations } from "./stepped-motion.ts";
 import { allowMotion, useTalkPage } from "./talk-harness.tsx";
 import { linesOfFirstWeeks, OpenTalk } from "./talk-page-harness.tsx";
@@ -65,7 +66,7 @@ test("who never speaks chooses between two lines by their sounds, and nothing as
     await expect.element(play ?? null).toHaveAccessibleDescription(thai);
   }
   expect(talk.button("Done")).toBeUndefined();
-  expect(talk.button(/^Speak/)).toBeUndefined();
+  expect(talk.button(iSaidIt)).toBeUndefined();
   expect(talk.button("Help")).toBeDefined();
   const { line } = turnOf(talk);
   await choose(talk, "fits");
@@ -92,11 +93,11 @@ test("who can't talk here chooses, too, and the right line counts as for whoever
   expect(talk.results).toContain(`${line} passed`);
 });
 
-test("“I can talk now” brings “Speak” back in the place of the two lines", async () => {
+test("“I can talk now” brings “I said it aloud” back in the place of the two lines", async () => {
   const talk = await cannotTalkHere();
   await talk.press("I can talk now");
   expect(rows(talk)).toEqual([]);
-  expect(talk.button(/^Speak/)).toBeDefined();
+  expect(talk.button(iSaidIt)).toBeDefined();
 });
 
 test("each of the two can be heard first, as often as somebody likes", async () => {

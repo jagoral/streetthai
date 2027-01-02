@@ -5,6 +5,7 @@ import type { GeckoTurn } from "../src/features/acts/gecko-on-wall.ts";
 import { WalkingGecko } from "../src/features/acts/walking-gecko.tsx";
 import { Place } from "../src/features/daily-talk/place.tsx";
 import { geckoFiles } from "../src/features/street-pictures/pictures/files.ts";
+import { iSaidIt } from "../src/features/daily-talk/said-button.tsx";
 import { holdAnimations } from "./stepped-motion.ts";
 import { allowMotion, mountTalk, talkWorld, useTalkPage, type TalkWorld } from "./talk-harness.tsx";
 import { OpenTalk } from "./talk-page-harness.tsx";
@@ -180,14 +181,13 @@ test("in a talk he comes in, and the woman with the keys stops him", async () =>
   expect([state(), drawing() === caught]).toEqual(["caught", true]);
 });
 
-test("who speaks before her voice has begun stops him, too", async () => {
+test("who taps before her voice has begun stops him, too", async () => {
   const talk = await openDoorOfFirstEvening();
   talk.pass(200);
   const before = placeOf();
-  talk.button(/^Speak/)?.click();
-  await talk.until(() => talk.button("Done") !== undefined);
-  talk.pass(3000);
-  expect(state()).toBe("stands");
+  talk.button(iSaidIt)?.click();
+  talk.letPass(3000);
+  expect(state()).toBe("caught");
   expect(placeOf() - before).toBeLessThan(40);
   expect(placeOf()).toBeLessThan(96);
 });

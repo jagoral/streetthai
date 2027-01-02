@@ -61,14 +61,7 @@ function LongPage({ voice, line: { spoken, meaning } }: LongPageProps) {
           canChange
         />
       </TalkGround>
-      <TalkFoot
-        form="turn"
-        line={spoken}
-        speaking="quietly"
-        help="slower"
-        wasTooShort={false}
-        onEvent={ignore}
-      />
+      <TalkFoot form="turn" line={spoken} speaking="quietly" help="slower" onEvent={ignore} />
     </TalkScreen>
   );
 }
@@ -80,7 +73,6 @@ interface LongPageProps {
 
 const screens: Readonly<Record<string, (voice: TalkVoice) => ReactNode>> = {
   "a wrong belief": (voice) => <AnswerPage voice={voice} />,
-  "a turn that was too short": (voice) => <AnswerPage voice={voice} phase="tooShort" />,
   "the page with tones": (voice) => <LikePage voice={voice} />,
   "a word that was missed": (voice) => <AnswerPage voice={voice} missed={1} />,
   "a new line": (voice) => <NewLinePage voice={voice} canChange />,

@@ -1,5 +1,6 @@
 import { expect, onTestFinished, test } from "vitest";
 import { page } from "vitest/browser";
+import { iSaidIt } from "../src/features/daily-talk/said-button.tsx";
 import { dayKeyPrefix } from "../src/features/days/diary-keys.ts";
 import type { Told } from "../src/features/days/diary-entry.ts";
 import { where } from "../src/features/three-places/where.ts";
@@ -40,7 +41,7 @@ const saidDay: Shown = {
   act: async (app) => {
     await button("Hear it first").click();
     await soundEnds(app, 1);
-    await expect.element(button("Say it again")).toBeVisible();
+    await expect.element(button("Hear it again")).toBeVisible();
   },
 };
 
@@ -163,11 +164,7 @@ test.each([
   await page.viewport(width, height);
   await show(helpedDay);
   const note = words("The app can’t hear you.").element().getBoundingClientRect();
-  expect(note.bottom).toBeLessThan(
-    button(/^Speak/)
-      .element()
-      .getBoundingClientRect().top,
-  );
+  expect(note.bottom).toBeLessThan(button(iSaidIt).element().getBoundingClientRect().top);
 });
 
 test.each([
@@ -179,7 +176,7 @@ test.each([
     await page.viewport(width, height);
     await show({ ...saidDay, address: `${where.day}#2026-11-28` });
     const meaning = words("polite word").element().getBoundingClientRect();
-    const keys = button("Say it again").element().getBoundingClientRect();
+    const keys = button("Hear it again").element().getBoundingClientRect();
     expect(meaning.bottom).toBeLessThan(keys.top);
     expect(keys.bottom).toBeLessThanOrEqual(height);
     expect(document.documentElement.scrollHeight).toBe(height);

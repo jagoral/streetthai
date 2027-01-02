@@ -3,7 +3,7 @@ import type { PhraseSize } from "@streetthai/ui";
 import { useLayoutEffect, useState, type CSSProperties } from "react";
 import { viewOf } from "../../ride/ride-view.ts";
 import type { BallRide } from "../../ride/use-ball-ride.ts";
-import { dotCount, dotRow } from "./dots-filled.ts";
+import { dotCount, dotRow } from "./dot-row.ts";
 
 export interface BendingDotsProps {
   line: WordLine;
