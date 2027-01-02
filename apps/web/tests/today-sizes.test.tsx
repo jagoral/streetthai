@@ -1,3 +1,4 @@
+import { street } from "@streetthai/talk/street";
 import { expect, onTestFinished, test } from "vitest";
 import { page } from "vitest/browser";
 import type { TodayName } from "../src/features/today/today-state.ts";
@@ -10,7 +11,7 @@ import {
   framesPassed,
   settle,
 } from "./screen-checks.ts";
-import { openToday, phones } from "./today-phone.ts";
+import { openToday, phoneBefore, phones } from "./today-phone.ts";
 
 useAppPage("today-sizes-test", [390, 844]);
 
@@ -61,6 +62,18 @@ test.each(names)("%s fits on a phone of 360 by 640 without scrolling", async (na
   expectTextInside(document.body);
   expectTargets(document.body);
   expectWordsWhole(document.body);
+});
+
+const wordsAfter = ({ opens }: (typeof street.evenings)[number]) => JSON.stringify(opens).length;
+const [wordiest] = street.evenings.toSorted((one, other) => wordsAfter(other) - wordsAfter(one));
+
+test("the evening with the most words fits on a phone of 360 by 640, too", async () => {
+  await page.viewport(360, 640);
+  await openToday(phoneBefore({ evening: (wordiest?.evening ?? 0) + 1 }));
+  await expect.poll(() => today()?.ariaBusy).toBe("false");
+  await settle(document.body);
+  expect(document.documentElement.scrollHeight).toBe(640);
+  expectTextInside(document.body);
 });
 
 test.each(names)("%s can be read in the dark", async (name) => {
