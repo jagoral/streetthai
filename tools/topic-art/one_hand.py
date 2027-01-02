@@ -1,16 +1,13 @@
-"""Pictures in the hand of the moving pictures: one thing happens, with a straight face, before one plain wall and one strip of ground."""
+"""Pictures in the hand of the moving pictures: one thing happens before one plain wall and one strip of ground."""
 import pathlib,re
 from cast import *
 from parts import *
 WOOD,WOOD2='#c9814a','#a5652f'
-NAVY,NAVY2='#35506f','#506e98'
+NAVY2='#506e98'
 CREAM='#fdf0d8'
 PINK,PINK2='#f29aae','#dc7c93'
-PURPLE,PURPLE2='#a08bc4','#7f6aa6'
 YEL,YEL2='#ffd83d','#e0c42c'
-STRAW,STRAW2='#f0c987','#d3a368'
 COAT,COAT2='#f0b368','#d9924a'
-STOOL,STOOL2='#4a8fd0','#2f6fb0'
 at=lambda x,y,k,*d,turn=0:T(f'translate({x} {y})'+(f' rotate({turn})' if turn else '')+f' scale({k})',*d)
 ground=lambda y,*shadows:R(0,y,160,160-y,V('g2'))+''.join(E(x,at_y,a,4,V('sh')) for x,at_y,a in shadows)
 def about_me(lo=False):
@@ -40,28 +37,6 @@ def street_food(lo=False):
     o=ground(122,(80,147,60))
     o+=at(80,82,1.28,UMBRELLA)+at(42,100,1.2,CABINET)+at(88,100,1.55,WOK)+at(126,100,1.1,BOWL.replace(PINK,'#5b9bd0'))+at(80,98,1.15,CART)
     return o+S('M110 74Q106 69 110 64T110 55M121 78Q117 73 121 68T121 59','#ffffff',3),'rose'
-def hat(w,h,f,f2,band):
-    "a hat with a brim, its middle on 0,0"
-    return E(0,0,w/2,w*.11,f2)+P(f'M{-w*.28} 0C{-w*.28} {-h*1.25} {w*.28} {-h*1.25} {w*.28} 0Z',f)+P(f'M{-w*.28} -1Q0 {w*.1} {w*.28} -1L{w*.275} {-h*.3}Q0 {h*.02} {-w*.275} {-h*.3}Z',band)+P(f'M{-w/2} 0Q0 {w*.22} {w/2} 0Q0 {w*.1} {-w/2} 0Z',f)
-def people_set(lo=False):
-    "the hats of four people on one stand: a straw hat, a cap, a sun hat, and a very small cap"
-    o=ground(124,(80,147,40))
-    o+=R(76,34,8,108,WOOD,2)+P('M50 147C52 138 66 136 80 136S108 138 110 147Z',WOOD2)
-    o+=S('M80 96L44 78M80 96L118 78M80 130L112 118',WOOD2,9 if lo else 7)
-    cap=lambda f,f2:P('M-25 0C-25 -32 23 -32 23 0Z',f)+P('M6 -24C18 -22 23 -12 23 0H12C13 -10 11 -18 6 -24Z',f2)+P('M-18 -4H-26C-39 -4 -42 3 -40 6C-33 2 -20 4 -4 4Z',f2)+C(-1,-24,3.500,f2)
-    o+=at(80,42,1,hat(88,33,STRAW,STRAW2,'#e2583e'))+at(49,84,1.05,cap('#6b8bb5',NAVY2))+at(117,82,1.1,hat(64,27,PINK,PINK2,CREAM))
-    return o+at(116,124,.72,cap(YEL,YEL2)),'leaf'
-def actions_set(lo=False):
-    "the tortoise is in bed and eats: its neck is long enough, so it does not get up"
-    o=ground(114,(56,147,52),(134,147,24))
-    o+=R(6,70,9,76,WOOD2,3)+R(95,98,9,48,WOOD2,3)+R(8,118,94,16,WOOD,3)+R(12,102,88,18,V('w'),6)
-    o+=S('M62 90C84 92 74 46 96 44','#b0a862',15)
-    o+=P('M14 100C14 62 34 52 52 52S88 62 88 100Z','#7f9d5a')+P('M38 92L31 74L44 60H61L70 74L64 92Z','#9ab872')
-    o+=P('M12 98C36 88 64 88 100 98V126H12Z',NAVY2)+P('M84 94L100 98V126H84C90 116 90 104 84 94Z',NAVY)+P('M12 98C36 88 64 88 100 98V106C64 96 36 96 12 106Z','#dfe8f4')
-    o+=E(112,50,22,17,'#c9c27a')+C(118,48,4.400,'#33201c')+C(119.600,46.400,1.500,'#ffffff')+S('M120 59Q126 60 130 56','#6b6535',2.600)
-    o+=P('M92 44C94 18 122 14 132 36Z',PURPLE)+P('M98 30C86 14 72 24 74 42C82 36 88 38 92 44Z',PURPLE2)+C(74,44,6,CREAM)+S('M92 43L132 35',CREAM,6.500)
-    o+=S('M120 112L114 144M148 112L154 144',STOOL2,6)+R(113,106,42,8,STOOL,4)
-    return o+at(134,107,1.75,BOWL),'blue'
 def foods_set(lo=False):
     "a fish much too long for the small bowl of rice that it lies on, and a fried egg on top"
     o=ground(112,(80,144,38))

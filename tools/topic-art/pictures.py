@@ -1,7 +1,8 @@
 """The pictures. Each takes lo=True for the simple drawing (44 and 56) and returns the inside of a 160 x 160 square."""
-import math
+import math,re
+from cast import CAT_ASLEEP,CAT_FACE
 from parts import *
-from one_hand import about_me,actions_set,dishes_set,foods_set,getting_around,introducing,muay_thai,people_set,street_food,where_set
+from one_hand import about_me,dishes_set,foods_set,getting_around,introducing,muay_thai,street_food,where_set
 RED,RED2,RED3='#e2583e','#b83f2c','#f58a70'
 YEL,YEL2,YEL3='#ffd83d','#e0c42c','#fff0a3'
 BLU,BLU2,BLU3='#6b8bb5','#506e98','#a9c0dd'
@@ -244,14 +245,6 @@ def bubble(w,h,f,tail='left'):
     "a chat bubble with its tail at the lower left or right corner"
     d=P(f'M12 0H{w-12}C{w-4} 0 {w} 4 {w} 12V{h-12}C{w} {h-4} {w-4} {h} {w-12} {h}H26C22 {h+9} 14 {h+13} 4 {h+14}C9 {h+9} 11 {h+4} 11 {h}C4 {h} 0 {h-4} 0 {h-12}V12C0 4 4 0 12 0Z',f)
     return d if tail=='left' else T(f'translate({w} 0) scale(-1 1)',d)
-def cat_head(lo=False):
-    F,F1,F2='#93a2b8','#76869f','#d3dbe6'
-    ear=P('M-29 4C-33 -11 -34 -21 -32 -28C-31.500 -30.500 -29 -31 -27 -29.500C-20 -26 -11 -22 -5 -17Z',F)+P('M-26 -8C-28 -14 -28.500 -19 -28 -22.500C-23 -20.500 -18 -18 -14 -15.500Z','#e8aca0')
-    o=ear+T('scale(-1 1)',ear)+P('M-29 2C-29 -13 -17 -20 0 -20S29 -13 29 2C29 17 15 26 0 26S-29 17 -29 2Z',F)+P('M9 -19.200C22 -16.500 29 -9 29 2C29 17 15 26 0 26C13 21 19 12 18.500 0C18 -9 14 -15 9 -19.200Z',F1)
-    o+=E(-6,13.500,8.500,7,F2)+E(6,13.500,8.500,7,F2)
-    for x in(-13,13):o+=(C(x,0,9.200,'#ffffff')+C(x,0,6.600,'#b9d36a') if not lo else C(x,0,8.500,'#d9ec9f'))+E(x+.5,0,3.500,5.200,'#1d2430')+(C(x-1.200,-2.300,1.500,'#ffffff') if not lo else '')
-    glass=''.join(C(x,0,9.400,'none').replace('/>',' stroke="#35506f" stroke-width="2.800"/>') for x in(-13,13))
-    return o+glass+S('M-4 -1.500C-2 -3.500 2 -3.500 4 -1.500','#35506f',2.800)+P('M-4 8.500H4C5 10.500 2 13 0 13S-5 10.500 -4 8.500Z','#d9705c')+S('M0 13V15M-5.500 15C-4.500 18 -1 18 0 15C1 18 4.500 18 5.500 15','#5d6b82',1.600)
 def special_days(lo=False):
     "two presents with bows, and three balloons tied to the large one"
     o=floor(124)+E(80,147,68,5,V('sh'))
@@ -547,13 +540,12 @@ def joining_set(lo=False):
     face=lambda x:C(-9+x,0,4,'#33201c')+C(9+x,0,4,'#33201c')+('' if lo else C(-7.700+x,-1.500,1.400,'#ffffff')+C(10.300+x,-1.500,1.400,'#ffffff'))+P(f'M{x-7} 8H{x+7}C{x+7} 13 {x+4} 16 {x} 16S{x-7} 13 {x-7} 8Z','#ffffff')
     left+=T('translate(30 24)',face(2));right+=T('translate(42 24)',face(-1))
     return T('translate(6 52) rotate(-5 33 33) scale(1.060)',left)+T('translate(85 50) rotate(5 33 33) scale(1.060)',right),'leaf'
-def face(kind,lo,asleep=False):
-    "a small animal's face for the cards: a cat or a puppy"
-    F,F1,F2=('#93a2b8','#76869f','#d3dbe6') if kind=='cat' else('#e0a15e','#b9783c','#f6e3c4')
-    ear=P('M-19 2C-23 -10 -23 -17 -21 -21C-15 -20 -8 -15 -3 -11Z',F) if kind=='cat' else P('M-13 -11C-24 -15 -27 -3 -25 8C-23 15 -17 13 -15 6Z',F1)
+def puppy():
+    "the face of a puppy for the cards"
+    F,F1,F2='#e0a15e','#b9783c','#f6e3c4'
+    ear=P('M-13 -11C-24 -15 -27 -3 -25 8C-23 15 -17 13 -15 6Z',F1)
     o=ear+T('scale(-1 1)',ear)+E(0,0,20,16,F)+E(0,6.500,9,7,F2)
-    o+=S('M-12 -1C-10 2 -7 2 -5 -1M5 -1C7 2 10 2 12 -1','#33201c',2.600) if asleep else C(-8.500,-2,2.900,'#33201c')+C(8.500,-2,2.900,'#33201c')
-    return o+E(0,3.500,3,2.200,'#d9705c' if kind=='cat' else '#33201c')
+    return o+C(-8.500,-2,2.900,'#33201c')+C(8.500,-2,2.900,'#33201c')+E(0,3.500,3,2.200,'#33201c')
 def useful_set(lo=False):
     "an open red toolbox with a friendly face, and in it a hammer, a screwdriver and a wrench: the things that help with everything"
     M,M2='#7594bf',BLU2
@@ -569,6 +561,22 @@ def useful_set(lo=False):
     if not lo:o+=R(73,98,14,17,YEL,4)+R(73,109,14,6,YEL2,3)+C(56,115,5,'#33201c')+C(104,115,5,'#33201c')+C(57.600,113.200,1.700,'#ffffff')+C(105.600,113.200,1.700,'#ffffff')+P('M71 122H89C89 129 85.500 133 80 133S71 129 71 122Z','#ffffff')
     else:o+=R(73,100,14,15,YEL,4)+C(53,116,6.500,'#33201c')+C(107,116,6.500,'#33201c')+P('M68 122H92C92 131 87 136 80 136S68 131 68 122Z','#ffffff')
     return floor(126)+(o if lo else T('translate(4.800 7.500) scale(.940)',o)),'blue'
+def actions_set(lo=False):
+    "four fields, one for each thing done every day: a cat eats, a puppy drinks, a duckling walks and a cat sleeps"
+    shapes=lambda face,leave_out:''.join(x for i,x in enumerate(re.findall('<[^>]*/>',face)) if i not in leave_out)
+    eater=shapes(CAT_FACE,(3,7,8,10) if lo else (10,))
+    eat=P('M8 80C8 58 20 48 40 48S72 58 72 80Z',GRN3)+T('translate(43 31) scale(1.080)',eater)+E(43,43.500,4.200,3,'#7a2b2a')
+    eat+=P('M22 63C25 49 61 49 64 63Z','#ffffff')+P('M15 61H71C70 72 64 80 55 80H31C22 80 16 72 15 61Z',RED)
+    if not lo:eat+=P('M60 61H71C70 72 64 80 55 80H45C55 76 60 69 60 61Z',RED2)+P('M24 51C14 53 4 62 4 72C4 77 8 80 12 80H19C16 74 17 68 25 61Z','#7f9d42')
+    eat+=S('M12 64L30 48',V('b2'),4.400)+E(33,45,5,7,V('b2'),42)+E(34,43.500,4,4.800,'#ffffff',42)+E(13,63,6,5.500,'#f0b368')
+    drink=P('M2 80C2 60 12 48 30 48S58 60 58 80Z',BLU)+T('translate(30 30) scale(1.150)',puppy())+('' if lo else E(32,43.500,3.600,2.600,'#7a2b2a'))
+    drink+=S('M60 50L55 37L35 43',RED,4.400)+P('M42 46H77L72 76C71.500 79 70 80 67 80H52C49 80 47.500 79 47 76Z','#a9d3e0')+P('M43.500 55H75.500L72 76C71.500 79 70 80 67 80H52C49 80 47.500 79 47 76Z','#c9814a')
+    if not lo:drink+=R(48,51,10,10,'#fbe3c6',2.500,' transform="rotate(-10 53 56)"')+R(61,52,10,10,'#fbe3c6',2.500,' transform="rotate(14 66 57)"')+P('M8 80C5 70 14 64 22 68L46 66V76L28 80Z',BLU2)+E(47,70.500,5.500,5.500,'#b9783c')
+    else:drink+=R(52,51,14,10,'#fbe3c6',2.500)
+    walk=P('M0 66H80V80H0Z',V('leaf2'))+('' if lo else E(42,71,24,3,V('sh')))+T('translate(41 40) scale(.800)',S('M-5 22L-19 33L-24 27M9 22L21 35H30','#e0944a',5.500),duck(False,lo))
+    sleep=R(4,24,72,36,'#ffffff',13)+T('translate(40 38) scale(1.180)',shapes(CAT_ASLEEP,(3,7)) if lo else CAT_ASLEEP)+P('M0 80V62C16 55 30 58 44 52C58 46 70 50 80 58V80Z',BLU)+('' if lo else P('M60 49C70 49.500 76 54 80 58V80H68C73 68 70 57 60 49Z',BLU2))
+    o=R(80,0,80,80,V('blue2'))+R(0,80,80,80,V('leaf'))+R(80,80,80,80,V('lilac2'))
+    return o+eat+T('translate(81 0)',drink)+T('translate(0 80)',walk)+T('translate(80 80)',sleep),'rose'
 def elephant(lo,shirt='#e9836b',shirt1='#cf6650'):
     g,g1,g2='#93a2b8','#76869f','#b3bfd0'
     ear=P('M-24 -30C-40 -48 -68 -40 -70 -12C-71 12 -54 30 -34 24C-28 22 -24 16 -24 8Z',g1)+P('M-30 -24C-42 -37 -60 -31 -61 -10C-62 7 -49 20 -36 16C-30 14 -28 8 -28 2Z','#e8aca0')
@@ -719,6 +727,14 @@ def pronouns_set(lo=False):
     say=lambda f:P('M34 9H126C134 9 139 14 139 22V49C139 57 134 62 126 62H70C66 70 58 76 46 78C50 73 51 68 50 62H34C26 62 21 57 21 49V22C21 14 26 9 34 9Z',f)
     o+=T('translate(0 3)',say(BLU))+say(BLU3)
     return o+T('translate(55 38) scale(.680)',frog_head(True))+T('translate(105 36.500) scale(.680)',panda_head(True)),'lilac'
+def people_set(lo=False):
+    "three friends dressed for the day: an elephant in a sun hat, a cat with glasses and a small rabbit with a school bag"
+    o=P('M34 160C34 118 52 100 80 100S126 118 126 160Z',GRN3)+T('translate(80 68) scale(.800)',elephant(lo,None))
+    o+=E(80,34,41,8,'#e0b66c')+P('M56 33C56 6 104 6 104 33C94 39 66 39 56 33Z','#efc985')+P('M55.500 26C68 32 92 32 104.500 26V34C94 40 66 40 55.500 34Z','#e9836b')
+    o+=P('M0 160C0 142 14 134 40 134S80 142 80 160Z',RED)+P('M86 160C86 146 98 140 118 140S150 146 150 160Z',BLU)+('' if lo else P('M66 138C76 142 80 149 80 160H68C70 151 70 144 66 138Z',RED2)+R(100,142,7,18,YEL,2)+R(129,142,7,18,YEL,2))
+    r=rabbit(lo,lo)
+    glasses=''.join(C(x,112,9.500,'none').replace('/>',' stroke="#35506f" stroke-width="2.800"/>') for x in(26.250,51.750))+S('M35.500 110.500C37.500 108.500 40.500 108.500 42.500 110.500','#35506f',2.800)
+    return o+T('translate(39 115) scale(1.500)',CAT_FACE)+glasses+T('translate(118 126) scale(.500)',r),'leaf'
 def animals_set(lo=False):
     "an elephant walks through grass, and a monkey hangs from a branch above it"
     e='#33201c';g,g1='#93a2b8','#76869f'

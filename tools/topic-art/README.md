@@ -23,7 +23,7 @@ Every picture is drawn in Python and written as SVG, so it stays sharp at every 
 
 ## The hand of the moving pictures
 
-- **One thing happens, slightly impossible, and everybody keeps a straight face:** the tortoise stays in bed, because its neck is long enough for the bowl. The joke comes from size, weight or speed.
+- **One thing happens, slightly impossible, and nobody in it finds that funny:** the ant carries a name badge as large as itself. The joke comes from size, weight or speed.
 - **Large round shapes in two tones** that you could cut from paper, before one plain wall and one strip of ground. Nothing stands behind.
 - **Take the animal from `cast.py`** before you draw a new one.
 - **A dish is the dish of the Food page.** `dish` reads its small drawing from there.
@@ -37,10 +37,10 @@ Every picture is drawn in Python and written as SVG, so it stays sharp at every 
 - **No colour near a tone colour, and nothing shaped like a tone stroke or a red ball,** because these mean something in this app. `check.py` measures the colours.
 - **No text, flags, Thai money, royal symbols, alcohol, brands or temples.** The temple of "Out and about" is the one approved exception. Thai money shows the king. A payment code is a few invented blocks that no phone can read.
 - **Objects tell the scene, not people.** The owner rejected people drawn this way: necks, hands and smiles look wrong. A name badge and two speech bubbles stand for two people who meet. A picture with a person needs the owner's yes, and no panel score replaces it.
-- **No animal stands for a person above words that name people, and no feet point at a head.** Both can insult in Thailand.
+- **No animal stands for a person above words that name people, and no feet point at a head.** Both can insult in Thailand. The three friends of "People" are the one approved exception.
 - **Nobody holds a framed portrait before the chest.** So a relative carries the picture of the dead at a funeral in Thailand.
 - **Boxing gloves are worn, or they stand. They never hang,** because in Thai that says that somebody stops boxing.
-- **Words that name people get things, not animals,** such as the hats of four people.
+- **Eyes are round and open.** They are shut only when the animal sleeps or is happy (`CAT_ASLEEP`), and never half shut, which looks bored.
 - **Small files:** `apps/web/tests/precache-size.test.ts` sets the largest size of a picture, both drawings together, and `check.py` tells you before the build. The small drawing has at most 45 shapes.
 
 ## The app picks the drawing by the place
