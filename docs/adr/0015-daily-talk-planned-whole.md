@@ -22,10 +22,24 @@ It hears nothing and says so. Three things count together: the help they took, t
 | Say nothing, or too little twice, or nod where the other one was right | `unsaid` |
 
 - **Somebody is nearly right, or believes something wrong.** A cook serves the dish with one other word, and one time in three it is the right one. About the Learner themselves nobody can say a line back, because Thai leaves out the "I", so somebody asks what shows their mistake: "What did you have?" to whoever has eaten nothing. Both are data in [`street.ts`](../../packages/talk/street.ts), and [`checks.ts`](../../packages/talk/lib/checks.ts) holds every rule about them.
-- **A new line is never `passed`,** because it stood there. A line that the Learner never said is never asked for from a situation alone: it opens as a new one.
+- **A new line is never `passed`,** because it stood there. A line that the Learner never said is never asked for from a situation alone: it opens as a new one, and in one minute a voice says it first.
 - **What people have wrong was chosen by AI readers,** and no Thai person has read it yet.
 - **No choice between voices in a talk.** It tested the ear of somebody who wanted to speak.
-- **Whoever never wants to be asked to speak counts by what they do.** No line of theirs is `unsaid`, or all would come back every day. A nod where the other one was right is `passed`, and a turn with the English already there is `unsure`.
+- **Whoever never wants to be asked to speak counts by what they do.** No line of theirs is `unsaid`, or all would come back every day. Whoever finds the right line without help has `passed` it, and so has whoever nods where the other one was right. So their course is as long as that of everybody else.
+
+## A written Evening says where lines come back, and the plan finds the reason
+
+An Evening is written out whole, in one, three and six minutes, and `returnsHere` marks the places for lines that are due. Whoever stands there asks what the line answers, so no line is only practice:
+
+1. An exchange of that place and person ([`exchanges.ts`](../../packages/talk/lib/data/exchanges.ts)).
+2. One that fits anywhere ([`anywhere.ts`](../../packages/talk/lib/data/anywhere.ts)): "Are you tired?" before "A little."
+3. For a line that makes sense only elsewhere, such as "Please pull over right here.", one short cut to its own place.
+
+Nobody asks the same question twice in a visit, or one that the story asks itself: the second line waits for the next visit. So does a line that an Evening doesn't fit, such as "I'm hungry!" after the soup, which its script names in `notTonight`. Due lines that the story brings by itself count towards the three of a visit of three minutes, or the six of one of six. With nine lines due, or after a week away, the Evening has a form without new lines. Three kinds of new lines still come: one that the next Big Talk needs, because otherwise nobody who fell behind would ever hold it, one that the story can't do without, and one that the Learner asked for with "Learn it now". A Big Talk waits after a week away, because the first visit back is the short one.
+
+## One minute teaches a line in every second visit at most
+
+In one minute a new line comes when at most two lines are due and the last visit had none. It takes the place of the due line, so the visit gets no longer. Two is enough: in the simulation people can say as many lines after twelve weeks with a limit of two as with one of eight, and about four lines wait for them in place of eleven.
 
 ## The story goes on without a line that can't be played
 

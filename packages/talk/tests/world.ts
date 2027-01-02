@@ -270,6 +270,56 @@ export function turnsOf({ moments }: Pick<Played, "moments">): readonly string[]
   });
 }
 
+export interface Telling extends Partial<Omit<TalkWorld, "scripts">> {
+  readonly minutes?: 1 | 3 | 6;
+  readonly isSilent?: boolean;
+  readonly chance?: number;
+  readonly answers?: Readonly<Record<string, string>>;
+  readonly learnNow?: readonly LineId[];
+  readonly street?: Partial<TalkRecord["street"]>;
+  readonly scripts?: Partial<Scripts>;
+  readonly story?: Partial<WholeStory>;
+}
+
+export const tonight = 7;
+
+export const knows = memoryOf({
+  hello: 2,
+  delicious: 2,
+  "not-spicy": 2,
+  "are-you-tired#1": 2,
+  "are-you-tired#2": 2,
+});
+
+export function tell(whole: WholeStory["whole"], options: Telling = {}, learner?: Learner): Played {
+  const {
+    minutes = 3,
+    isSilent = false,
+    chance = 0.5,
+    answers = {},
+    learnNow = [],
+    street: before = {},
+    scripts,
+    story,
+    ...changes
+  } = options;
+  const world = worldOf({
+    evening: tonight,
+    memory: knows,
+    ...changes,
+    scripts: {
+      ...shortStreet,
+      evenings: [{ ...wholeEvening(tonight, whole), ...story }, shortEvening(tonight + 1)],
+      ...scripts,
+    },
+  });
+  const kept = Object.fromEntries(
+    Object.entries(answers).map(([id, one]) => [id, { id: one, line: one, times: 1 }]),
+  );
+  const record = recordBefore(tonight, { answers: kept, ...before });
+  return visit({ world, record, minutes, isSilent, learnNow, random: chanceOf(chance) }, learner);
+}
+
 export const allLines = [...new Set(linesIn(street).map(({ line }) => line))];
 
 class NoVisitError extends Error {

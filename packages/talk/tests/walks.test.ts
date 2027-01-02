@@ -13,6 +13,7 @@ import {
 import { describe, expect, test } from "vitest";
 import {
   afterMove,
+  linesIn,
   momentNow,
   parseTalkRecord,
   settleFacts,
@@ -26,6 +27,7 @@ import {
   type TalkWorld,
 } from "../index.ts";
 import { street } from "../street.ts";
+import type { Scripts } from "../write.ts";
 import { keepLines, seeded } from "./learners.ts";
 import { publishedLibrary, remembering, withCoreLines } from "./real-library.ts";
 import {
@@ -132,6 +134,23 @@ const teachesItsOwn = (evening: number) =>
         one.teaches !== undefined),
   );
 
+const linesOfStory = (evening: number): readonly LineId[] => {
+  const onlyThis: Scripts = {
+    ...street,
+    evenings: street.evenings.filter((one) => one.evening === evening),
+    between: [],
+    bigTalks: [],
+    smallTalks: [],
+    dayQuestions: [],
+    exchanges: [],
+    errands: [],
+    comebacks: [],
+    beliefs: {},
+    anywhere: {},
+  };
+  return linesIn(onlyThis).flatMap(({ line, by }) => (by === "learner" ? [line] : []));
+};
+
 const plays = (one: Visit) => {
   const missing = new Set(one.silent);
   return (line: LineId) => !missing.has(line);
@@ -190,7 +209,10 @@ describe("a random visit", () => {
         const grown = of({ moments }, "grow").flatMap(({ clip, isSecondTry }) =>
           isSecondTry ? [] : [clip.line],
         );
-        const atOnce = turns.filter((line, index) => line === turns[index - 1]);
+        const ofStory = one.more ? [] : linesOfStory(one.evening);
+        const atOnce = turns.filter(
+          (line, index) => line === turns[index - 1] && !ofStory.includes(line),
+        );
         expect(last?.kind).toBe("done");
         expect(new Set(grown).size).toBe(grown.length);
         expect(grown.filter((line) => atOnce.includes(line))).toEqual([]);
@@ -211,7 +233,7 @@ describe("a random visit", () => {
         const grown = new Set(of({ moments: kept(played) }, "grow").map(({ clip }) => clip.line));
         const isFree = !one.more && teachesItsOwn(one.evening);
         expect(beliefs.length).toBeLessThanOrEqual({ 1: 1, 3: 2, 6: 3 }[one.minutes]);
-        expect(isFree || grown.size <= { 1: 0, 3: 1, 6: 2 }[one.minutes]).toBe(true);
+        expect(isFree || grown.size <= { 1: 1, 3: 1, 6: 2 }[one.minutes]).toBe(true);
         const heard = played.moments.flatMap((moment) => [
           ...moment.told.flatMap((told) => (told.is === "voice" ? [told.clip.line] : [])),
           ...("clip" in moment && moment.clip !== undefined ? [moment.clip.line] : []),

@@ -134,6 +134,7 @@ export interface Course {
 export interface DayOfCourse {
   readonly day: number;
   readonly met: number;
+  readonly due: number;
   readonly couldSay: number;
   readonly seconds: number | undefined;
   readonly isBigTalk: boolean;
@@ -151,6 +152,7 @@ export function walkCourse(course: Course, seed: number): readonly DayOfCourse[]
   let evening = 1;
   for (let day = 0; day < course.days; day += 1) {
     const time = { seconds: 0, isBigTalk: false, hasOneWaiting: false };
+    const due = memory.on(day).due().length;
     if (course.comesOn(day)) {
       const date = dayAfter(day);
       const world = {
@@ -185,6 +187,7 @@ export function walkCourse(course: Course, seed: number): readonly DayOfCourse[]
     walked.push({
       day,
       met: memory.size(),
+      due,
       couldSay: hidden.couldSay(day),
       ...time,
       seconds: course.comesOn(day) ? time.seconds : undefined,

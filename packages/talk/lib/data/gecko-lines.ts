@@ -1,7 +1,7 @@
 export const geckoLines: readonly string[] = [
   "I ate a mosquito tonight. She had just eaten you.",
   "I have enemies. One is a slipper.",
-  "A moth told me her plans for tomorrow. I didn't have the heart. I had the moth.",
+  "A moth told me all her plans for tomorrow. I let her finish. Then I ate her.",
   "I have read your shampoo twice. The end is weak.",
   "There was another gecko on this wall. We discussed it. Now there's one.",
   "I have never fallen off a wall. Once, the wall moved.",

@@ -100,7 +100,9 @@ test("a visit that another version planned is dropped, and what is owed and told
 });
 
 const kindsOfTurns = [
+  "after-all",
   "choice",
+  "closing",
   "day",
   "errand",
   "exchange",
@@ -114,6 +116,7 @@ const kindsOfTurns = [
   "own-word",
   "place",
   "plate",
+  "remember",
   "story",
   "voice",
   "ways",
@@ -188,10 +191,11 @@ test("taking help keeps the turn, and a second tap on it changes nothing", () =>
   const { help: first, ...rest } = moment;
   const helped = afterMove(record, first, world.day);
   const second = { ...first, does: "help-whole" } as const;
-  expect(momentNow(helped)).toEqual({ ...moment, helped: "meaning", help: second });
+  const asks = "Tell him:";
+  expect(momentNow(helped)).toEqual({ ...moment, asks, helped: "meaning", help: second });
   expect(afterMove(helped, first, world.day)).toBe(helped);
   const told = afterMove(helped, second, world.day);
-  expect(momentNow(told)).toEqual({ ...rest, helped: "whole" });
+  expect(momentNow(told)).toEqual({ ...rest, asks, helped: "whole" });
   expect(afterMove(told, second, world.day)).toBe(told);
 });
 

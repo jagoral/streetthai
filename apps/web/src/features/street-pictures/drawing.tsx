@@ -10,6 +10,8 @@ export interface DrawingProps {
   slot: string;
   className: string;
   isMovable: boolean;
+  /** Shows the colours of the dark theme on a light page, too. */
+  isEvening?: boolean;
 }
 
 export interface DrawingSize {
@@ -29,11 +31,13 @@ export function Drawing({
   slot,
   className,
   isMovable,
+  isEvening = false,
 }: DrawingProps) {
   return (
     <svg
       aria-hidden="true"
       data-slot={slot}
+      data-street-light={isEvening ? "evening" : undefined}
       width={width}
       height={height}
       viewBox={`0 0 ${width} ${height}`}

@@ -9,7 +9,9 @@ export interface Clip {
 }
 
 /** `dishes`: what somebody can eat. `days`: what somebody can do on a day. */
-export type AnswerList = "dishes" | "days";
+export type AnswerList = (typeof answerLists)[number];
+
+export const answerLists = ["dishes", "days"] as const;
 
 export interface Answer {
   readonly id: string;
@@ -17,6 +19,8 @@ export interface Answer {
   readonly words?: string;
   /** Missing for a word of their own, and while no line for it can be played. */
   readonly line?: LineId;
+  /** The English of `line` as this answer: "I went to the market." Missing: the English of the library. */
+  readonly means?: string;
   /** The id of its picture. Missing for a sentence and for a word of their own. */
   readonly picture?: string;
 }

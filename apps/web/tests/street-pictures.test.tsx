@@ -12,6 +12,7 @@ import {
   geckoSizes,
   streetPictureFiles,
   streetPictureSizes,
+  streetThingFiles,
 } from "../src/features/street-pictures/pictures/files.ts";
 import { StreetPicture } from "../src/features/street-pictures/street-picture.tsx";
 import globalCss from "../src/styles.css?inline";
@@ -106,12 +107,68 @@ test.each([
   ["bag", "bag", 1],
   ["two-bags", "bag", 2],
   ["three-bags", "bag", 3],
+  ["fan", "blades", 1],
+  ["four-fans", "blades", 4],
+  ["book", "book", 1],
+  ["four-books", "book", 4],
+  ["pot", "lid", 1],
+  ["four-pots", "lid", 4],
+  ["ice-bucket", "bucket", 1],
+  ["two-plates", "plate", 2],
 ] as const)("%s on the wall can move, and so can the gecko", async (thing, part, count) => {
   mount(<Gecko place="wall-small" mood="sure" things={[thing]} isMovable />);
   const [gecko] = pictures();
   await expect.poll(() => gecko?.querySelectorAll("use").length).toBe(0);
   expect(gecko?.querySelectorAll(`[data-part="${part}"]`)).toHaveLength(count);
   expect(gecko?.querySelectorAll('[data-part="eyes"]')).toHaveLength(1);
+});
+
+test("a street is as it always is until the story puts something there, and the box stands before the bus", async () => {
+  const showNext = mount(<StreetPicture name="trips/bus-station" format="tile" />);
+  const [station] = pictures();
+  if (station === undefined) throw new Error("there is no bus station");
+  const [sky, box] = [[0.45, 0.2] as const, [0.38, 0.66] as const];
+  expect(await paintedAt(station, ...sky)).toEqual(channelsOf("#ffe6b4"));
+  showNext(<StreetPicture name="trips/bus-station" format="tile" things={["box", "bus"]} />);
+  expect(await paintedAt(station, ...sky)).toEqual(channelsOf("#d9483e"));
+  expect(await paintedAt(station, ...box)).toEqual(channelsOf("#cf9c66"));
+});
+
+test("it is evening in a picture of a light page when the story says so, also on what the story puts there", async () => {
+  const showNext = mount(<StreetPicture name="stall/closed" format="tile" />);
+  const [stall] = pictures();
+  if (stall === undefined) throw new Error("there is no stall");
+  const [wall, fan] = [[0.02, 0.5] as const, [0.37, 0.942] as const];
+  expect(await paintedAt(stall, ...wall)).toEqual(channelsOf("#fbb7a8"));
+  showNext(<StreetPicture name="stall/closed" format="tile" things={["three-fans"]} isEvening />);
+  expect(await paintedAt(stall, ...wall)).toEqual(channelsOf("#4f2450"));
+  expect(await paintedAt(stall, ...fan)).toEqual(channelsOf("#927bd6"));
+});
+
+test("everything that the story puts into a street can move", async () => {
+  const files = Object.entries(streetThingFiles).flatMap(([scene, things]) =>
+    Object.entries(things).map(([thing, file]) => ({ name: `${scene} ${thing}`, file })),
+  );
+  const drawing = { size: streetPictureSizes.tile, slot: "street-picture", className: "" };
+  mount(files.map(({ name, file }) => <Drawing key={name} {...drawing} file={file} isMovable />));
+  const shown = pictures();
+  await Promise.all(shown.map(partsIn));
+  const parts = shown.map((picture) =>
+    [...picture.querySelectorAll("[data-part]")].map((part) => part.getAttribute("data-part")),
+  );
+  expect(Object.fromEntries(files.map(({ name }, index) => [name, parts[index]]))).toEqual({
+    "ride/motorbike box": ["box"],
+    "ride/motorbike box-open": ["small-helmet", "box"],
+    "ride/motorbike box-with-ticket": ["box", "ticket"],
+    "ride/motorbike box-in-basket": ["box"],
+    "ride/traffic food-box": ["food-box"],
+    "stall/dinner pies": ["pie", "pie", "pie"],
+    "stall/dinner empty-chair": ["empty-chair"],
+    "stall/closed three-fans": ["blades", "blades", "blades"],
+    "trips/bus-station bus": ["bus", "tea", "clock"],
+    "trips/bus-station helmet": ["helmet"],
+    "trips/bus-station box": ["box"],
+  });
 });
 
 test("every wide scene and every gecko has parts that can move", async () => {
