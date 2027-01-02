@@ -1,17 +1,18 @@
 import {
   useHydrated,
+  useLocation,
   useMatch,
   useRouter,
   type AnyRouter,
   type LinkProps,
 } from "@tanstack/react-router";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 
 /** The page that opened another one, for the way back to it. */
 export interface CameFrom {
   /** What the way back says, such as "My days". */
   readonly name: string;
-  /** Its address, with the search. */
+  /** Its address, with the search and what stands behind the `#`. */
   readonly href: string;
 }
 
@@ -52,13 +53,15 @@ export function useWayBack(usual: WayBack): WayBack {
 
 /** The way back to one of the three places, which opens where the Learner left it. */
 export function wayTo({ name, href }: CameFrom): WayBack {
-  const [path, query] = href.split("?");
+  const [address = "", hash] = href.split("#");
+  const [path, query] = address.split("?");
   return {
     name,
     link: {
       // SAFETY: only a page of this router writes an address into `cameFrom`, and its path comes out as it went in.
       to: path as NonNullable<LinkProps["to"]>,
       search: Object.fromEntries(new URLSearchParams(query)),
+      ...(hash !== undefined && { hash, hashScrollIntoView: false }),
       state: { isWayBack: true },
       resetScroll: false,
     },
@@ -79,11 +82,27 @@ export function useHere(name: string): FromHere {
 export function useOwnHref(): string {
   const router = useRouter();
   placesBehind(router);
-  return useMatch({
+  const hash = useOwnHash();
+  const address = useMatch({
     strict: false,
     select: ({ pathname, search }) =>
       `${trimmed(pathname)}${router.options.stringifySearch?.(search) ?? ""}`,
   });
+  return hash === "" ? address : `${address}#${hash}`;
+}
+
+/**
+ * What stands behind the `#` in the address of the page that calls it, which no browser sends to a server. It stays the
+ * same while the Learner leaves. The first render says nothing, as the one on the server.
+ */
+export function useOwnHash(): string {
+  const path = useMatch({ strict: false, select: ({ pathname }) => trimmed(pathname) });
+  const now = useLocation({
+    select: ({ pathname, hash }) => (trimmed(pathname) === path ? hash : undefined),
+  });
+  const [last, setLast] = useState(now ?? "");
+  if (now !== undefined && now !== last) setLast(now);
+  return useHydrated() ? (now ?? last) : "";
 }
 
 /** Forgets the three places, so that the pages of today lead back to each other again. */

@@ -87,9 +87,10 @@ export function PhrasePageOnPhone({ onMeet }: Pick<PhraseCardScreenProps, "onMee
     stage.lastOpen.set(listName, card.id);
     forgetListStart(listName);
   }, [card.id, focusReturn, listName, stage, standsAlone]);
+  const cameFromLearn = useIsFromLearn();
   if (topic === undefined) return null;
   const isInTopic = !standsAlone && list !== "saved";
-  const isFromLearn = useIsFromLearn() && isInTopic;
+  const isFromLearn = cameFromLearn && isInTopic;
   const offer = metDays.offer();
   const canEnd = offer !== undefined && metDays.isToday(offer.day);
   const endsDay = isHydrated && isInTopic && canEnd && dayEnd?.until === card.id;

@@ -34,6 +34,10 @@ export function daysAfter(days: number, from: Date = day0): Date {
 
 /** A clock that moves only when the app sleeps, and that can hold a sleep until the test lets it go. */
 export class FakeClock implements Clock {
+  constructor(from = day0) {
+    this.#now = from.getTime();
+  }
+
   now = (): Date => new Date(this.#now);
 
   sleep = async (ms: number): Promise<void> => {
@@ -53,7 +57,7 @@ export class FakeClock implements Clock {
     return resolve;
   }
 
-  #now = day0.getTime();
+  #now: number;
   #current: Promise<void> = Promise.resolve();
   /** The holds that no sleep has met yet. */
   readonly #next: Promise<void>[] = [];

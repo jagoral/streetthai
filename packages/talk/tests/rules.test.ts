@@ -793,12 +793,23 @@ describe("a Big Talk", () => {
         ...(moment.kind === "line" ? [{ clip: moment.clip }] : []),
       ]);
       expect(spoken.length).toBeGreaterThan(turns.length / 3);
-      expect(wholeTalk(played.record, world, id)).toEqual(spoken);
+      const whole = wholeTalk(played.record, world, id);
+      expect(whole.map(({ clip, by }) => ({ clip, by }))).toEqual(spoken);
     }
     const library = libraryOf(() => false);
     const [first] = street.bigTalks;
     expect(wholeTalk(recordBefore(9), worldOf({ library }), first?.id ?? "")).toEqual([]);
     expect(wholeTalk(recordBefore(9), worldOf(), "nobody-wrote-it")).toEqual([]);
+  });
+
+  test("tells what happened where a whole talk went to another place", () => {
+    const memory = memoryOf(Object.fromEntries(allLines.map((line) => [line, 1])));
+    const world = worldOf({ evening: 9, memory });
+    const whole = wholeTalk(recordBefore(9), world, "lunch-with-ploy");
+    const told = whole.flatMap(({ clip, since }) =>
+      since === undefined ? [] : [[clip.line, since]],
+    );
+    expect(told).toEqual([["delicious", "The food comes, and you try it."]]);
   });
 
   test("shows only the situation, and never stops between two people to ask about a word", () => {

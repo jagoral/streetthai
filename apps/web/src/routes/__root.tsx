@@ -46,6 +46,7 @@ import type { SavedStore } from "../features/saved/saved-store.ts";
 import type { HighPoliteNote } from "../features/learner/high-polite-note.ts";
 import type { SoundsMark } from "../features/sounds/sounds-mark.ts";
 import type { MissedStore } from "../features/answer-drill/missed-store.ts";
+import type { DaysPhone } from "../features/my-days/days-phone.ts";
 import type { MetDaysStore } from "../features/old-lines/met-days.ts";
 import type { PlaceStore } from "../features/topics/places.ts";
 import type { FocusReturn } from "../lib/focus-return.ts";
@@ -54,7 +55,7 @@ import type { MovingPictures } from "../features/words/moving/moving-pictures.ts
 import type { NumbersFirst } from "../features/price-drill/numbers-first.tsx";
 import type { EnglishFirst } from "../features/words/english-first.ts";
 import { hasExchange } from "../lib/area-switch.ts";
-import type { SettingStorage } from "../lib/device-switch.ts";
+import type { AreaStorage } from "../lib/area.ts";
 import type { ListScroll } from "../lib/list-scroll.ts";
 import { shownPath } from "../lib/shown-path.ts";
 import { isInPlaces } from "../features/three-places/where.ts";
@@ -68,7 +69,7 @@ import stylesHref from "../styles.css?url";
 export interface RouterContext {
   db: DbConnection;
   /** What belongs to the person who uses this browser now, and to nobody else. */
-  openStorage: () => SettingStorage;
+  openStorage: () => AreaStorage;
   registerServiceWorker: () => void;
   content: ContentCatalog;
   audio: AudioPlayer;
@@ -99,6 +100,8 @@ export interface RouterContext {
   conversationStore: ConversationStore;
   stallVisits: StallVisits;
   movingPictures: MovingPictures;
+  /** What *My days* asks of the phone. Only a test puts its own in the place of the browser's. */
+  daysPhone?: DaysPhone;
   /** Only while the exchange with the account is switched on. */
   progressSync?: ProgressSync | undefined;
 }

@@ -7,7 +7,9 @@ import {
   type AnyRoute,
   type AnyRouter,
 } from "@tanstack/react-router";
-import { createRoot } from "react-dom/client";
+import { flushSync } from "react-dom";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
 import { afterEach, beforeAll, beforeEach, expect, onTestFinished } from "vitest";
 import { page } from "vitest/browser";
 import { createSlowerStore } from "../src/audio/slower-store.ts";
@@ -34,6 +36,7 @@ import {
   movingPictures,
   type MovingPictures,
 } from "../src/features/words/moving/moving-pictures.ts";
+import type { DaysPhone } from "../src/features/my-days/days-phone.ts";
 import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { createListScroll } from "../src/lib/list-scroll.ts";
 import { createOpenWords } from "../src/features/words/open-words.ts";
@@ -62,7 +65,12 @@ import { Route as soundsRoute } from "../src/routes/sounds.tsx";
 import { Route as topicRoute } from "../src/routes/topics.$id.tsx";
 import { Route as placesRoute } from "../src/routes/new.tsx";
 import { Route as todayRoute } from "../src/routes/new.index.tsx";
-import { Route as daysRoute } from "../src/routes/new.days.tsx";
+import { Route as daysRoute } from "../src/routes/new.days.index.tsx";
+import { Route as dayRoute } from "../src/routes/new.days.told.tsx";
+import { Route as monthRoute } from "../src/routes/new.days.hear.tsx";
+import { Route as heldRoute } from "../src/routes/new.days.held.tsx";
+import { Route as peopleRoute } from "../src/routes/new.days.people.tsx";
+import { Route as talkRoute } from "../src/routes/new_.talk.tsx";
 import { Route as placesPhrasesRoute } from "../src/routes/new.phrases.index.tsx";
 import { Route as linesRoute } from "../src/routes/new.phrases.lines.tsx";
 import { Route as placeRoute } from "../src/routes/new.phrases.places.$id.tsx";
@@ -139,6 +147,12 @@ export interface AppSetup {
   persist?: () => Promise<boolean>;
   /** The library, unless it is the frozen one. */
   content?: ContentCatalog;
+  /** When the app opens, unless it is `day0`. */
+  now?: Date;
+  /** What *My days* asks of the phone. */
+  daysPhone?: DaysPhone;
+  /** The page comes from the server first, as after a reload. */
+  isFromServer?: boolean;
 }
 
 export interface MountedApp {
@@ -153,6 +167,8 @@ export interface MountedApp {
   stored: () => Promise<readonly string[]>;
   /** The address without its origin. */
   address: () => string;
+  /** Lets React do everything now that it put off, such as to begin to count. */
+  catchUp: () => void;
   /** Closes the app and leaves the device as it is. */
   close: () => Promise<void>;
 }
@@ -185,7 +201,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
   const connection = device?.(own) ?? own;
   const server = new FakeBillingServer(signedInAs);
   serve?.(server);
-  const clock = new FakeClock();
+  const clock = new FakeClock(setup.now);
   if (setup.neverAnswers === true) {
     clock.hold();
     server.answer = () => new Promise(() => {});
@@ -246,18 +262,32 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     conversationStore: createConversationStore(() => localStorage),
     stallVisits: createStallVisits(() => localStorage),
     movingPictures: setup.movingPictures ?? movingPictures,
+    ...(setup.daysPhone !== undefined && { daysPhone: setup.daysPhone }),
   };
-  const router = createRouter({
-    routeTree,
-    context,
-    history: createMemoryHistory({ initialEntries: [...before, path] }),
-    scrollRestoration: true,
-  });
-  focusNewTitles(router);
+  const routerAt = (...entries: readonly string[]) =>
+    createRouter({
+      routeTree,
+      context,
+      history: createMemoryHistory({ initialEntries: [...entries] }),
+      scrollRestoration: true,
+    });
   const container = document.createElement("div");
   document.body.append(container);
-  const root = createRoot(container);
-  root.render(<RouterProvider router={router} />);
+  if (setup.isFromServer === true) {
+    const onServer = routerAt(path.replace(/#.*$/, ""));
+    await onServer.load();
+    container.innerHTML = renderToString(<RouterProvider router={onServer} />);
+  }
+  const router = routerAt(...before, path);
+  focusNewTitles(router);
+  const app = () => <RouterProvider router={router} />;
+  const isFromServer = setup.isFromServer === true;
+  if (isFromServer) await router.load();
+  const root = isFromServer
+    ? hydrateRoot(container, app(), { onRecoverableError: reportError })
+    : createRoot(container);
+  const draw = () => root.render(app());
+  if (!isFromServer) draw();
   let closing: Promise<void> | undefined;
   const close = () => {
     closing ??= db.close();
@@ -279,6 +309,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
       return (db.memoryBank.phrases() ?? []).map(({ id }) => id);
     },
     address: () => router.state.location.href,
+    catchUp: () => flushSync(draw),
     close,
   };
 }
@@ -316,8 +347,13 @@ function joinRoutes() {
   place(settingsRoute, tabsRoute, { id: "/settings", path: "/settings" });
   place(placesRoute, rootRoute, { id: where.today, path: where.today });
   place(todayRoute, placesRoute, { id: "/", path: "/" });
+  place(talkRoute, rootRoute, { id: "/new_/talk", path: where.talk });
   for (const [route, path] of [
     [daysRoute, where.days],
+    [dayRoute, where.day],
+    [monthRoute, where.month],
+    [heldRoute, where.held],
+    [peopleRoute, where.people],
     [placesPhrasesRoute, where.phrases],
     [linesRoute, where.lines],
     [placeRoute, where.place],
@@ -331,6 +367,10 @@ function joinRoutes() {
     placesRoute.addChildren([
       todayRoute,
       daysRoute,
+      dayRoute,
+      monthRoute,
+      heldRoute,
+      peopleRoute,
       placesPhrasesRoute,
       linesRoute,
       placeRoute,
@@ -352,6 +392,7 @@ function joinRoutes() {
     politeWordRoute,
     helloRoute,
     stallRoute,
+    talkRoute,
   ]);
 }
 

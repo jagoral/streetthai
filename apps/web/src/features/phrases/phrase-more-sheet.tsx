@@ -4,6 +4,7 @@ import type { AudioPlayer } from "../../audio/audio-player.ts";
 import type { ClipPlayback } from "../../audio/use-clip-playback.ts";
 import { iconButtonClassName } from "../../components/action-class.ts";
 import { Chevron } from "../../components/chevron.tsx";
+import { MoreSign } from "../../components/more-sign.tsx";
 import {
   BottomSheet,
   BottomSheetContent,
@@ -96,11 +97,7 @@ export function PhraseMoreSheet({
         onOpenChange={(next) => setOpen(next ? "more" : undefined)}
       >
         <BottomSheetTrigger ref={buttonRef} aria-label="More" className={iconButtonClassName}>
-          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5.5" fill="currentColor">
-            <circle cx="5.5" cy="12" r="2" />
-            <circle cx="12" cy="12" r="2" />
-            <circle cx="18.5" cy="12" r="2" />
-          </svg>
+          <MoreSign className="size-5.5" />
         </BottomSheetTrigger>
         <BottomSheetContent
           finalFocus={() => (open === "more" || open === undefined ? button.current : false)}

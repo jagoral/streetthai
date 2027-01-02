@@ -9,7 +9,7 @@ export interface PageQuestion {
   readonly today: LocalDay;
   /** How many lines the Learner has learned. The same number stands in *Phrases*. */
   readonly linesLearned: number;
-  /** The ids of the Big Talks that were held on any phone, from `talksHeld()`. */
+  /** The ids of the Big Talks that were held on any phone: what `talksHeld` gives. */
   readonly talksHeld: ReadonlySet<string>;
   /** The ids of the months and years that somebody has opened with a tap. */
   readonly opened: ReadonlySet<string>;
