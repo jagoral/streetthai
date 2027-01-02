@@ -1,5 +1,5 @@
 import { legalTitles, link, p, type LegalDocument } from "./legal-document.ts";
-import { legalTextDate, merchantOfRecord, sellerLine, supportEmail } from "./seller.ts";
+import { merchantOfRecord, privacyTextDate, sellerLine, supportEmail } from "./seller.ts";
 
 /**
  * Interim Privacy Policy text (TOM-68 R2), drafted from Product Vision 04 and ADR-0007/0008.
@@ -7,8 +7,8 @@ import { legalTextDate, merchantOfRecord, sellerLine, supportEmail } from "./sel
 export const privacyPolicy: LegalDocument = {
   slug: "privacy",
   title: legalTitles.privacy,
-  lastUpdated: legalTextDate,
-  effective: legalTextDate,
+  lastUpdated: privacyTextDate,
+  effective: privacyTextDate,
   summary:
     "We collect only what the app needs to teach you and to take payment. The app does not record you. We never sell your data.",
   sections: [
@@ -31,7 +31,7 @@ export const privacyPolicy: LegalDocument = {
           title: "2.1 Without an account",
           blocks: [
             p(
-              "What you do in the app stays on your device: your saved phrases, the phrases you have opened, your settings, your place in each Topic, the days on which you heard a phrase, left it with Next or said it in the first conversation, the answers you missed, your last talk at the drinks stall with the lines you have chosen there, and the name, country and work you give in the first conversation. So does what you do in the Daily Talk: each line that you said, with the days and how it went; the evenings and the talks that you have finished; where you left the talk; what you chose and told there, such as a dish, a name or a word of your own; and what you told about your days. Clearing your browser data removes it, and Safari can remove it after seven days without a visit.",
+              "What you do in the app stays on your device: your saved phrases, the phrases you have opened, your settings, your place in each Topic, the days on which you heard a phrase, left it with Next or said it in the first conversation that the app had before, the answers you missed, your last talk at the drinks stall with the lines you have chosen there, and the name, country and work that you gave there or give in a talk. So does what you do in the Daily Talk: each line that you said, with the days and how it went; the evenings and the talks that you have finished; where you left the talk; where you are in your first visit, and the lines that you want to learn next; what you chose and told there, such as a dish, a name or a word of your own; and what you told about your days. Clearing your browser data removes it, and Safari can remove it after seven days without a visit.",
             ),
             p(
               "Your device also keeps the recordings that it has downloaded, up to 20 MB, so that they play without a signal. When you clear your browser data, they go too.",
@@ -74,7 +74,7 @@ export const privacyPolicy: LegalDocument = {
               "Your phrases: the phrases you saved or removed, and when you saved them; the phrases you opened, in which order, and the day you last opened each of them; which of them you heard or left with Next; the phrases that you built word by word to the end; and the phrases at which you started a Topic.",
             ),
             p(
-              "Your days: for each phrase, the days on which you heard it, left it with Next or said it in the first conversation, at most the last 30. The app may not have noted the single days before your first sign-in on a device. Then it sends only how many days there were, and which was the last one.",
+              "Your days: for each phrase, the days on which you heard it, left it with Next or said it in the first conversation that the app had before, at most the last 30. The app may not have noted the single days before your first sign-in on a device. Then it sends only how many days there were, and which was the last one.",
             ),
             p(
               "Your practice: the older phrases that the app showed you again each day, after which new phrase they came, and which of them you finished or did not remember; and the answers you missed.",
@@ -83,7 +83,7 @@ export const privacyPolicy: LegalDocument = {
               "Your lines: for each line that you said in a talk, the days on which you said it by yourself, needed help, missed it or could not speak, at most the last 100 of each; and which evenings of the Daily Talk and which talks you have finished. A line about your day is sent like every other line: it says that you practised it, not that it is true. A line that names a country is never sent, and a line about work only once you have heard its phrase on its own page.",
             ),
             p(
-              "Your settings: your polite word, whether you finished the first conversation, and whether you finished or hid the introduction to the sounds. With all of this go random numbers, which tell the browsers and the saved phrases apart.",
+              "Your settings: your polite word, whether you finished the first conversation that the app had before, and whether you finished or hid the introduction to the sounds. With all of this go random numbers, which tell the browsers and the saved phrases apart.",
             ),
             p(
               "Your name, your country, your work, what you told about your days, your last talk at the drinks stall with the lines you have chosen there, where you left the Daily Talk and what you chose and told in it, what Food remembers, your other settings and the recordings stay on your device. If you open or save a phrase that names a country, we get the phrase as it stands in our list, not the country that you chose. If you open or save a phrase about work, we get that phrase, but not that it is your work.",
