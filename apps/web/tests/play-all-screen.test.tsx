@@ -66,7 +66,7 @@ test("Stop ends it at once, and a tap then plays one word without a turn", async
   await button("Stop").click();
   expect(audio.stops).toBe(1);
   await expect.element(button("Play all words")).toBeVisible();
-  expect(marked()).toEqual([]);
+  await expect.poll(marked).toEqual([]);
   await word(/^banana/).click();
   audio.finish();
   await expect.poll(marked).toEqual([]);
@@ -82,7 +82,7 @@ test("a tap on another row goes on from there, and a tap on the row that sounds 
   await expect.poll(() => audio.started.at(-1)).toBe(clipOf("word-coconut"));
   await word(/^coconut/).click();
   await expect.element(button("Play all words")).toBeVisible();
-  expect(marked()).toEqual([]);
+  await expect.poll(marked).toEqual([]);
 });
 
 test("a call that takes the sound away stops it", async () => {
