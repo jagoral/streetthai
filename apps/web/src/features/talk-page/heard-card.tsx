@@ -1,7 +1,9 @@
 import type { Told, ToldOwnWord, ToldVoice } from "@streetthai/talk";
+import { useEffect, useEffectEvent, useState } from "react";
 import { useActAfterVoice } from "../acts/use-act-after-voice.ts";
 import { SpeakerCard } from "../daily-talk/speaker-card.tsx";
 import { lineType } from "../daily-talk/talk-classes.ts";
+import { useAfter } from "../daily-talk/use-after.ts";
 import type { LineEnd } from "../daily-talk/use-line-voice.ts";
 import { asToFamily } from "./family-line.ts";
 import { shownSpeaker } from "./scenes.ts";
@@ -39,10 +41,18 @@ export function HeardCard({
     isVoiceHeard,
     story,
     shot,
+    isGeckoComing,
+    onHush,
     firstCardAt,
     answeringTo,
     onHeard: tellPage,
   } = useTalkNow();
+  const [waits, setWaits] = useState(isGeckoComing);
+  useAfter(voice.clock, waits ? stepsBeforeVoice : undefined, () => setWaits(false));
+  const hush = useEffectEvent(onHush);
+  useEffect(() => {
+    if (isHushed) hush();
+  }, [isHushed]);
   const voices = voicesOf(told);
   const last = voices.at(-1);
   const ownWord = told.find((one) => one.is === "own-word");
@@ -73,6 +83,7 @@ export function HeardCard({
       isHushed={isHushed}
       pointsTo={shot.pointsTo}
       isSilentAtFirst={isSilentAtFirst}
+      isWaiting={waits}
       slowerPlease={slowerPlease?.spoken}
       onHeard={(end) => {
         tellPage(end);
@@ -82,6 +93,8 @@ export function HeardCard({
     />
   );
 }
+
+const stepsBeforeVoice = 600;
 
 interface SilentCardProps {
   said: ToldOwnWord;
