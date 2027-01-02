@@ -63,8 +63,6 @@ export const whoActs: Readonly<Partial<Record<LineId, WhoActs>>> = {
   "paid-already": { does: ["already"] },
   "im-here": { does: ["already"] },
   "word-do-come": { does: ["come"] },
-  "thank-you#2": { does: ["come"] },
-  "delicious#1": { does: ["come"] },
   takeaway: { moves: "bag" },
   "take-two#2": { moves: "bag" },
   "bottle-of-water": { moves: "bottle" },

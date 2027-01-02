@@ -36,6 +36,11 @@
     transform: translate(216px, 193px) scale(0.8);
   }
 
+  /* Sent back, and nothing falls, because it may be a present. */
+  &[data-refuses="true"] .table-mango {
+    transform: translate(246px, 193px) scale(0.8);
+  }
+
   &[data-holds="true"] {
     & .table-cat {
       transform: translate(-4px, 0);
@@ -60,6 +65,26 @@
     display: none;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    &[data-refuses="true"] {
+      & .table-cat {
+        transform: translateX(16px);
+      }
+
+      & .table-mango {
+        transform: translate(230px, 193px) scale(0.8);
+      }
+
+      & .table-arm-right {
+        transform: rotate(-84deg);
+      }
+
+      & .cat-features {
+        transform: translateX(-9px);
+      }
+    }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     &[data-moves="like"] {
       & .table-cat,
@@ -70,6 +95,28 @@
 
       & .table-mango-held {
         animation: table-squeeze 320ms ease-out 200ms;
+      }
+    }
+
+    &[data-moves="not"] {
+      & .table-cat-head {
+        animation: table-shake-head 2000ms ease-in-out;
+      }
+
+      & .cat-features {
+        animation: table-shake-face 2000ms ease-in-out;
+      }
+
+      & .table-arm-right {
+        animation: table-push-arm 2000ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      & .table-cat {
+        animation: table-push-cat 2000ms ease-in-out;
+      }
+
+      & .table-mango {
+        animation: table-push-mango 2000ms ease-in-out;
       }
     }
 
@@ -92,6 +139,79 @@
 @keyframes table-nod {
   35% {
     transform: translateY(4px) scaleY(0.94);
+  }
+}
+
+@keyframes table-shake-face {
+  0%,
+  46%,
+  74%,
+  to {
+    transform: none;
+  }
+  7%,
+  28%,
+  84%,
+  94% {
+    transform: translateX(-9px);
+  }
+  17%,
+  38% {
+    transform: translateX(9px);
+  }
+}
+
+@keyframes table-shake-head {
+  0%,
+  46%,
+  74%,
+  to {
+    transform: none;
+  }
+  7%,
+  28%,
+  84%,
+  94% {
+    transform: translateX(-3px);
+  }
+  17%,
+  38% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes table-push-arm {
+  0%,
+  44%,
+  to {
+    transform: none;
+  }
+  53%,
+  78% {
+    transform: rotate(-84deg);
+  }
+}
+
+@keyframes table-push-cat {
+  0%,
+  53%,
+  to {
+    transform: none;
+  }
+  74%,
+  80% {
+    transform: translateX(33px);
+  }
+}
+
+@keyframes table-push-mango {
+  0%,
+  53% {
+    transform: translate(216px, 193px) scale(0.8);
+  }
+  74%,
+  to {
+    transform: translate(246px, 193px) scale(0.8);
   }
 }
 

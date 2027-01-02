@@ -37,6 +37,10 @@ export interface TalkPageSetup {
   /** What somebody can say from memory. */
   knows?: readonly string[];
   random?: () => number;
+  /** The lines that are published, where a test needs others. */
+  content?: TalkPageProps["content"];
+  /** With less motion, as in every test that looks at no movement. */
+  isReduced?: boolean;
 }
 
 /** Everything that the first evenings teach. */
@@ -113,7 +117,7 @@ function Start({ isSoundMissing, onOpen, ...source }: StartProps) {
 /** The whole page of the Daily Talk, as a person uses it. */
 export class OpenTalk {
   readonly audio = new QuickVoices();
-  readonly clock = new FakeRideMotion(true);
+  readonly clock: FakeRideMotion;
   readonly phone: TalkPhone;
   readonly talk: DailyTalk;
   readonly container = document.createElement("div");
@@ -127,8 +131,11 @@ export class OpenTalk {
     daysAway = 1,
     knows = linesOfFirstWeeks,
     random = () => 0.5,
+    content = catalog,
+    isReduced = true,
   }: TalkPageSetup = {}) {
     this.phone = phone;
+    this.clock = new FakeRideMotion(isReduced);
     if (phone.open().talksDone.nextEvening() < evening) {
       phone.finished(evening - 1);
       phone.knows(knows);
@@ -150,7 +157,7 @@ export class OpenTalk {
     this.root.render(
       <StartAndTalk
         dailyTalk={this.talk}
-        content={catalog}
+        content={content}
         audio={this.audio}
         clock={this.clock}
         voice={phone.voice}

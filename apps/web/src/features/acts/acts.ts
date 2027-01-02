@@ -4,7 +4,7 @@ import { actsOfWords, whoActsIn, type WordAct } from "@streetthai/talk/acts";
 /** What a word of a line does on the table: one meaning has one picture, whatever the line is about. */
 export type Act = Extract<WordAct, (typeof actsOnTable)[number]>;
 
-const actsOnTable = ["like", "a-lot", "nod"] as const satisfies readonly WordAct[];
+const actsOnTable = ["like", "a-lot", "not", "nod"] as const satisfies readonly WordAct[];
 
 /** For each word of a line what it does, and nothing for a word that only sounds. */
 export type LineActs = readonly (Act | undefined)[];
@@ -17,11 +17,20 @@ export function actsWithMango(id: string, line: WordLine): LineActs | undefined 
   return acts.some((act) => act !== undefined && act !== "nod") ? acts : undefined;
 }
 
+/** The one word that is acted when somebody else has said a line about the mango. */
+export function answerWithMango(id: string): Act | undefined {
+  const who = whoActsIn(id);
+  const first = who?.with === "mango" ? who.does[0] : undefined;
+  return actsOnTable.find((one) => one === first);
+}
+
 /** What stands on the Learner's table. It is always the end of what moves, so to stop a movement is to show this. */
 export interface TablePose {
   /** How often the cat was told to like it. Once it does, it holds the thing. */
   readonly likes: number;
   readonly nods: number;
+  /** How often the cat has sent it back. It then lies at the far end of the table, until the cat is told to like it. */
+  readonly refusals: number;
   /** How many things lie in the pile, and how many of them lay there before the last ones fell. */
   readonly pile: number;
   readonly before: number;
@@ -39,11 +48,16 @@ export type TableEvent =
   /** The voice is at this word, so it acts, and so does each word before it that has not. */
   | { readonly type: "reach"; readonly acts: LineActs; readonly word: number }
   /** A word alone. What the line has not done yet is done at once. */
-  | { readonly type: "tap"; readonly acts: LineActs; readonly word: number };
+  | { readonly type: "tap"; readonly acts: LineActs; readonly word: number }
+  /** Somebody else has said a line, and now its one word is acted. */
+  | { readonly type: "answer"; readonly act: Act }
+  /** Whatever still moves comes to its end at once. */
+  | { readonly type: "rest" };
 
 export const emptyTable: TablePose = {
   likes: 0,
   nods: 0,
+  refusals: 0,
   pile: 0,
   before: 0,
   piles: 0,
@@ -57,13 +71,17 @@ export const pileSizes = [5, 10, 16] as const;
 export function afterTableEvent(pose: TablePose, event: TableEvent): TablePose {
   switch (event.type) {
     case "begin":
-      return { ...emptyTable, piles: pose.piles + 1 };
+      return { ...emptyTable, piles: pose.piles + 1, refusals: pose.refusals };
     case "reach":
       return actedUpTo(pose, event.acts, event.word + 1);
     case "tap": {
       const whole = actedUpTo(pose, event.acts, event.acts.length);
       return withAct(whole, event.acts[event.word]);
     }
+    case "answer":
+      return withAct(pose, event.act);
+    case "rest":
+      return withAct(pose, undefined);
   }
 }
 
@@ -79,6 +97,8 @@ function withAct(pose: TablePose, act: Act | undefined): TablePose {
       return { ...pose, moving: undefined };
     case "like":
       return { ...pose, likes: pose.likes + 1, moving: act };
+    case "not":
+      return { ...pose, refusals: pose.refusals + 1, moving: act };
     case "nod":
       return { ...pose, nods: pose.nods + 1, moving: act };
     case "a-lot": {

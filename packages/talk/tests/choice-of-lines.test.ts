@@ -102,7 +102,12 @@ describe("two lines to choose from", () => {
         says.cook("sorry-what"),
         answer(lineOf(aboutToday, "not-yet-hungry")),
       ],
-      { memory: memoryOf({ delicious: 2, "not-yet-hungry": 2, "eaten-already": 2 }, []) },
+      {
+        memory: memoryOf(
+          { delicious: 2, "not-yet-hungry": 2, "eaten-already": 2, "so-full": 2 },
+          [],
+        ),
+      },
       picks("own"),
     );
     const turns = of(played, "speak");
