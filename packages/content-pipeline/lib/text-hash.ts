@@ -29,14 +29,21 @@ export function heardHash(card: LibraryCard): string {
 }
 
 export function hashOf(value: object, leftOut: ReadonlySet<string> = new Set()): string {
-  const text = JSON.stringify(value, (key, field) => {
-    if (leftOut.has(key)) return undefined;
-    if (field === null || typeof field !== "object" || Array.isArray(field)) return field;
-    return Object.fromEntries(
-      Object.entries(field).toSorted(([one], [other]) => (one < other ? -1 : 1)),
-    );
-  });
-  return createHash("sha256").update(text).digest("hex");
+  return createHash("sha256")
+    .update(JSON.stringify(inOrder(value, leftOut)))
+    .digest("hex");
+}
+
+function inOrder(field: object, leftOut: ReadonlySet<string>): object {
+  const ordered = (one: unknown) =>
+    typeof one === "object" && one !== null ? inOrder(one, leftOut) : one;
+  if (Array.isArray(field)) return field.map(ordered);
+  return Object.fromEntries(
+    Object.entries(field)
+      .filter(([key]) => !leftOut.has(key))
+      .toSorted(([one], [other]) => (one < other ? -1 : 1))
+      .map(([key, one]) => [key, ordered(one)]),
+  );
 }
 
 /** A reply without the Word Meanings of either voice. */

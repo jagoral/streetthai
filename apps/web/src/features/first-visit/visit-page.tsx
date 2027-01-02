@@ -5,12 +5,14 @@ import {
   useEffect,
   useImperativeHandle,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   type ReactNode,
   type Ref,
 } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
+import { keyOf } from "../../audio/kept-clips.ts";
 import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
 import { Place, type PlacePicture } from "../daily-talk/place.tsx";
 import { view, type PlaceView } from "../daily-talk/place-view.ts";
@@ -148,6 +150,7 @@ export function VisitPage(props: VisitPageProps) {
   useLayoutEffect(() => onSoundOffChange(voice.isOff), [onSoundOffChange, voice.isOff]);
 
   const soup = visit?.soup ?? null;
+  const clipsAhead = useMemo(() => clipsOfVisit(lines, soup, polite), [lines, polite, soup]);
   useEffect(() => {
     if (!hasSignal) return;
     if (isAtSoups) {
@@ -155,14 +158,13 @@ export function VisitPage(props: VisitPageProps) {
       load(lines.soup("spicy", "male").line.clip?.url);
       return;
     }
-    const urls = clipsOfVisit(lines, soup, polite);
-    void clips.need(urls);
-    for (const url of urls) load(url);
+    void clips.need(clipsAhead);
+    for (const url of clipsAhead) load(url);
 
     function load(url: string | undefined): void {
       if (url !== undefined) void audio.load(url);
     }
-  }, [audio, clips, hasSignal, isAtSoups, lines, polite, soup]);
+  }, [audio, clips, clipsAhead, hasSignal, isAtSoups, lines]);
 
   useImperativeHandle(start, () => ({
     choose(chosen) {
@@ -246,6 +248,7 @@ export function VisitPage(props: VisitPageProps) {
         ref={middle}
         data-slot="first-visit"
         data-step={visit.step}
+        data-recordings-ahead={new Set(clipsAhead.map(keyOf)).size}
         className="contents"
         onPointerDownCapture={onPointerDownCapture}
         onClickCapture={isStray}

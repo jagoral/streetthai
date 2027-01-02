@@ -1,3 +1,4 @@
+import { flushSync } from "react-dom";
 import { expect } from "vitest";
 import { ClipPlaybackError, type ClipEnd, type PlayOptions } from "../src/audio/audio-player.ts";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";
@@ -28,6 +29,9 @@ export abstract class TalkInHand {
 
   /** What changes with each screen, even if its words stay. */
   protected abstract step(): unknown;
+
+  /** Renders the same page again, so that React does what it has put off. */
+  protected abstract render(): void;
 
   /** The words of the screen, without those that only a screen reader has. */
   words(): string {
@@ -61,9 +65,27 @@ export abstract class TalkInHand {
     await this.press("Done");
   }
 
-  /** Lets time pass, with a frame each 50 ms. */
+  /**
+   * Lets time pass, with a frame each 50 ms. React starts to count a moment after the page shows what it counts, so it
+   * catches up before the first frame and after each one. Throws when nothing counts.
+   */
   pass(ms: number): void {
-    for (let left = ms; left > 0; left -= 50) this.clock.advance(Math.min(50, left));
+    this.catchUp();
+    if (!this.clock.running) throw new Error("nothing counts the time that should pass");
+    this.letPass(ms);
+  }
+
+  /** The same while nobody knows whether anything counts. */
+  letPass(ms: number): void {
+    this.catchUp();
+    for (let left = ms; left > 0; left -= 50) {
+      this.clock.advance(Math.min(50, left));
+      this.catchUp();
+    }
+  }
+
+  private catchUp(): void {
+    flushSync(() => this.render());
   }
 
   /** Lets every voice end and every wait of the page be over. */
@@ -71,7 +93,7 @@ export abstract class TalkInHand {
     let before: string | undefined;
     for (let same = 0; same < 2;) {
       await turnOfTheBrowser();
-      this.pass(400);
+      this.letPass(400);
       const now = `${this.audio.started.length} ${this.container.innerHTML.length} ${this.step()}`;
       same = now === before ? same + 1 : 0;
       before = now;
@@ -80,7 +102,7 @@ export abstract class TalkInHand {
 
   async until(isSo: () => boolean): Promise<void> {
     await expectSoon(() => {
-      this.pass(50);
+      this.letPass(50);
       return isSo();
     });
   }

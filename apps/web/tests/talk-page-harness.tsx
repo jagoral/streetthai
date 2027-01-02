@@ -1,5 +1,5 @@
 import type { Minutes } from "@streetthai/talk";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { onTestFinished } from "vitest";
 import type { DailyTalk } from "../src/features/talk-page/daily-talk.ts";
@@ -46,6 +46,8 @@ export const linesOfFirstWeeks: readonly string[] = [
   "im-good#2",
   "eaten-already",
 ];
+
+await Promise.all([catalog.loadTalkLines(linesOfFirstWeeks), catalog.loadLists()]);
 
 /** The talk, and before and after it the words and the buttons of *Today*, whose page has tests of its own. */
 function StartAndTalk(props: Omit<TalkPageProps, "onLeave">) {
@@ -105,6 +107,7 @@ export class OpenTalk extends TalkInHand {
   /** What the line memory got, as "hello passed". */
   readonly results: string[] = [];
   private readonly root = createRoot(this.container);
+  private readonly shown: ReactNode;
 
   constructor({
     phone = new TalkPhone(),
@@ -135,7 +138,7 @@ export class OpenTalk extends TalkInHand {
       },
     };
     document.body.append(this.container);
-    this.root.render(
+    this.shown = (
       <StartAndTalk
         dailyTalk={this.talk}
         content={content}
@@ -145,8 +148,9 @@ export class OpenTalk extends TalkInHand {
         saved={[]}
         country={undefined}
         random={random}
-      />,
+      />
     );
+    this.root.render(this.shown);
     onTestFinished(() => this.close());
   }
 
@@ -163,5 +167,9 @@ export class OpenTalk extends TalkInHand {
   async start(minutes: Minutes): Promise<void> {
     await this.until(() => this.buttons().length > 2);
     await this.press(minutes === 1 ? /1 minute$/ : new RegExp(`${minutes} minutes$`));
+  }
+
+  protected render(): void {
+    this.root.render(this.shown);
   }
 }

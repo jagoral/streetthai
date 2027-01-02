@@ -1,4 +1,3 @@
-import { flushSync } from "react-dom";
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { MangoTable } from "../src/features/acts/mango-table.tsx";
@@ -17,6 +16,7 @@ import {
   allowMotion,
   expectStarted,
   finishClip,
+  momentOf,
   mountTalk,
   pass,
   soundTo,
@@ -205,8 +205,8 @@ test("beside two lines to choose from the cat waits until the line that somebody
   const phone = new TalkPhone();
   phone.open().switches.neverSpeak.set(true);
   const talk = new OpenTalk({ phone, evening: 4, content: withHerQuestion, hasMotion: true });
-  await talk.start(3);
   talk.audio.clips = "by hand";
+  await talk.start(3);
   await expect
     .poll(() => document.querySelectorAll('[data-slot="lines-to-choose"] li').length)
     .toBe(2);
@@ -214,14 +214,19 @@ test("beside two lines to choose from the cat waits until the line that somebody
   const [first] = document.querySelectorAll<HTMLElement>(
     '[data-slot="lines-to-choose"] [aria-label="Play"]',
   );
-  first?.click();
-  await expect.poll(() => first?.getAttribute("aria-pressed")).toBe("true");
-  flushSync(() => talk.pass(1000));
-  expect(table()).toEqual(stillThere);
   talk.audio.finish();
-  await expect.poll(() => first?.getAttribute("aria-pressed")).toBe("false");
-  talk.pass(260);
-  await expect.poll(() => table().refuses, { interval: 4 }).toBe("true");
+  await expect.poll(voiceOfPage).toBe("rests");
+  first?.click();
+  await expect.poll(voiceOfPage).toBe("speaks");
+  talk.pass(1000);
+  expect(table()).toEqual(stillThere);
+  const isOver = momentOf(() => first?.getAttribute("aria-pressed") === "false");
+  talk.audio.finish();
+  await isOver;
+  talk.pass(200);
+  expect(table()).toEqual(stillThere);
+  talk.pass(50);
+  expect(table().refuses).toBe("true");
 });
 
 test("on a laptop the gecko's whole wall stands there, with more wall over it", async () => {
@@ -247,6 +252,10 @@ function picture(): HTMLElement {
   const found = document.querySelector<HTMLElement>('[data-slot="mango-table"]');
   if (found === null) throw new Error("there is no table");
   return found;
+}
+
+function voiceOfPage(): string | undefined {
+  return document.querySelector<HTMLElement>("[data-slot=running-talk]")?.dataset["voice"];
 }
 
 function table() {

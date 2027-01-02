@@ -39,7 +39,8 @@ function found(line: WordedLine): readonly Found[] {
   const all: Found[] = [];
   let at = 0;
   while (at < words.length) {
-    const entry = longestOf(entries.filter((one) => startsWith(words.slice(at), one)));
+    const begun = entriesByFirstSound.get(sounds[at]) ?? [];
+    const entry = longestOf(begun.filter((one) => standsAt(one, at, words, sounds)));
     const length = entry?.sounds.length ?? 1;
     const said = words.slice(at, at + length);
     const [first, last] = [said[0], said.at(-1)];
@@ -77,12 +78,20 @@ const entries: readonly Entry[] = [
   ...sayingsWithoutPicture.map((sounds) => ({ sounds: sounds.split(" "), rank: 0 })),
 ];
 
-function startsWith(words: readonly LineWord[], { sounds, meaning }: Entry): boolean {
-  const said = words.slice(0, sounds.length);
-  return (
-    said.map(sameWordKey).join(" ") === sounds.join(" ") &&
-    (meaning === undefined || said.map((word) => word.meaning).join(" + ") === meaning)
-  );
+const entriesByFirstSound: ReadonlyMap<string | undefined, readonly Entry[]> = Map.groupBy(
+  entries,
+  ({ sounds }) => sounds[0],
+);
+
+function standsAt(
+  { sounds, meaning }: Entry,
+  at: number,
+  words: readonly LineWord[],
+  said: readonly (string | undefined)[],
+): boolean {
+  if (!sounds.every((sound, index) => said[at + index] === sound)) return false;
+  const meanings = () => words.slice(at, at + sounds.length).map((word) => word.meaning);
+  return meaning === undefined || meanings().join(" + ") === meaning;
 }
 
 function longestOf(all: readonly Entry[]): Entry | undefined {

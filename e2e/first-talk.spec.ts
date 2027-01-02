@@ -1,6 +1,6 @@
-import type { Locator, Page } from "@playwright/test";
 import { collectConsoleProblems } from "./console-problems.ts";
 import { expect, test } from "./network-guard.ts";
+import { say, tap, waitForTalksOnPhone } from "./talk-by-hand.ts";
 
 test.use({ viewport: { width: 390, height: 844 }, isNew: true });
 
@@ -26,6 +26,7 @@ test("somebody new holds their first talk in Thai, without a signal from Ploy's 
   await isAt("before-talk");
 
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+  await waitForTalksOnPhone(page);
   await page.waitForLoadState("networkidle");
   await context.setOffline(true);
 
@@ -64,21 +65,3 @@ test("somebody new holds their first talk in Thai, without a signal from Ploy's 
   await expect(page.getByText("Thank you.").first()).toBeVisible();
   expect(problems).toEqual([]);
 });
-
-/** Taps once somebody can have seen the screen, because an earlier tap counts for nobody. */
-async function tap(button: Locator): Promise<void> {
-  await expect(button).toBeVisible();
-  await button.page().clock.fastForward(timeToSee);
-  await button.click();
-}
-
-/** Holds the button as long as the longest line takes. */
-async function say(page: Page): Promise<void> {
-  await page.getByRole("button", { name: "Speak" }).hover();
-  await page.clock.fastForward(timeToSee);
-  await page.mouse.down();
-  await page.clock.fastForward(4000);
-  await page.mouse.up();
-}
-
-const timeToSee = 400;

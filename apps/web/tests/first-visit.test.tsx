@@ -185,17 +185,17 @@ test("the second of two fast taps skips no screen, and the bar answers at once",
     ["Get the first one", "say-hello"],
   ] as const;
   for (const [name, next] of way) {
-    visit.pass(300);
+    visit.letPass(300);
     tap(visit.button(name));
     await expect.poll(() => visit.container.querySelector(`[data-step="${next}"]`)).not.toBeNull();
     const buttons = () => visit.buttons().filter((one) => one.closest(bar) === null);
     expect(buttons().length).toBeGreaterThan(0);
     for (const one of buttons()) tap(one);
-    visit.pass(250);
+    visit.letPass(250);
     for (const one of buttons()) tap(one);
     expect(visit.visit).toMatchObject({ step: next, wrong: null });
   }
-  visit.pass(250);
+  visit.letPass(250);
   tap(visit.button("Sound"));
   await expect.poll(() => document.querySelector('[role="dialog"]')).not.toBeNull();
 });
@@ -231,7 +231,7 @@ describe("the two soups", () => {
   test("rule 1: nothing sounds before a tap, and the tap itself starts the voice", async () => {
     const visit = new OpenVisit();
     await visit.until(() => visit.buttons().length > 2);
-    visit.pass(10_000);
+    visit.letPass(10_000);
     expect([visit.audio.started, visit.audio.prepared]).toEqual([[], []]);
     visit.button(soupButtons.spicy)?.click();
     expect(visit.audio.prepared).toHaveLength(1);
@@ -304,7 +304,7 @@ describe("the three lines", () => {
     const visit = await begun();
     await walkUntil(visit, red, "say-hello");
     await visit.speak();
-    visit.pass(60_000);
+    visit.letPass(60_000);
     await visit.settle();
     expect(visit.visit?.step).toBe("say-hello");
     expect(visit.button("Once more")).toBeDefined();

@@ -83,6 +83,7 @@ export function TodayPage({ isSoundMissing, ...source }: TodayPageProps) {
         </>
       }
       isSoundMissing={isSoundMissing}
+      recordingsAhead={talk?.recordingsAhead}
       onStart={start}
     />
   );

@@ -123,7 +123,7 @@ export class OpenVisit extends TalkInHand {
       history: createMemoryHistory({ initialEntries: [where.start] }),
     });
     document.body.append(this.container);
-    this.root.render(<RouterProvider router={this.router} />);
+    this.render();
     onTestFinished(() => this.close());
   }
 
@@ -147,6 +147,10 @@ export class OpenVisit extends TalkInHand {
   async isAt(step: FirstVisit["step"]): Promise<void> {
     await this.until(() => this.visit?.step === step);
     await this.settle();
+  }
+
+  protected render(): void {
+    this.root.render(<RouterProvider router={this.router} />);
   }
 
   protected step(): unknown {
