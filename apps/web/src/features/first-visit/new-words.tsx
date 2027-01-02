@@ -38,10 +38,10 @@ export function NewWords({ said, over, note, waits, change }: NewWordsProps) {
   });
 
   function finish(how: "said" | "unsaid" | "right"): void {
-    const over: VisitEvent = { type: "turn", how, help: "none" };
-    setTurn(over);
+    const done: VisitEvent = { type: "turn", how, help: "none" };
+    setTurn(done);
     setPhase("heard");
-    if (waits) send(over);
+    if (waits) send(done);
   }
 
   function hear(event: SayEvent): void {

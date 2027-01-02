@@ -67,7 +67,11 @@ export function YouSaid({ said }: YouSaidProps) {
   );
 }
 
-function SaidBefore({ said }: { said: VisitLine }) {
+interface SaidBeforeProps {
+  said: VisitLine;
+}
+
+function SaidBefore({ said }: SaidBeforeProps) {
   const { voice } = useVisitNow();
   const { isPlaying, toggle, ride } = useVisitLine(said);
   return (

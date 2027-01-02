@@ -53,7 +53,11 @@ export function BeforeTalk() {
   );
 }
 
-function LineToGet({ line }: { line: TaughtLine }) {
+interface LineToGetProps {
+  line: TaughtLine;
+}
+
+function LineToGet({ line }: LineToGetProps) {
   const { visit, lines, own } = useVisitNow();
   const isHers = line === "im-good#2";
   const said = isHers ? lines.ploySays[1] : lines.own(line, own);
@@ -148,8 +152,8 @@ export function LineForPloy() {
   const [hasFound] = useState(!visit.hasMissedWord);
   const line = linesOfTurn(visit)[0] ?? "hello";
   const said = lines.own(line, own);
-  const polite = politeWordOf(said);
-  const word = polite && <ThaiWord word={polite} />;
+  const ending = politeWordOf(said);
+  const word = ending && <ThaiWord word={ending} />;
   const usual = politeWordOf(lines.own("hello", own));
   const other = own === "female" ? "male" : "female";
   const yang = lines.word(lines.own("there-yet#1", own), 0);

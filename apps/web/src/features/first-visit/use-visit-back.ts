@@ -1,5 +1,5 @@
-import { useLocation, useNavigate, useRouter } from "@tanstack/react-router";
-import { useCallback, useEffect, useEffectEvent, useRef } from "react";
+import { useNavigate, useRouter, type HistoryState } from "@tanstack/react-router";
+import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
 
 declare module "@tanstack/react-router" {
   interface HistoryState {
@@ -27,8 +27,8 @@ export function useVisitBack<Screen>(
 ): VisitBack<Screen> {
   const navigate = useNavigate();
   const { history } = useRouter();
-  const depth = useLocation({ select: ({ state }) => state.visitDepth ?? 0 });
-  const at = useRef(depth);
+  const [path] = useState(() => history.location.pathname);
+  const at = useRef(depthOf(history.location));
   const screens = useRef(new Map<number, Screen>());
   const isLeaving = useRef(false);
 
@@ -49,7 +49,13 @@ export function useVisitBack<Screen>(
     const screen = screens.current.get(now);
     if (screen === undefined || !onBack(screen)) leave();
   });
-  useEffect(() => arrive(depth), [depth]);
+  useEffect(
+    () =>
+      history.subscribe(({ location }) => {
+        if (location.pathname === path) arrive(depthOf(location));
+      }),
+    [history, path],
+  );
 
   return {
     leave,
@@ -69,4 +75,12 @@ export function useVisitBack<Screen>(
       return true;
     },
   };
+}
+
+function depthOf({ state }: Entry): number {
+  return state.visitDepth ?? 0;
+}
+
+interface Entry {
+  readonly state: HistoryState;
 }

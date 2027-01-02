@@ -13,7 +13,7 @@ import { useVisitNow } from "./visit-now.ts";
 import type { HelpTaken } from "./visit-run.ts";
 import { WordsThatSound } from "./words-that-sound.tsx";
 
-export interface TalkTurnProps {
+interface SpokenTurnProps {
   /** What was just said to the Learner. */
   card?: Pick<VisitCardProps, "who" | "says" | "isInEnglish" | "isSilentAtFirst">;
   /** What they said before. */
@@ -26,26 +26,20 @@ export interface TalkTurnProps {
   note?: ReactNode;
   /** What the Learner says, one or two sentences in one breath. */
   says: readonly VisitLine[];
+}
+
+export interface TalkTurnProps extends SpokenTurnProps {
   /** One more line that does not fit, for somebody who taps what they would say. */
   others: readonly VisitLine[];
 }
 
 /** The Learner's turn in the talk, from memory. Help has two steps: the English, and then the whole line. */
-export function TalkTurn(turn: TalkTurnProps) {
+export function TalkTurn({ others, ...turn }: TalkTurnProps) {
   const { speaking } = useVisitNow();
-  return speaking === "aloud" ? <SpokenTurn {...turn} /> : <TappedTurn {...turn} />;
+  return speaking === "aloud" ? <SpokenTurn {...turn} /> : <TappedTurn {...turn} others={others} />;
 }
 
-function SpokenTurn({
-  card,
-  before,
-  over,
-  asks,
-  showsMeaning,
-  note,
-  says,
-  others: _,
-}: TalkTurnProps) {
+function SpokenTurn({ card, before, over, asks, showsMeaning, note, says }: SpokenTurnProps) {
   const { voice, lettersTold, send, onCanTalk } = useVisitNow();
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [wasTooShort, setWasTooShort] = useState(false);
@@ -152,7 +146,6 @@ function TappedTurn({ card, before, over, asks, showsMeaning, note, says, others
   const [tapped, setTapped] = useState<readonly string[]>([]);
   const [hasMissed, setHasMissed] = useState(false);
   const [missed, setMissed] = useState<string>();
-  const idOf = ({ line }: VisitLine) => line.thai;
   const isDone = tapped.length === says.length;
   const all = [...others, ...says].toSorted((one, other) => compare(idOf(one), idOf(other)));
 
@@ -208,6 +201,10 @@ function TappedTurn({ card, before, over, asks, showsMeaning, note, says, others
       </div>
     </>
   );
+}
+
+function idOf({ line }: VisitLine): string {
+  return line.thai;
 }
 
 function hint(tapped: number): string {

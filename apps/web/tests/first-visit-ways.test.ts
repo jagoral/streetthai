@@ -305,12 +305,13 @@ describe("rules of the first visit", () => {
   test("who left in the talk begins it again, and who left on the stairs stands there", () => {
     const now = { ...firstDay, voice: "female" } as const;
     const ready = ["hello", "there-yet#1", "and-you"] as const;
-    for (const step of visitSteps) {
-      const back = comeBack({ ...at(step), linesReady: ready }, now).step;
-      if (between(step, "hello", "thanks-from-memory")) expect(back, step).toBe("hello");
-      if (between(step, "stairs", "go-inside")) expect(back, step).toBe("stairs");
-      if (between(step, "your-word", "before-talk")) expect(back, step).toBe(step);
-    }
+    const backFrom = (step: VisitStep) => comeBack({ ...at(step), linesReady: ready }, now).step;
+    const inTalk = stepsFrom("hello", "thanks-from-memory");
+    const onStairs = stepsFrom("stairs", "go-inside");
+    const before = stepsFrom("your-word", "before-talk");
+    expect(inTalk.map(backFrom)).toEqual(inTalk.map(() => "hello"));
+    expect(onStairs.map(backFrom)).toEqual(onStairs.map(() => "stairs"));
+    expect(before.map(backFrom)).toEqual(before);
     const asOld = {
       ...startAfterOldApp(() => false, day),
       soup: "mild",
@@ -333,17 +334,11 @@ describe("rules of the first visit", () => {
       const start = { ...startAfterOldApp(knowing(known), day), soup: "spicy" } as const;
       expect(newLinesOf(start)).not.toContain(known);
     }
-    const after = (knows: (line: TaughtLine) => boolean) =>
-      afterEvent({ ...startAfterOldApp(knows, day), step: "she-has" }, go, firstDay).visit.step;
-    expect(after(knowing("thank-you"))).toBe("thanks-from-memory");
-    expect(after(() => false)).toBe("banana");
+    expect(afterHerAnswer(knowing("thank-you"))).toBe("thanks-from-memory");
+    expect(afterHerAnswer(() => false)).toBe("banana");
   });
 
   test("what a turn counts as", () => {
-    const results = (step: VisitStep, event: VisitEvent, visit = at(step)) =>
-      afterEvent(visit, event, firstDay).facts.flatMap((fact) =>
-        fact.is === "line" ? [`${fact.line} ${fact.result}`] : [],
-      );
     expect(results("say-hello", said)).toEqual(["hello unsure"]);
     expect(results("hello", said)).toEqual(["hello passed"]);
     expect(results("hello", helped)).toEqual(["hello failed"]);
@@ -361,18 +356,29 @@ describe("rules of the first visit", () => {
   });
 
   test("a tap that belongs to no answer of the screen changes nothing", () => {
-    for (const step of visitSteps) {
-      const visit = at(step);
-      if (step === "has-she-eaten") continue;
-      const after = afterEvent(visit, tap("nothing"), firstDay);
-      expect(after.visit.step, step).toBe(step);
-      expect(after.facts).toEqual([]);
-    }
+    const steps = visitSteps.filter((step) => step !== "has-she-eaten");
+    const after = steps.map((step) => afterEvent(at(step), tap("nothing"), firstDay));
+    expect(after.map(({ visit }) => visit.step)).toEqual(steps);
+    expect(after.flatMap(({ facts }) => facts)).toEqual([]);
   });
 });
 
-function walk(start: FirstVisit, way: Way, at: VisitNow) {
-  let now = at;
+function stepsFrom(first: VisitStep, last: VisitStep): readonly VisitStep[] {
+  return visitSteps.filter((step) => between(step, first, last));
+}
+
+function afterHerAnswer(knows: (line: TaughtLine) => boolean): VisitStep {
+  return afterEvent({ ...startAfterOldApp(knows, day), step: "she-has" }, go, firstDay).visit.step;
+}
+
+function results(step: VisitStep, event: VisitEvent): readonly string[] {
+  return afterEvent(at(step), event, firstDay).facts.flatMap((fact) =>
+    fact.is === "line" ? [`${fact.line} ${fact.result}`] : [],
+  );
+}
+
+function walk(start: FirstVisit, way: Way, begins: VisitNow) {
+  let now = begins;
   let visit = start;
   const steps: VisitStep[] = [];
   const facts: VisitFact[] = [];

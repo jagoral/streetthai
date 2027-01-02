@@ -1,8 +1,10 @@
 import type { Voice } from "@streetthai/content";
 import {
+  Fragment,
   useCallback,
   useEffect,
   useImperativeHandle,
+  useLayoutEffect,
   useRef,
   useState,
   type ReactNode,
@@ -13,7 +15,7 @@ import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
 import { Place, type PlacePicture } from "../daily-talk/place.tsx";
 import { view, type PlaceView } from "../daily-talk/place-view.ts";
 import { SoundSheet } from "../daily-talk/sound-sheet.tsx";
-import { SoundPill, TalkBar } from "../daily-talk/talk-bar.tsx";
+import { SoundPill, TalkBar, type TalkBarProps } from "../daily-talk/talk-bar.tsx";
 import type { TalkClock } from "../daily-talk/talk-clock.ts";
 import { TalkScreen } from "../daily-talk/talk-screen.tsx";
 import { useTalkVoice } from "../daily-talk/talk-voice.ts";
@@ -99,6 +101,7 @@ export function VisitPage(props: VisitPageProps) {
   const [canTalk, setCanTalk] = useState(true);
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const [findsSound, setFindsSound] = useState(false);
+  const [isReady, setIsReady] = useState(false);
   const [isAtSoups, setIsAtSoups] = useState(!isOfOldApp && visit === undefined);
   const middle = useRef<HTMLDivElement>(null);
   const { onPointerDownCapture, isStray } = useOwnPress();
@@ -120,7 +123,7 @@ export function VisitPage(props: VisitPageProps) {
     onLeave,
   );
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (dailyTalk.talksDone.nextEvening() > 1) {
       back.leave();
       return;
@@ -128,10 +131,11 @@ export function VisitPage(props: VisitPageProps) {
     const kept = firstVisit.read();
     if (kept !== undefined) firstVisit.save(comeBack(kept, now()));
     else if (isOfOldApp) firstVisit.save(startAfterOldApp(knows, now().day));
+    setIsReady(true);
   }, []);
 
   const isOpen = !isAtSoups;
-  useEffect(() => onOpenChange(isOpen), [isOpen, onOpenChange]);
+  useLayoutEffect(() => onOpenChange(isOpen), [isOpen, onOpenChange]);
 
   const soup = visit?.soup ?? null;
   useEffect(() => {
@@ -190,7 +194,7 @@ export function VisitPage(props: VisitPageProps) {
       })}
     />
   );
-  if (!isOpen || visit === undefined || visit.step === "done") return sheet;
+  if (!isOpen || !isReady || visit === undefined) return sheet;
 
   const body = findsSound ? (
     <FindSound
@@ -240,9 +244,7 @@ export function VisitPage(props: VisitPageProps) {
               onSound={() => setIsSheetOpen(true)}
               onHeardNothing={findsSound ? undefined : () => setFindsSound(true)}
             />
-            <div key={visit.step} className="contents">
-              {body}
-            </div>
+            <Fragment key={visit.step}>{body}</Fragment>
           </PlainScreen>
         ) : (
           <TalkScreen ground={shot.ground}>
@@ -253,7 +255,7 @@ export function VisitPage(props: VisitPageProps) {
                 onEvent={({ type }) => (type === "leave" ? back.leave() : setIsSheetOpen(true))}
               />
             </Place>
-            <Keyed key={keyOfScreen(visit)}>{body}</Keyed>
+            <Fragment key={keyOfScreen(visit)}>{body}</Fragment>
           </TalkScreen>
         )}
       </div>
@@ -264,13 +266,15 @@ export function VisitPage(props: VisitPageProps) {
 
 const firstVoice: Voice = "female";
 
-function Keyed({ children }: { children: ReactNode }) {
-  return children;
-}
+/** "Has she eaten?" and its answer are one screen, so that her card stays. So is the last one until *Today* is there. */
+const sameScreens: Partial<Record<VisitStep, VisitStep>> = {
+  "she-has": "has-she-eaten",
+  done: "go-inside",
+};
 
-/** "Has she eaten?" and its answer are one screen, so that her card stays. */
 function keyOfScreen({ step, hearsAgain }: FirstVisit): string {
-  return hearsAgain ? "again" : step === "she-has" ? "has-she-eaten" : step;
+  if (hearsAgain) return "again";
+  return sameScreens[step] ?? step;
 }
 
 const screens: Readonly<Record<VisitStep, ReactNode>> = {
@@ -302,7 +306,7 @@ const screens: Readonly<Record<VisitStep, ReactNode>> = {
   "her-word": <HerWord />,
   "was-it-good": <WasItGood />,
   "go-inside": <HowDoesSheKnow />,
-  done: null,
+  done: <HowDoesSheKnow />,
 };
 
 function isBeforeTalk(step: VisitStep): boolean {
@@ -343,7 +347,7 @@ function PlainTop({ step, isSoundOff, onSound, onHeardNothing }: PlainTopProps) 
   );
 }
 
-function progressOf(visit: FirstVisit): { step: number; of: number } | undefined {
+function progressOf(visit: FirstVisit): TalkBarProps["progress"] {
   if (!isBeforeTalk(visit.step) || visit.step === "before-talk") return undefined;
   const { all, ready } = linesForPloy(visit);
   return all.length === 0 ? undefined : { step: ready.length, of: all.length };

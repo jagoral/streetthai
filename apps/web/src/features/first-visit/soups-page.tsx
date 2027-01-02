@@ -7,6 +7,8 @@ import type { Soup } from "./visit-run.ts";
 
 export interface SoupsPageProps {
   isSoundOff?: boolean;
+  /** This one was tapped, and the next screen is still on its way. */
+  waitsFor?: Soup | undefined;
   /** The voice has to start inside this call, or an iPhone stays silent. */
   onChoose?: ((soup: Soup) => void) | undefined;
   onSound?: (() => void) | undefined;
@@ -16,14 +18,20 @@ export interface SoupsPageProps {
  * The very first screen: two bowls. The server sends it whole, so that it stands there before the app runs. Nothing
  * sounds before a tap.
  */
-export function SoupsPage({ isSoundOff = false, onChoose, onSound }: SoupsPageProps) {
+export function SoupsPage({ isSoundOff = false, waitsFor, onChoose, onSound }: SoupsPageProps) {
   return (
     <PlainScreen name="soups">
       <PlainBar>
         <SoundPill isSoundOff={isSoundOff} onPress={() => onSound?.()} />
       </PlainBar>
       <div className="flex min-h-0 flex-1 flex-col px-6 pt-1 pb-[max(24px,env(safe-area-inset-bottom,0px))] compact:pb-4">
-        <Bowl soup="spicy" name="Spicy" spoken="Spicy soup" onChoose={onChoose} />
+        <Bowl
+          soup="spicy"
+          name="Spicy"
+          spoken="Spicy soup"
+          isChosen={waitsFor === "spicy"}
+          onChoose={onChoose}
+        />
         <div className="shrink-0 py-5 text-center compact:py-3">
           <h1 tabIndex={-1} className={cn(questionType, "text-balance outline-none")}>
             Which soup would you eat?
@@ -32,7 +40,13 @@ export function SoupsPage({ isSoundOff = false, onChoose, onSound }: SoupsPagePr
             Tap it, and an AI voice says it in Thai.
           </p>
         </div>
-        <Bowl soup="mild" name="Not spicy" spoken="Soup that is not spicy" onChoose={onChoose} />
+        <Bowl
+          soup="mild"
+          name="Not spicy"
+          spoken="Soup that is not spicy"
+          isChosen={waitsFor === "mild"}
+          onChoose={onChoose}
+        />
       </div>
     </PlainScreen>
   );
@@ -42,16 +56,18 @@ interface BowlProps extends Pick<SoupsPageProps, "onChoose"> {
   soup: Soup;
   name: string;
   spoken: string;
+  isChosen: boolean;
 }
 
-function Bowl({ soup, name, spoken, onChoose }: BowlProps) {
+function Bowl({ soup, name, spoken, isChosen, onChoose }: BowlProps) {
   return (
     <button
       type="button"
       data-practice=""
       aria-label={spoken}
+      aria-busy={isChosen}
       onClick={() => onChoose?.(soup)}
-      className="relative min-h-20 flex-1 overflow-hidden rounded-[28px] touch-control transition-[scale] duration-120 ease-settle active:scale-98 motion-reduce:active:scale-100"
+      className="relative min-h-20 flex-1 overflow-hidden rounded-[28px] touch-control transition-[scale] duration-120 ease-settle aria-busy:scale-98 active:scale-98 motion-reduce:active:scale-100"
     >
       <SoupPicture soup={soup} className="absolute inset-0" />
       <span className={cn(softLift, bowlNameClassName)}>{name}</span>

@@ -4,7 +4,7 @@ import type { CheckResult } from "@streetthai/progress";
 /** One who chose the spicy soup, or the one that is not. */
 export type Soup = "spicy" | "mild";
 
-/** Every screen of the first visit, in its order. `ADR-0015` says what each is for. */
+/** Every screen of the first visit, in its order. */
 export const visitSteps = [
   "your-word",
   "her-order",
@@ -112,6 +112,9 @@ export type VisitFact =
   | { readonly is: "polite-word"; readonly voice: Voice }
   | { readonly is: "talk-held" }
   | { readonly is: "evening-done" };
+
+type LineFact = Extract<VisitFact, { is: "line" }>;
+type TurnOver = Extract<VisitEvent, { type: "turn" }>;
 
 export interface VisitChange {
   readonly visit: FirstVisit;
@@ -316,10 +319,7 @@ export function isSoup(choice: string): choice is Soup {
   return choice === "spicy" || choice === "mild";
 }
 
-function factsOf(
-  visit: FirstVisit,
-  { how, help }: Extract<VisitEvent, { type: "turn" }>,
-): readonly Extract<VisitFact, { is: "line" }>[] {
+function factsOf(visit: FirstVisit, { how, help }: TurnOver): readonly LineFact[] {
   const isNew = teaches(visit) !== undefined;
   const fromMemory =
     help === "whole" || how === "wrong" ? "failed" : help === "meaning" ? "unsure" : "passed";

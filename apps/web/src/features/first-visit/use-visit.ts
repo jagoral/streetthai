@@ -6,7 +6,6 @@ import { changeTalk } from "../talk-page/change-talk.ts";
 import type { DailyTalk } from "../talk-page/daily-talk.ts";
 import { talkWorld, type LearnerNow, type TalkTexts } from "../talk-page/talk-world.ts";
 import { bananaInDays } from "./banana-in-days.ts";
-import type { FirstVisitStore } from "./first-visit-store.ts";
 import {
   afterEvent,
   newLinesOf,
@@ -74,8 +73,3 @@ export function useVisit({ dailyTalk, texts, learner, polite, choosePolite }: Vi
 }
 
 const heardThere = ["hello#1", "eaten-already", "yes-please#2", "word-banana", "so-full#2"];
-
-/** Whether somebody is in the middle of their first visit, or has just ended it. */
-export function isUnderWay(store: Pick<FirstVisitStore, "read">): boolean {
-  return store.read() !== undefined;
-}

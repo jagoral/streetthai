@@ -18,7 +18,7 @@ import { TalkTurn } from "./talk-turn.tsx";
 import { VisitCard, YouSaid } from "./visit-card.tsx";
 import { soupWords, type VisitLine } from "./visit-lines.ts";
 import { useVisitNow } from "./visit-now.ts";
-import { linesOfTurn, newLinesOf, otherSoup, type TaughtLine } from "./visit-run.ts";
+import { linesOfTurn, otherSoup, type FirstVisit, type TaughtLine } from "./visit-run.ts";
 import { WordsThatSound, WordToHear } from "./words-that-sound.tsx";
 
 /** "Ploy is back." The Learner speaks first. */
@@ -316,9 +316,7 @@ export function WholeTalk() {
   );
 }
 
-function howMuchWasNew(
-  visit: Parameters<typeof newLinesOf>[0] & { readonly from: string },
-): string {
+function howMuchWasNew(visit: FirstVisit): string {
   if (visit.from === "start") {
     return "Three lines you had ready. The fourth you picked up on the way.";
   }

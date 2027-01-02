@@ -18,8 +18,13 @@ import { useVisitNow } from "./visit-now.ts";
 import { isSoup, orderOf, otherSoup, type Soup } from "./visit-run.ts";
 import { useVisitLine, WordsThatSound } from "./words-that-sound.tsx";
 
+interface PlainMiddleProps {
+  children: ReactNode;
+  below: ReactNode;
+}
+
 /** The middle of a screen without a place: what was heard at the top, and what to tap at the bottom. */
-function PlainMiddle({ children, below }: { children: ReactNode; below: ReactNode }) {
+function PlainMiddle({ children, below }: PlainMiddleProps) {
   return (
     <div
       data-slot="talk-middle"
