@@ -33,13 +33,14 @@ test("rule 21: whatever somebody taps, no screen is a dead end, silent or withou
       const random = chances(seed);
       const talk = new OpenTalk({ evening, daysAway, knows, random });
       await talk.start(minutes);
-      const seen: readonly ScreenSeen[] = await walkToTheEnd(talk, (names) =>
-        random() < 0.55 ? 0 : Math.floor(random() * names.length),
-      );
-      for (const { kind, tap } of seen) {
-        kinds.add(kind);
-        taps.add(tap);
-      }
+      const seen: readonly ScreenSeen[] = await walkToTheEnd(talk, (names) => {
+        const isCurious = random() < 0.45;
+        const unknown = names.findIndex((name) => !taps.has(name));
+        const way = !isCurious ? 0 : unknown >= 0 ? unknown : Math.floor(random() * names.length);
+        taps.add(names[way] ?? "");
+        return way;
+      });
+      for (const { kind } of seen) kinds.add(kind);
       expect(wordsOfScreen(talk)).toContain("Done for now.");
       expect(talk.talk.store.read().owed).toEqual([]);
       talk.close();

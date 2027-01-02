@@ -249,7 +249,7 @@ describe("when much is due", () => {
     );
   });
 
-  test("only lines that can be played count as due, so teaching never stops when the Pass ends", () => {
+  test("only lines that can be played count as due, so teaching never stops where some are missing", () => {
     const memory = due(9);
     const library = libraryOf((line) => !someLines.slice(0, 9).includes(line));
     expect(grown(visit({ world: shortWorld({ memory, library }) }))).toHaveLength(1);

@@ -1,6 +1,6 @@
 import { beforeEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { OpenTalk, nameOf } from "./talk-page-harness.tsx";
+import { linesOfFirstWeeks, nameOf, OpenTalk } from "./talk-page-harness.tsx";
 import { catalog, daysBefore, TalkPhone } from "./talk-phone.ts";
 import { useTalkPage } from "./talk-harness.tsx";
 import {
@@ -33,6 +33,7 @@ const taps =
       names.findIndex((name) => wanted.includes(name)),
     );
 
+const asksForFood = (words: string) => words.includes("What was it?");
 const isPlate = (words: string) => words.includes("She puts a plate in front of you.");
 const voicesIn = (seen: readonly ScreenSeen[]) =>
   seen.flatMap(({ moment }) => moment?.told.filter((one) => one.is === "voice") ?? []);
@@ -46,7 +47,7 @@ test("rule 8: a line said after one step of help is unsure, and after the whole 
     for (let help = 0; help < helps; help += 1) await talk.press("Help");
     await talk.speak();
     await talk.press("Go on");
-    expect(talk.results).toEqual([`yes-i-like-it ${result}`]);
+    expect(talk.results).toEqual([`like-it-a-lot ${result}`]);
     talk.close();
   }
 });
@@ -76,25 +77,27 @@ test("rule 15: the plate is the dish that the Learner told Ploy, with something 
   expect(pair?.words).toMatch(/She brought .+ (chicken|shrimp|seafood) You ordered .*mǔu.* pork/);
 });
 
-test("rule 15: who told a word of their own, or that they didn't eat, gets no plate", async () => {
-  for (const didEat of [true, false]) {
-    const talk = await opened(2);
-    await walkTo(talk, (words) => words.includes("What was it?"));
-    if (didEat) {
-      await talk.press("Something else");
-      await userEvent.fill(page.getByRole("searchbox"), "lasagne");
-      await talk.press("Say my own word: lasagne");
-      expect(wordsOfScreen(talk)).toMatch(
-        /There is no recording of lasagne\. .+ Tell Ploy: Lasagne\./,
-      );
-    } else {
-      await talk.press("I didn't eat");
-    }
-    const seen = await walkToTheEnd(talk);
-    expect(seen.filter(({ words }) => isPlate(words))).toEqual([]);
-    expect(wordsOfScreen(talk)).toContain("Done for now.");
-    talk.close();
-  }
+test("rule 15: who told a word of their own gets no plate", async () => {
+  const talk = await opened(2);
+  await walkTo(talk, asksForFood);
+  await talk.press("Something else");
+  await userEvent.fill(page.getByRole("searchbox"), "lasagne");
+  await talk.press("Say my own word: lasagne");
+  expect(wordsOfScreen(talk)).toMatch(
+    /There is no recording of lasagne\. .+ Answer her: Lasagne\./,
+  );
+  const seen = await walkToTheEnd(talk);
+  expect(seen.filter(({ words }) => isPlate(words))).toEqual([]);
+  expect(wordsOfScreen(talk)).toContain("Done for now.");
+});
+
+test("rule 15: who didn't eat gets no plate", async () => {
+  const talk = await opened(2);
+  await walkTo(talk, asksForFood);
+  await talk.press("I didn't eat");
+  const seen = await walkToTheEnd(talk);
+  expect(seen.filter(({ words }) => isPlate(words))).toEqual([]);
+  expect(wordsOfScreen(talk)).toContain("Done for now.");
 });
 
 test("rule 16: nothing says that somebody is wrong before the Learner had their turn", async () => {
@@ -109,17 +112,17 @@ test("rule 16: nothing says that somebody is wrong before the Learner had their 
 });
 
 test("rule 18: a question that the Learner has met is a voice and “In English”, and a new one has its English", async () => {
-  const phone = new TalkPhone();
-  const first = await opened(2, 3, { phone });
-  const asks = (words: string) => words.includes("What was it?");
-  await walkTo(first, asks);
-  expect(wordsOfScreen(first)).toContain("What did you have?");
+  const english = "What did you have?";
+  const first = await opened(2);
+  await walkTo(first, asksForFood);
+  expect(wordsOfScreen(first)).toContain(english);
   expect(first.button("In English")).toBeUndefined();
-  await walkToTheEnd(first);
-  await first.press("One more talk now");
   first.close();
-  const met = first.talk.store.read().street.met;
-  expect(met).toContain("eaten-already#1");
+  const met = await opened(2, 3, { knows: [...linesOfFirstWeeks, "eaten-already#1"] });
+  await walkTo(met, asksForFood);
+  expect(wordsOfScreen(met)).not.toContain(english);
+  await met.press("In English");
+  expect(wordsOfScreen(met)).toContain(english);
 });
 
 test("rule 19: who never said a line gets it as a new one that grows, also when an Evening needs it", async () => {
@@ -141,16 +144,17 @@ test.each([1, 3] as const)(
   "rule 20: a new line comes back before all others in the next visit, also in %i minute",
   async (minutes) => {
     const phone = new TalkPhone();
-    const first = await opened(5, 3, { phone });
-    const grown = linesGrownIn(await walkToTheEnd(first));
+    const last = await opened(5, 3, { phone });
+    const grown = linesGrownIn(await walkToTheEnd(last));
     expect(grown.length).toBeGreaterThan(0);
-    first.close();
+    last.close();
     phone.day = daysBefore(phone.day, -1);
     const next = await opened(6, minutes, { phone });
-    const turns = (await walkToTheEnd(next)).flatMap(({ kind, moment }) =>
-      kind === "speak" || kind === "say-after" ? (lineIn(moment) ?? []) : [],
-    );
-    for (const line of grown.slice(0, minutes)) expect(turns).toContain(line);
+    const turns = (await walkToTheEnd(next)).filter(({ kind }) => /^(speak|say-after)$/.test(kind));
+    const said = turns.map(({ moment }) => lineIn(moment));
+    for (const line of grown.slice(0, minutes)) expect(said).toContain(line);
+    const [first] = turns.filter(({ beat }) => beat === "comes-back");
+    expect(grown).toContain(lineIn(first?.moment));
   },
 );
 

@@ -6,6 +6,7 @@ import type { TalkVoice } from "../daily-talk/talk-voice.ts";
 import type { LineEnd } from "../daily-talk/use-line-voice.ts";
 import type { Shot } from "./camera.ts";
 import type { StoryNow } from "./scenes.ts";
+import { startingLarge } from "./talk-world.ts";
 import type { Talk } from "./use-talk.ts";
 
 /** What every screen of a visit needs from the page. */
@@ -35,13 +36,20 @@ export function useStage(): Stage {
   return stage;
 }
 
-/** The line of a clip with its English. A visit has only lines that were recorded, so it is there. */
-export function lineOf({ lines }: Pick<Talk, "lines">, { line, voice }: Clip): SaidBefore {
+/**
+ * The line of a clip with its English, which is `means` where the situation changes it. A visit has only lines that were
+ * recorded, so it is there.
+ */
+export function lineOf(
+  { lines }: Pick<Talk, "lines">,
+  { line, voice }: Clip,
+  means?: string,
+): SaidBefore {
   const found = lines.find(line, voice);
   if (found === undefined) throw new LineGoneError(line);
   const { spoken, meaning } = found;
   const shown: WordLine = spoken;
-  return { line: shown, meaning };
+  return { line: shown, meaning: startingLarge(means ?? meaning) };
 }
 
 class NoStageError extends Error {

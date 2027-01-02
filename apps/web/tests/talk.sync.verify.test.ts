@@ -158,20 +158,20 @@ class Walk {
     return found;
   }
 
-  private async tap(one: Tab, move: number): Promise<void> {
+  private async tap(one: Tab, which: number): Promise<void> {
     const { moment, talk } = one;
     if (moment === undefined || moment.kind === "done") {
       const { phone } = this;
       const learner = phone.learner(talk);
       if (!hasLinesFor(one.texts, talk.store.read(), learner))
         one.texts = await phone.textsOf(talk);
-      const start = moment !== undefined && move % 2 === 1 ? startOneMore : startEvening;
+      const start = moment !== undefined && which % 2 === 1 ? startOneMore : startEvening;
       const world = talkWorld(one.texts, learner, undefined);
-      const minutes = ([1, 3, 6] as const)[move % 3] ?? 3;
+      const minutes = ([1, 3, 6] as const)[which % 3] ?? 3;
       this.change(one, (before) => start({ record: before, world, minutes, random: this.random }));
     } else {
       const moves = movesIn(moment);
-      const chosen = moves[move % moves.length];
+      const chosen = moves[which % moves.length];
       if (chosen === undefined) throw new RangeError(`Nothing can be done in ${moment.kind}.`);
       this.change(one, (before) => afterMove(before, chosen, talk.diary.today()));
     }
@@ -190,7 +190,7 @@ class Walk {
     for (const fact of parseTalkRecord(text).owed) {
       const known = this.facts.get(fact.id);
       if (known === undefined) this.facts.set(fact.id, fact);
-      else expect(fact).toEqual(known);
+      else expectSame(fact, known);
     }
   }
 
@@ -240,4 +240,8 @@ function whatIsKept({ lineMemory, talksDone, diary }: DailyTalk) {
     held: talksDone.talksHeld(),
     days: diary.read().entries.map(({ toldAt: _at, id: _id, ...told }) => told),
   };
+}
+
+function expectSame(fact: Fact, known: Fact): void {
+  expect(fact).toEqual(known);
 }

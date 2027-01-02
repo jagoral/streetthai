@@ -24,7 +24,7 @@ export function DayBody({ moment }: DayBodyProps) {
   const { talk, send, focusWords } = useStage();
   const [view, setView] = useState<"question" | "search">("question");
   const [withWhat, setWithWhat] = useState<ChoiceOption>();
-  const { at, told, pictures, sentences, own, dontSay, notThisTime } = moment;
+  const { at, told, pictures, sentences, own, dontSay, quiet, notThisTime } = moment;
   const shown = useMemo(() => usuallyTold(pictures, talk.toldBefore), [pictures, talk.toldBefore]);
   const isDishes = pictures.some(({ id }) => !(id in dayPictureWords));
   const over = sentencesOf(told).join(" ");
@@ -105,7 +105,7 @@ export function DayBody({ moment }: DayBodyProps) {
             <QuietButton onPress={() => send(notThisTime)}>I didn't ask</QuietButton>
           )}
           {own === undefined && (
-            <QuietButton onPress={() => send(dontSay)}>I'd rather not say</QuietButton>
+            <QuietButton onPress={() => send(dontSay)}>{quiet ?? "I'd rather not say"}</QuietButton>
           )}
         </div>
       </TalkGround>

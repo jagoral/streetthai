@@ -45,7 +45,7 @@ In one minute a new line comes when at most two lines are due and the last visit
 
 ## The story goes on without a line that can't be played
 
-Each place in a script names several lines, the best first, then an English sentence. The plan takes the first that plays: recorded, on the phone, and open to this Learner. So the whole story can be told without the **Thailand Pass** and before the last line is recorded, and [`tests/street.test.ts`](../../packages/talk/tests/street.test.ts) proves it with the published library. Only a question with fewer than two true answers left is not asked.
+Each place in a script names several lines, the best first, then an English sentence. The plan takes the first that plays: recorded, and on the phone while there is no signal. The **Thailand Pass** makes no difference here ([ADR-0012](0012-entitlements-and-paddle-checkout.md)). So the whole story can be told before the last line is recorded, and also with the free lines alone, and [`tests/street.test.ts`](../../packages/talk/tests/street.test.ts) proves it with the published library. Only a question with fewer than two true answers left is not asked.
 
 While there is a signal, the phone loads the clips of the next visit ahead, about 90 to 140 of them or 2 to 4 MB, and keeps them until that visit is over. Without a signal only clips on the phone count. When too few are there to tell the story, the visit has none, and the **Evening** waits for the next one.
 

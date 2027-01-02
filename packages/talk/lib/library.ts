@@ -19,7 +19,7 @@ export interface LibraryOptions {
   /** The dishes of Food, by their slugs. */
   readonly dishes: readonly Dish[];
   readonly days: readonly Picture<DayPicture>[];
-  /** What may play now, by what the Learner can open and by what the phone has without a signal. */
+  /** What can play now: everything that is recorded, and without a signal only what the phone has. */
   readonly plays: (line: TalkLine) => boolean;
 }
 

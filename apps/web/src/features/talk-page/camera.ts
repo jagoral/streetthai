@@ -1,7 +1,7 @@
 import type { Moment, PersonId, Place } from "@streetthai/talk";
 import type { PlacePicture, PlaceView } from "../daily-talk/place.tsx";
 import type { TalkPlaceName } from "../daily-talk/talk-screen.tsx";
-import { sceneAt, wallPicture, wallScene, type StoryNow } from "./scenes.ts";
+import { pictureOf, sceneAt, wall, type Scene, type StoryNow } from "./scenes.ts";
 import { directions, type Direction } from "./stage-directions.ts";
 
 /** What a page shows over the words of one moment. */
@@ -33,22 +33,20 @@ export function shotOf(
   if (staysOnTurn && last !== undefined) return { ...last, at };
   const direction = directionOf(moment);
   const who = direction.who ?? whoIsThere(moment) ?? (last?.place === place ? last.who : undefined);
-  const scene =
-    moment.kind === "done" || direction.place === "wall"
-      ? wallScene(story)
-      : sceneAt(direction.place ?? place, who, story);
-  const { things } = direction;
-  const picture: PlacePicture =
-    moment.kind === "done"
-      ? wallPicture(story, "sure")
-      : things !== undefined && scene.picture.gecko !== undefined
-        ? { gecko: scene.picture.gecko, things }
-        : scene.picture;
+  const isDone = moment.kind === "done";
+  const isOnWall = isDone || direction.place === "wall";
+  const scene = isOnWall ? wall : sceneAt(direction.place ?? place, who, story, moment);
+  const picture = pictureOf(scene, moment, story, isDone ? "sure" : undefined);
   const { ground, pointsTo } = scene;
-  const view = direction.view ?? usualView(moment, scene, last);
-  const isLate = moment.evening === 17 && moment.beat === "stays-open";
-  const isNight =
-    isLate && (moment.kind === "done" ? last?.isNight === true : placesAtNight.has(place));
+  const hasThings = (picture.things ?? []).length > 0;
+  const view = isDone
+    ? hasThings
+      ? wholeWall
+      : doneView
+    : (direction.view ?? usualView(moment, scene, last));
+  const isNight = isDone
+    ? last?.isNight === true
+    : moment.evening === 17 && moment.beat === "stays-open" && moment.isEvening === true;
   return { at, place, who, picture, ground, pointsTo, view, direction, isNight };
 }
 
@@ -67,10 +65,9 @@ function whoIsThere(moment: Moment): PersonId | undefined {
 
 function usualView(
   moment: Moment,
-  { close, wide }: { readonly close: PlaceView; readonly wide: PlaceView },
+  { close, wide }: Pick<Scene, "close" | "wide">,
   last: Shot | undefined,
 ): PlaceView {
-  if (moment.kind === "done") return doneView;
   const isHeard = moment.told.some(({ is }) => is === "voice");
   const view = isHeard && moment.kind !== "line" ? close : wide;
   const other = view === close ? wide : close;
@@ -86,8 +83,9 @@ function withRoomForAnswers(view: PlaceView): PlaceView {
   return known;
 }
 
-const placesAtNight: ReadonlySet<Place> = new Set(["stall", "motorbike"]);
-
 const lowered = new WeakMap<PlaceView, PlaceView>();
 
 const doneView: PlaceView = { zoom: 1.12, x: 0.42, y: 0.44, height: 254 };
+
+/** With the envelope, the suitcase or the bags below the gecko. */
+const wholeWall: PlaceView = { zoom: 1, x: 0.5, y: 0.5, height: 312 };

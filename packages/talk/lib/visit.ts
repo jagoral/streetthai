@@ -50,6 +50,7 @@ export interface Visit extends Look {
 export interface LastTurn {
   readonly to: Speaker | null;
   readonly line: LineId;
+  readonly means?: string;
 }
 
 export type Told = ToldSentence | ToldVoice | ToldOwnWord;

@@ -58,7 +58,7 @@ function dayTold(fact: MyDayFact, { lines, voice }: FactPlaces): DayTold | undef
   const { answer, day, evening, askedBy, questionLine, more } = fact;
   const line = answer.line === undefined ? undefined : lines.find(answer.line, voice);
   const picture = pictureOf(fact);
-  const said = line?.meaning ?? sentenceOf(answer.words);
+  const said = answer.means ?? line?.meaning ?? sentenceOf(answer.words);
   if (picture === undefined || said === undefined) return undefined;
   const question = questionLine && lines.find(questionLine, "female")?.meaning;
   const isOwn = line === undefined && answer.words !== undefined;

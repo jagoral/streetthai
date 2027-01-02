@@ -28,7 +28,6 @@ export interface LearnerNow {
   readonly talksDone: Pick<TalksDone, "nextEvening" | "talksHeld">;
   readonly today: () => LocalDay;
   readonly voice: Voice;
-  readonly hasPass: boolean;
   /** The phrases that they saved, the last one first. */
   readonly saved: readonly string[];
   /** The line that says where they are from, once they chose it. */
@@ -40,10 +39,7 @@ export interface TalkTexts {
   readonly lines: TalkLines;
   readonly dishes: readonly DishSummary[];
   /** What can be played now. It is the same one while nothing changes, because it remembers what took long to find. */
-  readonly library: (
-    learner: Pick<LearnerNow, "voice" | "hasPass">,
-    onPhone: OnPhone,
-  ) => TalkLibrary;
+  readonly library: (voice: Voice, onPhone: OnPhone) => TalkLibrary;
 }
 
 /** The recordings that the phone has. Without it there is a signal, and every recording can come. */
@@ -92,7 +88,7 @@ export function talkWorld(
   onPhone: OnPhone,
 ): TalkWorld {
   const world = onlyWith(lines.has, worldBeforeLines(learner));
-  return { ...world, library: library(learner, onPhone) };
+  return { ...world, library: library(learner.voice, onPhone) };
 }
 
 function onlyWith(isThere: (line: string) => boolean, world: WorldBeforeLines): WorldBeforeLines {
@@ -103,17 +99,16 @@ function onlyWith(isThere: (line: string) => boolean, world: WorldBeforeLines): 
 
 function libraryOf(lines: TalkLines, dishes: readonly DishSummary[]): TalkTexts["library"] {
   let last: LibraryNow | undefined;
-  return ({ voice, hasPass }, onPhone) => {
-    const isSame = last?.voice === voice && last.hasPass === hasPass && last.onPhone === onPhone;
-    if (last === undefined || !isSame) {
-      const library = openLibrary({ lines, dishes, voice, hasPass, onPhone });
-      last = { voice, hasPass, onPhone, library };
+  return (voice, onPhone) => {
+    if (last?.voice !== voice || last.onPhone !== onPhone) {
+      const library = openLibrary({ lines, dishes, voice, onPhone });
+      last = { voice, onPhone, library };
     }
     return last.library;
   };
 }
 
-interface LibraryNow extends Pick<LearnerNow, "voice" | "hasPass"> {
+interface LibraryNow extends Pick<LearnerNow, "voice"> {
   readonly onPhone: OnPhone;
   readonly library: TalkLibrary;
 }
@@ -123,11 +118,9 @@ interface LibraryToOpen extends Omit<LibraryNow, "library"> {
   readonly dishes: readonly DishSummary[];
 }
 
-function openLibrary({ lines, dishes, voice, hasPass, onPhone }: LibraryToOpen): TalkLibrary {
-  const plays = ({ access, spoken: { clip } }: TalkLine) =>
-    (access !== "pass" || hasPass) &&
-    clip !== undefined &&
-    (onPhone === undefined || onPhone.has(clip.url));
+function openLibrary({ lines, dishes, voice, onPhone }: LibraryToOpen): TalkLibrary {
+  const plays = ({ spoken: { clip } }: TalkLine) =>
+    clip !== undefined && (onPhone === undefined || onPhone.has(clip.url));
   const dishesToSay = dishes.map((dish) =>
     dishToSay(dish, lines.dishAnswers(dish.slug, voice).filter(plays)),
   );

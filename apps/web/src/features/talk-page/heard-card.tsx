@@ -5,7 +5,7 @@ import type { LineEnd } from "../daily-talk/use-line-voice.ts";
 import { shownSpeaker } from "./scenes.ts";
 import { lineOf, useStage } from "./stage.ts";
 import { startingLarge } from "./talk-world.ts";
-import { voicesOf } from "./turn-words.ts";
+import { quotedBefore, voicesOf } from "./turn-words.ts";
 
 export interface HeardCardProps {
   /** The number of the moment, because "AI voice" stands on the first card of a visit only. */
@@ -42,9 +42,10 @@ export function HeardCard({
   const slowerPlease = talk.lines.find("core-slower-please", talk.voice);
   return (
     <SpeakerCard
-      {...lineOf(talk, last.clip)}
+      {...lineOf(talk, last.clip, last.means)}
       speaker={{ ...speaker, ...(shot.direction.speaker && { name: shot.direction.speaker }) }}
-      before={voices.slice(0, -1).map(({ clip }) => lineOf(talk, clip))}
+      others={quotedBefore(told).map((clip) => lineOf(talk, clip).line)}
+      before={voices.slice(0, -1).map(({ clip, means }) => lineOf(talk, clip, means))}
       voice={voice}
       isInEnglish={voices.every(({ showsMeaning }) => showsMeaning)}
       isFirstOfVisit={at === firstCardAt}

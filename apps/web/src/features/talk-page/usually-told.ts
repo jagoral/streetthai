@@ -19,13 +19,14 @@ export function usuallyTold(
 ): readonly ChoiceOption[] {
   const timesOf = ({ id }: ChoiceOption) =>
     (told.get(`dish/${id}`) ?? 0) + (told.get(`days/${id}`) ?? 0);
-  const placeOf = ({ id }: ChoiceOption) => {
-    const place = atFirst.indexOf(id);
-    return place < 0 ? atFirst.length : place;
-  };
   return pictures
     .toSorted((one, other) => timesOf(other) - timesOf(one) || placeOf(one) - placeOf(other))
     .slice(0, 3);
+}
+
+function placeOf({ id }: ChoiceOption): number {
+  const place = atFirst.indexOf(id);
+  return place < 0 ? atFirst.length : place;
 }
 
 const atFirst: readonly string[] = [

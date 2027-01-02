@@ -82,11 +82,11 @@ describe("with the lines that are published today", () => {
     expect(heldWith(today)).toEqual(street.bigTalks.map(({ id }) => id));
   });
 
-  test("the whole story can be told without the Thailand Pass, too", () => {
+  test("the whole story can be told with the free lines alone, too", () => {
     expect(toldWith(free)).toEqual(street.evenings.map(({ evening }) => evening));
   });
 
-  test("four Big Talks wait for the Core Words where nobody has the Pass, and then all can be held", () => {
+  test("four Big Talks wait for the Core Words where only the free lines play, and then all can be held", () => {
     const waiting = street.bigTalks.filter(({ id }) => !heldWith(free).includes(id));
     expect(waiting.map(({ id }) => id)).toEqual([
       "ride-in-the-rain",
@@ -97,7 +97,7 @@ describe("with the lines that are published today", () => {
     expect(heldWith(coreAndFree)).toEqual(street.bigTalks.map(({ id }) => id));
   });
 
-  test("every question about the day has more than one true answer, with and without the Pass", () => {
+  test("every question about the day has more than one true answer, also with the free lines alone", () => {
     const questions = [today, free, coreAndFree].flatMap((library) =>
       street.evenings.flatMap(({ evening }) =>
         ([1, 3, 6] as const).flatMap((minutes) => {
@@ -113,7 +113,7 @@ describe("with the lines that are published today", () => {
     expect(new Set(only.map(({ questionId }) => questionId))).toEqual(new Set());
   });
 
-  test("no visit without the Pass plays a line of the Pass", () => {
+  test("no visit plays a line that its library does not play", () => {
     const sold = street.evenings.flatMap(({ evening }) => {
       const world = worldOf({ evening, library: free, memory: memoryOf({ hello: 1 }) });
       const played = visit({ minutes: 6, record: recordBefore(evening), world });
@@ -132,14 +132,20 @@ describe("with the lines that are published today", () => {
 const wordsAround = (line: string) =>
   Object.fromEntries(today.near({ line, voice: "female" }).map((one) => [one.line, one.word]));
 
-test("a dish that wasn't ordered has the word of its page, and its whole name where one word isn't enough", () => {
-  expect(wordsAround("order-khao-pad-chicken")).toMatchObject({
+test("the wrong plate is the same dish with something else, and one word says what", () => {
+  expect(wordsAround("order-khao-pad-chicken")).toEqual({
     "order-khao-pad-pork": "pork",
-    "order-green-curry-chicken": "green curry",
-    "order-khao-man-gai": "khao man gai",
+    "order-khao-pad-seafood": "seafood",
+    "order-khao-pad-shrimp": "shrimp",
   });
-  expect(wordsAround("order-pad-see-ew-pork")).toMatchObject({
+});
+
+test("a dish that comes in one way only is mixed up with others, by their whole names", () => {
+  expect(wordsAround("order-som-tam")).toMatchObject({
     "order-pad-thai-seafood": "pad thai with seafood",
+  });
+  expect(wordsAround("order-mango-sticky-rice")).toMatchObject({
+    "order-khao-man-gai": "khao man gai",
   });
 });
 

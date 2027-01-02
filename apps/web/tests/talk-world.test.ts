@@ -26,12 +26,12 @@ const own = [
 const playableIn = ({ library }: TalkWorld) =>
   own.filter((line) => library.lengthOf({ line, voice: "female" }) !== undefined);
 
-test("a line of the Thailand Pass plays only for who has it", async () => {
+test("the talk says also the lines of the Thailand Pass, and never asks who has it", async () => {
   const { world, texts } = await worldWith();
   const isOfPass = (line: string) => texts.lines.find(line, "female")?.access === "pass";
-  expect(playableIn(world).filter(isOfPass)).toEqual([]);
-  const withPass = await worldWith({ hasPass: true });
-  expect(playableIn(withPass.world).filter(isOfPass).length).toBeGreaterThan(5);
+  const recorded = own.filter((line) => texts.lines.find(line, "female")?.spoken.clip);
+  expect(playableIn(world)).toEqual(recorded);
+  expect(recorded.filter(isOfPass).length).toBeGreaterThan(5);
 });
 
 test("without a signal a line plays only when its recording is on the phone", async () => {

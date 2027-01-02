@@ -1,20 +1,32 @@
-import type { MomentOf } from "@streetthai/talk";
+import type { ErrandCard, MomentOf } from "@streetthai/talk";
 import { cn } from "../../lib/utils.ts";
 import { actionClassName } from "../../components/action-class.ts";
 import { answerEdge, heardType } from "../daily-talk/talk-classes.ts";
+import { LinePlay } from "../daily-talk/line-play.tsx";
+import { QuietButton } from "../daily-talk/quiet-button.tsx";
 import { GroundText, TalkGround } from "../daily-talk/talk-screen.tsx";
+import { lineOf, useStage } from "./stage.ts";
+import { useClipOnTap } from "./use-clip-on-tap.ts";
 
 export interface DoneBodyProps {
   moment: MomentOf<"done">;
   /** Three sounds in a row did not come. */
   isSoundMissing: boolean;
+  onHearWhole: (talk: string) => void;
   onOneMore: () => void;
   onLeave: () => void;
 }
 
 /** *Today* after the talk: what the gecko makes of it, and the question that stays open. */
-export function DoneBody({ moment, isSoundMissing, onOneMore, onLeave }: DoneBodyProps) {
-  const { gecko, done, question } = moment;
+export function DoneBody({
+  moment,
+  isSoundMissing,
+  onHearWhole,
+  onOneMore,
+  onLeave,
+}: DoneBodyProps) {
+  const { gecko, done, question, held } = moment;
+  const { errand } = useStage().talk.today;
   const said = ["Done for now.", ...(done === undefined ? [] : [done])].join(" ");
   return (
     <>
@@ -22,6 +34,12 @@ export function DoneBody({ moment, isSoundMissing, onOneMore, onLeave }: DoneBod
         <GroundText over={question === undefined ? undefined : said} size="question">
           {question ?? said}
         </GroundText>
+        {errand !== undefined && <Errand {...errand} />}
+        {held !== undefined && (
+          <QuietButton onPress={() => onHearWhole(held)} className="w-fit">
+            Hear it all once more
+          </QuietButton>
+        )}
         {isSoundMissing && <SoundMissing />}
       </TalkGround>
       <div
@@ -44,6 +62,22 @@ export function DoneBody({ moment, isSoundMissing, onOneMore, onLeave }: DoneBod
         </button>
       </div>
     </>
+  );
+}
+
+/** A line that the Learner has said already, for their real life tomorrow. */
+function Errand({ line: id, words }: ErrandCard) {
+  const { talk, voice } = useStage();
+  const { line, meaning } = lineOf(talk, { line: id, voice: talk.voice });
+  const { isPlaying, toggle } = useClipOnTap(voice, line);
+  return (
+    <div className="flex items-center gap-3 pt-3">
+      <p className="min-w-0 flex-1 text-ui-lead text-balance">
+        <span className="block text-muted-foreground">{words}</span>
+        {meaning}
+      </p>
+      {!voice.isOff && <LinePlay isPlaying={isPlaying} onPress={toggle} surface="ground" />}
+    </div>
   );
 }
 

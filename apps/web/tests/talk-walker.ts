@@ -86,12 +86,15 @@ async function walk(
 
 /** The buttons that move the talk on, the wide or the round one first. */
 export function waysOn(page: OpenTalk): readonly HTMLButtonElement[] {
-  const inFoot = (one: Element) => one.closest('[data-slot="talk-foot"]') !== null;
   const buttons = page.buttons().filter((one) => !notOn.has(nameOf(one)));
   const foot = buttons.filter(inFoot);
   const ground = buttons.filter((one) => !inFoot(one));
   const speak = foot.filter((one) => /^(Speak|Done$)/.test(nameOf(one)));
   return [...speak, ...foot.filter((one) => !speak.includes(one)), ...ground];
+}
+
+function inFoot(one: Element): boolean {
+  return one.closest('[data-slot="talk-foot"]') !== null;
 }
 
 /** The words of the middle and of the foot, as they stand there. */

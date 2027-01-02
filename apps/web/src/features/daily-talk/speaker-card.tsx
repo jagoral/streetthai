@@ -27,6 +27,8 @@ export interface SpeakerCardProps {
   meaning: string;
   /** What they say right before it, in the same breath. Play says all of it. */
   before?: readonly SaidBefore[];
+  /** What others said right before, where the page tells it in a sentence. It sounds once, when the card opens. */
+  others?: readonly WordLine[];
   voice: TalkVoice;
   /** Shows the English at once, for a line that is new. Otherwise "In English" opens it. */
   isInEnglish: boolean;
@@ -59,6 +61,7 @@ function OpenCard({
   line,
   meaning,
   before = nothing,
+  others = nobody,
   voice,
   isInEnglish,
   isFirstOfVisit,
@@ -70,10 +73,11 @@ function OpenCard({
 }: SpeakerCardProps) {
   const all = [...before.map((one) => one.line), line];
   const sayAll = (speed: Saying["speed"]) => all.map((one) => ({ line: one, speed }));
+  const fromOthers = others.map((one) => ({ line: one, speed: "usual" }) as const);
   const said = useLineVoice({
     line,
     voice,
-    first: isSilentAtFirst ? [] : sayAll("usual"),
+    first: isSilentAtFirst ? [] : [...fromOthers, ...sayAll("usual")],
     isHushed,
     onOver: onHeard,
   });
@@ -186,5 +190,7 @@ const chipClassName =
   "flex min-h-11 items-center justify-center gap-1.75 rounded-[22px] bg-muted px-4 py-1 text-center text-ui-note touch-control transition-[scale] duration-120 ease-settle active:scale-96 motion-reduce:active:scale-100 forced-colors:border";
 
 const nothing: readonly SaidBefore[] = [];
+
+const nobody: readonly WordLine[] = [];
 
 function ignore(): void {}

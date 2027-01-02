@@ -15,7 +15,7 @@ import { DayBody } from "./day-body.tsx";
 import { DoneBody } from "./done-body.tsx";
 import { LineBody } from "./line-body.tsx";
 import { EnvelopeCard } from "./night.tsx";
-import { sceneAt, wallPicture, wallScene, type StoryNow } from "./scenes.ts";
+import { bigTalkInDays, pictureOf, sceneAt, wall, type StoryNow } from "./scenes.ts";
 import { SilentPhoneBody } from "./silent-phone-body.tsx";
 import { StageProvider, type Stage } from "./stage.ts";
 import { StoryBody } from "./story-body.tsx";
@@ -23,9 +23,9 @@ import { TodayBody } from "./today-body.tsx";
 import { TurnBody, type Turn } from "./turn-body.tsx";
 import { inSentence, voicesOf } from "./turn-words.ts";
 import { useMoreContrast } from "./use-more-contrast.ts";
+import { useOwnPress } from "./use-own-press.ts";
 import { useTalk, type Talk, type TalkSource } from "./use-talk.ts";
 import { WholeTalkBody } from "./whole-talk-body.tsx";
-import { bigTalkInDays } from "./scenes.ts";
 
 export interface TalkPageProps extends TalkSource {
   readonly audio: AudioPlayer;
@@ -132,9 +132,9 @@ interface TodayProps {
 function Today({ talk, isSoundMissing, bar, onOpen }: TodayProps) {
   const { today, nextEvening } = talk;
   const story: StoryNow = { evening: nextEvening, isRunning: false };
-  const wall = wallScene(story);
-  const scene = today.left === undefined ? wall : sceneAt(today.place, today.left.to?.id, story);
-  const picture = scene === wall ? wallPicture(story, "asleep") : scene.picture;
+  const isDone = today.state === "done";
+  const scene = isDone ? wall : sceneAt(today.place, today.left?.to?.id, story, today);
+  const picture = pictureOf(scene, isDone ? {} : today, story, "asleep");
   return (
     <TalkScreen ground={scene.ground}>
       <Place picture={picture} view={scene === wall ? todayView : scene.wide}>
@@ -177,6 +177,7 @@ function RunningTalk({
   const [wholeTalk, setWholeTalk] = useState<string>();
   const [plays, setPlays] = useState({ at, taps: 0 });
   const middle = useRef<HTMLDivElement>(null);
+  const { onPointerDownCapture, isStray } = useOwnPress();
 
   if (
     isTurn(moment) &&
@@ -210,6 +211,10 @@ function RunningTalk({
     },
   };
 
+  function click(event: MouseEvent) {
+    if (!isStray(event)) countPlays(event);
+  }
+
   function countPlays({ target }: MouseEvent) {
     const play = target instanceof Element ? target.closest('[aria-label="Play"]') : null;
     if (play === null || play.getAttribute("aria-pressed") === "true") return;
@@ -219,7 +224,12 @@ function RunningTalk({
   const { isNight } = shot;
   const { moves, tells, shows } = shot.direction;
   return (
-    <div ref={middle} className="contents" onClickCapture={countPlays}>
+    <div
+      ref={middle}
+      className="contents"
+      onPointerDownCapture={onPointerDownCapture}
+      onClickCapture={click}
+    >
       <TalkScreen
         ground={shot.ground}
         isDark={isNight && !hasMoreContrast}
@@ -278,6 +288,7 @@ function RunningTalk({
             key={at}
             moment={moment}
             isSoundMissing={isSoundMissing}
+            onHearWhole={setWholeTalk}
             onOneMore={() =>
               talk.begin(talk.minutes, "one more", () => {
                 setFirstCardAt(undefined);
@@ -337,7 +348,7 @@ function staysOnTurn(moment: Moment): boolean {
 
 function whatWasBefore({ moment, today: { left }, lines, voice }: Talk): VisitOnPage["before"] {
   if (moment === undefined || left?.line === undefined || left.to === undefined) return undefined;
-  const said = lines.find(left.line, voice)?.meaning;
+  const said = left.means ?? lines.find(left.line, voice)?.meaning;
   if (said === undefined) return undefined;
   const verb = said.endsWith("?") ? "asked" : "told";
   return { at: moment.at, text: `You ${verb} ${inSentence(left.to.name)}: ${said}` };

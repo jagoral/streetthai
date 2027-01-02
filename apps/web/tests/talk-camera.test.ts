@@ -1,7 +1,13 @@
 import { afterMove, momentNow, startEvening, type Moment } from "@streetthai/talk";
 import { expect, test } from "vitest";
 import { shotOf, type Shot } from "../src/features/talk-page/camera.ts";
-import { sceneAt, shownSpeaker, wallScene } from "../src/features/talk-page/scenes.ts";
+import {
+  pictureOf,
+  sceneAt,
+  shownSpeaker,
+  wall,
+  type StoryNow,
+} from "../src/features/talk-page/scenes.ts";
 import { talkWorld } from "../src/features/talk-page/talk-world.ts";
 import { movesIn, TalkPhone } from "./talk-phone.ts";
 
@@ -39,7 +45,7 @@ async function walk(evening: number): Promise<readonly Walked[]> {
 }
 
 test("the picture is of the place where the talk is, and the camera moves with each new screen", async () => {
-  for (const evening of [2, 4, 5, 8]) {
+  for (let evening = 2; evening <= 17; evening += 1) {
     const walked = await walk(evening);
     expect(walked.at(-1)?.moment.kind).toBe("done");
     for (const [index, { moment, shot }] of walked.entries()) {
@@ -61,23 +67,23 @@ test("a line that sounds after a turn leaves the camera where it was", async () 
   }
 });
 
+const doorOfGolf = (story: StoryNow) => pictureOf(sceneAt("door", "golf", story), {}, story);
+
 test("nothing tells Golf's secret before Evening 5", () => {
   const before = { evening: 4, isRunning: true };
   const golf = { id: "golf", name: "Golf", pronoun: "him" } as const;
-  expect(sceneAt("door", "golf", before).picture).not.toHaveProperty("street");
+  expect(doorOfGolf(before)).not.toHaveProperty("street");
   expect(shownSpeaker(golf, before).picture).toBe("profiles/golf-door");
-  expect(sceneAt("door", "golf", { evening: 5, isRunning: false }).picture).not.toHaveProperty(
-    "street",
-  );
+  expect(doorOfGolf({ evening: 5, isRunning: false })).not.toHaveProperty("street");
   const now = { evening: 5, isRunning: true };
-  expect(sceneAt("door", "golf", now).picture).toEqual({ street: "home/door" });
+  expect(doorOfGolf(now)).toMatchObject({ street: "home/door" });
   expect(shownSpeaker(golf, now).picture).toBe("profiles/golf");
 });
 
-test("rule 28: the envelope hangs on the wall from the end of Evening 14 until Evening 17 is over", () => {
+test("rule 28: the envelope hangs on the wall from the end of Evening 14 until Evening 17 is over", async () => {
   const hangs = (evening: number, isRunning: boolean) =>
-    JSON.stringify(wallScene({ evening, isRunning }).picture).includes("envelope");
-  expect([13, 14, 17, 18].map((evening) => hangs(evening, true))).toEqual([
+    hasThing(pictureOf(wall, {}, { evening, isRunning }), "envelope");
+  expect([14, 15, 17, 18].map((evening) => hangs(evening, true))).toEqual([
     false,
     true,
     true,
@@ -89,4 +95,22 @@ test("rule 28: the envelope hangs on the wall from the end of Evening 14 until E
     true,
     false,
   ]);
+  const walked = await walk(14);
+  const first = walked.findIndex(({ shot }) => hasThing(shot.picture, "envelope"));
+  expect(walked[first]?.moment.kind).toBe("choice");
+  expect(hasThing(walked.at(-1)?.shot.picture, "envelope")).toBe(true);
 });
+
+test("the picture has what the story put there, and only where it is", async () => {
+  const last = (await walk(11)).at(-2)?.shot;
+  expect(hasThing(last?.picture, "suitcase")).toBe(true);
+  const late = (await walk(9)).find(({ moment }) => moment.place === "traffic")?.shot;
+  expect(late?.picture).toMatchObject({ things: ["food-box"], isEvening: true });
+  const story = { evening: 9, isRunning: true };
+  const atStall = pictureOf(sceneAt("stall", "cook", story), { things: ["food-box"] }, story);
+  expect(atStall).toMatchObject({ things: [] });
+});
+
+function hasThing(picture: Shot["picture"] | undefined, thing: string): boolean {
+  return (picture?.things ?? []).some((one) => one === thing);
+}

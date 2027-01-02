@@ -66,13 +66,7 @@ test("a tab changes what another tab stored, and hears of it", () => {
 });
 
 test("where the browser refuses to write, the talk goes on until the app closes", () => {
-  const openStorage = () => ({
-    ...mapStorage(),
-    setItem: () => {
-      throw new DOMException("no room", "QuotaExceededError");
-    },
-  });
-  const store = createTalkStore({ openStorage });
+  const store = createTalkStore({ openStorage: fullStorage });
   const written: Fact[] = [];
   store.change(
     (record) => ({ ...owing(evening(1))(record), count: 3 }),
@@ -95,3 +89,12 @@ test("a browser that lets nobody read has an empty record", () => {
   });
   expect(store.read()).toEqual(parseTalkRecord(null));
 });
+
+function fullStorage() {
+  return {
+    ...mapStorage(),
+    setItem: () => {
+      throw new DOMException("no room", "QuotaExceededError");
+    },
+  };
+}

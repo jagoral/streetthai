@@ -59,6 +59,8 @@ export interface LeftTalk {
   readonly to?: Speaker;
   /** The last line that the Learner told this person, if there is one: "You told Ploy: Not yet." */
   readonly line?: LineId;
+  /** The English of that line there. Missing: the English of the library. */
+  readonly means?: string;
 }
 
 /** The next Big Talk. The Learner has said `has` of its `of` lines. */
@@ -211,10 +213,12 @@ function errandOf({ street }: TalkRecord, { scripts, memory }: TalkWorld): Erran
 
 function leftTalk({ rest, lastTurn, to }: Visit): LeftTalk {
   const seconds = secondsIn(rest.flatMap(({ turns }) => turns));
+  const isToThem = to !== null && lastTurn?.to?.id === to.id;
   return {
     minutes: Math.ceil((seconds + 1) / 60),
     ...(to !== null && { to }),
-    ...(to !== null && lastTurn?.to?.id === to.id && { line: lastTurn.line }),
+    ...(isToThem && { line: lastTurn.line }),
+    ...(isToThem && lastTurn.means !== undefined && { means: lastTurn.means }),
   };
 }
 

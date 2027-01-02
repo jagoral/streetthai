@@ -20,7 +20,8 @@ export type PlacePicture =
       readonly isEvening?: never;
     };
 
-type StreetScene = {
+/** A picture of the street, with what it can have. */
+export type StreetScene = {
   readonly [Name in StreetSceneName]: {
     readonly street: Name;
     /** What the story puts there. Without it the street is as it always is. */

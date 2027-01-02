@@ -39,7 +39,6 @@ export interface TalkSource {
   readonly content: Pick<ContentCatalog, "loadTalkLines" | "loadLists">;
   readonly audio: Pick<AudioPlayer, "load">;
   readonly voice: Voice;
-  readonly hasPass: boolean;
   /** The phrases that the Learner saved, the last one first. */
   readonly saved: readonly string[];
   readonly country: string | undefined;
@@ -72,7 +71,7 @@ export type HowToBegin = "evening" | "anew" | "one more";
 
 /** `undefined` until the words of the talks are there, which comes from the phone and takes a moment. */
 export function useTalk(source: TalkSource): Talk | undefined {
-  const { dailyTalk, content, audio, voice, hasPass, saved, country, random } = source;
+  const { dailyTalk, content, audio, voice, saved, country, random } = source;
   const { store, lineMemory, talksDone, diary, switches, clips } = dailyTalk;
   const record = useSyncExternalStore(store.subscribe, store.read, store.read);
   const isSilent = useDeviceSwitch(switches.neverSpeak);
@@ -81,8 +80,8 @@ export function useTalk(source: TalkSource): Talk | undefined {
   const [texts, setTexts] = useState<TalkTexts>();
   const [error, setError] = useState<unknown>();
   const learner = useMemo<LearnerNow>(
-    () => ({ lineMemory, talksDone, today: diary.today, voice, hasPass, saved, country }),
-    [country, diary, hasPass, lineMemory, saved, talksDone, voice],
+    () => ({ lineMemory, talksDone, today: diary.today, voice, saved, country }),
+    [country, diary, lineMemory, saved, talksDone, voice],
   );
   const moment = useMemo(() => momentNow(record), [record]);
   const isDone = moment === undefined || moment.kind === "done";

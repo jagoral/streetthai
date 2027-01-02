@@ -20,7 +20,6 @@ export class TalkPhone {
   day = "2027-01-02";
 
   readonly voice: Voice = "female";
-  hasPass = false;
   /** Whether a recording can come from the network. Without it only those of `onPhone` play. */
   hasSignal = true;
   onPhone: ReadonlySet<string> = new Set();
@@ -90,9 +89,8 @@ export class TalkPhone {
   }
 
   learner({ lineMemory, talksDone, diary }: DailyTalk): LearnerNow {
-    const { voice, hasPass } = this;
-    const nothingElse = { voice, hasPass, saved: [], country: undefined };
-    return { lineMemory, talksDone, today: diary.today, ...nothingElse };
+    const { voice } = this;
+    return { lineMemory, talksDone, today: diary.today, voice, saved: [], country: undefined };
   }
 
   textsOf(talk: DailyTalk, learner = this.learner(talk)): Promise<TalkTexts> {
@@ -106,8 +104,6 @@ export function daysBefore(day: string, days: number): string {
 
 /** Every move that somebody can make on a screen, with a line that is long enough and one that is too short. */
 export function movesIn(moment: Moment): readonly Move[] {
-  const pressesOf = ({ press, kinds = [] }: ChoiceOption) =>
-    kinds.length > 0 ? kinds.map((kind) => kind.press) : [press];
   switch (moment.kind) {
     case "story":
       return [moment.goOn];
@@ -133,9 +129,19 @@ export function movesIn(moment: Moment): readonly Move[] {
   }
 }
 
+function pressesOf({ press, kinds = [] }: ChoiceOption): readonly Move[] {
+  return kinds.length > 0 ? kinds.map((kind) => kind.press) : [press];
+}
+
 function given(perhaps: readonly (Move | undefined)[], always: readonly Move[]): readonly Move[] {
   return [...always, ...perhaps.flatMap((move) => move ?? [])];
 }
 
-const long = (said: Extract<Moment, { said: unknown }>["said"]): Move => ({ ...said, ms: 4000 });
-const short = (said: Extract<Moment, { said: unknown }>["said"]): Move => ({ ...said, ms: 50 });
+type Spoken = Extract<Moment, SaysSomething>["said"];
+
+interface SaysSomething {
+  readonly said: unknown;
+}
+
+const long = (said: Spoken): Move => ({ ...said, ms: 4000 });
+const short = (said: Spoken): Move => ({ ...said, ms: 50 });

@@ -1,14 +1,21 @@
-import type { PersonId, Place, Speaker } from "@streetthai/talk";
+import type { PersonId, Place, PlaceThing, Speaker, TalkToday } from "@streetthai/talk";
 import { street } from "@streetthai/talk/street";
-import type { PlacePicture, PlaceView, StreetSceneName } from "../daily-talk/place.tsx";
+import type {
+  PlacePicture,
+  PlaceView,
+  StreetScene,
+  StreetSceneName,
+} from "../daily-talk/place.tsx";
 import type { Speaker as SpeakerShown } from "../daily-talk/speaker-card.tsx";
 import type { TalkPlaceName } from "../daily-talk/talk-screen.tsx";
 import type { TalkHeld } from "../days/diary-entry.ts";
-import type { GeckoMood, WallThing } from "../street-pictures/gecko.tsx";
+import { isWallThing, type GeckoMood } from "../street-pictures/gecko.tsx";
+import { isStreetThing } from "../street-pictures/street-picture.tsx";
 
 /** One place of the street as a page shows it. */
 export interface Scene {
-  readonly picture: PlacePicture;
+  /** A thing that this picture doesn't have stays out of it. The mood is the gecko's, where he is in the picture. */
+  readonly pictureWith: (look: Look, mood?: GeckoMood) => PlacePicture;
   readonly ground: TalkPlaceName;
   /** Where the thing of the person who speaks is, from 0 at the left edge to 1. */
   readonly pointsTo: number;
@@ -24,39 +31,45 @@ export interface StoryNow {
   readonly isRunning: boolean;
 }
 
+/** What the story has put into a picture, and whether it is late in it. */
+export type Look = Pick<TalkToday, "things" | "isEvening">;
+
 /** The place where somebody is. `door` is the door of whoever stands there: the Learner's own, or Golf's. */
-export function sceneAt(place: Place, who: PersonId | undefined, story: StoryNow): Scene {
-  if (place === "door" && who !== "golf") return wallScene(story);
-  return place === "door" && !knowsGolfsSecret(story) ? shutDoor : scenes[place];
+export function sceneAt(
+  place: Place,
+  who: PersonId | undefined,
+  story: StoryNow,
+  { things = [] }: Look = {},
+): Scene {
+  if (place !== "door") return scenes[place];
+  const [thing] = things;
+  if (thing !== undefined) return { ...wall, ...viewsOfThings[thing] };
+  if (who !== "golf") return wall;
+  return knowsGolfsSecret(story) ? scenes.door : shutDoor;
 }
 
 function knowsGolfsSecret({ evening, isRunning }: StoryNow): boolean {
   return isRunning ? evening >= 5 : evening > 5;
 }
 
-/** The wall beside the Learner's own door, where the gecko sits and the envelope hangs for some days. */
-export function wallScene(story: StoryNow): Scene {
-  return hasEnvelope(story) ? wallWithEnvelope : wall;
-}
-
-/** The picture of that wall with the gecko in another mood. */
-export function wallPicture(story: StoryNow, mood: GeckoMood): PlacePicture {
-  return { gecko: mood, things: hasEnvelope(story) ? ["envelope"] : [] };
-}
-
-function hasEnvelope({ evening, isRunning }: StoryNow): boolean {
-  return isRunning ? evening >= 14 && evening <= 17 : evening >= 15 && evening <= 17;
+/** The picture of a scene as the story has it now. The envelope hangs on the gecko's wall for some days. */
+export function pictureOf(
+  { pictureWith }: Scene,
+  look: Look,
+  { evening }: StoryNow,
+  mood?: GeckoMood,
+): PlacePicture {
+  const { things = [] } = look;
+  const hasEnvelope = evening >= 15 && evening <= 17;
+  return pictureWith({ ...look, things: hasEnvelope ? ["envelope", ...things] : things }, mood);
 }
 
 /** What *My Days* says about a Big Talk, and the picture that it has there. */
 export function bigTalkInDays(id: string): Pick<TalkHeld, "name" | "picture"> {
   const talk = street.bigTalks.find((one) => one.id === id);
   const first = talk?.place ?? "desk";
-  const { picture } = scenes[first === "desk" ? "lunch-two" : first];
-  return {
-    name: talk?.title ?? id,
-    picture: picture.street ?? "ploy/lunch-two",
-  };
+  const { street: picture } = scenes[first === "desk" ? "lunch-two" : first].pictureWith({});
+  return { name: talk?.title ?? id, picture: picture ?? "ploy/lunch-two" };
 }
 
 /** The round picture of a person. Nobody that the Learner only hears has one. */
@@ -91,22 +104,46 @@ function view(zoom: number, x: number, y: number, height = usualHeight): PlaceVi
 
 const usualHeight = 340;
 
-function onStreet(name: StreetSceneName, scene: Omit<Scene, "picture">): Scene {
-  return { ...scene, picture: { street: name } };
+interface AnyStreet {
+  readonly street: StreetSceneName;
+  readonly things: readonly PlaceThing[];
+  readonly isEvening: boolean;
 }
 
-function onWall(things: readonly WallThing[]): Scene {
+function onStreet(name: StreetSceneName, scene: Omit<Scene, "pictureWith">): Scene {
   return {
-    picture: { gecko: "asks", things },
-    ground: "stairs",
-    pointsTo: 0.82,
-    close: view(1.33, 0.7, 0.44),
-    wide: view(1.12, 0.6, 0.5),
+    ...scene,
+    pictureWith({ things = [], isEvening = false }) {
+      const picture: AnyStreet = {
+        street: name,
+        things: things.filter((thing) => isStreetThing(name, thing)),
+        isEvening,
+      };
+      // SAFETY: `things` has only those of this very picture, which the line above makes sure of.
+      return picture as StreetScene[StreetSceneName];
+    },
   };
 }
 
-const wall = onWall([]);
-const wallWithEnvelope = onWall(["envelope"]);
+/** The wall beside the Learner's own door, where the gecko sits. */
+export const wall: Scene = {
+  pictureWith: ({ things = [] }, mood = "asks") => ({
+    gecko: mood,
+    things: things.filter(isWallThing),
+  }),
+  ground: "stairs",
+  pointsTo: 0.82,
+  close: view(1.33, 0.7, 0.44),
+  wide: view(1.12, 0.6, 0.5),
+};
+
+/** Where to look when the story has put something at the door. */
+const viewsOfThings: Readonly<Partial<Record<PlaceThing, Pick<Scene, "close" | "wide">>>> = {
+  bag: { close: view(2.6, 0.8, 0.74), wide: view(1.9, 0.8, 0.79) },
+  envelope: { close: view(1.33, 0.5, 0.62), wide: view(1.12, 0.6, 0.5) },
+  suitcase: { close: view(1.5, 0.8, 0.75, 396), wide: view(1.2, 0.7, 0.62, 396) },
+};
+
 const shutDoor: Scene = {
   ...wall,
   close: view(2.1, 0.95, 0.6),
@@ -149,6 +186,12 @@ const scenes: Readonly<Record<Place, Scene>> = {
     pointsTo: 0.4,
     close: view(1.7, 0.8, 0.5),
     wide: view(1.2, 0.42, 0.5),
+  }),
+  closed: onStreet("stall/closed", {
+    ground: "stall",
+    pointsTo: 0.5,
+    close: view(1.5, 0.5, 0.5),
+    wide: view(1.2, 0.5, 0.5),
   }),
   dinner: onStreet("stall/dinner", {
     ground: "stall",

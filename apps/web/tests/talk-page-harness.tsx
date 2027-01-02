@@ -44,6 +44,7 @@ export const linesOfFirstWeeks: readonly string[] = [
   "eaten-yet",
   "like-it-a-lot",
   "yes-i-like-it",
+  "lets-go-eat#1",
   "build-go",
   "to-this-place",
   "stop-here",
@@ -95,7 +96,6 @@ export class OpenTalk {
         audio={this.audio}
         clock={this.clock}
         voice={phone.voice}
-        hasPass={phone.hasPass}
         saved={[]}
         country={undefined}
         random={random}
@@ -166,16 +166,15 @@ export class OpenTalk {
   }
 
   async until(isSo: () => boolean): Promise<void> {
-    await expect
-      .poll(
-        () => {
-          this.pass(50);
-          return isSo();
-        },
-        { interval: 1 },
-      )
-      .toBe(true);
+    await expectSoon(() => {
+      this.pass(50);
+      return isSo();
+    });
   }
+}
+
+async function expectSoon(isSo: () => boolean): Promise<void> {
+  await expect.poll(isSo, { interval: 1 }).toBe(true);
 }
 
 export function nameOf(button: HTMLElement): string {

@@ -35,10 +35,9 @@ test.each([
     await talk.start(3);
     const seen = await walkToTheEnd(talk, undefined, () => {
       expectWholeScreen(talk);
-      const foot = talk.container.querySelector('[data-slot="talk-foot"]');
-      if (foot !== null) {
-        expect(foot.getBoundingClientRect().bottom).toBeLessThanOrEqual(window.innerHeight + 1);
-      }
+      const feet = [...talk.container.querySelectorAll('[data-slot="talk-foot"]')];
+      const below = feet.filter((one) => one.getBoundingClientRect().bottom > innerHeight + 1);
+      expect(below).toEqual([]);
     });
     expect(seen.length).toBeGreaterThan(6);
     talk.close();
@@ -71,7 +70,7 @@ test("on a laptop a whole evening runs with the keyboard alone, and the focus st
     }
   }
   expect(wordsOfScreen(talk)).toContain("Done for now.");
-  expect(talk.results[0]).toBe("yes-i-like-it unsure");
+  expect(talk.results[0]).toBe("like-it-a-lot unsure");
   expect(new Set(keys)).toEqual(new Set(["{Enter}", "h", "{/ }", "1"]));
   await press("{Escape}");
   expect(talk.leaves).toBe(1);

@@ -97,7 +97,7 @@ interface VoiceAtNight {
 
 function useVoiceAtNight(said: ToldVoice, onOver: () => void): VoiceAtNight {
   const { talk, voice, onHeard } = useStage();
-  const { line, meaning } = useMemo(() => lineOf(talk, said.clip), [said, talk]);
+  const { line, meaning } = useMemo(() => lineOf(talk, said.clip, said.means), [said, talk]);
   const words = useMemo(() => lineWords(line).filter((word) => !word.isParticle), [line]);
   const last = words.at(-1);
   const to = last === undefined ? line.syllables.length : last.from + last.syllables.length;
@@ -172,12 +172,11 @@ function PieceWithTones({ said }: PieceWithTonesProps) {
 
 /** What came out of the envelope. The card with the name lies on the picture. */
 export function EnvelopeWords({ told }: NightProps) {
-  const [, second = ""] = sentencesOf(told);
-  const { large, after } = firstSentence(second);
+  const [, large = "", ...after] = sentencesOf(told);
   return (
     <>
       <GroundText size="question">{large}</GroundText>
-      {after !== "" && <p className="text-ui-lead text-balance text-muted-foreground">{after}</p>}
+      <p className="text-ui-lead text-balance text-muted-foreground">{after.join(" ")}</p>
     </>
   );
 }
@@ -185,20 +184,23 @@ export function EnvelopeWords({ told }: NightProps) {
 /** The Learner's own card, with the name that they wrote some evenings ago. */
 export function EnvelopeCard({ told }: NightProps) {
   const [first = ""] = sentencesOf(told);
-  const { large, after } = firstSentence(first);
+  const { question, name } = nameOnCard(first);
   return (
     <div className="absolute top-1/2 left-1/2 w-52 -translate-x-1/2 -translate-y-1/4 rotate-3 rounded-lg bg-[#fffdf6] px-5 py-4 text-center text-[#112d4e] shadow-[0_6px_18px_#0003]">
-      <p className="text-ui-note text-balance">{large}</p>
-      <p className={lineType}>{startingLarge(after.replace(/\.$/, ""))}</p>
+      <p className="text-ui-note text-balance">{question}</p>
+      <p className={lineType}>{name}</p>
     </div>
   );
 }
 
-function firstSentence(text: string): { readonly large: string; readonly after: string } {
-  const end = text.search(/[.?!] /);
-  return end < 0
-    ? { large: text, after: "" }
-    : { large: text.slice(0, end + 1), after: text.slice(end + 2) };
+interface NameOnCard {
+  readonly question: string;
+  readonly name: string;
+}
+
+function nameOnCard(told: string): NameOnCard {
+  const end = told.indexOf("? ") + 1;
+  return { question: told.slice(0, end), name: startingLarge(told.slice(end + 1, -1)) };
 }
 
 const wordsAfterVoice = 1000;

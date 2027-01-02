@@ -141,17 +141,17 @@ function afterSpeaking(
   }
   const turned: Turned = isLongEnough || isSilent ? "said" : "unsaid";
   if (now.kind === "say-after") {
-    const { line, counts } = now;
+    const { line, counts, means } = now;
     if (line === null) return goOn(stage);
     const isSaid = turned === "said";
-    const next = isSaid ? withLastTurn(stage, line) : stage;
+    const next = isSaid ? withLastTurn(stage, { line, means }) : stage;
     return goOn(counts ? noteLine(next, line, isSaid ? "unsure" : "unsaid") : next);
   }
   const { street } = stage.record;
-  const line = now.kind === "grow" ? now.grow.line : now.state.check.line;
+  const { line, means } = now.kind === "grow" ? now.grow.check : now.state.check;
   const isSaid = turned === "said";
   const spoken = isSaid
-    ? withLastTurn(withStreet(stage, { ...street, lastLine: line }), line)
+    ? withLastTurn(withStreet(stage, { ...street, lastLine: line }), { line, means })
     : stage;
   return now.kind === "grow"
     ? afterGrowing(spoken, now.grow, turned)
@@ -182,9 +182,10 @@ function takeLine(
   );
 }
 
-function withLastTurn(stage: Stage, line: LineId): Stage {
+function withLastTurn(stage: Stage, { line, means }: Pick<Check, "line" | "means">): Stage {
   const { visit } = stage;
-  const next = { ...stage, visit: { ...visit, lastTurn: { to: visit.to, line } } };
+  const lastTurn = { to: visit.to, line, ...(means !== null && { means }) };
+  const next = { ...stage, visit: { ...visit, lastTurn } };
   return withMet(withMoreOfDay(next, line), line);
 }
 
@@ -266,8 +267,9 @@ function afterGrowing(stage: Stage, { line, again, check }: Grow, turned: Turned
 function afterMissedWord(stage: Stage, { state, day }: ShownLine, word: number): Stage | undefined {
   if (!Number.isInteger(word) || word < 0) return undefined;
   const noted = settled(stage, { state: { ...state, missedWord: word }, day });
+  const { visit } = noted;
   return show(
-    { ...noted, visit: { ...noted.visit, told: [] } },
+    { ...noted, visit: { ...visit, told: [], asks: visit.asksHelped } },
     { ...sayAfter(state.check.line, null), missedWord: word, means: state.check.means },
   );
 }

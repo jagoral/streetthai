@@ -17,7 +17,7 @@ export function LineBody({ moment }: LineBodyProps) {
   if (moment.pair !== undefined) return <PairBody moment={moment} pair={moment.pair} />;
   return (
     <SaidPage
-      {...lineOf(talk, moment.clip)}
+      {...lineOf(talk, moment.clip, moment.means)}
       voice={voice}
       rows={rowsOfLines[moment.clip.line]}
       onEvent={(event) => {

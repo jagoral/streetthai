@@ -1,10 +1,9 @@
-import type { Speaker, Told } from "@streetthai/talk";
+import type { Speaker, Told, ToldSentence } from "@streetthai/talk";
 import { expect, test } from "vitest";
 import {
-  askedOf,
   inSentence,
   labelsOfPair,
-  listenFirst,
+  quotedBefore,
   storyWords,
   withAsked,
 } from "../src/features/talk-page/turn-words.ts";
@@ -12,36 +11,34 @@ import {
 const ploy: Speaker = { id: "ploy", name: "Ploy", pronoun: "her", from: "from work" };
 const landlady: Speaker = { id: "landlady", name: "Your landlady", pronoun: "her" };
 const golf: Speaker = { id: "golf", name: "Golf", pronoun: "him" };
-const sentence = (text: string, isNote = false): Told => ({ is: "sentence", text, isNote });
-
-test("somebody is told or asked, by their name only where nothing else says who it is", () => {
-  const tell = { meaning: "I like it a lot.", isShown: true };
-  expect(askedOf({ ...tell, to: ploy, isAlone: false })).toBe("Tell her:");
-  expect(askedOf({ ...tell, to: landlady, isAlone: true })).toBe("Tell your landlady:");
-  expect(askedOf({ ...tell, isAlone: true })).toBe("Say:");
-  const ask = { meaning: "And you?", isShown: false, isAlone: false };
-  expect(askedOf({ ...ask, to: golf })).toBe("What do you ask him?");
-  expect(askedOf({ ...ask, isAlone: true })).toBe("What do you say?");
-  expect(listenFirst({ meaning: "And you?", to: ploy, isAlone: true })).toBe(
-    "Listen first, then ask Ploy:",
-  );
+const sentence = (text: string, isNote = false): ToldSentence => ({
+  is: "sentence",
+  text,
+  isNote,
 });
 
-test("the words of a script win where they fit: a colon before the line, a question in its place", () => {
-  const asks = "Ask her back:";
-  expect(askedOf({ meaning: "And you?", asks, to: ploy, isShown: true, isAlone: false })).toBe(
-    asks,
-  );
-  expect(askedOf({ meaning: "And you?", asks, to: ploy, isShown: false, isAlone: false })).toBe(
-    "What do you ask her?",
-  );
+test("the words of the story stand behind the situation, and the page has some for when nobody is there", () => {
+  expect(withAsked("He waits.", "Ask him:", "Say:")).toBe("He waits. Ask him:");
+  expect(withAsked("", "Tell Ploy:", "Say:")).toBe("Tell Ploy:");
+  expect(withAsked("You see your door.", undefined, "Say:")).toBe("You see your door. Say:");
 });
 
-test("a script that ends on “Ask her.” says it once", () => {
-  expect(withAsked("You want to know more. Ask her.", "Ask her:")).toBe(
-    "You want to know more. Ask her:",
-  );
-  expect(withAsked("", "Tell Ploy:")).toBe("Tell Ploy:");
+test("a voice inside a sentence sounds before the card, and one after it does not", () => {
+  const clip = { line: "really", voice: "male" } as const;
+  const quote: Told = { ...sentence("“Really?” asks Beam."), clip };
+  const voice: Told = { is: "voice", who: ploy, clip, showsMeaning: true, isAgain: false };
+  expect(quotedBefore([sentence("One."), quote, voice])).toEqual([clip]);
+  expect(quotedBefore([voice, quote])).toEqual([]);
+  expect(quotedBefore([quote])).toEqual([]);
+});
+
+test("the script says which sentence is the large one", () => {
+  const large: Told = { ...sentence("Three."), isLarge: true };
+  expect(storyWords([sentence("One."), sentence("Two."), large, sentence("Four.")])).toMatchObject({
+    over: "One. Two.",
+    large: "Three.",
+    after: ["Four."],
+  });
 });
 
 test("of three sentences the first one is small, and a fact about Thailand stands apart", () => {

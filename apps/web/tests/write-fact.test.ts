@@ -16,6 +16,8 @@ const about = (answer: MyDayFact["answer"], questionId = "dinner"): MyDayFact =>
   questionLine: "eaten-already#1",
 });
 
+const bigTalk = () => ({ name: "Lunch with Ploy", to: "Ploy", picture: "ploy/lunch-two" });
+
 async function phoneThatWrites(...facts: readonly Fact[]) {
   const phone = new TalkPhone();
   const talk = phone.open();
@@ -23,7 +25,6 @@ async function phoneThatWrites(...facts: readonly Fact[]) {
   phone.local.set(talkRecordKey, JSON.stringify(owed));
   const { lines } = await phone.textsOf(talk);
   const { lineMemory, talksDone, diary, voice } = { ...talk, voice: phone.voice };
-  const bigTalk = () => ({ name: "Lunch with Ploy", to: "Ploy", picture: "ploy/lunch-two" });
   const write = factWriter({ lineMemory, talksDone, diary, lines, voice, bigTalk });
   for (const fact of [...facts, ...facts]) write(fact);
   return { ...talk, days: diary.read().entries };
