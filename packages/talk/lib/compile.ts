@@ -318,6 +318,8 @@ export function whoSpeaks(turn: Turn): readonly PersonId[] {
       return turn.of.asks.flatMap(whoSpeaks);
     case "if-said":
       return turn.said.flatMap(whoSpeaks);
+    case "when":
+      return turn.ways["unknown"]?.flatMap(whoSpeaks) ?? [];
     default:
       return [];
   }

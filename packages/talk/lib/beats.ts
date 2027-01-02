@@ -164,7 +164,9 @@ export interface NewLines {
 export function roomBeside(shop: Workshop, { ofStory, besideIt }: NewLines): number {
   const room = roomForReturns(shop);
   if (shop.minutes === 1) return shop.newLines > 0 && ofStory + besideIt > 0 ? 0 : room;
-  const places = shop.hasRoomForNew ? besideIt : ofStory + besideIt * oldLinesForNewOne;
+  const places = shop.hasRoomForNew
+    ? besideIt
+    : ofStory + besideIt * oldLinesForNewOne[shop.minutes];
   return Math.max(0, room - places);
 }
 
@@ -192,7 +194,7 @@ export const mostOldLines = 8;
 
 export const muchIsDue = 9;
 
-const oldLinesForNewOne = 3;
+const oldLinesForNewOne = { 3: 4, 6: 2 } as const;
 
 export const returnsBesideBigTalk = 1;
 

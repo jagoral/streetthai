@@ -77,7 +77,7 @@ export const shortDinner: Written = [
   ...itIsHot,
   go("Look at your plate"),
   beat("comes-back"),
-  returnsWith("cook"),
+  lengths({ short: [], long: [returnsWith("cook")], withoutNew: [returnsWith("cook")] }),
   beat("stays-open"),
   atTheEnd,
   "Late in the evening you take your plate. There is nothing left on it, and you had no time to try it yourself.",

@@ -119,6 +119,19 @@ describe("the line that the Learner tells Lung Chai on Evening 19", () => {
     );
   });
 
+  test("has one person at a time: Golf at seven, and the cook at the stall in the evening", () => {
+    for (const { played } of waysOf(20, { minutes: 1 })) {
+      const [golf] = voicesOf(played);
+      expect([golf?.who.id, golf?.clip.line]).toEqual(["golf", "yes-please#2"]);
+    }
+    for (const library of [real, remembering(publishedLibrary())]) {
+      for (const { played } of waysOf(20, { minutes: 6, library })) {
+        const atTheStall = of(played, "speak").filter(({ place }) => place === "dinner");
+        expect(new Set(atTheStall.map(({ to }) => to?.id))).toEqual(new Set(["cook"]));
+      }
+    }
+  });
+
   test("is known to the water seller's question only when it was the heat", () => {
     expect(waysOf(23).map(({ played }) => namesTheBucket(played))).toEqual([true, false, false]);
   });
@@ -149,8 +162,8 @@ describe("the dinner of Evening 25", () => {
     expect(turnsOf(on(25, { minutes: 6 }))).toContain("thank-you");
   });
 
-  test("is three turns while a line is missing or in one minute, with a place for the others", () => {
-    const short = on(25, { minutes: 1 });
+  test("is three turns in one minute and while a line is missing, and then it has a place for others", () => {
+    const short = on(25, { minutes: 1, memory: memoryOf(everything, ["im-sleepy"]) });
     expect(turnsOf(short)).toEqual(["brought-you-something", "from-uk", "so-hot-today"]);
     expect(of(short, "done")[0]?.done).toContain("The whole dinner waits for you.");
     const memory = memoryOf(
@@ -180,6 +193,56 @@ describe("what a line of the dinner needs before it", () => {
       "Her list for tomorrow: “Boxer: chicken. Iced coffee: ice. Not spicy: fried rice.”",
     );
   });
+});
+
+const orderOf = (dish: Answer, minutes: Minutes) => {
+  const played = on(24, { minutes, answers: { dinner: dish } });
+  const turn = of(played, "speak").find(({ line }) => line.startsWith("order-"));
+  const heard = voicesOf(played).filter(({ clip }) => clip.line.startsWith("order-"));
+  return { heard: heard.map(({ clip }) => clip.line), turn, text: textOf(played) };
+};
+
+describe("what the cook writes down for the Learner on Evening 24", () => {
+  const porkLeg = { id: "khao-kha-moo", words: "khao kha moo", line: "order-khao-kha-moo" };
+  test("is never their own dish, so they have something to set right", () => {
+    for (const minutes of [1, 3, 6] as const) {
+      expect(orderOf(friedRice, minutes).heard).toEqual(["order-khao-kha-moo"]);
+      expect(orderOf(porkLeg, minutes).heard).toEqual(["order-som-tam"]);
+    }
+    const { turn, text } = orderOf(porkLeg, 1);
+    expect(turn?.line).toBe("order-khao-kha-moo");
+    expect(text).toContain(
+      "Her list for tomorrow: “Boxer: chicken. Iced coffee: ice. Not spicy: khao kha moo.”",
+    );
+  });
+
+  test("is set right with a dish that the page names, because she waits", () => {
+    for (const [dish, name] of [
+      [friedRice, "fried rice"],
+      [porkLeg, "khao kha moo"],
+      [{ id: "nothing", words: "nothing at all" }, "fried rice"],
+    ] as const) {
+      const { turn, text } = orderOf(dish, 1);
+      expect(text).toContain(`You want to bring ${name}.`);
+      expect(turn).toMatchObject({ asks: "Tell her quickly:", to: { id: "cook" } });
+    }
+  });
+});
+
+test("the plan of the day on Evening 22 is said aloud, also before the Core Words are recorded", () => {
+  const today = remembering(publishedLibrary());
+  for (const [id, line] of [
+    ["work", "core-going-to-work"],
+    ["friend", "core-meet-a-friend"],
+    ["home", "core-going-back-to-room"],
+  ] as const) {
+    const picks: Learner = (moment) =>
+      moment.kind === "your-day"
+        ? moment.sentences.find((one) => one.id === id)?.press
+        : goodLearner(moment);
+    expect(turnsOf(on(22, {}, picks))).toContain(line);
+    expect(turnsOf(on(22, { library: today }, picks))).toContain("out-for-walk");
+  }
 });
 
 const isPublished = (line: string) => !line.startsWith("core-");

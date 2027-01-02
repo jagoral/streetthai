@@ -67,7 +67,7 @@ export const anywhere: Readonly<Record<LineId, Anywhere>> = {
     you("no-worries"),
     they("thank-you#1"),
   ],
-  ...each(after("A lorry drives past, and you hear only half.", "hows-it-going"), "sorry-what"),
+  ...each(after("A lorry drives past, and you hear only half.", "sorry#2"), "sorry-what"),
   ...each(after("Even the walls are warm today.", "so-hot-today#1"), "so-hot-today"),
   ...each(after("A Thai book looks out of your bag.", "learning-thai#1"), "learning-thai"),
   "thank-you": (they) => [

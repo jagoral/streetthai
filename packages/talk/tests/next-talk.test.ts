@@ -62,7 +62,7 @@ const scriptsWith = (...bigTalks: readonly BigTalk[]): Scripts => ({
   smallTalks: [],
 });
 
-const needsNow = scriptsWith(talkOf(10, missing.slice(0, 3)));
+const needsNow = scriptsWith(talkOf(10, missing.slice(0, 4)));
 
 const worldWith = (due: number, scripts = needsNow) =>
   shortWorld({ scripts, memory: memoryWith(due) });
@@ -102,7 +102,7 @@ const reasonAfter = (...story: Turns) => {
 
 describe("the next Big Talk", () => {
   test("gets one of its lines also while much is due, as soon as it would else come too late", () => {
-    const inTime = scriptsWith(talkOf(10, missing.slice(0, 2)));
+    const inTime = scriptsWith(talkOf(10, missing.slice(0, 3)));
     expect(newIn(worldWith(9, inTime))).toEqual([]);
     expect(newIn(worldWith(9))).toEqual(["like-it-a-lot"]);
     expect(newIn(worldWith(9), 6)).toEqual(["like-it-a-lot"]);
@@ -110,14 +110,20 @@ describe("the next Big Talk", () => {
 
   test("counts the lines of every talk ahead, so a hard one begins before the one that is next", () => {
     const next = talkOf(10, missing.slice(0, 2));
-    expect(newIn(worldWith(9, scriptsWith(next, talkOf(13, missing))))).toEqual(["like-it-a-lot"]);
-    expect(newIn(worldWith(9, scriptsWith(next, talkOf(14, missing))))).toEqual([]);
+    expect(newIn(worldWith(9, scriptsWith(next, talkOf(12, missing))))).toEqual(["like-it-a-lot"]);
+    expect(newIn(worldWith(9, scriptsWith(next, talkOf(13, missing))))).toEqual([]);
   });
 
-  test("takes the time of three old lines, and its line doesn't come twice in that visit", () => {
-    const inTime = visit({ world: worldWith(9, scriptsWith()) });
+  test("takes the time of four old lines or of two, and its line doesn't come twice in that visit", () => {
+    const oldIn = (minutes: Minutes) =>
+      [scriptsWith(), needsNow].map(
+        (scripts) => oldOnes(visit({ world: worldWith(9, scripts), minutes })).length,
+      );
+    expect([oldIn(3), oldIn(6)]).toEqual([
+      [8, 4],
+      [8, 6],
+    ]);
     const needed = visit({ world: worldWith(9) });
-    expect([inTime, needed].map((played) => oldOnes(played).length)).toEqual([8, 5]);
     const times = of(needed, "line").filter(({ clip }) => clip.line === "like-it-a-lot");
     expect(times).toHaveLength(1);
   });
@@ -136,13 +142,13 @@ describe("the next Big Talk", () => {
   });
 
   test("gets the next line on an Evening that teaches one of them", () => {
-    const four = scriptsWith(talkOf(10, missing.slice(0, 4)));
-    const beside = newIn(worldWith(3, withWhole(four, "like-it-a-lot")));
+    const five = scriptsWith(talkOf(10, missing));
+    const beside = newIn(worldWith(3, withWhole(five, "like-it-a-lot")));
     expect(beside).toEqual(["like-it-a-lot", "delicious"]);
   });
 
   test("gets one early when it has very many, and always after a line that the Learner asked for", () => {
-    const many = allLines.filter((line) => !old.includes(line)).slice(0, 9);
+    const many = allLines.filter((line) => !old.includes(line)).slice(0, 11);
     expect(newIn(worldWith(3, scriptsWith(talkOf(20, many))))).toEqual(many.slice(0, 1));
     expect(newIn(worldWith(3, scriptsWith(talkOf(21, many))))).toEqual([]);
     const played = visit({ world: worldWith(9), learnNow: ["gecko-in-my-room"] });
@@ -171,7 +177,7 @@ describe("the next Big Talk", () => {
 
   test("gets none on the Evening of another Big Talk, which leaves one place for an old line", () => {
     const tonight = talkOf(5, ["im-sleepy"]);
-    const scripts = scriptsWith(tonight, talkOf(10, missing.slice(0, 3)));
+    const scripts = scriptsWith(tonight, talkOf(10, missing.slice(0, 4)));
     const played = (...own: readonly LineId[]) => {
       const whole = [...own.map((line) => you(line)), bigTalkHere([]), returnsHere, returnsHere];
       return visit({ world: worldWith(5, withEvening(scripts, wholeEvening(5, whole))) });
@@ -188,18 +194,18 @@ describe("the next Big Talk", () => {
     expect(newBeside("sorry", "see-you-tomorrow")).toEqual(["sorry", "see-you-tomorrow"]);
   });
 
-  test("takes three places where a line that the story teaches takes one", () => {
+  test("takes four places where a line that the story teaches takes one", () => {
     expect(oldBeside(9, scriptsWith())).toBe(8);
     expect(oldBeside(9, scriptsWith(), "sorry")).toBe(7);
     expect(oldBeside(9, scriptsWith(), "sorry", "see-you-tomorrow")).toBe(6);
-    expect(oldBeside(9, needsNow)).toBe(5);
-    expect(oldBeside(9, needsNow, "sorry")).toBe(4);
+    expect(oldBeside(9, needsNow)).toBe(4);
+    expect(oldBeside(9, needsNow, "sorry")).toBe(3);
   });
 
   test("takes as many places as a line that the Learner asked for", () => {
     const framed = withAsked(scriptsWith());
     const whole = withAsked(withWhole(scriptsWith()));
-    expect([framed, whole].map((played) => oldOnes(played).length)).toEqual([5, 5]);
+    expect([framed, whole].map((played) => oldOnes(played).length)).toEqual([4, 4]);
     expect([framed, whole].map(grown)).toEqual([["gecko-in-my-room"], ["gecko-in-my-room"]]);
   });
 

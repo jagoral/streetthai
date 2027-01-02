@@ -577,7 +577,7 @@ const asManyAsWritten = 99;
 
 const mostDueBesideNewInOneMinute = 2;
 
-const newLinesADay = 0.6;
+const newLinesADay = 0.7;
 
 const eveningsWithHints = 3;
 

@@ -2,7 +2,6 @@ import {
   chooseLine,
   dayQuestion,
   large,
-  meaning,
   says,
   when,
   you,
@@ -79,11 +78,7 @@ export const ownLunch: DayQuestion = {
 
 export const whatYouBring = dayQuestion("what-you-bring", {
   about: "plans",
-  asks: [
-    meaning({ "order-khao-kha-moo": "Pork leg on rice." }, says.cook("order-khao-kha-moo")),
-    "Tomorrow the whole street eats together. Bpâa Noi has written down pork leg for you, and that takes a whole night to cook!",
-    large("What do you bring?"),
-  ],
+  asks: [large("What do you bring?")],
   list: "dishes",
   answers: {},
   after: [],

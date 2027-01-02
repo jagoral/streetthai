@@ -28,14 +28,12 @@ import {
   word,
   you,
   type EveningScript,
-  type LineOf,
   type Says,
   type Turns,
   type When,
   type WordOf,
   type You,
 } from "../script.ts";
-import type { LineId } from "../lines.ts";
 import { shortDinner } from "./big-talks.ts";
 import { firstDinner, whatYouBring } from "./day-questions.ts";
 import {
@@ -122,7 +120,6 @@ const alsoAtTheStall = afterYourLine({
       ],
       ["At the stall Bpâa Noi is already holding a glass of ice for you.", you("no-thank-you")],
     ),
-    at("stall"),
     says.cook("no-chili#1"),
     large("She takes the ice out again, piece by piece."),
     "Then she puts it beside your glass, for later.",
@@ -132,7 +129,6 @@ const alsoAtTheStall = afterYourLine({
     at("dinner"),
     "Before that you eat at the stall, and Bpâa Noi reads the whole menu to you, one word a minute.",
     you("speak-a-little-thai"),
-    at("stall"),
     says.cook("speak-a-little-thai#2"),
     large("She says that very slowly, too."),
     go("Go home"),
@@ -185,10 +181,10 @@ const goingToday = dayQuestion("where-to", {
     large("Where are you going today?"),
   ],
   answers: {
-    work: { words: "To work", say: "core-going-to-work", after: [] },
+    work: { words: "To work", say: ["core-going-to-work", "out-for-walk"], after: [] },
     walk: { words: "Just for a walk", say: "out-for-walk", after: [] },
-    friend: { words: "To a friend", say: "core-meet-a-friend", after: [] },
-    home: { words: "Back to my room", say: "core-going-back-to-room", after: [] },
+    friend: { words: "To a friend", say: ["core-meet-a-friend", "out-for-walk"], after: [] },
+    home: { words: "Back to my room", say: ["core-going-back-to-room", "out-for-walk"], after: [] },
     market: { words: "To the market, too", say: "where-off-to#2", after: [] },
   },
   after: [],
@@ -245,17 +241,36 @@ const aSmallHelmet = meaning(
 const nobodyHasSeenIt =
   "Nobody at the corner has ever seen it. He looks at the helmet, and then at you.";
 
-const whatYouTakeMost = (line: LineId | LineOf) =>
-  answer(line, { asks: "Tell her quickly:", why: "You take it most of all." });
-const friedRice = [whatYouTakeMost("order-khao-pad-chicken")];
+const tomorrowTheWholeStreet = "Tomorrow the whole street eats together.";
+const porkLeg = [
+  meaning({ "order-khao-kha-moo": "Pork leg on rice." }, says.cook("order-khao-kha-moo")),
+  `${tomorrowTheWholeStreet} Bpâa Noi has written down pork leg for you, and that takes a whole night to cook!`,
+] as const;
+
+const whatSheWroteDown = when(firstDinner, {
+  "khao-kha-moo": [
+    meaning({ "order-som-tam": "Papaya salad." }, says.cook("order-som-tam")),
+    `${tomorrowTheWholeStreet} Bpâa Noi has written down papaya salad for you, and you never take that!`,
+  ],
+  unknown: porkLeg,
+  other: porkLeg,
+});
+
+const tellHerQuickly = { asks: "Tell her quickly:" };
+const friedRice = [
+  "You want to bring fried rice.",
+  answer("order-khao-pad-chicken", tellHerQuickly),
+] as const;
 
 const dictated = [
-  ...whatYouBring.asks.slice(0, -1),
+  whatSheWroteDown,
   when(firstDinner, {
     nothing: friedRice,
-    "khao-kha-moo": friedRice,
     unknown: friedRice,
-    other: [whatYouTakeMost(lineOf(firstDinner, "order-khao-pad-chicken"))],
+    other: [
+      told`You want to bring ${word(firstDinner, "fried rice")}.`,
+      answer(lineOf(firstDinner, "order-khao-pad-chicken"), tellHerQuickly),
+    ],
   }),
 ];
 
@@ -266,7 +281,6 @@ const withFriedRice = herList("fried rice");
 
 const withWhatYouTakeMost = when(firstDinner, {
   nothing: withFriedRice,
-  "khao-kha-moo": withFriedRice,
   unknown: withFriedRice,
   other: herList(word(firstDinner, "fried rice")),
 });
@@ -545,12 +559,13 @@ export const thirdWeek: readonly EveningScript[] = [
           afterYourLine({
             heat: [
               at("door", "fan"),
+              says.golf("yes-please#2"),
               "It is seven in the morning, and not hot at all yet.",
               large("Golf has brought you his fan."),
               "He has only one.",
             ],
-            learn: [at("door", "book"), firstSchoolBook],
-            food: [at("door", "pot"), riceInHisOnlyPot],
+            learn: [at("door", "book"), says.golf("yes-please#2"), firstSchoolBook],
+            food: [at("door", "pot"), says.golf("yes-please#2"), riceInHisOnlyPot],
           }),
           go("Take it in"),
         ],
@@ -1028,9 +1043,10 @@ export const thirdWeek: readonly EveningScript[] = [
       lengths({
         short: dictated,
         long: [
+          whatSheWroteDown,
           whatYouBring,
           when(whatYouBring, {
-            "khao-kha-moo": ["So it is right, and you cook all night."],
+            "khao-kha-moo": ["And so you cook all night."],
             unknown: [],
           }),
         ],
@@ -1104,7 +1120,10 @@ export const thirdWeek: readonly EveningScript[] = [
     },
     notTonight: aboutAMeal,
     whole: [
-      "You cooked far too much, and some of it was still at home. Now Ploy has it in her lunch box, and she takes a big spoon. Between friends no polite word is needed.",
+      orBriefly(
+        "You cooked far too much, and some of it was still at home. Now Ploy has it in her lunch box, and she takes a big spoon. Between friends no polite word is needed.",
+        "You cooked far too much. Now Ploy has some in her lunch box, and she takes a big spoon.",
+      ),
       firstOf([needed(isItGood(you(asksForARating)))], [go("Ask her how it is")]),
       says.ploy("so-hot-today"),
       large("In this office it is as cold as in a fridge."),
@@ -1136,7 +1155,10 @@ export const thirdWeek: readonly EveningScript[] = [
       firstOf(
         [
           says.cook("core-do-it-like-this"),
-          "You were the first who told Bpâa Noi the truth about her soup. She doesn't talk about the weather. She shows you how much salt she takes.",
+          orBriefly(
+            "You were the first who told Bpâa Noi the truth about her soup. She doesn't talk about the weather. She shows you how much salt she takes.",
+            "You told Bpâa Noi the truth about her soup. So she shows you how much salt she takes.",
+          ),
           ...halfASpoon,
         ],
         [
