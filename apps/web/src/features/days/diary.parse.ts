@@ -50,6 +50,16 @@ export function parseLastTop(kept: string | undefined): LastTop | undefined {
   return lastTopSchema.safeParse(jsonIn(kept ?? "")).data;
 }
 
+/** How many days were opened, up to three, and when the last one was. */
+export interface OpenedDays {
+  readonly times: number;
+  readonly last: LocalDay;
+}
+
+export function parseOpenedDays(kept: string | null): OpenedDays | undefined {
+  return openedDaysSchema.safeParse(jsonIn(kept ?? "")).data;
+}
+
 function jsonIn(text: string): unknown {
   try {
     return JSON.parse(text);
@@ -62,6 +72,7 @@ const words = z.string();
 const moment = z.int().check(z.gte(0));
 const lastCopySchema = z.object({ day: z.iso.date(), at: moment });
 const lastTopSchema = z.object({ day: z.iso.date(), on: z.iso.date() });
+const openedDaysSchema = z.object({ times: moment, last: z.iso.date() });
 const copySchema = z.object({
   version: z.literal(1),
   day: z.iso.date(),

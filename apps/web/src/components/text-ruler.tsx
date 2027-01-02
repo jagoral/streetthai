@@ -1,10 +1,14 @@
 import { useLayoutEffect, useRef } from "react";
+import { flushSync } from "react-dom";
 
 export interface TextRulerProps {
   texts: readonly string[];
   /** The type of the texts. */
   className: string;
-  /** Hears the width of each text in px, again when the font has loaded or the text size changes. */
+  /**
+   * Hears the width of each text in px, again when the font has loaded or the text size changes. What it changes then
+   * shows in the same frame, so nobody sees the old layout around the new texts.
+   */
   onWidths: (widths: readonly number[]) => void;
 }
 
@@ -19,11 +23,15 @@ export function TextRuler({ texts, className, onWidths }: TextRulerProps) {
     const element = ruler.current;
     if (element === null) return;
     const measure = () =>
-      onWidths(
-        [...element.children].map((text) => Number.parseFloat(getComputedStyle(text).width)),
-      );
-    measure();
-    const observer = new ResizeObserver(measure);
+      [...element.children].map((text) => Number.parseFloat(getComputedStyle(text).width));
+    let known = measure();
+    onWidths(known);
+    const observer = new ResizeObserver(() => {
+      const widths = measure();
+      if (widths.every((width, index) => width === known[index])) return;
+      known = widths;
+      flushSync(() => onWidths(widths));
+    });
     observer.observe(element);
     return () => observer.disconnect();
   }, [onWidths, texts]);

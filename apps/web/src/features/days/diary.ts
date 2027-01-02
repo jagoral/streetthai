@@ -25,7 +25,7 @@ import { tooMany } from "./month-pictures.ts";
 /**
  * What the Learner told about their days, for *My Days*. It never leaves this phone by itself: `sync/area-stores.ts`
  * names everything that does, and the diary is not in it (ADR-0008). When the browser refuses to write, what was told
- * lasts until the app closes. No screen uses it yet: the first one adds it to the composition root (`router.tsx`).
+ * lasts until the app closes.
  */
 export interface Diary {
   /** The day that it is for the Learner. It begins at 4 in the morning. */

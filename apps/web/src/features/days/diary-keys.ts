@@ -7,3 +7,6 @@ export const dayKeyPrefix = "streetthai.days.v1:";
 export const lastTopKey = "streetthai.days-top.v1";
 export const lastCopyKey = "streetthai.days-copy.v1";
 export const notNowKey = "streetthai.days-not-now.v1";
+
+/** How often a day was opened, and when last. It only says whether the page still tells how to hold the button. */
+export const openedDaysKey = "streetthai.days-opened.v1";

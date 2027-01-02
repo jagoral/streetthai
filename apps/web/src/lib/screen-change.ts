@@ -68,6 +68,9 @@ export const carryChange: ScreenChange = {
   },
 };
 
+/** What every link does without a `viewTransition` of its own. */
+export const phoneChange: ScreenChange = { types: phoneTypes };
+
 /** The `viewTransition` of a tab that changes the screen at once, also from a page below another tab. */
 export const atOnce: ScreenChange = {
   types: (navigation) => {

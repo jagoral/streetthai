@@ -32,7 +32,7 @@ class Phone {
   }
 }
 
-const never = { steps: 0, isDue: false, isNew: true };
+const never = { steps: 0, isDue: false, isNew: true, isChecked: false };
 
 test("a line that was new on Monday is asked on Tuesday, on Friday and eight days later", () => {
   const phone = new Phone();
@@ -40,12 +40,27 @@ test("a line that was new on Monday is asked on Tuesday, on Friday and eight day
   expect(lines.read().knownLine("eaten-yet")).toEqual(never);
 
   lines.record("eaten-yet", "passed");
-  expect(lines.read().knownLine("eaten-yet")).toEqual({ steps: 0, isDue: false, isNew: false });
+  expect(lines.read().knownLine("eaten-yet")).toEqual({
+    steps: 0,
+    isDue: false,
+    isNew: false,
+    isChecked: true,
+  });
   phone.day = 5;
-  expect(lines.read().knownLine("eaten-yet")).toEqual({ steps: 0, isDue: true, isNew: false });
+  expect(lines.read().knownLine("eaten-yet")).toEqual({
+    steps: 0,
+    isDue: true,
+    isNew: false,
+    isChecked: true,
+  });
   lines.record("eaten-yet", "passed");
   phone.day = 8;
-  expect(lines.read().knownLine("eaten-yet")).toEqual({ steps: 1, isDue: true, isNew: false });
+  expect(lines.read().knownLine("eaten-yet")).toEqual({
+    steps: 1,
+    isDue: true,
+    isNew: false,
+    isChecked: true,
+  });
   lines.record("eaten-yet", "passed");
 
   phone.day = 15;
@@ -63,14 +78,29 @@ test("a line that could not be said aloud waits for the next visit, which can be
   lines.record("sorry", "passed");
 
   const today = phone.start().read();
-  expect(today.knownLine("hello")).toEqual({ steps: 0, isDue: true, isNew: false });
+  expect(today.knownLine("hello")).toEqual({
+    steps: 0,
+    isDue: true,
+    isNew: false,
+    isChecked: true,
+  });
   expect(today.due()).toEqual(["hello"]);
 
   phone.day = 5;
   lines.record("hello", "passed");
   lines.record("sorry", "unsaid");
-  expect(lines.read().knownLine("hello")).toEqual({ steps: 1, isDue: false, isNew: false });
-  expect(lines.read().knownLine("sorry")).toEqual({ steps: 0, isDue: true, isNew: false });
+  expect(lines.read().knownLine("hello")).toEqual({
+    steps: 1,
+    isDue: false,
+    isNew: false,
+    isChecked: true,
+  });
+  expect(lines.read().knownLine("sorry")).toEqual({
+    steps: 0,
+    isDue: true,
+    isNew: false,
+    isChecked: true,
+  });
 });
 
 test("what was read does not change with the next check", () => {
@@ -82,7 +112,12 @@ test("what was read does not change with the next check", () => {
 
   lines.record("hello", "passed");
 
-  expect(before.knownLine("hello")).toEqual({ steps: 0, isDue: true, isNew: false });
+  expect(before.knownLine("hello")).toEqual({
+    steps: 0,
+    isDue: true,
+    isNew: false,
+    isChecked: true,
+  });
   expect(before.due()).toEqual(["hello"]);
   expect(lines.read().due()).toEqual([]);
 });
@@ -100,10 +135,30 @@ test("nobody starts at zero: a phrase counts by the days on which it was met", (
   const known = phone.start().read();
 
   expect(known.knownLine("nice-to-meet-you")).toEqual(never);
-  expect(known.knownLine("hello")).toEqual({ steps: 1, isDue: false, isNew: false });
-  expect(known.knownLine("how-much")).toEqual({ steps: 1, isDue: true, isNew: false });
-  expect(known.knownLine("thank-you")).toEqual({ steps: 2, isDue: true, isNew: false });
-  expect(known.knownLine("sorry")).toEqual({ steps: 2, isDue: false, isNew: false });
+  expect(known.knownLine("hello")).toEqual({
+    steps: 1,
+    isDue: false,
+    isNew: false,
+    isChecked: false,
+  });
+  expect(known.knownLine("how-much")).toEqual({
+    steps: 1,
+    isDue: true,
+    isNew: false,
+    isChecked: false,
+  });
+  expect(known.knownLine("thank-you")).toEqual({
+    steps: 2,
+    isDue: true,
+    isNew: false,
+    isChecked: false,
+  });
+  expect(known.knownLine("sorry")).toEqual({
+    steps: 2,
+    isDue: false,
+    isNew: false,
+    isChecked: false,
+  });
   expect(known.due()).toEqual(["thank-you", "how-much"]);
   expect(phone.local.get(metDaysKey)).toBe(kept);
   expect(phone.local.has(lineChecksKey)).toBe(false);
@@ -118,6 +173,7 @@ test("its first check goes on from there, and later days on which it is met chan
     steps: 3,
     isDue: false,
     isNew: false,
+    isChecked: true,
   });
 
   phone.day = 24;
@@ -141,6 +197,7 @@ test("a phrase that is opened again on the day of its first check, and later, ke
       steps: 0,
       isDue: true,
       isNew: false,
+      isChecked: true,
     });
   }
 });

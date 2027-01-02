@@ -176,6 +176,7 @@ test("a line that was checked on the phone stands on the laptop where it stands 
     steps: 1,
     isDue: false,
     isNew: false,
+    isChecked: true,
   });
   expect(laptop.app().talks.nextEvening()).toBe(2);
   expect(laptop.app().talks.talksHeld()).toEqual(new Set(["out-to-eat"]));
@@ -248,6 +249,7 @@ test.each([
         steps: 0,
         isDue: false,
         isNew: false,
+        isChecked: true,
       });
     expect(phone.view()).toEqual(laptop.view());
   },
