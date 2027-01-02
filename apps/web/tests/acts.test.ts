@@ -23,7 +23,6 @@ test("“a lot” is 5, then 10, then 16, and then it begins again", () => {
     ),
   );
   expect(piles.map(({ pile }) => pile)).toEqual([5, 10, 16, 5]);
-  expect(piles.map(({ before }) => before)).toEqual([0, 5, 10, 0]);
 });
 
 test("a word acts once while the line is said, also when the voice tells of it twice or leaves one out", () => {
@@ -77,6 +76,20 @@ test("“not” sends the mango back, where it lies until the cat is told to lik
   });
   const then = after({ type: "answer", act: "not" }, { type: "begin" });
   expect(then).toMatchObject({ refusals: 1, moving: undefined });
+});
+
+test("the cat comes once, and whatever it is asked to do finds it there", () => {
+  const came = after({ type: "arrive" });
+  expect(came).toMatchObject({ isThere: true, moving: "arrive" });
+  expect(after({ type: "arrive" }, { type: "arrive" })).toEqual(came);
+  const events: readonly TableEvent[] = [
+    { type: "begin" },
+    { type: "answer", act: "not" },
+    reach(0),
+    tap(1),
+  ];
+  expect(events.map((event) => after(event).isThere)).toEqual([true, true, true, true]);
+  expect(emptyTable.isThere).toBe(false);
 });
 
 test("only a line of somebody else about the mango is answered, with its one word", () => {

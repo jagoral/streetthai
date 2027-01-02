@@ -1,22 +1,22 @@
-import type { ReactNode } from "react";
+import type { ReactNode, Ref } from "react";
 import styles from "./shelf.css?inline";
 
 /** It stands while the voice speaks, acts once after it, or shows in one still picture what it would do. */
 export type ShelfPose = "waits" | "acts" | "still";
 
 export interface ShelfDrawingProps {
-  pose: ShelfPose;
+  ref?: Ref<SVGSVGElement>;
   children: ReactNode;
 }
 
 /** The shelf as one picture, 300 wide and 108 high. What is drawn beyond that fills a wider shelf. */
-export function ShelfDrawing({ pose, children }: ShelfDrawingProps) {
+export function ShelfDrawing({ ref, children }: ShelfDrawingProps) {
   return (
     <>
       <style href="shelf" precedence="acts">
         {styles}
       </style>
-      <svg data-pose={pose} viewBox="0 0 300 108" className="shelf-drawing">
+      <svg ref={ref} viewBox="0 0 300 108" className="shelf-drawing">
         {children}
       </svg>
     </>

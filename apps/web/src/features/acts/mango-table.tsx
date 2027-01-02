@@ -1,93 +1,79 @@
-import { CatFace } from "../words/moving/cat-face.tsx";
-import { CatBody } from "./cat-body.tsx";
-import { Mango } from "./mango.tsx";
-import { pilePlaces } from "./pile-places.ts";
-import { pileSizes, type TablePose } from "./acts.ts";
+import { useId } from "react";
+import type { RideMotion } from "../../ride/ride-motion.ts";
+import type { TablePose } from "./acts.ts";
+import { CatArms, CatBehind, CatHead } from "./cat/cat-drawing.tsx";
 import styles from "./mango-table.css?inline";
+import { Mango } from "./mango.tsx";
+import { useStage } from "./stage.ts";
+import { TableStage } from "./table-stage.ts";
 
 export interface MangoTableProps {
   pose: TablePose;
+  motion: RideMotion;
 }
 
 /**
  * A mango on the Learner's own table, and the cat that does what their line says. It lies over the small wall of the
- * gecko, in the coordinates of that picture.
+ * gecko, in the coordinates of that picture, and stands nearer where the picture is high enough for it.
  */
-export function MangoTable({ pose }: MangoTableProps) {
-  const { likes, nods, refusals, pile, before, piles, moving } = pose;
-  const isHolding = likes > 0;
-  const isBuried = pile === pileSizes.at(-1);
+export function MangoTable({ pose, motion }: MangoTableProps) {
+  const drawing = useStage(createTable, pose, motion);
+  const edge = useId();
+  const { isThere, likes, refusals, pile, piles, moving } = pose;
   return (
     <>
       <style href="mango-table" precedence="acts">
         {styles}
       </style>
       <svg
+        ref={drawing}
         aria-hidden="true"
         data-slot="mango-table"
-        data-holds={isHolding}
-        data-refuses={!isHolding && refusals > 0}
+        data-there={isThere}
+        data-holds={likes > 0}
+        data-refuses={likes === 0 && refusals > 0}
         data-moves={moving}
-        data-eyes={isBuried ? "wide" : isHolding ? "shut" : "half"}
         viewBox="0 0 342 262"
-        className="absolute inset-0 size-full"
+        className="absolute inset-0 size-full overflow-visible"
       >
-        <path
-          d="M168 212L164 252H171L176 212ZM248 212L252 252H245L240 212Z"
-          className="table-legs"
-        />
-        <g transform="translate(180 206) scale(.84)">
-          <g className="table-cat">
-            <CatBody />
-            <g key={`${nods} ${likes}`} className="table-cat-head">
-              <g transform="translate(0 -46) scale(.86)">
-                <CatFace />
-                <HalfLids />
-              </g>
+        <defs>
+          <clipPath id={`${edge}-cat`}>
+            <path d="M-400 -400H400V0H-400Z" />
+          </clipPath>
+          <clipPath id={`${edge}-paws`}>
+            <path d="M-400 -400H400V2.5H-400Z" />
+          </clipPath>
+        </defs>
+        <g className="table-legs">
+          <path d="M168 212L165 240H172L176 212ZM248 212L251 240H244L240 212Z" />
+        </g>
+        <g className="table-near">
+          <g transform="translate(180 206) scale(.84)">
+            <g className="table-cat" clipPath={`url(#${edge}-cat)`}>
+              <CatBehind />
+            </g>
+            <g data-stands="mango" className="table-mango">
+              <Mango hasLeaf />
+            </g>
+            <g className="table-head" clipPath={`url(#${edge}-cat)`}>
+              <CatHead />
             </g>
           </g>
-        </g>
-        <rect x="158" y="206" width="100" height="8" rx="3" className="table-top" />
-        <g className="table-mango">
-          <g key={likes} className="table-mango-held">
-            <Mango hasLeaf />
-          </g>
-        </g>
-        <g transform="translate(180 206) scale(.84)">
-          <g className="table-cat">
-            <path d="M-10 -30V-16" className="table-arm table-arm-left" />
-            <path d="M10 -30V-16" className="table-arm table-arm-right" />
-          </g>
-        </g>
-        {pilePlaces.slice(0, pile).map(([x, y], place) => (
-          <g key={`${piles} ${place}`} transform={`translate(${218 + x} ${198 - y})`}>
-            <g
-              data-slot="fallen-mango"
-              data-falls={place >= before}
-              style={{ animationDelay: `${(place - before) * 60}ms` }}
-            >
-              <g transform={`rotate(${((place * 47) % 50) - 25}) scale(.5)`}>
+          <rect x="158" y="206" width="100" height="8" rx="3" className="table-top" />
+          <g transform="translate(180 206) scale(.84)">
+            <g className="table-arms" clipPath={`url(#${edge}-paws)`}>
+              <CatArms />
+            </g>
+            {Array.from({ length: pile }, (_, place) => (
+              <g key={`${piles} ${place}`} data-slot="fallen-mango" opacity="0">
                 <Mango />
               </g>
-            </g>
+            ))}
           </g>
-        ))}
+        </g>
       </svg>
     </>
   );
 }
 
-/** They hang half down: the cat has seen this before. */
-function HalfLids() {
-  return (
-    <g className="table-lids cat-features">
-      <path d="M-12.500 -6H-4.500V-2.300H-12.500ZM4.500 -6H12.500V-2.300H4.500Z" fill="#f0b368" />
-      <path
-        d="M-12 -2.300H-5M5 -2.300H12"
-        stroke="#33201c"
-        strokeWidth="1.500"
-        strokeLinecap="round"
-      />
-    </g>
-  );
-}
+const createTable = () => new TableStage();

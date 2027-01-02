@@ -4,23 +4,25 @@ import { Mango } from "../acts/mango.tsx";
 
 export interface ThingProps {
   name: ActingThing | undefined;
+  /** Whether a paw pushes it: then its left edge is where that of a mango is. */
+  isPushed?: boolean;
 }
 
 /** A thing that a line is about. It stands on the line 0, and without a drawing of its own it is a mango. */
-export function Thing({ name }: ThingProps) {
-  const Drawing = drawings.find(([thing]) => thing === name)?.[1] ?? WholeMango;
-  return <Drawing />;
+export function Thing({ name, isPushed = false }: ThingProps) {
+  const [, Drawing, reach] = drawings.find(([thing]) => thing === name) ?? mango;
+  return (
+    <g transform={isPushed ? `translate(${reach - mangoReach} 0)` : undefined}>
+      <Drawing />
+    </g>
+  );
 }
 
 /** The things that have a drawing here. */
 export const drawnThings = (): readonly ActingThing[] => drawings.map(([thing]) => thing);
 
 function WholeMango() {
-  return (
-    <g transform="translate(0 -14.500)">
-      <Mango hasLeaf />
-    </g>
-  );
+  return <Mango hasLeaf />;
 }
 
 function Chilli() {
@@ -129,12 +131,17 @@ function Cube({ x, y, fill, shade }: CubeProps) {
   );
 }
 
-const drawings: readonly (readonly [ActingThing, ComponentType])[] = [
-  ["bag", Bag],
-  ["chilli", Chilli],
-  ["coriander", Coriander],
-  ["ice", Ice],
-  ["mango", WholeMango],
-  ["rice", Rice],
-  ["sugar", Sugar],
+/** How far a thing reaches to the left. */
+const mangoReach = 13;
+
+const mango = ["mango", WholeMango, mangoReach] as const;
+
+const drawings: readonly (readonly [ActingThing, ComponentType, reach: number])[] = [
+  mango,
+  ["bag", Bag, 20],
+  ["chilli", Chilli, 20],
+  ["coriander", Coriander, 20],
+  ["ice", Ice, 17],
+  ["rice", Rice, 26],
+  ["sugar", Sugar, 20],
 ];
