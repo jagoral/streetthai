@@ -120,10 +120,18 @@ export interface SpeakMoment extends Speaks, Means {
    * speaks without taking one has said `line`.
    */
   readonly either?: readonly ChoiceOption[];
-  /** `meaning`: the English. `whole`: the whole line, with its voice and its tones. */
+  /**
+   * `meaning`: the English. `whole`: the whole line, with its voice and its tones. `read`: the same line, because of
+   * `cannotHear`.
+   */
   readonly helped: Help;
   /** One step more: the English where it isn't shown yet, then the whole line. Missing after that. */
   readonly help?: Press;
+  /**
+   * A voice of this screen didn't play. The whole line then stands there in writing, and nobody asked for help. Missing
+   * once it stands there.
+   */
+  readonly cannotHear?: Press;
 }
 
 /** Never say on the page that they have it wrong. */
@@ -236,6 +244,7 @@ export function momentNow({ visit, street }: TalkRecord): Moment | undefined {
     ...(isEvening && { isEvening }),
     told,
     step: { at: visit.step, of: visit.steps },
+    ...(visit.evening !== null && { evening: visit.evening }),
   };
   const press = (does: Does): Press => ({ at, does });
   const blank = <Field extends string>(needs: Field): Blank<Field> => ({ at, needs });
@@ -294,7 +303,11 @@ export function momentNow({ visit, street }: TalkRecord): Moment | undefined {
         ...(either !== undefined && { either }),
         ...meansOf(check),
         helped: help,
-        ...(help !== "whole" && { help: press(`help-${helpAfter(now.state)}`) }),
+        ...(help !== "whole" &&
+          help !== "read" && {
+            help: press(`help-${helpAfter(now.state)}`),
+            cannotHear: press("help-read"),
+          }),
       };
     }
     case "line":
@@ -359,6 +372,8 @@ interface InVisit {
    * more.
    */
   readonly step: Step;
+  /** Missing in one more talk. */
+  readonly evening?: number;
 }
 
 interface Means {

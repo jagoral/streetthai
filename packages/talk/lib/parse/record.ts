@@ -101,6 +101,7 @@ const factSchema = z.discriminatedUnion("kind", [
     answer: z.object(answer),
     questionLine: z.exactOptional(z.string()),
     askedBy: z.exactOptional(z.string()),
+    more: z.exactOptional(z.string()),
     evening: z.exactOptional(count),
   }),
 ]);

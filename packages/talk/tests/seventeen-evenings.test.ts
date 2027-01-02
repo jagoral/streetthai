@@ -141,7 +141,7 @@ const momentsOf = (evening: number) =>
 const textsOn = ({ told }: Moment) => told.map(textOfTold);
 
 describe("seventeen Evenings in a row", () => {
-  test("each ends with its question, in every length, without the Pass, nodding and without a word", () => {
+  test("each ends with its question, in every length, with the free lines alone, nodding and without a word", () => {
     for (const walk of everyWay) {
       const ends = walk.map(({ moments }) => moments.at(-1)?.kind);
       expect(ends).toEqual(Array.from({ length: 17 }, () => "done"));

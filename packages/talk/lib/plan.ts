@@ -83,6 +83,13 @@ export function startOneMore(options: StartOptions): TalkRecord {
   return begin(record, planOneMore(withOwed(options)), world.day);
 }
 
+/** "Never ask me to speak" was switched while a visit runs. It counts for every turn that isn't over. */
+export function withSilence(record: TalkRecord, isSilent: boolean): TalkRecord {
+  const { visit } = record;
+  if (visit === null || visit.isSilent === isSilent) return record;
+  return { ...record, visit: { ...visit, isSilent } };
+}
+
 export function isLeft(record: TalkRecord, world: TalkWorld): boolean {
   const { visit, street } = record;
   return (
@@ -178,9 +185,7 @@ function linesPlanned(shop: Workshop, talk: BigTalk): readonly LineId[] | undefi
 }
 
 function goingOn({ record, isSilent = false }: StartOptions): TalkRecord {
-  const { visit } = record;
-  if (visit === null || visit.isSilent === isSilent) return record;
-  return { ...record, visit: { ...visit, isSilent } };
+  return withSilence(record, isSilent);
 }
 
 function keptQuietSince({ scripts }: TalkWorld, evening: number): ReadonlySet<PersonId> {

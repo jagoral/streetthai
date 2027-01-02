@@ -12,7 +12,7 @@ export const where = {
   /** A whole talk, as `addressOfTalk` names it, and the newest one without an address. */
   held: "/new/days/held",
   people: "/new/days/people",
-  /** Today's talk, and a whole one again with its name behind the `#`. */
+  /** Today's talk, over the whole screen and outside the frame with the three places. */
   talk: "/new/talk",
   phrases: "/new/phrases",
   place: "/new/phrases/places/$id",

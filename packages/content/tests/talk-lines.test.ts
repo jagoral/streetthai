@@ -143,6 +143,15 @@ describe("a line by its id", () => {
     );
   });
 
+  test("tells for which ids it can be asked", async () => {
+    const lines = await catalog.loadTalkLines(["core-where-is-the-toilet"]);
+    expect(["hello", "core-where-is-the-toilet", "nobody-looked"].map(lines.has)).toEqual([
+      true,
+      true,
+      false,
+    ]);
+  });
+
   test("labels each line of a verb or a hobby as the Word Set that shows it", async () => {
     const { wordSets } = await catalog.loadLists();
     const shown = Object.entries({ ...verbUses, ...hobbyUses }).flatMap(([word, uses]) => {

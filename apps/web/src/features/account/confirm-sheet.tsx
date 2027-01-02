@@ -85,7 +85,7 @@ function comesAlong(
   return [
     isAnythingRemoved ? " What was removed here is removed from your account too." : "",
     hasNameToo
-      ? ` The app then also uses the name, the country, the work or the last talk at the drinks stall from this ${device}.`
+      ? ` The app then also uses what else was left on this ${device}: the name, the country, the work, the days that somebody told about, or the last talk.`
       : "",
   ].join("");
 }
