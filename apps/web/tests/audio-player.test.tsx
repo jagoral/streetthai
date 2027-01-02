@@ -6,6 +6,7 @@ import {
   ClipPlaybackError,
   createHtmlAudioPlayer,
   type AudioPlayer,
+  type ClipEnd,
 } from "../src/audio/audio-player.ts";
 import { networkClips, type KeptClips } from "../src/audio/kept-clips.ts";
 import { silenced, withQuietPart } from "../src/audio/quiet-part.ts";
@@ -23,7 +24,7 @@ beforeAll(async () => {
 test.concurrent("the HTML audio player plays a clip and resolves when it ends", async () => {
   const { player, elements } = recordingPlayer();
 
-  await tap(() => player.play(clipUrl));
+  expect(await tap(() => player.play(clipUrl))).toBe("ended");
 
   expect(elements).toHaveLength(1);
   expect(elements[0]?.src).toContain(clipUrl);
@@ -33,12 +34,13 @@ test.concurrent("the HTML audio player plays a clip and resolves when it ends", 
 test.concurrent("stop resolves the clip it interrupts, and the next clip reuses the same audio element", async () => {
   const { player, elements } = recordingPlayer();
 
-  await tap(() => {
+  const end = await tap(() => {
     const playing = player.play(clipUrl);
     player.stop();
     return playing;
   });
 
+  expect(end).toBe("stopped");
   const [audio] = elements;
   expect(audio?.paused).toBe(true);
   expect(audio?.ended).toBe(false);
@@ -105,7 +107,7 @@ test.concurrent("a part ends the clip that plays, and a whole clip still plays a
     const playing = player.play(clipUrl);
     await nextEvent(elements[0], "playing");
     player.playPart(clipUrl, { from: 0.1, to: 0.2 });
-    await playing;
+    expect(await playing).toBe("stopped");
   });
   expect(elements[0]?.paused).toBe(true);
   expect(elements[0]?.ended).toBe(false);
@@ -200,7 +202,7 @@ test.concurrent("stop while the device is asked ends the clip in silence", async
     await asked.promise;
     player.stop();
     answer.resolve(undefined);
-    await expect(playing).resolves.toBeUndefined();
+    await expect(playing).resolves.toBe("stopped");
   });
 });
 
@@ -210,7 +212,7 @@ test.concurrent("a clip replaced by another resolves, and only the new clip repo
 
   await tap(async () => {
     const first = player.play(clipUrl).then(
-      () => outcomes.push("first stopped"),
+      (end) => outcomes.push(`first ${end}`),
       (error: unknown) => outcomes.push(`first failed: ${String(error)}`),
     );
     const second = player.play("/missing-clip.mp3").catch((error: unknown) => {
@@ -571,13 +573,13 @@ function recordingPlayer(clips?: KeptClips): RecordingPlayer {
 
 // PLATFORM: vitest@5.1.2 gives concurrent tests one deadline, so `userEvent` can get the time left of a
 // test that ended. The one real click is in `beforeAll`; after it the page may play sound.
-async function tap(action: () => Promise<void>): Promise<void> {
-  let outcome: Promise<void> | undefined;
+async function tap<T>(action: () => Promise<T>): Promise<T> {
+  let outcome: Promise<T> | undefined;
   const button = document.createElement("button");
   button.addEventListener("click", () => (outcome = action()));
   button.click();
   if (outcome === undefined) throw new Error("the tap did not run its action");
-  await outcome;
+  return outcome;
 }
 
 function nextEvent(audio: HTMLAudioElement | undefined, type: string): Promise<void> {
@@ -628,7 +630,7 @@ test.concurrent("stop ends a clip that waits for its silent part", async () => {
 test("a tap on a clip that still loads starts the element in silence, and sounds the clip when it is there", async () => {
   const { player, elements, asked, answer } = slowPlayer();
   void player.load(clipUrl);
-  let playing: Promise<void> | undefined;
+  let playing: Promise<ClipEnd> | undefined;
   await tap(() => {
     playing = player.play(clipUrl);
     expect(elements[0]?.src).toMatch(silentSound);
@@ -696,7 +698,7 @@ test("of two quick taps only the last clip sounds, also when the first one comes
   void player.load(first);
   void player.load(last);
   const sounded: string[] = [];
-  let playing: readonly Promise<void>[] = [];
+  let playing: readonly Promise<ClipEnd>[] = [];
   await tap(() => {
     playing = [player.play(first), player.play(last)];
     elements[0]?.addEventListener("playing", () => {
@@ -704,7 +706,7 @@ test("of two quick taps only the last clip sounds, also when the first one comes
     });
     return Promise.resolve();
   });
-  await playing[0];
+  expect(await playing[0]).toBe("stopped");
   const bytes = await clipBytes();
   answer(bytes, last);
   await expect.poll(() => sounded).toHaveLength(1);
@@ -717,12 +719,12 @@ test("of two quick taps only the last clip sounds, also when the first one comes
 test("a second play of the clip that is awaited ends the first at once", async () => {
   const { player, elements, asked, answer } = slowPlayer();
   void player.load(clipUrl);
-  let playing: readonly Promise<void>[] = [];
+  let playing: readonly Promise<ClipEnd>[] = [];
   await tap(() => {
     playing = [player.play(clipUrl), player.play(clipUrl)];
     return Promise.resolve();
   });
-  await playing[0];
+  expect(await playing[0]).toBe("stopped");
   expect(elements[0]?.src).toMatch(silentSound);
   answer(await clipBytes());
   await playing[1];
@@ -733,8 +735,8 @@ test("a second play of the clip that is awaited ends the first at once", async (
 test("a tap after a single word starts the element in silence again", async () => {
   const { player, elements, answer } = slowPlayer();
   void player.load(clipUrl);
-  let first: Promise<void> | undefined;
-  let second: Promise<void> | undefined;
+  let first: Promise<ClipEnd> | undefined;
+  let second: Promise<ClipEnd> | undefined;
   await tap(() => {
     first = player.play(clipUrl);
     player.playPart(clipUrl, { from: 0.1, to: 0.2 });
@@ -743,7 +745,7 @@ test("a tap after a single word starts the element in silence again", async () =
     expect(elements[0]?.paused).toBe(false);
     return Promise.resolve();
   });
-  await first;
+  expect(await first).toBe("stopped");
   answer(await clipBytes());
   await second;
   expect(elements[0]?.ended).toBe(true);
@@ -752,13 +754,13 @@ test("a tap after a single word starts the element in silence again", async () =
 test("a clip that comes after the page was left never sounds", async () => {
   const { player, elements, answer } = slowPlayer();
   const loading = player.load(clipUrl);
-  let playing: Promise<void> | undefined;
+  let playing: Promise<ClipEnd> | undefined;
   await tap(() => {
     playing = player.play(clipUrl);
     return Promise.resolve();
   });
   player.stop();
-  await playing;
+  expect(await playing).toBe("stopped");
   answer(await clipBytes());
   await loading;
   await framesPassed();

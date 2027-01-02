@@ -9,7 +9,7 @@ import {
   type RefObject,
 } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
-import { useClipPlayback } from "../../audio/use-clip-playback.ts";
+import { useClipPlayback, type ClipBreak } from "../../audio/use-clip-playback.ts";
 import type { Clock } from "../../billing/clock.ts";
 import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
 import { browserMotion, type RideMotion } from "../../ride/ride-motion.ts";
@@ -68,8 +68,8 @@ export interface PlayAllHere {
   readonly showRow: (index: number) => void;
   /** Hears that the clip of the row that Play all is at came to its end. */
   readonly onHeard: () => void;
-  /** Hears that it did not: it could not load, or the browser stopped it, as a call does. */
-  readonly onBroken: (reason: "failed" | "stopped") => void;
+  /** Hears that it did not, and why. */
+  readonly onBroken: (reason: ClipBreak) => void;
 }
 
 /**
@@ -283,7 +283,7 @@ export function usePlayAll({
   );
   const onHeard = useCallback(() => send({ type: "heard" }), []);
   const onBroken = useCallback(
-    (reason: "failed" | "stopped") => send({ type: reason === "failed" ? "failed" : "stop" }),
+    (reason: ClipBreak) => send({ type: reason === "failed" ? "failed" : "stop" }),
     [],
   );
 

@@ -1,5 +1,5 @@
 import type { ClipTime } from "@streetthai/content";
-import type { AudioPlayer, ClipReading, PlayOptions } from "../src/audio/audio-player.ts";
+import type { AudioPlayer, ClipEnd, ClipReading, PlayOptions } from "../src/audio/audio-player.ts";
 import type { ClipPart } from "../src/audio/part-player.ts";
 
 /**
@@ -28,15 +28,16 @@ export class FakeAudioPlayer implements AudioPlayer {
   }
 
   /** Settles a few steps after the clip is over, as the real player does, and not at once. */
-  async play(url: string, { playbackRate = 1 }: PlayOptions = {}): Promise<void> {
+  async play(url: string, { playbackRate = 1 }: PlayOptions = {}): Promise<ClipEnd> {
     this.#end();
     this.speed = playbackRate;
     this.started.push(url);
-    const finished = new Promise<void>((resolve, reject) => {
+    const finished = new Promise<ClipEnd>((resolve, reject) => {
       this.#resolveCurrent = resolve;
       this.#rejectCurrent = reject;
     });
-    await Promise.all([Promise.resolve(), finished]);
+    const [, end] = await Promise.all([Promise.resolve(), finished]);
+    return end;
   }
 
   prepare(url: string, { playbackRate = 1 }: PlayOptions = {}): void {
@@ -79,7 +80,7 @@ export class FakeAudioPlayer implements AudioPlayer {
   }
 
   finish(): void {
-    this.#end();
+    this.#end("ended");
   }
 
   fail(error: Error): void {
@@ -88,12 +89,12 @@ export class FakeAudioPlayer implements AudioPlayer {
   }
 
   #clipTime: ClipTime | undefined;
-  #resolveCurrent: (() => void) | undefined;
+  #resolveCurrent: ((end: ClipEnd) => void) | undefined;
   #rejectCurrent: ((error: Error) => void) | undefined;
 
-  #end(): void {
+  #end(end: ClipEnd = "stopped"): void {
     this.silent = undefined;
-    this.#resolveCurrent?.();
+    this.#resolveCurrent?.(end);
     this.#clear();
   }
 

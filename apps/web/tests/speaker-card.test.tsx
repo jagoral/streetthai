@@ -247,6 +247,21 @@ test("the switches reach a card that is open: written words, and every voice slo
   expect(world.audio.started).toHaveLength(1);
 });
 
+test("when something else sounds the card is over, and it does not go on with its next line", async () => {
+  const { world, ends } = openCard({ slowerPlease: again.spoken });
+  await expectStarted(world, 1);
+  await finishClip(world);
+  await expectEnds(ends, [{ hasFailed: false }]);
+  await slower.click();
+  await expectStarted(world, 2);
+
+  world.audio.playPart("a-word.mp3", { from: 0, to: 1 });
+
+  await expectEnds(ends, [{ hasFailed: false }, { hasFailed: false }]);
+  await expect.element(play).toBeVisible();
+  expect(world.audio.started).toHaveLength(2);
+});
+
 test("with the keyboard alone one reaches Play, the English and Slower, in this order", async () => {
   openCard();
   const names: (string | null | undefined)[] = [];
