@@ -260,20 +260,22 @@ test("with the keyboard alone one reaches Play, the English and Slower, in this 
 
 test("the wave fills while the voice speaks, and is never empty or full for good", async () => {
   const { world } = openCard();
-  const filled = () =>
-    document.querySelector<SVGPathElement>('[data-slot="wave-filled"]')?.style.clipPath;
   await expectStarted(world, 1);
-  await expect.poll(filled, { interval: 4 }).toBe("inset(-1px 100% -1px 0px)");
+  await expect.poll(waveFilled, { interval: 4 }).toBe("inset(-1px 100% -1px 0px)");
 
   const half = (question.spoken.clip?.timing?.length ?? 0) / 2;
   soundTo(world, question.spoken, half);
-  expect(Number.parseFloat(filled()?.split(" ")[1] ?? "")).toBeCloseTo(50, -1);
+  expect(Number.parseFloat(waveFilled()?.split(" ")[1] ?? "")).toBeCloseTo(50, -1);
   await finishClip(world);
-  await expect.poll(filled, { interval: 4 }).toBe("");
+  await expect.poll(waveFilled, { interval: 4 }).toBe("");
 });
 
 async function expectEnds(ends: readonly LineEnd[], all: readonly LineEnd[]): Promise<void> {
   await expect.poll(() => ends, { interval: 4 }).toEqual(all);
+}
+
+function waveFilled(): string | undefined {
+  return document.querySelector<SVGPathElement>('[data-slot="wave-filled"]')?.style.clipPath;
 }
 
 function soundsWritten(): number {

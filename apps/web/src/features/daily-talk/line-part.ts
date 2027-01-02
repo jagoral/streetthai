@@ -8,7 +8,6 @@ export function differingWords(line: WordLine, other: WordLine): readonly LineWo
   const words = lineWords(line);
   const matches = matchWords(lineWords(other), words);
   const isOther = (_: LineWord, index: number) => matches[index] === undefined;
-  const isSaid = ({ isParticle }: LineWord) => !isParticle;
   const between = words.slice(words.findIndex(isOther), words.findLastIndex(isOther) + 1);
   const differing = between.filter(isSaid);
   return differing.length > 0 ? differing : words.filter(isSaid);
@@ -31,4 +30,8 @@ export function nameOf({ syllables }: LineWord, meaning: string | undefined): st
   const sounds = syllables.map(({ soundSpelling }) => soundSpelling).join("-");
   const tones = syllables.map(({ tone }) => `${tone} tone`).join(", ");
   return [sounds, meaning, tones].filter((part) => part !== undefined).join(", ");
+}
+
+function isSaid({ isParticle }: LineWord): boolean {
+  return !isParticle;
 }

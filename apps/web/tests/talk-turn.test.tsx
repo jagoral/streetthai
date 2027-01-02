@@ -47,7 +47,7 @@ interface EveningProps {
 function Evening({ voice, onEvent }: EveningProps) {
   const [step, setStep] = useState<"turn" | "sounds">("turn");
   const [phase, setPhase] = useState<TurnPhase>("ready");
-  const [help, setHelp] = useState<LineHelp>("none");
+  const [shownHelp, setShownHelp] = useState<LineHelp>("none");
   const [slowerTaps, setSlowerTaps] = useState(0);
   const [missed, setMissed] = useState<number>();
 
@@ -69,7 +69,7 @@ function Evening({ voice, onEvent }: EveningProps) {
     <AnswerPage
       voice={voice}
       phase={phase}
-      help={help}
+      help={shownHelp}
       missed={missed}
       slowerTaps={slowerTaps}
       onEvent={(event) => {
@@ -90,7 +90,7 @@ function Evening({ voice, onEvent }: EveningProps) {
             setPhase("ready");
             break;
           case "help":
-            setHelp(help === "none" ? "meaning" : "whole");
+            setShownHelp(shownHelp === "none" ? "meaning" : "whole");
             break;
           case "slower":
             setSlowerTaps(slowerTaps + 1);
@@ -182,11 +182,7 @@ test("rule 24: after 15 seconds of speaking the last dot is still empty", async 
 test("while the Learner speaks the voice stops, the buttons beside go, and nothing moves", async () => {
   const { world } = await openEvening();
   soundTo(world, talkLine("im-good#2").spoken, 0.3);
-  const still = () =>
-    ["h1", '[data-slot="speaker-card"]', '[data-slot="hold-to-say"]', '[data-slot="place"]']
-      .map((part) => document.querySelector(part))
-      .map((part) => part && boxOf(part));
-  const before = still();
+  const before = placesOfParts();
 
   const finger = fingerOn(speak);
   await finger.down();
@@ -195,7 +191,7 @@ test("while the Learner speaks the voice stops, the buttons beside go, and nothi
   for (const name of ["Help", "I can't talk here"]) {
     await expect.element(page.getByRole("button", { name })).not.toBeInTheDocument();
   }
-  expect(still()).toEqual(before);
+  expect(placesOfParts()).toEqual(before);
 
   pass(world, 400);
   await finger.up();
@@ -206,8 +202,8 @@ test("while the Learner speaks the voice stops, the buttons beside go, and nothi
     .element(page.getByRole("status"))
     .toHaveTextContent("That was very short. Say the whole sentence.");
   await expect.element(help).toBeVisible();
-  expect(still().slice(0, 1)).toEqual(before.slice(0, 1));
-  expect(still().slice(2)).toEqual(before.slice(2));
+  expect(placesOfParts().slice(0, 1)).toEqual(before.slice(0, 1));
+  expect(placesOfParts().slice(2)).toEqual(before.slice(2));
   await expectStarted(world, 2);
   expect(world.audio.started.at(-1)).toBe(urls.again);
 });
@@ -262,12 +258,11 @@ test("the dots leave the row in which they counted, and lie down along the tone 
   await holdAnimations();
 
   show((voice) => <AnswerPage voice={voice} phase="heard" />);
-  const bending = () => [...document.querySelectorAll('[data-slot="bending-dot"]')].map(boxOf);
-  const starts = bending();
+  const starts = bendingDots();
   expect(starts.map(({ left }, at) => Math.abs(left - (row[at] ?? 0)) <= 3)).not.toContain(false);
   expect(new Set(starts.map(({ top }) => Math.round(top))).size).toBe(1);
   for (const animation of document.getAnimations()) animation.finish();
-  expect(new Set(bending().map(({ top }) => Math.round(top))).size).toBeGreaterThan(3);
+  expect(new Set(bendingDots().map(({ top }) => Math.round(top))).size).toBeGreaterThan(3);
 });
 
 test("the line ends as the tone lines of every other line in the app", async () => {
@@ -303,6 +298,8 @@ test("a turn goes on with the keyboard alone", async () => {
   expect(events.map(({ type }) => type)).toEqual(["help", "began", "said", "go"]);
 });
 
+type Box = ReturnType<typeof boxOf>;
+
 async function sayIt(world: Parameters<typeof pass>[0], ms: number): Promise<void> {
   const finger = fingerOn(speak);
   await finger.down();
@@ -317,6 +314,16 @@ function dots(): readonly Element[] {
   return [...document.querySelectorAll('[data-slot="voice-dot"]')].filter((dot) =>
     dot.checkVisibility({ visibilityProperty: true }),
   );
+}
+
+function bendingDots(): readonly Box[] {
+  return [...document.querySelectorAll('[data-slot="bending-dot"]')].map(boxOf);
+}
+
+function placesOfParts(): readonly (Box | null)[] {
+  return ["h1", '[data-slot="speaker-card"]', '[data-slot="hold-to-say"]', '[data-slot="place"]']
+    .map((part) => document.querySelector(part))
+    .map((part) => part && boxOf(part));
 }
 
 function filledDots(): number {

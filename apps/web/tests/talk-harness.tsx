@@ -124,14 +124,16 @@ export interface TalkFinger {
 
 /** Takes back "less motion", which every test has, until the test ends. */
 export async function allowMotion(): Promise<void> {
-  const setMotion = (value: string) =>
-    cdp().send("Emulation.setEmulatedMedia", {
-      features: [{ name: "prefers-reduced-motion", value }],
-    });
   onTestFinished(async () => {
     await setMotion("reduce");
   });
   await setMotion("no-preference");
+}
+
+async function setMotion(value: "reduce" | "no-preference"): Promise<void> {
+  await cdp().send("Emulation.setEmulatedMedia", {
+    features: [{ name: "prefers-reduced-motion", value }],
+  });
 }
 
 interface VoicedProps {

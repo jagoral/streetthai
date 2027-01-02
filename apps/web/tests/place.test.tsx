@@ -28,13 +28,16 @@ const cup = { zoom: 2, x: 0.86, y: 0.5, height: 300 };
 
 async function openPlace(first: PlaceProps) {
   await page.viewport(390, 844);
-  const place = (props: PlaceProps) => (
+  const show = mountTalk(talkWorld(), () => <PlaceAlone {...first} />);
+  return (next: PlaceProps) => show(() => <PlaceAlone {...next} />);
+}
+
+function PlaceAlone(props: PlaceProps) {
+  return (
     <TalkScreen>
       <Place {...props} />
     </TalkScreen>
   );
-  const show = mountTalk(talkWorld(), () => place(first));
-  return (next: PlaceProps) => show(() => place(next));
 }
 
 test("a place stands from edge to edge, and no view shows what is outside the picture", async () => {
@@ -144,7 +147,27 @@ const turn = {
 
 test("two screens of the same form have every button in the same place", async () => {
   await page.viewport(390, 844);
-  const foot = (props: TalkFootProps, words: number) => (
+  const show = mountTalk(talkWorld(), () => (
+    <FootBelow words={1} foot={{ ...turn, help: "help" }} />
+  ));
+
+  const first = middlesOfButtons();
+  expect(first).toHaveLength(3);
+  show(() => <FootBelow words={30} foot={{ ...turn, help: "slower" }} />);
+  expect(middlesOfButtons()).toEqual(first);
+  show(() => <FootBelow words={3} foot={{ ...turn, help: "help", speaking: "quietly" }} />);
+  expect(middlesOfButtons().slice(0, 2)).toEqual(first.slice(0, 2));
+  show(() => <FootBelow words={3} foot={{ ...turn, speaking: "never" }} />);
+  expect(middlesOfButtons()).toEqual(first.slice(1, 2));
+});
+
+interface FootBelowProps {
+  words: number;
+  foot: TalkFootProps;
+}
+
+function FootBelow({ words, foot }: FootBelowProps) {
+  return (
     <TalkScreen>
       <Place picture={desk} view={views.desk} />
       <TalkGround>
@@ -152,21 +175,10 @@ test("two screens of the same form have every button in the same place", async (
           <p key={at}>What she says.</p>
         ))}
       </TalkGround>
-      <TalkFoot {...props} />
+      <TalkFoot {...foot} />
     </TalkScreen>
   );
-  const show = mountTalk(talkWorld(), () => foot({ ...turn, help: "help" }, 1));
-  const buttons = () => page.getByRole("button").elements().map(placeOf);
-
-  const first = buttons();
-  expect(first).toHaveLength(3);
-  show(() => foot({ ...turn, help: "slower" }, 30));
-  expect(buttons()).toEqual(first);
-  show(() => foot({ ...turn, help: "help", speaking: "quietly" }, 3));
-  expect(buttons().slice(0, 2)).toEqual(first.slice(0, 2));
-  show(() => foot({ ...turn, speaking: "never" }, 3));
-  expect(buttons()).toEqual(first.slice(1, 2));
-});
+}
 
 test("who can't or never wants to speak gets Done instead, and the way back only for now", async () => {
   await page.viewport(390, 844);
@@ -217,13 +229,12 @@ test("when a turn is over its buttons stay where they are, and none of them answ
     <TalkFoot {...turn} help="help" isOver={isOver} onEvent={onEvent} />
   );
   const show = mountTalk(talkWorld(), () => foot(false));
-  const buttons = () => [...document.querySelectorAll("button")];
-  const before = buttons().map(boxOf);
+  const before = allButtons().map(boxOf);
 
   show(() => foot(true));
-  expect(buttons().map(boxOf)).toEqual(before);
+  expect(allButtons().map(boxOf)).toEqual(before);
   await userEvent.tab();
-  expect(buttons()).not.toContain(document.activeElement);
+  expect(allButtons()).not.toContain(document.activeElement);
   for (const { left, top } of before) {
     expect(document.elementFromPoint(left + 20, top + 50)?.closest("button") ?? null).toBeNull();
   }
@@ -266,7 +277,16 @@ function shots(): readonly Element[] {
   return [...document.querySelectorAll('[data-slot="place-shot"]')];
 }
 
-function placeOf(button: Element): string {
-  const { left, top, width } = boxOf(button);
-  return [left + width / 2, top].map(Math.round).join(" ");
+function allButtons(): readonly Element[] {
+  return [...document.querySelectorAll("button")];
+}
+
+function middlesOfButtons(): readonly string[] {
+  return page
+    .getByRole("button")
+    .elements()
+    .map((button) => {
+      const { left, top, width } = boxOf(button);
+      return [left + width / 2, top].map(Math.round).join(" ");
+    });
 }

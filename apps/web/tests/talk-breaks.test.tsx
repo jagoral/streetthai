@@ -95,6 +95,8 @@ const screens: Readonly<Record<string, (voice: TalkVoice) => ReactNode>> = {
   ),
 };
 
+const grounds = ["desk", "stairs", "stall", "ride", "door"] as const;
+
 const sizes = [
   [320, 568, 1],
   [360, 640, 1],
@@ -111,10 +113,10 @@ test.each(
   const part = screens[screen];
   if (part === undefined) throw new Error("no such screen");
   mountTalk(world, part);
-  if (world.audio.started.length > 0) {
-    world.audio.fail(new ClipPlaybackError("no signal"));
-    await expect.element(page.getByText("No sound right now. Read it.").first()).toBeVisible();
-  }
+  const isSounding = world.audio.started.length > 0;
+  if (isSounding) world.audio.fail(new ClipPlaybackError("no signal"));
+  const noSound = page.getByText("No sound right now. Read it.");
+  await expect.poll(() => noSound.elements().length > 0, { interval: 4 }).toBe(isSounding);
   await expect.poll(laidOut, { interval: 4 }).toBe(true);
 
   const [middle, foot, bar] = ["talk-middle", "talk-foot", "talk-bar"].map(slot);
@@ -132,46 +134,43 @@ test.each(
   expect(boxOf(middle).height).toBeGreaterThan(height * 0.3);
 });
 
-test.each(["light", "dark"])(
-  "every word of a talk is readable in the %s theme, and every answer has an edge",
-  async (theme) => {
+test.each(["light", "dark"].flatMap((theme) => grounds.map((ground) => [theme, ground] as const)))(
+  "in the %s theme every word is readable on the ground of the %s, and every answer has an edge",
+  async (theme, ground) => {
     await page.viewport(390, 844);
     document.documentElement.classList.toggle("dark", theme === "dark");
     const world = talkWorld();
-    const show = mountTalk(world, () => null);
-    for (const ground of ["desk", "stairs", "stall", "ride", "door"] as const) {
-      show((voice) => (
-        <TalkScreen ground={ground}>
-          <TalkGround
-            card={
-              <SpeakerCard
-                speaker={longName}
-                line={talkLine("im-good#2").spoken}
-                meaning="Have you eaten yet?"
-                voice={{ ...voice, isWritten: true }}
-                isInEnglish={false}
-                isFirstOfVisit={false}
-                isHushed
-                pointsTo={0}
-              />
-            }
-          >
-            <NewLine
-              line={talkLine("brought-you-something").spoken}
-              meaning="I've brought you something."
-              over="Tell her:"
-              voice={voice}
-              comes="stands"
+    mountTalk(world, (voice) => (
+      <TalkScreen ground={ground}>
+        <TalkGround
+          card={
+            <SpeakerCard
+              speaker={longName}
+              line={talkLine("im-good#2").spoken}
+              meaning="Have you eaten yet?"
+              voice={{ ...voice, isWritten: true }}
+              isInEnglish={false}
+              isFirstOfVisit={false}
               isHushed
-              canChange
+              pointsTo={0}
             />
-          </TalkGround>
-        </TalkScreen>
-      ));
-      const answer = page.getByRole("button", { name: "Change" }).element();
-      expect(ringContrast(answer), ground).toBeGreaterThanOrEqual(3);
-      expectReadable(slot("talk-middle"), '[data-slot="tone-syllable-text"]');
-    }
+          }
+        >
+          <NewLine
+            line={talkLine("brought-you-something").spoken}
+            meaning="I've brought you something."
+            over="Tell her:"
+            voice={voice}
+            comes="stands"
+            isHushed
+            canChange
+          />
+        </TalkGround>
+      </TalkScreen>
+    ));
+    const answer = page.getByRole("button", { name: "Change" }).element();
+    expect(ringContrast(answer)).toBeGreaterThanOrEqual(3);
+    expectReadable(slot("talk-middle"), '[data-slot="tone-syllable-text"]');
   },
 );
 
