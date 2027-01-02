@@ -115,19 +115,84 @@ export const cart = (k, width = 78) =>
   R("#e4ebf5", -width / 2 - 4, 0, width + 8, 7, 3) +
   wheel(k, -width * 0.28, 31, 7) +
   wheel(k, width * 0.28, 31, 7);
-const tin = (y) =>
-  P(coral, `M-21 ${y - 15}H21V${y - 5}Q21 ${y} 16 ${y}H-16Q-21 ${y}-21 ${y - 5}Z`) +
-  P(coral2, `M8 ${y - 15}H21V${y - 5}Q21 ${y} 16 ${y}H4Q8 ${y - 6} 8 ${y - 15}Z`) +
-  R("#f4ab98", -16, y - 11, 4, 7, 2) +
-  R(cream, -23, y - 16.5, 46, 4, 2);
-/** Ploy's lunch: three tins in a carrier. It stands on 0,0, 55 wide and 67 high. */
+export const egg =
+  P("#ffffff", "M-12-14C-13-19-5-21 0-20C6-22 14-18 12-14C9-10-8-10-12-14Z") +
+  E(yellow, 0, -17, 4.5, 3);
+const broccoli = (x, y, size) =>
+  at(
+    x,
+    y,
+    size,
+    L("#a9c47d", 5, "M0 0V-6") +
+      C("#6b8a3e", 5, -10, 5.5) +
+      C("#86b063", -5, -9, 5.5) +
+      C("#86b063", 0, -13, 6),
+  );
+const carrots = [
+  [13, 21, 4],
+  [18, 25, -3],
+  [23, 22, 3],
+]
+  .map(([x, high, turn]) =>
+    at(
+      x,
+      -3,
+      1,
+      R("#f0973c", -2.3, -high, 4.6, high, 1.6) + R("#dc7f2a", 0.7, -high, 1.6, high, 0.8),
+      turn,
+    ),
+  )
+  .join("");
+const rice =
+  P("#fffaf0", "M-25-5V-12C-25-23-4-23-4-12V-5Q-4-3-6-3H-23Q-25-3-25-5Z") +
+  P("#e6dcc6", "M-9-18.500Q-4-17-4-12V-7H-6Q-5-13-9-18.500Z");
+const lunchFood = rice + broccoli(2, -3, 1) + broccoli(7, -6, 0.8) + carrots;
+const glassBox = (inside) =>
+  R("#d3ebf2", -27, -31, 54, 31, 6) +
+  inside +
+  R("#a9d3e0", -27, -4, 54, 4, 2) +
+  P("#ffffff", "M-24.500-25H-22V-9Q-22-7-23.200-7T-24.500-9Z");
+/** Ploy's lunch: a glass box with its lid on, so that the food is in sight. It stands on 0,0, 60 wide and 38 high. */
 export const lunch =
-  L(steel2, 3.4, "M-26-6V-52Q-26-64-14-64H14Q26-64 26-52V-6") +
-  R(wood, -11, -67, 22, 6, 3) +
-  [0, -15.5, -31].map(tin).join("") +
-  P(steel, "M-22-46.500C-20-56-10-58 0-58S20-56 22-46.500Z") +
-  P(steel2, "M7-57.800C15-57 20.500-54 22-46.500H10C10-51 9-55 7-57.800Z") +
-  C(wood, 0, -59, 3);
+  glassBox(lunchFood + at(-9, -8, 0.8, egg)) +
+  R(coral, -28.5, -38, 57, 9, 3.5) +
+  R(coral2, 10, -38, 18.5, 9, 3.5) +
+  R(coral2, -30, -35, 6, 12, 2) +
+  R(coral2, 24, -35, 6, 12, 2);
+const lidBehind = at(
+  21,
+  -1,
+  1,
+  R(coral2, -12, -50, 30, 50, 6) +
+    R(coral, -14, -50, 29, 50, 6) +
+    R("#f4ab98", -9.5, -45.5, 20, 41, 4),
+  9,
+);
+const rim = R("#f1f8fb", -28.5, -33, 57, 4, 2);
+const bigSpoon =
+  L(steel2, 3.4, "M0 0V-24") + E(steel, 0, -30, 6, 9) + E("#dfe6f0", -1.5, -31.5, 2, 5);
+/** Where it stands on Ploy's desk. A bag of mango has room on both sides of it. */
+export const lunchPlace = [73, 90, 0.84];
+/** The same box without its lid, full and with a spoon in it. `behind` is the colour of the wall, where the lid was. */
+export const openLunch = (behind) =>
+  R(behind, -30.5, -39, 61, 20, 0) +
+  lidBehind +
+  at(-4, -20, 1, bigSpoon, -14) +
+  glassBox("") +
+  rim +
+  `<g transform="scale(1 1.34)">${lunchFood}</g>` +
+  R("#a9d3e0", -27, -4, 54, 4, 2) +
+  at(-9, -16, 0.9, egg);
+/** The same box when she has eaten: a few grains of rice, and the spoon. */
+export const eatenLunch = (behind) =>
+  R(behind, -30.5, -39, 61, 20, 0) +
+  lidBehind +
+  glassBox(
+    at(-13, -6, 1, bigSpoon, 38) +
+      P("#fffaf0", "M-20-4Q-19-7-16-6T-11-4ZM12-4Q14-7 16-5.500T20-4Z") +
+      E("#fffaf0", 4, -5.5, 2, 1.1),
+  ) +
+  rim;
 export const helmet =
   P(yellow, "M-17 1C-19-18-6-25 4-24S22-12 19-5C8-8-2-8-6 1Z") +
   P(yellow2, "M7-23.500C18-20 21-11 19-5L9-7.500C12-13 11-19 7-23.500Z");
@@ -184,9 +249,6 @@ export const plate = (food = "") =>
 export const mound = (front, back) =>
   P(front, "M-16-5C-16-20 16-20 16-5Z") +
   P(back, "M6-15.300C12-14 16-10 16-5H8C9-9 8-12 6-15.300Z");
-export const egg =
-  P("#ffffff", "M-12-14C-13-19-5-21 0-20C6-22 14-18 12-14C9-10-8-10-12-14Z") +
-  E(yellow, 0, -17, 4.5, 3);
 export const chili = (turn, x = 0, y = 0) =>
   at(
     x,

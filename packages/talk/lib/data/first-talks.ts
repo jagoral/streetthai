@@ -19,6 +19,7 @@ const withPloy: Turns = [
   says.ploy("im-good#2"),
   you(["there-yet#1", "not-yet-hungry"]),
   you("and-you"),
+  at("desk", "lunch-eaten"),
   says.ploy(["ive-eaten", "eaten-already"]),
   "She holds out a banana.",
   says.ploy("yes-please#2"),

@@ -157,6 +157,8 @@ test("everything that the story puts into a street can move", async () => {
     [...picture.querySelectorAll("[data-part]")].map((part) => part.getAttribute("data-part")),
   );
   expect(Object.fromEntries(files.map(({ name }, index) => [name, parts[index]]))).toEqual({
+    "ploy/desk lunch-eaten": ["lunch-eaten"],
+    "ploy/desk lunch-open": ["lunch-open"],
     "ride/motorbike box": ["box"],
     "ride/motorbike box-open": ["small-helmet", "box"],
     "ride/motorbike box-with-ticket": ["box", "ticket"],

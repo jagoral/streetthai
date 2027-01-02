@@ -26,7 +26,13 @@ export interface Direction {
 export const directions: Readonly<Record<string, Direction>> = {
   "It is her again.": { speaker: "A woman with keys" },
   "She means your last meal.": { view: view(2, 0.86, 0.5, 300) },
-  "So she takes two bananas, and one is for you.": { view: view(1.9, 0.68, 0.72) },
+  "She holds out a banana.": { view: { ...view(1, 0.5, 0.72), clearTo: 0.83 } },
+  "You cooked far too much, and some of it was still at home. Now Ploy has it in her lunch box, and she takes a big spoon. Between friends no polite word is needed.":
+    { view: view(1.6, 0.46, 0.5) },
+  "You cooked far too much. Now Ploy has some in her lunch box, and she takes a big spoon.": {
+    view: view(1.6, 0.46, 0.5),
+  },
+  "So she takes two bananas, and one is for you.": { view: view(1.9, 0.1, 0.72) },
   "In the evening you order the same again at the stall. She puts a plate in front of you.": {
     view: view(1.2, 0.42, 0.5),
   },
@@ -40,7 +46,7 @@ export const directions: Readonly<Record<string, Direction>> = {
     tells: "Three bags hang on the knob of your door.",
   },
   "It is a fourth bag, and she holds it out to you.": { view: view(1.2, 0.58, 0.44) },
-  "Her own lunch is still closed.": { view: view(1.7, 0.44, 0.52) },
+  "Her own lunch is still closed.": { view: view(1.7, 0.49, 0.52) },
   "Ploy is hungry. Say it as your landlady did.": { view: view(1, 0.5, 0.5, 300) },
   "She has eaten half of it already.": { view: view(2, 0.86, 0.5) },
   "Golf opens his door, but only a little.": { view: view(2.1, 0.95, 0.6) },
@@ -68,7 +74,7 @@ export const directions: Readonly<Record<string, Direction>> = {
   },
 
   "Ploy looks up from her screen.": { view: view(1.35, 0.6, 0.36) },
-  "Her lunch box is still closed.": { view: view(1.7, 0.44, 0.52, 334) },
+  "Her lunch box is still closed.": { view: view(1.7, 0.49, 0.52, 334) },
   "You have had nothing since breakfast, and your stomach is loud.": { view: view(2, 0.86, 0.5) },
   "She takes her bag and waits for you.": { view: view(1.5, 0.75, 0.5) },
   "The food comes, and you try it.": { view: view(1.7, 0.4, 0.66) },
@@ -98,7 +104,7 @@ export const directions: Readonly<Record<string, Direction>> = {
     view: view(1.6, 0.3, 0.26),
   },
   "You have eaten, and you put your money on the table. She pushes it back.": {
-    view: view(2.3, 0.54, 0.48),
+    view: view(1.5, 0.42, 0.46),
   },
   "She looks into her pan for a very long time.": { view: pan() },
   "She never forgets an order. So she knows very well who it was.": { view: pan() },

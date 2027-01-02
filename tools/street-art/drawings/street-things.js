@@ -13,7 +13,10 @@ import {
   coral,
   cream,
   fan,
+  eatenLunch,
+  lunchPlace,
   lyingHelmet,
+  openLunch,
   navy,
   parcel,
   part,
@@ -114,6 +117,11 @@ const byHeadlight = (k) =>
   part("headlight", 115, 38, 1, C("#ffd27a", 0, 0, 7.5) + C("#fffdf2", 0, 0, 5));
 
 const things = {
+  // both lie over the shut box of the scene and hide its lid
+  "ploy/desk": {
+    "lunch-eaten": (k) => part("lunch-eaten", ...lunchPlace, eatenLunch(k.lilac[0])),
+    "lunch-open": (k) => part("lunch-open", ...lunchPlace, openLunch(k.lilac[0])),
+  },
   "ride/motorbike": {
     box: (k) => onStool(k, box(parcel())),
     "box-open": (k) => onStool(k, open),

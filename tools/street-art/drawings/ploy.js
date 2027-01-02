@@ -12,6 +12,7 @@ import {
   egg,
   lampOf,
   lunch,
+  lunchPlace,
   mound,
   navy,
   paper,
@@ -36,10 +37,12 @@ import {
 } from "./one-hand.js";
 import { group, room } from "./scene.js";
 
-const banana =
+const peel =
   P(yellow, "M-13-9C-9-1 4 2 13-6C14-7 13-9 12-9C4-5-5-6-10-12C-12-13-14-11-13-9Z") +
-  P(yellow2, "M-10-4C-3 1 6 1 13-6C14-7 13-9 12-9C6-3-3-2-10-4Z") +
-  R("#8c5a4e", -14, -14, 4, 4, 1);
+  P(yellow2, "M-10-4C-3 1 6 1 13-6C14-7 13-9 12-9C6-3-3-2-10-4Z");
+// two of them on one stem
+const bananas =
+  at(-12, -12, 0.95, at(12, 12, 1, peel), -24) + peel + R("#8c5a4e", -15, -15.5, 5, 5.5, 1.5);
 const screen =
   R(navy, -27, -60, 54, 44, 5) +
   R("#dfe8f4", -22, -55, 44, 34, 2) +
@@ -72,9 +75,9 @@ export default group({
   desk: (k) =>
     onDesk(k, 90) +
     part("screen", 20, 90, 1, screen) +
-    part("lunch", 72, 90, 1, lunch) +
-    part("bananas", 112, 90, 0.95, at(-2, -5, 0.9, banana, -14) + at(1, 0, 1, banana)) +
-    part("coffee", 144, 90, 1.15, coffee),
+    part("lunch", ...lunchPlace, lunch) +
+    part("bananas", 16.5, 90, 0.95, bananas) +
+    part("coffee", 149, 90, 1.15, coffee),
   "lunch-two": lunchForTwo(at(9, -15, 0.7, chili(-12)) + at(1, -8, 0.7, chili(10))),
   "lunch-two-not-spicy": lunchForTwo(""),
   "lunch-four": (k) =>

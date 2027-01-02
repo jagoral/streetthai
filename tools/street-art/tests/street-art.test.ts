@@ -26,7 +26,13 @@ test("there is a drawing of every picture in each of its formats", () => {
 
 test("everything that the story puts somewhere lies over a picture that is there, and is as large", () => {
   const things = drawings.filter(({ over }) => over !== undefined);
-  expect(countsByGroup(things)).toEqual({ ride: 5 + 1, stall: 3 + 1, trips: 3, wall: 6 + 8 });
+  expect(countsByGroup(things)).toEqual({
+    ploy: 2,
+    ride: 5 + 1,
+    stall: 3 + 1,
+    trips: 3,
+    wall: 6 + 8,
+  });
   const sizes = new Map(drawings.map(({ file, size }) => [file, `${size.width} x ${size.height}`]));
   const astray = things.filter(({ file, over = "" }) => sizes.get(file) !== sizes.get(over));
   expect(astray.map(({ file }) => file)).toEqual([]);

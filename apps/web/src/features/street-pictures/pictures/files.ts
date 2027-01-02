@@ -142,6 +142,8 @@ import homeBoxingTile from "./home-boxing-tile.svg?url&no-inline";
 import homeDoorTile from "./home-door-tile.svg?url&no-inline";
 import homeSaturdayTile from "./home-saturday-tile.svg?url&no-inline";
 import ployDeskTile from "./ploy-desk-tile.svg?url&no-inline";
+import ployDeskTileLunchEaten from "./ploy-desk-tile-lunch-eaten.svg?url&no-inline";
+import ployDeskTileLunchOpen from "./ploy-desk-tile-lunch-open.svg?url&no-inline";
 import ployLunchFourTile from "./ploy-lunch-four-tile.svg?url&no-inline";
 import ployLunchTwoNotSpicyTile from "./ploy-lunch-two-not-spicy-tile.svg?url&no-inline";
 import ployLunchTwoTile from "./ploy-lunch-two-tile.svg?url&no-inline";
@@ -596,6 +598,10 @@ export const streetPictureSizes = {
 } as const;
 
 export const streetThingFiles = {
+  "ploy/desk": {
+    "lunch-eaten": ployDeskTileLunchEaten,
+    "lunch-open": ployDeskTileLunchOpen,
+  },
   "ride/motorbike": {
     box: rideMotorbikeTileBox,
     "box-open": rideMotorbikeTileBoxOpen,
