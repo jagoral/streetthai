@@ -1,7 +1,17 @@
 import type { Moment } from "@streetthai/talk";
-import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+  type MouseEvent,
+} from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
+import { useTable } from "../acts/use-acting.ts";
 import { Place } from "../daily-talk/place.tsx";
 import { SoundSheet } from "../daily-talk/sound-sheet.tsx";
 import { TalkBar } from "../daily-talk/talk-bar.tsx";
@@ -13,22 +23,19 @@ import { AgainBody } from "./again-body.tsx";
 import { shotOf, type Shot } from "./camera.ts";
 import { ChoiceBody } from "./choice-body.tsx";
 import { DayBody } from "./day-body.tsx";
-import { DoneBody } from "./done-body.tsx";
+import { lineActs } from "./line-acts.ts";
 import { LineBody } from "./line-body.tsx";
 import { EnvelopeCard } from "./night.tsx";
 import {
   bigTalkInDays,
   bigTalkNamed,
-  pictureOf,
   sceneAt,
-  wall,
   type BigTalkNamed,
   type StoryNow,
 } from "./scenes.ts";
 import { SilentPhoneBody } from "./silent-phone-body.tsx";
 import { TalkNowProvider, type TalkNow } from "./talk-now.ts";
 import { StoryBody } from "./story-body.tsx";
-import { TodayBody } from "./today-body.tsx";
 import { TurnBody, type Turn } from "./turn-body.tsx";
 import { inSentence } from "../daily-talk/talk-text.ts";
 import { voicesOf } from "./turn-words.ts";
@@ -42,11 +49,18 @@ export interface TalkPageProps extends TalkSource {
   readonly clock?: TalkClock;
   /** A whole talk that the Learner would like to have again. Without it, or with one that nobody knows, it is today's talk. */
   readonly talkAgain?: string | undefined;
-  /** The cross on *Today*. In the middle of a talk it only goes back there. */
-  readonly onLeave: () => void;
+  /** Back to where they came from: by the cross, and by itself once the talk is over. What was said counts already. */
+  readonly onLeave: (how: LeftHow) => void;
 }
 
-/** The Daily Talk over the whole screen, from "Start" to "Done for now". */
+export interface LeftHow {
+  /** Three sounds in a row did not come. */
+  readonly isSoundMissing: boolean;
+  /** They would like today's talk instead of the whole one. */
+  readonly toToday?: true;
+}
+
+/** The Daily Talk over the whole screen, from "Start" on *Today* until it is done. */
 export function TalkPage({ onLeave, clock, talkAgain, ...source }: TalkPageProps) {
   const talk = useTalk(source);
   const [sounds, setSounds] = useState(0);
@@ -57,7 +71,7 @@ export function TalkPage({ onLeave, clock, talkAgain, ...source }: TalkPageProps
   return talk === undefined ? (
     <TalkScreen ground="stairs">
       <h1 aria-busy="true" className="sr-only">
-        Today
+        Daily talk
       </h1>
     </TalkScreen>
   ) : (
@@ -79,6 +93,10 @@ interface OpenPageProps extends Pick<TalkPageProps, "talkAgain" | "onLeave"> {
   switches: TalkSource["dailyTalk"]["switches"];
 }
 
+const MangoTable = lazy(async () => ({
+  default: (await import("../acts/mango-table.tsx")).MangoTable,
+}));
+
 interface VisitOnPage {
   readonly isOpen: boolean;
   readonly canTalk: boolean;
@@ -87,63 +105,61 @@ interface VisitOnPage {
   readonly before?: { readonly at: number; readonly text: string } | undefined;
 }
 
-const beforeStart: VisitOnPage = { isOpen: false, canTalk: true, hasAskedForSound: false };
-
+/** A talk begins and ends on *Today*. Whoever opens this page without one goes there. */
 function OpenPage({ talk, voice, isVoiceHeard, switches, talkAgain, onLeave }: OpenPageProps) {
-  const [visit, setVisit] = useState(beforeStart);
-  const [again, setAgain] = useState(() => bigTalkNamed(talkAgain));
+  const [again] = useState(() => bigTalkNamed(talkAgain));
+  const [visit, setVisit] = useState<VisitOnPage>(() => ({
+    isOpen: again === undefined,
+    canTalk: true,
+    hasAskedForSound: false,
+    before: whatWasBefore(talk),
+  }));
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const [silentInRow, setSilentInRow] = useState(0);
   const change = (next: Partial<VisitOnPage>) => setVisit((now) => ({ ...now, ...next }));
-  const bar = (progress: Moment["step"] | undefined, leave: () => void) => (
-    <TalkBar
-      progress={progress && { step: progress.at, of: progress.of }}
-      isSoundOff={voice.isOff}
-      onEvent={({ type }) => (type === "leave" ? leave() : setIsSheetOpen(true))}
-    />
-  );
   const hear = useCallback(({ hasFailed }: LineEnd) => {
     setSilentInRow((now) => (hasFailed ? now + 1 : 0));
   }, []);
   const isSoundMissing = silentInRow >= 3;
-  const isDone = talk.moment?.kind === "done";
-  const open = (isNew: boolean) =>
-    setVisit((now) => ({
-      ...(isNew ? beforeStart : now),
-      isOpen: true,
-      before: isNew ? undefined : whatWasBefore(talk),
-    }));
+  const { moment } = talk;
+  const isOver = visit.isOpen && (moment === undefined || moment.kind === "done");
+  const leave = useEffectEvent(() => onLeave({ isSoundMissing }));
+  useEffect(() => {
+    if (isOver) leave();
+  }, [isOver]);
+  const bar = (progress: Moment["step"] | undefined) => (
+    <TalkBar
+      progress={progress && { step: progress.at, of: progress.of }}
+      isSoundOff={voice.isOff}
+      onEvent={({ type }) =>
+        type === "leave" ? onLeave({ isSoundMissing }) : setIsSheetOpen(true)
+      }
+    />
+  );
   return (
     <>
-      {visit.isOpen && talk.moment !== undefined ? (
-        <RunningTalk
-          talk={talk}
-          moment={talk.moment}
-          voice={voice}
-          isVoiceHeard={isVoiceHeard}
-          switches={switches}
-          visit={visit}
-          onChange={change}
-          onHeard={hear}
-          isSoundMissing={isSoundMissing}
-          bar={(step) => bar(step, isDone ? onLeave : () => change({ isOpen: false }))}
-          onLeave={onLeave}
-        />
-      ) : again === undefined ? (
-        <Today
-          talk={talk}
-          isSoundMissing={isSoundMissing}
-          bar={bar(undefined, onLeave)}
-          onOpen={open}
-        />
-      ) : (
+      {again !== undefined && !visit.isOpen ? (
         <TalkAgain
           talk={talk}
           again={again}
-          bar={bar(undefined, onLeave)}
-          onOpen={() => open(true)}
-          onToday={() => setAgain(undefined)}
+          bar={bar(undefined)}
+          onOpen={() => change({ isOpen: true, before: undefined })}
+          onToday={() => onLeave({ isSoundMissing, toToday: true })}
         />
+      ) : (
+        moment !== undefined && (
+          <RunningTalk
+            talk={talk}
+            moment={moment}
+            voice={voice}
+            isVoiceHeard={isVoiceHeard}
+            switches={switches}
+            visit={visit}
+            onChange={change}
+            onHeard={hear}
+            bar={bar}
+          />
+        )
       )}
       <SoundSheet
         isOpen={isSheetOpen}
@@ -156,30 +172,9 @@ function OpenPage({ talk, voice, isVoiceHeard, switches, talkAgain, onLeave }: O
   );
 }
 
-interface TodayProps {
+interface TalkAgainProps {
   talk: Talk;
-  isSoundMissing: boolean;
   bar: React.ReactNode;
-  onOpen: (isNew: boolean) => void;
-}
-
-function Today({ talk, isSoundMissing, bar, onOpen }: TodayProps) {
-  const { today, nextEvening } = talk;
-  const story: StoryNow = { evening: nextEvening, isRunning: false };
-  const isDone = today.state === "done";
-  const scene = isDone ? wall : sceneAt(today.place, today.left?.to?.id, story, today);
-  const picture = pictureOf(scene, isDone ? {} : today, story, "asleep");
-  return (
-    <TalkScreen ground={scene.ground}>
-      <Place picture={picture} view={scene === wall ? todayView : scene.wide}>
-        {bar}
-      </Place>
-      <TodayBody talk={talk} isSoundMissing={isSoundMissing} onOpen={onOpen} />
-    </TalkScreen>
-  );
-}
-
-interface TalkAgainProps extends Pick<TodayProps, "talk" | "bar"> {
   again: BigTalkNamed;
   onOpen: () => void;
   onToday: () => void;
@@ -207,12 +202,11 @@ function TalkAgain({ talk, again, bar, onOpen, onToday }: TalkAgainProps) {
   );
 }
 
-interface RunningTalkProps extends Omit<OpenPageProps, "talkAgain"> {
+interface RunningTalkProps extends Omit<OpenPageProps, "talkAgain" | "onLeave"> {
   moment: Moment;
   visit: VisitOnPage;
   onChange: (next: Partial<VisitOnPage>) => void;
   onHeard: (end: LineEnd) => void;
-  isSoundMissing: boolean;
   bar: (step: Moment["step"]) => React.ReactNode;
 }
 
@@ -225,9 +219,7 @@ function RunningTalk({
   visit,
   onChange,
   onHeard,
-  isSoundMissing,
   bar,
-  onLeave,
 }: RunningTalkProps) {
   const moment = withWhatWasBefore(stored, visit.before);
   const { evening = talk.nextEvening, at, step } = moment;
@@ -239,6 +231,7 @@ function RunningTalk({
   const [firstCardAt, setFirstCardAt] = useState<number>();
   const [wholeTalk, setWholeTalk] = useState<string>();
   const [plays, setPlays] = useState({ at, taps: 0 });
+  const table = useTable();
   const middle = useRef<HTMLDivElement>(null);
   const { onPointerDownCapture, isStray } = useOwnPress();
 
@@ -263,6 +256,10 @@ function RunningTalk({
     voice,
     story,
     shot,
+    actingOf(line) {
+      const acts = shot.hasTable ? lineActs[line] : undefined;
+      return acts && { acts, tell: table.tell };
+    },
     speaking: neverSpeaks ? "never" : visit.canTalk ? "aloud" : "quietly",
     onCanTalk: (canTalk) => onChange({ canTalk }),
     firstCardAt,
@@ -301,7 +298,19 @@ function RunningTalk({
         isDark={isNight && !hasMoreContrast}
         {...(moves !== undefined && { moves })}
       >
-        <Place picture={shot.picture} view={shot.view} tells={tells} isDark={isNight}>
+        <Place
+          picture={shot.picture}
+          view={shot.view}
+          tells={tells}
+          isDark={isNight}
+          inside={
+            shot.hasTable && (
+              <Suspense>
+                <MangoTable pose={table.pose} />
+              </Suspense>
+            )
+          }
+        >
           {shows === "envelope" && <EnvelopeCard told={moment.told} />}
           {bar(step)}
         </Place>
@@ -348,22 +357,6 @@ function RunningTalk({
         return <ChoiceBody key={at} moment={moment} />;
       case "your-day":
         return <DayBody key={at} moment={moment} />;
-      case "done":
-        return (
-          <DoneBody
-            key={at}
-            moment={moment}
-            isSoundMissing={isSoundMissing}
-            onHearWhole={setWholeTalk}
-            onOneMore={() =>
-              talk.begin(talk.minutes, "one more", () => {
-                setFirstCardAt(undefined);
-                onChange({ canTalk: true, hasAskedForSound: false, before: undefined });
-              })
-            }
-            onLeave={onLeave}
-          />
-        );
       default:
         return null;
     }
@@ -427,5 +420,3 @@ function withWhatWasBefore(moment: Moment, before: VisitOnPage["before"]): Momen
     told: [{ is: "sentence", text: before.text, isNote: false }, ...moment.told],
   };
 }
-
-const todayView = { zoom: 1.12, x: 0.42, y: 0.44, height: 330 };

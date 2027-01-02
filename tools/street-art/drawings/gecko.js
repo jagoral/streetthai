@@ -3,7 +3,7 @@
 //   draw({ place, size, mood, theme })
 //
 //   place  "wall"        he is large on the wall, with lamp, moth and door (342 x 262)
-//          "wall-small"  the same wall, he is about 127 px long on a phone of 390 px. What may stand on it is in wall.js
+//          "wall-small"  a plain wall, he is on its left and about 120 px long on a phone of 390 px. What may stand on it is in wall.js
 //          "picture"     his round picture; under 60 px it has fewer spots and a larger eye
 //          "alone"       only he, on no background, in a square
 //   size   the width in px (342, 342, 56 and 240 if you leave it out)
@@ -747,9 +747,8 @@ const PLACE = {
 };
 const cone = (x, r, a, b, y) =>
   `M${x - r} ${y}C${x - r - 12} ${y + 50} ${x - a} 150 ${x - b} 231H${x + b}C${x + a} 150 ${x + r + 12} ${y + 50} ${x + r} ${y}Z`;
-const scene = ({ mood, theme, small }) => {
-  const W = PLACE[theme],
-    go = (x, html) => (small ? `<g transform="translate(${x})">${html}</g>` : html);
+const scene = ({ mood, theme }) => {
+  const W = PLACE[theme];
   const moth = `<g transform="translate(300 42) rotate(-28)"><path d="M0 -4C-4 -3 -11 3 -13 9C-8 11 -3 9 0 5C3 9 8 11 13 9C11 3 4 -3 0 -4Z" fill="${W.wing}"/><path d="M-9 5.500Q-5 5 -1.500 2M9 5.500Q5 5 1.500 2" stroke="${W.moth}" stroke-width="1.200" fill="none"/><ellipse cy="1.500" rx="1.900" ry="6" fill="${W.moth}"/><path d="M-.8 -4L-4 -8M.8 -4L4 -8" stroke="${W.moth}" stroke-width=".9"/></g>`;
   const shoe = (x, a) =>
     `<g transform="translate(${x} 250) rotate(${a})"><path d="${blob([
@@ -768,8 +767,42 @@ const scene = ({ mood, theme, small }) => {
   const lamp = `<path d="M238.200 0H241.800V16H238.200Z" fill="${W.lamp}"/><path d="M226 36H254C254 44 248 48.500 240 48.500S226 44 226 36Z" fill="${W.glow}"/><path d="M211 37C211 21 224 12 240 12S269 21 269 37Z" fill="${W.lamp}"/><path d="M211 37C211 21 224 12 240 12C228 16 221 25 221 37Z" fill="${W.lit}"/>`;
   const door = `<path d="M287 238V74Q287 68 293 68H402V238Z" fill="${W.frame}"/><path d="M295 238V76H402V238Z" fill="${W.door}"/><rect x="305" y="88" width="80" height="58" rx="3" fill="${W.panel}"/><rect x="305" y="170" width="80" height="54" rx="3" fill="${W.panel}"/>${dot([303, 158], 4, W.knob)}`;
   const him = ([dx, dy], flat) =>
-    `<g${flat ? ' opacity=".14"' : ""} transform="${small ? `translate(${169 + dx} ${f1(114 + dy - Math.max(0, MOOD[mood].hip) * 0.25)}) rotate(-12) scale(.39)` : `translate(${188 + dx} ${f1(108 + dy - Math.max(0, MOOD[mood].hip) * 0.7)}) rotate(-10) scale(.75)`}">${figure({ mood, theme, lite: !!small, big: small ? 1.2 : 1, lean: small ? -12 : -10, flat })}</g>`;
-  return `<rect width="342" height="262" fill="${W.wall}"/>${go(-66, light)}<rect y="231" width="342" height="7" fill="${W.skirt}"/><rect y="238" width="342" height="24" fill="${W.floor}"/>${go(-30, door + shoe(255, -5) + shoe(270, 6))}${go(-66, lamp + moth)}${him(small ? [-2.5, 4] : [-5, 7], W.shade)}${him([0, 0])}`;
+    `<g${flat ? ' opacity=".14"' : ""} transform="translate(${188 + dx} ${f1(108 + dy - Math.max(0, MOOD[mood].hip) * 0.7)}) rotate(-10) scale(.75)">${figure({ mood, theme, lite: false, big: 1, lean: -10, flat })}</g>`;
+  return `<rect width="342" height="262" fill="${W.wall}"/>${light}<rect y="231" width="342" height="7" fill="${W.skirt}"/><rect y="238" width="342" height="24" fill="${W.floor}"/>${door}${shoe(255, -5)}${shoe(270, 6)}${lamp}${moth}${him([-5, 7], W.shade)}${him([0, 0])}`;
+};
+const PLAIN = {
+  light: {
+    wall: "#e0e9f5",
+    floor: "#c9d7ea",
+    beam: "#f6efcf",
+    soft: 0.16,
+    lamp: "#35506f",
+    door: "#506e98",
+  },
+  dark: {
+    wall: "#173e55",
+    floor: "#28566b",
+    beam: "#ffe3b3",
+    soft: 0.043,
+    lamp: "#0f2639",
+    door: "#35557a",
+  },
+};
+const slipper = (x, a) =>
+  `<g transform="translate(${x} 250) rotate(${a})"><ellipse rx="6.500" ry="9.500" fill="#8a6bb0"/><path d="M-4 -1L0 -6L4 -1" fill="none" stroke="#fdf0d8" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+// One lamp, one door and the slippers on a plain wall. The light lies there in thin layers that end higher and higher.
+// He sits on the left, because between him and the door stands what the Learner has on their table.
+const plainScene = ({ mood, theme }) => {
+  const W = PLAIN[theme];
+  const beams = Array.from({ length: 12 }, (_, i) => {
+    const [top, low, end] = [25 - i * 1.3, 80 - i * 4.8, 238 - Math.max(0, i - 2) * 9];
+    return `<path d="M${f1(204 - top)} 46H${f1(204 + top)}L${f1(204 + low)} ${end}Q204 ${end + (end < 238 ? 14 : 0)} ${f1(204 - low)} ${end}Z" fill="${W.beam}" opacity="${W.soft}"/>`;
+  }).join("");
+  const lamp = `<rect x="202" width="4" height="22" fill="${W.lamp}"/><path d="M190 47H218C218 57 190 57 190 47Z" fill="${PLACE[theme].glow}"/><path d="M174 47C174 27 188 19 204 19S234 27 234 47Z" fill="${W.lamp}"/>`;
+  const door = `<path d="M257 238V90Q257 86 261 86H342V238Z" fill="${W.door}"/>${dot([273, 158], 4, PLACE[theme].knob)}`;
+  const him = (x, y, flat) =>
+    `<g${flat ? ' opacity=".12"' : ""} transform="translate(${x} ${f1(y - Math.max(0, MOOD[mood].hip) * 0.25)}) rotate(-12) scale(.36)">${figure({ mood, theme, lite: true, big: 1.2, lean: -12, flat })}</g>`;
+  return `<rect width="342" height="262" fill="${W.wall}"/><rect y="238" width="342" height="24" fill="${W.floor}"/>${beams}${lamp}${door}${slipper(274, -5)}${slipper(290, 6)}${him(103.5, 108, PLACE[theme].shade)}${him(106, 104)}`;
 };
 const ROUND = {
   light: ["#24667b", "#357d8b", "#569b98"],
@@ -783,7 +816,7 @@ const alone = ({ mood, theme }) =>
   `<g transform="translate(160 93) rotate(-14) scale(.7)">${figure({ mood, theme, lean: -14 })}</g>`;
 const PLACES = {
   wall: { w: 342, h: 262, size: 342, draw: (o) => scene(o) },
-  "wall-small": { w: 342, h: 262, size: 342, draw: (o) => scene({ ...o, small: true }) },
+  "wall-small": { w: 342, h: 262, size: 342, draw: plainScene },
   picture: { w: 100, h: 100, size: 56, draw: picture, css: "clip-path:circle(50%)" },
   alone: { w: 240, h: 240, size: 240, draw: alone },
 };

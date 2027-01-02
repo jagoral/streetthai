@@ -16,6 +16,7 @@ Dishes and drinks as inline SVG, drawn in code. No image files, no generated pic
 - **An order can change the size of a part** (`PORTIONS` in `app.py`): less rice and more meat on pad kra pao, fewer noodles and more shrimp on pad thai, each with a plate of its own, also together. The part gets smaller or larger and never leaves the plate. A wish that takes something away, such as no fat, changes only the words of the order, because a plate that shows it gone would be a promise.
 - **How the meats of pad kra pao stay apart**, from five judges on 27 December 2026: small rough crumbs for mince, because smooth ovals read as beans; bubbled skin and pieces of different sizes for crispy pork, because neat squares read as layer cake; dark slices on a lighter sauce for beef, because long bent strips read as wide noodles and brown on brown runs together; torn, browned pieces for chicken, because curved lines read as fish and even blocks as tofu; and chilies that are whole, thin and have a stem, because short red slices read as tomatoes.
 - **The app has no allergy or diet setting yet.** The change that adds one must also hide these pictures when any card or diet is on.
+- **Every dish lies on the same white plate, in both themes and on every page** (`PLATE` in `app.py`). On a light page a soft shadow separates the plate from the page.
 
 | File | What it is |
 |---|---|

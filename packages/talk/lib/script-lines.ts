@@ -61,15 +61,32 @@ export function linesIn(scripts: Scripts): readonly NamedLine[] {
   ];
 }
 
-export function peopleIn(turns: Turns): readonly PersonId[] {
-  return turns.flatMap(linesInTurn).flatMap(({ by }) => (by === "learner" ? [] : [by]));
-}
+export const ownLinesOfStory = readOnce((story: StoryScript): readonly LineId[] =>
+  ownLinesIn(turnsOfStory(story)).flatMap(linesOf),
+);
+
+export const peopleIn = readOnce((turns: Turns): readonly PersonId[] =>
+  turns.flatMap(linesInTurn).flatMap(({ by }) => (by === "learner" ? [] : [by])),
+);
 
 export function voicesIn(turns: Turns): readonly LineId[] {
   return turns.flatMap(linesInTurn).flatMap(({ by, line }) => (by === "learner" ? [] : [line]));
 }
 
-export function ownLinesIn(turns: Turns): readonly Lines[] {
+export const ownLinesIn = readOnce(readOwnLines);
+
+function readOnce<Script extends object, Found>(
+  read: (unchanging: Script) => readonly Found[],
+): (unchanging: Script) => readonly Found[] {
+  const found = new WeakMap<Script, readonly Found[]>();
+  return (unchanging) => {
+    const known = found.get(unchanging) ?? read(unchanging);
+    found.set(unchanging, known);
+    return known;
+  };
+}
+
+function readOwnLines(turns: Turns): readonly Lines[] {
   return turns.flatMap((turn) => {
     if (typeof turn === "string") return [];
     switch (turn.type) {
@@ -77,14 +94,14 @@ export function ownLinesIn(turns: Turns): readonly Lines[] {
       case "teach":
         return isLineOf(turn.lines) ? [] : [turn.lines];
       case "mistaken":
-        return ownLinesIn([turn.answer]);
+        return readOwnLines([turn.answer]);
       case "asked-again":
         return answersTo(turn.of);
       case "if-said":
-        return [...turn.said, ...turn.never].flatMap((one) => ownLinesIn([one]));
+        return [...turn.said, ...turn.never].flatMap((one) => readOwnLines([one]));
       case "when":
       case "first-of":
-        return Object.values(turn.ways).flatMap(ownLinesIn);
+        return Object.values(turn.ways).flatMap(readOwnLines);
       default:
         return [];
     }
@@ -113,7 +130,7 @@ function turnsWrittenIn(written: Written): Turns {
       case "returns-here":
         return [];
       case "big-talk-here":
-        return turn.instead;
+        return turnsWrittenIn(turn.instead);
       case "lengths":
         return [turn.short, turn.long, turn.longest ?? [], turn.withoutNew ?? []].flatMap(
           turnsWrittenIn,
@@ -139,7 +156,10 @@ function linesInTurn(turn: Turn): readonly NamedLine[] {
     case "teach":
       return own(linesOf(isLineOf(turn.lines) ? turn.lines.or : turn.lines));
     case "line-choice":
-      return own(Object.values(turn.options).flatMap(linesOf));
+      return [
+        ...Object.values(turn.before ?? {}).flatMap((turns = []) => turns.flatMap(linesInTurn)),
+        ...own(Object.values(turn.options).flatMap(linesOf)),
+      ];
     case "day-question":
       return linesInQuestion(turn);
     case "when":
@@ -167,6 +187,7 @@ function linesInTurn(turn: Turn): readonly NamedLine[] {
       ].flatMap(linesInTurn);
     case "told":
     case "large":
+    case "brief":
     case "remember":
     case "closing":
     case "choice":

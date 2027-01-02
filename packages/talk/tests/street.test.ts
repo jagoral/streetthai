@@ -1,6 +1,13 @@
 import { linesToRecord, talkLineMeanings } from "@streetthai/content/talk-lines";
 import { describe, expect, test } from "vitest";
-import { linesIn, startOneMore, talkLibrary, type LineId, type TalkLibrary } from "../index.ts";
+import {
+  linesIn,
+  startOneMore,
+  talkLibrary,
+  type LineId,
+  type TalkLibrary,
+  type TalkWorld,
+} from "../index.ts";
 import { street } from "../street.ts";
 import {
   isForEverybody,
@@ -16,21 +23,29 @@ const ids = [...new Set(named.map(({ line }) => line))];
 const own = [...new Set(named.flatMap(({ line, by }) => (by === "learner" ? [line] : [])))];
 
 const today = remembering(publishedLibrary());
-const free = remembering(publishedLibrary(isForEverybody));
-const coreAndFree = remembering(withCoreLines(publishedLibrary(isForEverybody)));
+const offline = remembering(publishedLibrary(isForEverybody));
+const offlineLater = remembering(withCoreLines(publishedLibrary(isForEverybody)));
 
-const toldWith = (library: TalkLibrary): readonly number[] =>
+const playingOnly = (library: TalkLibrary, plays: (line: LineId) => boolean): TalkLibrary => ({
+  ...library,
+  lengthOf: (clip) => (plays(clip.line) ? library.lengthOf(clip) : undefined),
+});
+
+const noCountry = { ownLines: { "from-uk": "country-not-chosen" } };
+
+const toldWith = (library: TalkLibrary, learner: Partial<TalkWorld> = {}): readonly number[] =>
   street.evenings.flatMap(({ evening }) => {
-    const world = worldOf({ evening, library, memory: memoryOf({ hello: 1 }) });
+    const world = worldOf({ evening, library, memory: memoryOf({ hello: 1 }), ...learner });
     const { record } = visit({ record: recordBefore(evening), world });
     return record.owed.some(({ kind }) => kind === "evening") ? [evening] : [];
   });
 
-const heldWith = (library: TalkLibrary): readonly string[] => {
+const heldWith = (library: TalkLibrary, learner: Partial<TalkWorld> = {}): readonly string[] => {
   const steps = Object.fromEntries(own.map((line) => [line, 3]));
   return street.bigTalks.flatMap(({ id, evening }) => {
     const held = new Set(street.bigTalks.flatMap((one) => (one.id === id ? [] : [one.id])));
-    const world = worldOf({ evening: evening + 1, held, library, memory: memoryOf(steps) });
+    const memory = memoryOf(steps);
+    const world = worldOf({ evening: evening + 1, held, library, memory, ...learner });
     const record = recordBefore(evening + 1);
     const talk = play(startOneMore({ record, world, minutes: 3, random: chanceOf(0.5) }));
     return talk.record.owed.some((fact) => fact.kind === "big-talk" && fact.talk === id)
@@ -82,23 +97,29 @@ describe("with the lines that are published today", () => {
     expect(heldWith(today)).toEqual(street.bigTalks.map(({ id }) => id));
   });
 
-  test("the whole story can be told with the free lines alone, too", () => {
-    expect(toldWith(free)).toEqual(street.evenings.map(({ evening }) => evening));
+  test("the story goes on for whoever hasn't said which country they are from", () => {
+    const library = playingOnly(today, (line) => line !== "country-not-chosen");
+    expect(toldWith(library, noCountry)).toEqual(street.evenings.map(({ evening }) => evening));
+    expect(heldWith(library, noCountry)).toContain("dinner-at-the-stall");
   });
 
-  test("four Big Talks wait for the Core Words where only the free lines play, and then all can be held", () => {
-    const waiting = street.bigTalks.filter(({ id }) => !heldWith(free).includes(id));
+  test("the whole story can be told without a signal, too, when the phone has no line of the Pass", () => {
+    expect(toldWith(offline)).toEqual(street.evenings.map(({ evening }) => evening));
+  });
+
+  test("without a signal four Big Talks wait for the Core Words, and then all can be held", () => {
+    const waiting = street.bigTalks.filter(({ id }) => !heldWith(offline).includes(id));
     expect(waiting.map(({ id }) => id)).toEqual([
       "ride-in-the-rain",
       "air-con-is-broken",
       "you-are-late",
       "dinner-at-ploys-home",
     ]);
-    expect(heldWith(coreAndFree)).toEqual(street.bigTalks.map(({ id }) => id));
+    expect(heldWith(offlineLater)).toEqual(street.bigTalks.map(({ id }) => id));
   });
 
-  test("every question about the day has more than one true answer, also with the free lines alone", () => {
-    const questions = [today, free, coreAndFree].flatMap((library) =>
+  test("every question about the day has more than one true answer, with and without a signal", () => {
+    const questions = [today, offline, offlineLater].flatMap((library) =>
       street.evenings.flatMap(({ evening }) =>
         ([1, 3, 6] as const).flatMap((minutes) => {
           const world = worldOf({ evening, library, memory: memoryOf({ hello: 1 }) });
@@ -113,9 +134,9 @@ describe("with the lines that are published today", () => {
     expect(new Set(only.map(({ questionId }) => questionId))).toEqual(new Set());
   });
 
-  test("no visit plays a line that its library does not play", () => {
-    const sold = street.evenings.flatMap(({ evening }) => {
-      const world = worldOf({ evening, library: free, memory: memoryOf({ hello: 1 }) });
+  test("no visit without a signal plays a line that the phone doesn't have", () => {
+    const missing = street.evenings.flatMap(({ evening }) => {
+      const world = worldOf({ evening, library: offline, memory: memoryOf({ hello: 1 }) });
       const played = visit({ minutes: 6, record: recordBefore(evening), world });
       const clips = [
         ...voicesOf(played),
@@ -125,7 +146,7 @@ describe("with the lines that are published today", () => {
       ].flatMap(({ clip }) => clip ?? []);
       return clips.filter(({ line, voice }) => published.find(line, voice)?.access === "pass");
     });
-    expect(sold).toEqual([]);
+    expect(missing).toEqual([]);
   });
 });
 
@@ -168,7 +189,7 @@ describe("the scripts", () => {
     ];
     for (const list of lists) expect(new Set<unknown>(list).size).toBe(list.length);
     expect(street.evenings.map(({ evening }) => evening)).toEqual(
-      Array.from({ length: 17 }, (_, index) => index + 1),
+      Array.from({ length: 26 }, (_, index) => index + 1),
     );
   });
 

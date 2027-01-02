@@ -309,6 +309,7 @@ export function tell(whole: WholeStory["whole"], options: Telling = {}, learner?
     ...changes,
     scripts: {
       ...shortStreet,
+      bigTalks: [],
       evenings: [{ ...wholeEvening(tonight, whole), ...story }, shortEvening(tonight + 1)],
       ...scripts,
     },

@@ -1,4 +1,5 @@
 export {
+  canTellStory,
   clipsAhead,
   linesToLoad,
   talkToday,

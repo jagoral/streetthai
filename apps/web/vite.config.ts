@@ -15,6 +15,7 @@ import { startFiles } from "./src/code-files.ts";
 import { writePlatesInPage } from "./src/features/food/plates-in-page.ts";
 import { where } from "./src/features/three-places/where.ts";
 import { keepAddresses } from "./src/keep-addresses.ts";
+import { noServerFunctions } from "./src/no-server-functions.ts";
 import { writePrecacheBundles } from "./src/service-worker/write-bundles.ts";
 import { sharedLinks, sharePicture, writeSharedLinks } from "./src/shared-links.ts";
 import { shortenPages } from "./src/shorter-pages.ts";
@@ -306,6 +307,7 @@ export default defineConfig({
   plugins: [
     tokensInStylesheet(),
     tailwindcss(),
+    noServerFunctions(),
     tanstackStart(tanstackStartOptions),
     nitro(nitroOptions),
     viteReact(),

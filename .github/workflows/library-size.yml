@@ -113,14 +113,14 @@ jobs:
   # Vitest fails a part that takes over 90 s (`tools/vitest/suite-budget-reporter.ts`), as in ci.yml.
   # A draft leaves these out, because each push would take three more machines. "Ready for review" starts them.
   browser:
-    name: "Every phrase: browser tests, part ${{ matrix.part }} of 3"
+    name: "Every phrase: browser tests, part ${{ matrix.part }} of 4"
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3]
+        part: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v6
       - uses: oven-sh/setup-bun@v2
@@ -146,6 +146,6 @@ jobs:
         run: bun x playwright install --only-shell chromium
       - run: bun tools/library-size/fill-library.ts
       # The other files never read the packs, so they do the same here as in ci.yml (tools/vitest/pack-readers.ts).
-      - run: bun run test:browser --shard=${{ matrix.part }}/3
+      - run: bun run test:browser --shard=${{ matrix.part }}/4
         env:
           ONLY_PACK_READERS: "true"

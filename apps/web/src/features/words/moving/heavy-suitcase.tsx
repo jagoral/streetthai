@@ -5,21 +5,24 @@ import { purple, Suitcase, SuitcaseHandle } from "./suitcase.tsx";
 export function HeavySuitcase() {
   return (
     <>
-      <path d="M-5 -19H10C21 -19 19 -6 29 -6H59C69 -6 67 -19 78 -19H200V20H-5Z" fill="#cbdcc4" />
+      <path
+        d="M-5 -19H10C21 -19 19 -6 29 -6H59C69 -6 67 -19 78 -19H200V20H-5Z"
+        fill="var(--ground)"
+      />
       <path
         d="M-5 -19H10C21 -19 19 -6 29 -6H59C69 -6 67 -19 78 -19H200"
         fill="none"
-        stroke="#9db492"
+        stroke="var(--ground-edge)"
         strokeWidth="2.4"
       />
       <g className="heavy-earth">
         <path
           d="M9 -19H79C67 -17 69 -4 59 -4H29C19 -4 21 -17 9 -19Z"
-          fill="#cbdcc4"
-          stroke="#cbdcc4"
+          fill="var(--ground)"
+          stroke="var(--ground)"
           strokeWidth="1.5"
         />
-        <path d="M8 -19H80" stroke="#9db492" strokeWidth="2.4" className="heavy-top" />
+        <path d="M8 -19H80" stroke="var(--ground-edge)" strokeWidth="2.4" className="heavy-top" />
       </g>
       <g className="heavy-case">
         <g transform="translate(47 -6)">

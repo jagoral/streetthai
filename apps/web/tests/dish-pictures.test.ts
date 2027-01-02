@@ -144,3 +144,14 @@ function colourCounts(drawing: string): ReadonlyMap<string, number> {
     counts.set(colour, (counts.get(colour) ?? 0) + 1);
   return counts;
 }
+
+test("a dish lies on the same white plate in both themes", () => {
+  const [light, dark] = css.split(".dark {").map(plateIn);
+  expect(light).toHaveLength(3);
+  expect(light).toContain("--dish-rim: #ffffff;");
+  expect(dark).toEqual(light);
+});
+
+function plateIn(theme: string): readonly string[] {
+  return theme.match(/--dish-(?:rim|plate|bowl): #[0-9a-f]{6};/g) ?? [];
+}

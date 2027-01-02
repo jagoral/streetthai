@@ -1,10 +1,11 @@
 import { nextStory } from "./ending.ts";
 import type { Clip, LineId } from "./lines.ts";
-import type { Place, PlaceThing, Speaker } from "./people.ts";
+import type { Look, Place, PlaceThing, Speaker } from "./people.ts";
 import {
   bigTalksAhead,
   canBeHeld,
   isLeft,
+  isOneMoreLeft,
   linesOfTalk,
   nextEvening,
   openShop,
@@ -23,8 +24,7 @@ import { compileBigTalk } from "./written.ts";
 
 export interface TalkToday {
   /**
-   * `left`: `startEvening` goes on where the Learner left. `done`: they finished the one that began today. One more talk
-   * that they left isn't here: `momentNow` still has it.
+   * `left`: `startEvening` goes on where the Learner left. `done`: they finished the one that began today.
    */
   readonly state: "ready" | "left" | "done";
   /** The picture of what is open, and what the story has put there. */
@@ -37,7 +37,11 @@ export interface TalkToday {
   readonly errand?: ErrandCard;
   /** There when the state is `left`. */
   readonly left?: LeftTalk;
+  /** One more talk that they left today, in any state but `left`. `startOneMore` goes on with it. */
+  readonly oneMoreLeft?: LeftTalk;
   readonly bigTalk?: BigTalkAhead;
+  /** No Evening is written after the last one that they finished. */
+  readonly isAllTold?: true;
   /** How long the last talk is ago, on any device. After three weeks choose one minute first. Never say it. */
   readonly away?: "a-week" | "three-weeks";
 }
@@ -73,6 +77,8 @@ export interface BigTalkAhead {
   readonly missing: readonly LineId[];
   /** `tonight`: the next Evening of three or six minutes has it. `waiting`: `startOneMore` plays it. */
   readonly comes: "later" | "tonight" | "waiting";
+  /** "you can have lunch with Ploy". There when it only waits for the one or two lines that are missing. */
+  readonly soon?: string;
 }
 
 export function talkToday(record: TalkRecord, world: TalkWorld): TalkToday {
@@ -89,7 +95,8 @@ export function talkToday(record: TalkRecord, world: TalkWorld): TalkToday {
   const words = state === "done" ? undefined : before;
   const comeback = form && "afterDays" in form ? undefined : comebackFor(world, evening, away);
   const errand = state === "done" ? errandOf(record, world) : undefined;
-  const { things, isEvening } = left ?? before ?? {};
+  const { things, isEvening } = left ?? (before && lookBefore(before, street)) ?? {};
+  const oneMore = left === null && isOneMoreLeft(record, world) ? visit : null;
   return {
     state,
     place: left?.place ?? before?.place ?? form?.place ?? "desk",
@@ -105,7 +112,9 @@ export function talkToday(record: TalkRecord, world: TalkWorld): TalkToday {
     }),
     ...(errand !== undefined && { errand }),
     ...(left !== null && { left: leftTalk(left) }),
+    ...(oneMore !== null && { oneMoreLeft: leftTalk(oneMore) }),
     ...(bigTalk !== undefined && { bigTalk }),
+    ...(told === undefined && { isAllTold: true }),
     ...(away >= daysUntilComeback && { away: away < 21 ? "a-week" : "three-weeks" }),
   };
 }
@@ -132,6 +141,14 @@ export function clipsAhead(ahead: AheadOptions): readonly Clip[] {
   return [...new Set([...keys, ...after])].map(clipOfKey);
 }
 
+/** Whether the next visit tells the story in every length, with what can be played in this world. */
+export function canTellStory(ahead: AheadOptions): boolean {
+  return visitLengths.every((minutes) => {
+    const { visit } = startEvening({ ...ahead, minutes, random: () => 0, isAnew: true });
+    return visit !== null && (visit.tellsStory || visit.between !== null);
+  });
+}
+
 /**
  * All that is said in a Big Talk, in its order, for "Hear it all once more" and for *My Days*. Empty while a line that
  * the talk can't do without isn't recorded. `afterMissedInTalk` notes a word that the Learner missed in their own lines.
@@ -144,10 +161,14 @@ export function wholeTalk(
   const talk = world.scripts.bigTalks.find((one) => one.id === id);
   const shop = openShop({ record, world, minutes: 3, random: () => 0 }, world.evening);
   const turns = (talk && compileBigTalk(shop, talk)) ?? [];
+  let where = talk?.place;
   let hasMoved = false;
   let since: string | undefined;
-  return turns.flatMap((turn, index): readonly LineOfTalk[] => {
-    if (turn.is === "place") hasMoved = index > 0;
+  return turns.flatMap((turn): readonly LineOfTalk[] => {
+    if (turn.is === "place") {
+      hasMoved ||= turn.place !== where;
+      where = turn.place;
+    }
     if (turn.is === "story" && hasMoved) {
       since = turn.sentence.text;
       hasMoved = false;
@@ -214,6 +235,15 @@ function writtenFor(
     : { question, last, said: line };
 }
 
+function lookBefore(
+  { things = [], isEvening = false }: BeforeVisit,
+  { answers }: TalkRecord["street"],
+): Look {
+  if (!("ways" in things)) return { things, isEvening };
+  const { choice, ways } = things;
+  return { things: ways[answers[choice]?.id ?? ""] ?? ways["unknown"] ?? [], isEvening };
+}
+
 function errandOf({ street }: TalkRecord, { scripts, memory }: TalkWorld): ErrandCard | undefined {
   const { open, errand } = street;
   const evening = scripts.evenings.find((one) => one.evening === open?.evening);
@@ -251,6 +281,7 @@ function bigTalkAhead(record: TalkRecord, world: TalkWorld): BigTalkAhead | unde
   if (talk === undefined) return undefined;
   const lines = linesOfTalk(shop, talk);
   const missing = lines.filter((line) => world.memory.knownLine(line).isNew);
+  const isNear = missing.length > 0 && missing.length <= 2 && talk.evening <= evening + 1;
   const isTonight = talk.evening === evening && !shop.isBack && canBeHeld(shop, talk);
   return {
     id: talk.id,
@@ -259,6 +290,7 @@ function bigTalkAhead(record: TalkRecord, world: TalkWorld): BigTalkAhead | unde
     of: lines.length,
     missing,
     comes: waiting === undefined ? (isTonight ? "tonight" : "later") : "waiting",
+    ...(isNear && { soon: talk.soon }),
   };
 }
 

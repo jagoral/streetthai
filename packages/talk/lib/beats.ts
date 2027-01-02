@@ -40,8 +40,11 @@ import type {
 } from "./visit.ts";
 
 export function middleParts(shop: Workshop, middle: Middle): readonly Part[] {
-  const { minutes } = shop;
-  const room = roomBeside(shop, middle.newLines > 0);
+  const { minutes, hasRoomForNew } = shop;
+  const room = roomBeside(shop, {
+    ofStory: hasRoomForNew ? middle.newLines : 0,
+    besideIt: hasRoomForNew ? 0 : middle.newLines,
+  });
   const questions = questionsOf(shop, middle).slice(0, minutes === 6 ? 2 : 1);
   const asked = middle.storyAsks ?? askBack(shop, middle.besides);
   const besides = new Set([...middle.besides, ...asked.lines]);
@@ -56,7 +59,7 @@ export function middleParts(shop: Workshop, middle: Middle): readonly Part[] {
     beliefs: beliefsIn[minutes] - middle.newLines,
   });
   const onceMore = Array.from(
-    { length: minutes === 1 ? 0 : middle.newLines },
+    { length: minutes === 1 || !hasRoomForNew ? 0 : middle.newLines },
     () => ({ is: "once-more" }) as const,
   );
   const isLater = returning.length < 2;
@@ -93,42 +96,40 @@ export function dueHere(shop: Workshop, due: Due, here: Here): readonly Planned[
   const heard = new Set(due.askedInVisit);
   const isNotHeard = ({ turns }: PlacedTurns) =>
     questionsIn(turns).every((line) => !heard.has(line));
+  const hear = (reason: PlacedTurns | undefined) => {
+    for (const question of questionsIn(reason?.turns ?? [])) heard.add(question);
+  };
+  const reasonsHere = (line: LineId) =>
+    [exchangeWith(shop, line, here), exchangeAnywhere(shop, line, here)].flatMap(
+      (way) => way ?? [],
+    );
+  const arriving = wished.map((line) => {
+    const made = reasonsHere(line).find(isNotHeard);
+    hear(made);
+    return { line, made, away: made === undefined ? exchangeWith(shop, line) : undefined };
+  });
   const atOnce: ReasonOfLine[] = [];
   const later: ReasonOfLine[] = [];
   let left = beliefs;
   for (const line of lines) {
-    const ways = [
-      ...(left > 0 ? [beliefBy(shop, line, here)] : []),
-      exchangeWith(shop, line, here),
-      exchangeAnywhere(shop, line, here),
-    ].flatMap((way) => way ?? []);
+    const belief = left > 0 ? beliefBy(shop, line, here) : undefined;
+    const ways = [...(belief === undefined ? [] : [belief]), ...reasonsHere(line)];
     const made = ways.find(isNotHeard);
     const away = made === undefined ? exchangeWith(shop, line) : undefined;
     const hasToWait = ways.length > 0 || away?.place === here.place;
     if (made === undefined && (hasToWait || (away && !isNotHeard(away)))) continue;
-    for (const question of questionsIn((made ?? away)?.turns ?? [])) heard.add(question);
+    hear(made ?? away);
     if (made?.turns.some(isBelieved)) left -= 1;
     (made !== undefined || newest.includes(line) ? atOnce : later).push({ line, made, away });
   }
   const returning = [...atOnce, ...later].slice(0, room);
-  return inExchanges(
-    saidHere(
-      shop,
-      wished.map((line) => {
-        const made = exchangeWith(shop, line, here);
-        return { line, made, away: made === undefined ? exchangeWith(shop, line) : undefined };
-      }),
-      here,
-    ),
-    saidHere(shop, returning, here),
-  );
+  return inExchanges(saidHere(shop, arriving, here), saidHere(shop, returning, here));
 }
 
 export interface Due {
   readonly besides: ReadonlySet<LineId>;
   readonly notTonight: readonly LineId[];
   readonly askedInVisit: ReadonlySet<LineId>;
-  readonly cameAlready: number;
   readonly placesLeft: number;
   readonly mistakes: number;
   readonly missing: ReadonlySet<LineId>;
@@ -155,8 +156,27 @@ export function dueOn({ memory, scripts }: TalkWorld, evening: number): readonly
   return memory.due().filter((line) => (scripts.rests[line] ?? 0) <= evening);
 }
 
-export function roomBeside(shop: Workshop, teaches: boolean): number {
-  return shop.minutes === 1 && teaches ? 0 : roomForReturns(shop);
+export interface NewLines {
+  readonly ofStory: number;
+  readonly besideIt: number;
+}
+
+export function roomBeside(shop: Workshop, { ofStory, besideIt }: NewLines): number {
+  const room = roomForReturns(shop);
+  if (shop.minutes === 1) return shop.newLines > 0 && ofStory + besideIt > 0 ? 0 : room;
+  const places = shop.hasRoomForNew
+    ? besideIt
+    : ofStory + besideIt * oldLinesForNewOne[shop.minutes];
+  return Math.max(0, room - places);
+}
+
+export function newBesideStory(
+  shop: Workshop,
+  { besides, missing }: Pick<Due, "besides" | "missing">,
+): readonly LineId[] {
+  return [...shop.mayBeNew]
+    .filter((line) => (shop.wishes.has(line) || missing.has(line)) && !besides.has(line))
+    .slice(0, shop.newLines);
 }
 
 export function questionsIn(turns: readonly Planned[]): readonly LineId[] {
@@ -173,6 +193,8 @@ export const newLinesIn = { 1: 1, 3: 1, 6: 2 } as const satisfies Record<Minutes
 export const mostOldLines = 8;
 
 export const muchIsDue = 9;
+
+const oldLinesForNewOne = { 3: 4, 6: 2 } as const;
 
 export const returnsBesideBigTalk = 1;
 
@@ -230,15 +252,13 @@ interface WaitingLines extends Returning {
 
 function waitingFor(
   shop: Workshop,
-  { besides, notTonight, mistakes, missing, room, cameAlready, placesLeft }: Due,
+  { besides, notTonight, mistakes, missing, room, placesLeft }: Due,
 ): WaitingLines {
-  const wished = [...shop.mayBeNew].filter(
-    (line) => (shop.wishes.has(line) || missing.has(line)) && !besides.has(line),
-  );
+  const wished = newBesideStory(shop, { besides, missing });
   const waiting = neediestFirst(shop, [], new Set([...besides, ...wished, ...notTonight]));
-  const most = Math.max(0, Math.min(room, roomForReturns(shop) - cameAlready, waiting.length));
+  const most = Math.max(0, Math.min(room, waiting.length));
   return {
-    wished: wished.slice(0, shop.newLines),
+    wished,
     lines: waiting.slice(0, mostOldLines),
     room: Math.ceil(most / placesLeft),
     beliefs: beliefsIn[shop.minutes] - mistakes,

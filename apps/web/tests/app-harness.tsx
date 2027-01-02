@@ -28,7 +28,11 @@ import { createHighPoliteNote } from "../src/features/learner/high-polite-note.t
 import { createSoundsMark } from "../src/features/sounds/sounds-mark.ts";
 import { createMissedStore } from "../src/features/answer-drill/missed-store.ts";
 import { createStallVisits } from "../src/features/stall/stall-visits.ts";
-import { createLateDailyTalk } from "../src/features/talk-page/late-daily-talk.ts";
+import type { DailyTalk } from "../src/features/talk-page/daily-talk.ts";
+import {
+  createLateDailyTalk,
+  type LateDailyTalk,
+} from "../src/features/talk-page/late-daily-talk.ts";
 import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import { createMeaningsSetting } from "../src/features/phrases/meanings-setting.ts";
@@ -157,9 +161,13 @@ export interface AppSetup {
   now?: Date;
   /** What *My days* asks of the phone. */
   daysPhone?: DaysPhone;
+  /** The signal and the recordings of the phone, for the daily talk. */
+  talkPhone?: TalkPhoneParts;
   /** The page comes from the server first, as after a reload. */
   isFromServer?: boolean;
 }
+
+type TalkPhoneParts = Pick<DailyTalk, "clips" | "signal">;
 
 export interface MountedApp {
   router: AnyRouter;
@@ -267,13 +275,16 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
     soundsMark: createSoundsMark(() => localStorage),
     highPoliteNote: createHighPoliteNote(() => localStorage),
     conversationStore: createConversationStore(() => localStorage),
-    dailyTalk: createLateDailyTalk({
-      openStorage,
-      openDeviceStorage: () => localStorage,
-      clock,
-      metDays,
-      clips: networkClips,
-    }),
+    dailyTalk: onPhone(
+      createLateDailyTalk({
+        openStorage,
+        openDeviceStorage: () => localStorage,
+        clock,
+        metDays,
+        clips: networkClips,
+      }),
+      setup.talkPhone,
+    ),
     stallVisits: createStallVisits(() => localStorage),
     movingPictures: setup.movingPictures ?? movingPictures,
     ...(setup.daysPhone !== undefined && { daysPhone: setup.daysPhone }),
@@ -425,4 +436,14 @@ interface RoutePlace {
 
 function place(route: AnyRoute, parent: AnyRoute, at: RoutePlace): void {
   Object.assign(route.options, { ...at, getParentRoute: () => parent });
+}
+
+/** The daily talk of the app on another phone, the same one each time. */
+function onPhone(ofApp: LateDailyTalk, phone: TalkPhoneParts | undefined): LateDailyTalk {
+  if (phone === undefined) return ofApp;
+  let opening: Promise<DailyTalk> | undefined;
+  return () => {
+    opening ??= ofApp().then((talk) => ({ ...talk, ...phone }));
+    return opening;
+  };
 }

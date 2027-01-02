@@ -1,7 +1,7 @@
 import type { PersonId, Place } from "@streetthai/talk";
-import type { PlaceView } from "../daily-talk/place.tsx";
+import type { PlaceView } from "../daily-talk/place-view.ts";
 import type { TalkScreenProps } from "../daily-talk/talk-screen.tsx";
-import { view } from "./place-view.ts";
+import { view } from "../daily-talk/place-view.ts";
 
 /** What a page does for one sentence of the story. Without it a page follows the general rules of the camera. */
 export interface Direction {
@@ -36,10 +36,10 @@ export const directions: Readonly<Record<string, Direction>> = {
   },
 
   "An hour later three bags hang outside your door. All mango.": {
-    view: view(1.2, 0.7, 0.44, 372),
+    view: view(1, 0.5, 0.5, 372),
     tells: "Three bags hang on the knob of your door.",
   },
-  "It is a fourth bag, and she holds it out to you.": { view: view(1.33, 0.7, 0.44) },
+  "It is a fourth bag, and she holds it out to you.": { view: view(1.2, 0.58, 0.44) },
   "Her own lunch is still closed.": { view: view(1.7, 0.42, 0.4) },
   "Ploy is hungry. Say it as your landlady did.": { view: view(1, 0.5, 0.5, 300) },
   "She has eaten half of it already.": { view: view(2, 0.86, 0.5) },

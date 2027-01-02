@@ -4,14 +4,17 @@ import { StandingCat } from "./standing-cat.tsx";
 export function ThereCat() {
   return (
     <>
-      <path d="M-20 -20C20 -26 70 -28 104 -40C130 -50 160 -48 186 -38V0H-20Z" fill="#cbdcc4" />
+      <path
+        d="M-20 -20C20 -26 70 -28 104 -40C130 -50 160 -48 186 -38V0H-20Z"
+        fill="var(--ground)"
+      />
       <path
         d="M-20 -20C20 -26 70 -28 104 -40C130 -50 160 -48 186 -38"
         fill="none"
-        stroke="#9db492"
+        stroke="var(--ground-edge)"
         strokeWidth="2"
       />
-      <path d="M10 0C52 -14 96 -22 138 -42L142 -41C118 -20 92 -9 62 0Z" fill="#f1e6cd" />
+      <path d="M10 0C52 -14 96 -22 138 -42L142 -41C118 -20 92 -9 62 0Z" fill="var(--sand)" />
       <ellipse cx="140" cy="-42" rx="10" ry="3" fill="#fffdf6" />
       <ellipse cx="140" cy="-42" rx="6" ry="1.800" fill="#d6453d" />
       <g className="there-far">
