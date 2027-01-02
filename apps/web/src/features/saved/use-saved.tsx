@@ -39,6 +39,8 @@ export interface PhraseSave {
   /** One line about the last tap, or `undefined`. */
   readonly message: string | undefined;
   toggle(): void;
+  /** Saves the phrase. One that is saved already stays as it is. */
+  keep(): void;
 }
 
 /** Saved around one open phrase. */
@@ -196,6 +198,9 @@ function useSaved({
       toggle() {
         if (row !== undefined) void drop(row);
         else if (phraseId !== undefined) void keep(phraseId);
+      },
+      keep() {
+        if (row === undefined && phraseId !== undefined) void keep(phraseId);
       },
     },
   };

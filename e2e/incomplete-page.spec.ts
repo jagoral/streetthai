@@ -161,6 +161,38 @@ test("a tap on More before the app runs opens its window as soon as the app runs
   await expect(sheet).toBeHidden();
 });
 
+for (const [button, address, viewport] of [
+  ["on a phone", "/phrases/hello", { width: 390, height: 844 }],
+  ["on a laptop", "/phrases/hello", { width: 1280, height: 800 }],
+  ["on a page of its own on a phone", "/new/phrases/hello", { width: 390, height: 844 }],
+  ["on a page of its own on a laptop", "/new/phrases/hello", { width: 1280, height: 800 }],
+  ["on Home of a laptop", "/", { width: 1280, height: 800 }],
+] as const) {
+  test(`a tap on Save ${button} before the app runs saves the phrase, and a second one later keeps it saved`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.addInitScript(() => {
+      localStorage.setItem("streetthai.started.v1", "1");
+      localStorage.setItem("streetthai.polite-word.v1", "krap");
+    });
+    const save = page.getByRole("button", { name: "Save phrase" });
+    for (const visit of ["first", "second"]) {
+      const letGo = await holdApp(page);
+      await page.goto(address, { waitUntil: "commit" });
+      await save.click();
+      await expect(page.locator("html")).not.toHaveAttribute("data-hydrated", "true");
+      await expect(save).toHaveAttribute("aria-pressed", "false");
+      await letGo();
+      await expect(save, `the ${visit} tap`).toHaveAttribute("aria-pressed", "true");
+      await expect
+        .poll(() => page.evaluate(() => Object.keys(localStorage).join()))
+        .not.toContain("saved-note");
+      await expect(save, `the ${visit} tap`).toHaveAttribute("aria-pressed", "true");
+    }
+  });
+}
+
 test.describe("with the app stored on the phone", () => {
   test.use({ serviceWorkers: "allow" });
 
@@ -291,6 +323,21 @@ async function openWithout(
   );
   await page.goto("/", { waitUntil: "commit" });
   return () => asked;
+}
+
+/** Holds the scripts of the app back, as a slow line does, until the returned function is called. */
+async function holdApp(page: Page): Promise<() => Promise<void>> {
+  const app = Promise.withResolvers<void>();
+  const scripts = /\/assets\/[^/]+\.js$/;
+  await page.route(scripts, async (route) => {
+    await app.promise;
+    await route.fallback();
+  });
+  return async () => {
+    app.resolve();
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+    await page.unroute(scripts);
+  };
 }
 
 function alert(page: Page) {

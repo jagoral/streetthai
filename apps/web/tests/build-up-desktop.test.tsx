@@ -360,7 +360,13 @@ async function open(
                   replyVoice: "male",
                   onReplyVoiceChange: () => {},
                 }}
-                save={{ isSaved: false, moves: false, message: undefined, toggle: () => {} }}
+                save={{
+                  isSaved: false,
+                  moves: false,
+                  message: undefined,
+                  toggle: () => {},
+                  keep: () => {},
+                }}
                 motion={motion}
                 soundStarts="with-the-words"
                 opensAt={opensAt}
