@@ -2,13 +2,14 @@ import { expect, onTestFinished, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { where } from "../src/features/three-places/where.ts";
 import { useAppPage } from "./app-harness.tsx";
-import { day0, learner } from "./billing-harness.ts";
+import { day0, daysAfter, learner } from "./billing-harness.ts";
 import { mountPlaces, wholeLibrary } from "./places-device.ts";
 import {
   boxOf,
   expectTargets,
   expectTextInside,
   framesPassed,
+  pressButton,
   soundBegins,
 } from "./screen-checks.ts";
 
@@ -373,4 +374,51 @@ function linesWithoutThai(): readonly Element[] {
       "[data-slot=missing-line-row], [data-slot=line-row]:not(:has([aria-label^='Show in Thai']))",
     ),
   ];
+}
+
+test.each([
+  [320, 568],
+  [740, 360],
+])(
+  "at %i x %i the longest lines of the library are whole, and so is their Thai",
+  async (width, height) => {
+    await page.viewport(width, height);
+    const saved = [
+      ...new Set([
+        ...longest(({ meaning }) => meaning.length),
+        ...longest(({ meaning }) => Math.max(...meaning.split(" ").map((word) => word.length))),
+        ...longest(({ meaning }) => -meaning.length),
+      ]),
+    ];
+    const app = await mountPlaces(`${where.lines}?show=saved`, {
+      saved,
+      signedInAs: learner,
+      serve: (server) => server.passUntil(daysAfter(20)),
+    });
+    await expect.poll(() => linesShown().length).toBe(saved.length);
+    await expect.poll(linesWithoutThai).toEqual([]);
+    expectTextInside(document.body);
+    expectTargets(document.body);
+    for (const button of page
+      .getByRole("button", { name: /^Show in Thai/ })
+      .elements()
+      .slice(0, 4)) {
+      await pressButton(page.elementLocator(button));
+      const thai = document.querySelector<HTMLElement>("[data-slot=thai-to-hold-out]");
+      await expect.poll(() => thai?.querySelectorAll("span.block").length ?? 0).toBeGreaterThan(0);
+      thai?.querySelector("[data-slot=ruler]")?.setAttribute("style", "display: none");
+      expectTextInside(page.getByRole("dialog").element());
+      app.router.history.back();
+      await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
+    }
+  },
+);
+
+function longest(
+  length: (phrase: (typeof wholeLibrary.phrases)[number]) => number,
+): readonly string[] {
+  return wholeLibrary.phrases
+    .toSorted((one, other) => length(other) - length(one))
+    .slice(0, 4)
+    .map(({ id }) => id);
 }
