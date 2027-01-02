@@ -242,6 +242,8 @@ export const nobodyActs = {
   ],
   /** Two readers didn't agree, or a picture could be taken for a joke about somebody. */
   inDoubt: [
+    "delicious#1",
+    "thank-you#2",
     "bit-expensive",
     "core-because-i-like-it",
     "core-havent-eaten-yet",

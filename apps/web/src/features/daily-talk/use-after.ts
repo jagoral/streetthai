@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { eachFrame, type TalkClock } from "../daily-talk/talk-clock.ts";
+import { eachFrame, type TalkClock } from "./talk-clock.ts";
 
 /** Calls `act` once, `ms` after this is no longer `undefined`, by the clock of the talk. */
 export function useAfter(clock: TalkClock, ms: number | undefined, act: () => void): void {

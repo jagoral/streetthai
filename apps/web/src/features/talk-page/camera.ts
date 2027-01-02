@@ -98,7 +98,14 @@ function withRoomForAnswers(view: PlaceView): PlaceView {
 const lowered = new WeakMap<PlaceView, PlaceView>();
 
 /** The gecko and the whole table. */
-const tableView: PlaceView = { zoom: 1, x: 0.44, y: 0.64, height: 340 };
+const tableView: PlaceView = {
+  zoom: 1,
+  x: 0.44,
+  y: 0.64,
+  height: 340,
+  isWhole: true,
+  clearTo: 201 / 262,
+};
 
 const doneView: PlaceView = { zoom: 1.12, x: 0.42, y: 0.44, height: 254 };
 
