@@ -118,7 +118,7 @@ The longer or more polite **Phrase Card** for the same need as a simple one, whi
 _Avoid_: longer version, polite version, alternative
 
 **Check**:
-One time that a talk asks the **Learner** for a line, which is a **Phrase Card**, a **Reply Variant** or another recorded sentence or word: whether they said it without help, and whether they found it by ear. Where they cannot speak aloud, it is no mistake.
+One time that a talk asks the **Learner** for a line, which is a **Phrase Card**, a **Reply Variant** or another recorded sentence or word: whether they needed help, which word they missed, and whether they set right what somebody had wrong. Where they cannot speak aloud, it is no mistake.
 _Avoid_: review, test, repetition
 
 **Steps of a Line**:
@@ -176,6 +176,14 @@ _Avoid_: distractor, wrong answer, decoy
 **True Answer**:
 A **Talk Line** that a **Learner** can truthfully say about their day or their meal, for one small picture of a day or one dish: a whole line, or the single word, which is a natural answer in Thai.
 _Avoid_: canned reply, sample answer
+
+**Daily Talk**:
+The talk in the street that goes on from day to day and takes one, three or six minutes. Each visit has five beats: the story answers what stayed open, somebody asks about the **Learner**'s own day, lines come back, the **Learner** asks something, and something stays open.
+_Avoid_: lesson, daily practice, exercise, session
+
+**Open Question**:
+The question about the story that stands there when a visit of the **Daily Talk** ends, such as "What is Golf hiding in there?". The next visit begins with its answer.
+_Avoid_: cliffhanger, teaser, hook
 
 **Audio Clip**:
 A spoken clip (male or female voice, plus Chiang Mai `jâo` variants) of one Thai line, such as a **Phrase Card**, **Reply Variant**, **Build-up** step, price or dish order, either studio-recorded or **Preview Audio**.

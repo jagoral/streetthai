@@ -1,0 +1,34 @@
+# A visit of the Daily Talk is planned whole, and one record on the phone plays it
+
+`startEvening` of [`packages/talk`](../../packages/talk/index.ts) asks the library, the line memory and chance once, and writes the whole visit into one JSON record. From then on `momentNow(record)` gives the screen and `afterMove(record, move, day)` the next record. So whoever leaves in the middle and comes back tomorrow, without a signal or after a restart, gets the same rest, also the same wrong plate. The package holds no clock, no chance and no storage, so a random walk of a thousand visits runs as a plain test.
+
+## The record settles itself, so a crash never counts a line wrongly
+
+- **The record is its own outbox.** What a visit changes outside of it, such as how a line went, stands in `owed` until the app has written it and calls `settleFacts`. A crash between the two writes a fact again, for its own day, which changes nothing there.
+- **A move belongs to one moment.** Each moment carries a number, and a move with an older one gives back the very same record. A second tap and another tab need no rule of their own.
+- **A visit of another version is dropped alone.** Its parts change with the app. What is owed and what the Learner told stay.
+- **What the Learner told never leaves the phone** ([ADR-0008](0008-better-auth-and-rxdb-sync.md)). `loadTalkLines` still gets the ids of the lines, because they are only content.
+
+## The app finds out how well a line sits from what the Learner does
+
+It hears nothing and says so. Three things count together: the help they took, the word they say they missed, and what they do in the story.
+
+| What they do in one turn | Result for the line memory |
+| :--- | :--- |
+| Say it without help and without a missed word | `passed` |
+| Take the English as help, or miss a word, or nod first and then tell them after all | `unsure` |
+| Say a new line, or one that the voice said first after a week away, or misunderstand a voice | `unsure` |
+| Take the whole line, or the English and miss a word, or let a mistake about themselves pass | `failed` |
+| Say nothing, or too little twice, or nod where the other one was right | `unsaid` |
+
+- **Somebody is nearly right, or believes something wrong.** A cook serves the dish with one other word, and one time in three it is the right one. About the Learner themselves nobody can say a line back, because Thai leaves out the "I", so somebody asks what shows their mistake: "What did you have?" to whoever has eaten nothing. Both are data in [`street.ts`](../../packages/talk/street.ts), and [`checks.ts`](../../packages/talk/lib/checks.ts) holds every rule about them.
+- **A new line is never `passed`,** because it stood there. A line that the Learner never said is never asked for from a situation alone: it opens as a new one.
+- **What people have wrong was chosen by AI readers,** and no Thai person has read it yet.
+- **No choice between voices in a talk.** It tested the ear of somebody who wanted to speak.
+- **Whoever never wants to be asked to speak counts by what they do.** No line of theirs is `unsaid`, or all would come back every day. A nod where the other one was right is `passed`, and a turn with the English already there is `unsure`.
+
+## The story goes on without a line that can't be played
+
+Each place in a script names several lines, the best first, then an English sentence. The plan takes the first that plays: recorded, on the phone, and open to this Learner. So the whole story can be told without the **Thailand Pass** and before the last line is recorded, and [`tests/street.test.ts`](../../packages/talk/tests/street.test.ts) proves it with the published library. Only a question with fewer than two true answers left is not asked.
+
+New lines come in the order in which the next Big Talks need them, because a Big Talk comes only after each of its lines was said once. `bun run simulate "3 min, every day" 400` in the package walks 400 people through 84 days and shows what a change of these rules does to the number of lines and to the length of a visit.

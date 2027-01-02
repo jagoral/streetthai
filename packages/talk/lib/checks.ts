@@ -1,0 +1,94 @@
+import type {
+  Beat,
+  Check,
+  CheckState,
+  Help,
+  Minutes,
+  PlannedServed,
+  Shown,
+  Told,
+  Turned,
+} from "./visit.ts";
+import type { ClipLength, KnownLine } from "./world.ts";
+import type { CheckResult } from "@streetthai/progress";
+
+export function canBeBelieved({ steps }: Pick<KnownLine, "steps">): boolean {
+  return steps <= 3;
+}
+
+export function isBelievedAgain(returns: number): boolean {
+  return returns % 2 === 0;
+}
+
+export function leastTimeOf({ ms, syllables }: ClipLength): number {
+  return syllables === 1 ? 150 : ms / 2;
+}
+
+export const beliefsIn = { 1: 1, 3: 2, 6: 3 } as const satisfies Record<Minutes, number>;
+
+export const chanceOfRight = 1 / 3;
+
+export function newLineState(check: Check, turned: Turned): CheckState {
+  return { ...stateOf({ ...check, belief: null }, []), isNew: true, turned };
+}
+
+export function startCheck(check: Check, told: readonly Told[]): Shown {
+  return { kind: "speak", state: stateOf(check, told), isSecondTry: false };
+}
+
+export function helpAfter({ check, help }: CheckState): Help {
+  return check.showsMeaning || help === "meaning" ? "whole" : "meaning";
+}
+
+export function afterTurn(state: CheckState, turned: Turned): CheckState {
+  return { ...state, turned, hasNodded: state.hasNodded || turned === "nodded" };
+}
+
+export function servedAfter({ check: { belief }, turned }: CheckState): PlannedServed | null {
+  if (belief === null || !belief.isNear || belief.isRight) return null;
+  return turned === "nodded" ? belief.nodded : belief.spoke;
+}
+
+export function resultOf(state: CheckState, isSilent: boolean): CheckResult {
+  const { check, turned, help, missedWord, hasNodded, isNew } = state;
+  if (isNew) return turned === "said" ? "unsure" : "unsaid";
+  const hadMeaning = help === "meaning";
+  const missed = missedWord !== null;
+  if (help === "whole" || (hadMeaning && missed)) return "failed";
+  if (turned === "nodded") {
+    if (check.belief?.isRight !== true) return "failed";
+    if (!isSilent) return "unsaid";
+    return hadMeaning ? "unsure" : "passed";
+  }
+  if (turned === "unsaid") return "unsaid";
+  const readIt = isSilent && check.showsMeaning;
+  return hadMeaning || missed || hasNodded || readIt ? "unsure" : "passed";
+}
+
+export function wentWell(state: CheckState): boolean {
+  const { turned, help, missedWord, hasNodded, isNew, check } = state;
+  if (isNew || help !== "none" || missedWord !== null) return false;
+  if (turned === "nodded") return check.belief?.isRight === true;
+  return turned === "said" && !hasNodded;
+}
+
+export function isPair({ check: { belief }, turned }: CheckState): boolean {
+  return belief !== null && belief.isNear && !belief.isRight && turned !== "unsaid";
+}
+
+export function asksForMissed(state: CheckState, beat: Beat): boolean {
+  if (beat === "big-talk" || state.turned !== "said" || isPair(state)) return false;
+  return state.check.steps < 2 || !wentWell(state);
+}
+
+function stateOf(check: Check, told: readonly Told[]): CheckState {
+  return {
+    check,
+    told,
+    isNew: false,
+    turned: "not-yet",
+    help: "none",
+    missedWord: null,
+    hasNodded: false,
+  };
+}
