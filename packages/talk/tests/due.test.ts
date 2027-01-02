@@ -47,6 +47,12 @@ describe("two places for the lines that are due", () => {
     expect(placesOf(1)).toEqual(["desk"]);
   });
 
+  test("never both plan the same one, so the second has room for others, also where nobody asks", () => {
+    const memory = dueWith(4, "no-bag", "no-rice", "check-bill", "stop-here");
+    const said = turnsOf(tell(script, { minutes: 3, memory, scripts: onlyThese({}) }));
+    expect(said).toHaveLength(3);
+  });
+
   test("a due line that the story itself needs takes the place of another one", () => {
     const withStory = [...script, you("at-the-weekend#1")];
     const played = tell(withStory, { minutes: 3, memory: memoryOf(steps, due) });
@@ -103,6 +109,19 @@ describe("the reason for a line that is due", () => {
   test("is never the same question twice, so the second line waits for the next visit", () => {
     const { turns } = dueAt("im-sleepy", "worn-out", "im-good");
     expect(turns.map(([line]) => line)).toEqual(["im-sleepy", "im-good"]);
+  });
+
+  test("is never a question of an earlier place of this visit, here or somewhere else", () => {
+    const tired = ["im-sleepy", "worn-out"];
+    const twoPlaces = [at("desk"), says.ploy("hello#1"), returnsHere, ...golfIsHere];
+    const memory = dueWith(4, ...tired);
+    expect(turnsOf(tell(twoPlaces, { minutes: 6, memory }))).toEqual(["im-sleepy"]);
+    const exchanges = tired.map((line): Exchange => ({
+      place: "stall",
+      turns: [says.cook("are-you-tired"), you(line)],
+    }));
+    const scripts = onlyThese({ exchanges });
+    expect(turnsOf(tell(golfIsHere, { minutes: 6, memory, scripts }))).toEqual(["im-sleepy"]);
   });
 
   test("is only that somebody listens, where no exchange has the line", () => {

@@ -2,8 +2,9 @@ import {
   dueAnywhere,
   dueHere,
   isBelieved,
-  mostOldLines,
+  questionsIn,
   returnsBesideBigTalk,
+  roomBeside,
   type Due,
 } from "./beats.ts";
 import {
@@ -139,15 +140,17 @@ function dueBeside(
   const turns = pieces.flatMap((piece) => (piece.is === "turns" ? piece.turns : []));
   const spoken = held === undefined ? turns : [...turns, ...held.turns];
   const own = ownLinesIn(turns).flatMap((lines) => ownLine(trial(shop), lines) ?? []);
+  const isNew = (line: LineId) => shop.world.memory.knownLine(line).isNew;
+  const teaches = shop.newLines > 0 && own.some(isNew);
   return {
     besides: new Set(ownLinesIn(spoken).flatMap(linesOf)),
     notTonight,
-    askedInStory: new Set(voicesIn(spoken)),
+    askedInVisit: new Set(voicesIn(spoken)),
     cameAlready: new Set(own.filter((line) => shop.world.memory.knownLine(line).isDue)).size,
     placesLeft: pieces.filter((piece) => piece.is === "returns").length,
     mistakes: turns.filter(isMistake).length,
     missing: new Set(missing),
-    room: held === undefined ? roomForDue(shop, own) : returnsBesideBigTalk,
+    room: held === undefined ? roomBeside(shop, teaches) : returnsBesideBigTalk,
   };
 }
 
@@ -157,8 +160,10 @@ function isMistake(turn: Turn): boolean {
 
 function afterReturns(due: Due, made: readonly Planned[]): Due {
   const came = made.filter((turn) => turn.is === "exchange");
+  const asked = came.flatMap(({ turns }) => questionsIn(turns));
   return {
     ...due,
+    askedInVisit: new Set([...due.askedInVisit, ...asked]),
     besides: new Set([...due.besides, ...came.map(({ line }) => line)]),
     cameAlready: due.cameAlready + came.filter(({ needs }) => needs === "old-place").length,
     placesLeft: due.placesLeft - 1,
@@ -227,11 +232,6 @@ function turnsOf(piece: Piece): Turns {
     case "returns":
       return [];
   }
-}
-
-function roomForDue({ minutes, newLines, world }: Workshop, own: readonly LineId[]): number {
-  const teaches = newLines > 0 && own.some((line) => world.memory.knownLine(line).isNew);
-  return minutes === 1 && teaches ? 0 : mostOldLines;
 }
 
 function isSaidAloud(turn: Turn): boolean {

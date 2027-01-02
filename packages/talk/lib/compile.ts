@@ -152,11 +152,17 @@ export function believed(shop: Workshop, line: LineId, here?: Here): PlacedTurns
         is: "line",
         use,
         to: belief.who,
-        asks: `What do you tell ${belief.who.pronoun}?`,
-        asksNew: null,
-        asksHelped: `Tell ${belief.who.pronoun}:`,
+        ...toSetRight(belief.who),
       },
     ],
+  };
+}
+
+export function toSetRight({ pronoun }: Speaker): Headings {
+  return {
+    asks: `What do you tell ${pronoun}?`,
+    asksNew: null,
+    asksHelped: `Tell ${pronoun}:`,
   };
 }
 
@@ -322,11 +328,11 @@ function headingsOf(shop: Workshop, line: LineId, setting: Setting): Headings {
   const { asks, isHeardFirst = false, isUnaided = false } = setting;
   const to = partner(shop, setting);
   const verb = shop.world.library.isQuestion(line) ? "ask" : "tell";
-  const isOrder = asks !== undefined && /^(Ask|Tell|Answer) /.test(asks);
   const usual = to === null ? null : `${startingLarge(verb)} ${to.pronoun}:`;
-  const withLine = isOrder ? asks : usual;
+  const withLine = asks?.endsWith(":") ? asks : usual;
   const question = to === null ? null : `What do you ${verb} ${to.pronoun}?`;
-  const heardFirst = withLine && `Listen first, then ${startingSmall(withLine)}`;
+  const order = withLine?.startsWith(startingLarge(verb)) ? withLine : usual;
+  const heardFirst = order && `Listen first, then ${startingSmall(order)}`;
   return {
     asks: asks ?? (isUnaided ? question : withLine),
     asksNew: (isHeardFirst ? asks : undefined) ?? heardFirst,

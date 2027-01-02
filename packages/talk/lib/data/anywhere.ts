@@ -2,8 +2,6 @@ import type { AnswerList, LineId } from "../lines.ts";
 import { itsNothing, sayLetsGo } from "./story-parts.ts";
 import { you, type Anywhere, type Lines } from "../script.ts";
 
-type Around = (line: LineId) => Anywhere;
-
 const askedWith =
   (question: Lines, ...after: readonly Lines[]): Around =>
   (line) =>
@@ -81,3 +79,5 @@ export const aboutPictures: Readonly<Record<AnswerList, Around>> = {
 };
 
 export const elsewhere = "For a moment you are somewhere else on your street.";
+
+type Around = (line: LineId) => Anywhere;

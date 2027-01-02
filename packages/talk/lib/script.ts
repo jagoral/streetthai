@@ -280,7 +280,7 @@ export interface DayQuestionScript {
   readonly after: Turns;
   /** What the way on without an answer says: "Just smile". Left out, the page has words for it. */
   readonly quiet?: string;
-  /** Nothing keeps what they answer, not even *My Days*. */
+  /** *My Days* and the story don't keep what they answer. A line that they say for it counts like every other one. */
   readonly isPrivate?: true;
 }
 
@@ -479,7 +479,6 @@ export interface LeadIn {
   readonly words: string;
 }
 
-/** `says.golf` is one. */
 export type Speak = (lines: Lines | LineOf, instead?: string) => Says;
 
 /** An exchange that fits wherever somebody stands, and whoever it is. */

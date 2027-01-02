@@ -9,7 +9,9 @@ export interface Clip {
 }
 
 /** `dishes`: what somebody can eat. `days`: what somebody can do on a day. */
-export type AnswerList = "dishes" | "days";
+export type AnswerList = (typeof answerLists)[number];
+
+export const answerLists = ["dishes", "days"] as const;
 
 export interface Answer {
   readonly id: string;

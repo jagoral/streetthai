@@ -45,7 +45,7 @@ export function canLetPass({ check: { belief }, hasNodded }: CheckState): boolea
   return belief !== null && !(belief.tellsAfterAll && hasNodded);
 }
 
-export function helped({ check, help }: CheckState): RightLines | null {
+export function linesToTake({ check, help }: CheckState): RightLines | null {
   return help === "meaning" ? check.either : null;
 }
 

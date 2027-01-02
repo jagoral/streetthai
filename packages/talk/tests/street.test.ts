@@ -143,6 +143,13 @@ test("a dish that wasn't ordered has the word of its page, and its whole name wh
   });
 });
 
+test("a day has the English of an answer, and only where its line says something else by itself", () => {
+  const days = Object.fromEntries(today.answersIn("days").map((one) => [one.id, one]));
+  expect(days["market"]).toMatchObject({ line: "where-off-to#2", means: "I went to the market." });
+  expect(days["sea"]?.line).toBeDefined();
+  expect(days["sea"]).not.toHaveProperty("means");
+});
+
 describe("the scripts", () => {
   test("give each Evening, talk, question and errand an id of its own", () => {
     const lists = [

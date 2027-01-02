@@ -3,13 +3,13 @@ import {
   afterTurn,
   canLetPass,
   helpAfter,
-  helped,
+  linesToTake,
   newLineState,
   resultOf,
   servedAfter,
   startCheck,
 } from "./checks.ts";
-import { servedTurns, story, voiceOfBelief } from "./compile.ts";
+import { servedTurns, story, toSetRight, voiceOfBelief } from "./compile.ts";
 import type { Answer, LineId } from "./lines.ts";
 import { mostLettersOfOwnWord, pick, type Does, type Move } from "./moment.ts";
 import { startingLarge } from "./letters.ts";
@@ -124,7 +124,7 @@ function afterSpeaking(
       const shown = { ...now, state: { ...state, help } };
       return { ...stage, visit: { ...stage.visit, asks: asksHelped, now: shown } };
     }
-    const taken = helped(state)?.lines.find((_, index) => does(move, pick(index)));
+    const taken = linesToTake(state)?.lines.find((_, index) => does(move, pick(index)));
     if (taken !== undefined) return takeLine(stage, now, taken);
     if (does(move, "let-pass") && canLetPass(state)) {
       return afterCheck(stage, afterTurn(state, "nodded"));
@@ -610,9 +610,7 @@ function withPlate(stage: Stage, turn: PlannedPlate): Stage {
       is: "line",
       use,
       to: turn.who,
-      asks: `What do you tell ${turn.who.pronoun}?`,
-      asksNew: null,
-      asksHelped: `Tell ${turn.who.pronoun}:`,
+      ...toSetRight(turn.who),
     },
   ]);
 }

@@ -101,14 +101,13 @@ export function voiceOf(id: PersonId): Voice {
 
 export type Place = (typeof walk)[number];
 
-/** What the story can put into the picture of a place. A place that isn't here always looks the same. */
 export type ThingAt<Where extends Place> = Where extends keyof typeof thingsAt
   ? (typeof thingsAt)[Where][number]
   : never;
 
+/** What the story can put into the picture of a place. */
 export type PlaceThing = ThingAt<Place>;
 
-/** How a place looks at this moment of the story. */
 export interface Look {
   readonly things: readonly PlaceThing[];
   readonly isEvening: boolean;

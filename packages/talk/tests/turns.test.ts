@@ -434,6 +434,17 @@ describe("the words before a new line", () => {
     });
   });
 
+  test("stand before the line itself when they end with a colon, and a new one is still heard first", () => {
+    const script = [says.golf("hello#1"), you("delicious", "And now the truth:")];
+    expect(of(tell(script), "speak")[0]?.asks).toBe("And now the truth:");
+    expect(of(tell(script, { memory: memoryOf({ hello: 1 }) }), "grow")[0]?.asks).toBe(
+      "Listen first, then tell him:",
+    );
+    const fromMemory = [says.golf("hello#1"), answer("delicious", { asks: "And now the truth:" })];
+    const headings = of(tell(fromMemory, {}, takingHelp), "speak").map(({ asks }) => asks);
+    expect(headings).toEqual(["And now the truth:", "And now the truth:"]);
+  });
+
   test("come only with a line that is new or that somebody may have forgotten", () => {
     const script = [says.cook("hello#1"), you("delicious"), you("eaten-yet", "What do you ask?")];
     const memory = memoryOf({ delicious: 1, "eaten-yet": 1 });
@@ -449,7 +460,7 @@ describe("the words before a new line", () => {
     const script = [
       says.cook("hello#1"),
       answer("delicious"),
-      answer("eaten-yet"),
+      answer("eaten-yet", { asks: "What does everybody ask here?" }),
       answer("whats-good", { asks: "Ask her back:" }),
     ];
     const memory = memoryOf({ delicious: 1, "eaten-yet": 1, "whats-good": 1 });
@@ -457,7 +468,7 @@ describe("the words before a new line", () => {
     expect(headings).toEqual(
       [
         ["What do you tell her?", "Tell her:"],
-        ["What do you ask her?", "Ask her:"],
+        ["What does everybody ask here?", "Ask her:"],
         ["Ask her back:", "Ask her back:"],
       ].flat(),
     );

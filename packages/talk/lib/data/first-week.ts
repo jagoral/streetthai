@@ -59,7 +59,6 @@ import {
   likeIt,
   notYet,
   plateFromTheCook,
-  stillHungry,
   thanksALot,
 } from "./story-parts.ts";
 
@@ -73,11 +72,6 @@ const herQuestion = ["She is your landlady. You ask her who told her about you."
 
 const aDelivery = "It sounds like a delivery. But you haven't ordered anything.";
 
-function somebodyKnocks(dish: LineId | LineOf, tail: Turns): Turns {
-  const knock = "Somebody knocks, and a man says the dish that you told Ploy.";
-  return [seen(says.golf(dish, knock), "A man at your door"), aDelivery, ...tail];
-}
-
 const itIsGolf = "It is Golf, from next door.";
 
 const eatenWithGolf = dayQuestion("eaten", {
@@ -85,7 +79,7 @@ const eatenWithGolf = dayQuestion("eaten", {
   asks: [says.golf("eaten-yet#2"), "He has heard so much about your dinner. Now he asks you."],
   answers: {
     no: { say: notYet, after: [] },
-    yes: { say: ["ive-eaten", "eaten-already"], after: [] },
+    yes: { say: eatenAlready, after: [] },
   },
   after: [],
 });
@@ -96,19 +90,6 @@ const whoToldGolf = when(plateFromTheCook, {
 });
 
 const soFull = ["so-full", "no-thank-you"] as const;
-
-function hungryPloy(situation: string): Deed {
-  return deed(says.ploy("not-yet-hungry"), {
-    situation,
-    fits: "Give her one",
-    other: "Go on working",
-    otherwise: [
-      withEnglish(says.ploy("not-yet-hungry")),
-      large("Now you hear her stomach, too."),
-      go("Give her a bag"),
-    ],
-  });
-}
 
 const youLikeHerFood = answer("delicious", { why: "You like her food." });
 
@@ -177,39 +158,6 @@ const yourOrder = when(firstDinner, {
     }),
   ],
 });
-
-function fromTableToTable(after: string, button: string): Mistaken {
-  const why = "One word is missing. You tell Bpâa Noi yourself.";
-  const gotLost = "She laughs. One small word got lost on the way.";
-  return mistaken(seen(says.somebody("word-spicy"), "A man", "at the first table"), {
-    believes: "You ordered it spicy.",
-    situation: [
-      "You sit at the last table, and the pan is loud. So the other tables pass your order on.",
-      "That is all Bpâa Noi hears.",
-    ],
-    answer: answer("not-spicy", { why }),
-    to: "cook",
-    nodded: [
-      "“Spicy!”, the man has called.",
-      large("Six chillies go into the pan. Your eyes are watering already."),
-      go("Tell her after all"),
-    ],
-    tellsAfterAll: true,
-    near: {
-      right: "not-spicy",
-      spoke: { tells: [gotLost, after], go: button },
-      whenRight: [large("It came out right, for once."), after, go(button)],
-    },
-    instead: [
-      "You sit at the last table, and the pan is loud. So the other tables pass your order on.",
-      "“Spicy!” calls a man at the first table. That is all Bpâa Noi hears.",
-      answer("not-spicy", { why, asks: "What do you tell Bpâa Noi?" }),
-      large(gotLost),
-      after,
-      go(button),
-    ],
-  });
-}
 
 const plateForWhoNeedsIt = [ifSaid("delicious", { said: [], never: [plateIsFull] })];
 
@@ -569,7 +517,7 @@ export const firstWeek: readonly EveningScript[] = [
       last: "A girl of nine beat Golf. He told it to you, and only to you.",
       question: "How long does it stay a secret?",
     },
-    notTonight: stillHungry,
+    notTonight: notYet,
     whole: [
       says.ploy("lets-go-eat", "“Let's go eat!” says Ploy."),
       "It is noon, and Ploy is hungry.",
@@ -850,3 +798,54 @@ export const firstWeek: readonly EveningScript[] = [
     gecko: "You opened the fridge three times tonight. Nobody had moved in.",
   },
 ];
+
+function somebodyKnocks(dish: LineId | LineOf, tail: Turns): Turns {
+  const knock = "Somebody knocks, and a man says the dish that you told Ploy.";
+  return [seen(says.golf(dish, knock), "A man at your door"), aDelivery, ...tail];
+}
+
+function hungryPloy(situation: string): Deed {
+  return deed(says.ploy("not-yet-hungry"), {
+    situation,
+    fits: "Give her one",
+    other: "Go on working",
+    otherwise: [
+      withEnglish(says.ploy("not-yet-hungry")),
+      large("Now you hear her stomach, too."),
+      go("Give her a bag"),
+    ],
+  });
+}
+
+function fromTableToTable(after: string, button: string): Mistaken {
+  const why = "One word is missing. You tell Bpâa Noi yourself.";
+  const gotLost = "She laughs. One small word got lost on the way.";
+  return mistaken(seen(says.somebody("word-spicy"), "A man", "at the first table"), {
+    believes: "You ordered it spicy.",
+    situation: [
+      "You sit at the last table, and the pan is loud. So the other tables pass your order on.",
+      "That is all Bpâa Noi hears.",
+    ],
+    answer: answer("not-spicy", { why }),
+    to: "cook",
+    nodded: [
+      "“Spicy!”, the man has called.",
+      large("Six chillies go into the pan. Your eyes are watering already."),
+      go("Tell her after all"),
+    ],
+    tellsAfterAll: true,
+    near: {
+      right: "not-spicy",
+      spoke: { tells: [gotLost, after], go: button },
+      whenRight: [large("It came out right, for once."), after, go(button)],
+    },
+    instead: [
+      "You sit at the last table, and the pan is loud. So the other tables pass your order on.",
+      "“Spicy!” calls a man at the first table. That is all Bpâa Noi hears.",
+      answer("not-spicy", { why, asks: "What do you tell Bpâa Noi?" }),
+      large(gotLost),
+      after,
+      go(button),
+    ],
+  });
+}

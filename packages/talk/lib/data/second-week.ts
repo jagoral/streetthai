@@ -45,8 +45,8 @@ import {
   inOneMinute,
   inSixMinutes,
   itsNothing,
+  notYet,
   saidNothing,
-  stillHungry,
   toldGolf,
 } from "./story-parts.ts";
 
@@ -86,49 +86,6 @@ const noNews = [
   go("Good morning"),
 ] as const;
 
-function areYouMarried(next: string): DayQuestion {
-  const she = large("She always agrees.");
-  return dayQuestion("married", {
-    about: "day",
-    asks: [
-      says.landlady(
-        ["are-you-married", "not-married-yet#1"],
-        "Your landlady asks whether you are married.",
-      ),
-      "In the evening she stands at your door. Older people ask this early here. They are only curious.",
-    ],
-    answers: {
-      no: {
-        words: "I'm not married yet.",
-        say: "not-married-yet",
-        after: [
-          says.landlady("not-married-yet#2", "“Me neither!” she says."),
-          she,
-          "To married people she says “Me too!”",
-          go(next),
-        ],
-      },
-      yes: {
-        words: "Yes, I am.",
-        after: [
-          firstOf([you("im-married")], ["You nod."]),
-          says.landlady("me-too", "“Me too!” she says."),
-          she,
-          "To all the others she says “Me neither!”",
-          go(next),
-        ],
-      },
-    },
-    after: [
-      says.landlady("oh-i-see", "“Oh, I see,” she says."),
-      large("She smiles, too. She has understood something, but not what."),
-      go(next),
-    ],
-    quiet: "Just smile",
-    isPrivate: true,
-  });
-}
-
 const aGeckoInYourRoom = [
   "While she is here, there is one more thing. It sits over your door.",
   you("gecko-in-my-room"),
@@ -142,15 +99,6 @@ const theBestPot = [
   "At the stall you point at the pot that smells best.",
   you("have-this-one"),
 ] as const;
-
-function whatYouAlwaysTake(says_: (or: string) => Turns[number]) {
-  return when(firstDinner, {
-    nothing: theBestPot,
-    own: theBestPot,
-    unknown: theBestPot,
-    other: ["At the stall you take what you always take.", says_("order-khao-pad-chicken")],
-  });
-}
 
 const somebodyHasPaid = [
   meaning(
@@ -174,32 +122,12 @@ const whoWasIt = [
 
 const thanks = "thank-you-so-much";
 
-function thankThem(words: Pick<You, "asks" | "why">) {
-  return lengths({
-    short: [answer(thanks, words)],
-    long: [answer(thanks, words)],
-    withoutNew: [answer("thank-you", words)],
-  });
-}
-
 const itWasGolf = [
   says.golf("sorry#2"),
   large("So it was Golf."),
   "He doesn't ask what you mean.",
   go("Go in"),
 ] as const;
-
-function becauseItsFun(next: string): Turns {
-  return [
-    says.golf("sorry#2"),
-    "So it was Golf.",
-    you("why", "Ask him:"),
-    says.golf("why#1"),
-    large("He looks at his gloves, very proud."),
-    "He hasn't asked what you mean.",
-    go(next),
-  ];
-}
 
 const aWholeTeam = [
   says.golf("think-so-too#1", "“Great!” he says."),
@@ -251,34 +179,6 @@ const theyAreAllSure = [
   large("They have seen you with a suitcase, so they are all sure: you are leaving."),
   go("Look at Bpâa Noi"),
 ] as const;
-
-function whatTheyHeard(before: string, golf: string): Turns {
-  return [
-    firstOf(
-      [
-        ...goingAlready,
-        answer("there-yet#1", {
-          asks: "And? Are you going?",
-          why: "You aren't going anywhere.",
-        }),
-      ],
-      [...goingAlready],
-    ),
-    at("rain"),
-    before,
-    golf,
-    "Bpâa Noi thought of your family: “You are going home.”",
-    large("By the morning they all knew: “You are leaving, and you have no suitcase.”"),
-    go("Say something"),
-  ];
-}
-
-function youWent(said: string, forgot: string): Turns {
-  return whatTheyHeard(
-    `In Thai, “I went” and “I'm going” are the same word. So this is what became of “${said}”:`,
-    `Golf forgot ${forgot}: “You are going.”`,
-  );
-}
 
 const aWalk = youWent("I went for a walk", "the walk");
 const aFriend = youWent("I went to meet a friend", "the friend");
@@ -371,22 +271,6 @@ const bestSoup = [
   "She puts a second bowl beside it. And a third.",
   go("Eat"),
 ] as const;
-
-function freeForLunch(asks: DayQuestion["asks"]): DayQuestion {
-  return dayQuestion("tomorrow", {
-    about: "plans",
-    asks,
-    answers: {
-      free: { words: "I'm free.", say: "free-tonight#1", after: [] },
-      busy: {
-        words: "I have to work.",
-        say: ["core-have-to-work", "hows-it-going#2"],
-        after: ["She only means the lunch break, so she counts that as a yes."],
-      },
-    },
-    after: [],
-  });
-}
 
 const foundSomebody = [large("She has found somebody."), go("Go home")] as const;
 
@@ -488,23 +372,7 @@ const shortLunch: Turns = [
   closing("The whole lunch waits for you."),
 ];
 
-function mintWillOrder(aloudToo: string): Turns {
-  return [
-    lengths({
-      short: ["Ploy has brought two friends along."],
-      long: ["Yesterday Mint had no time, so lunch is today."],
-    }),
-    large(aloudToo),
-    "Nobody asks her what she would like herself.",
-    go("Sit down"),
-  ];
-}
-
 const whoPasses = told`Who passes everything on? ${word(envelope, "Nobody")}.`;
-
-function wrongName(was: string): Turns {
-  return [go("Open your envelope"), whoPasses, large(was), "It was the one who never says a word."];
-}
 
 const notHer = wrongName("It wasn't her.");
 
@@ -1081,7 +949,7 @@ export const secondWeek: readonly EveningScript[] = [
       last: "Beam said: Be careful! And the name that you wrote down is still in its envelope.",
       question: "What does Beam know?",
     },
-    notTonight: stillHungry,
+    notTonight: notYet,
     whole: [
       lengths({
         short: [],
@@ -1151,3 +1019,135 @@ export const secondWeek: readonly EveningScript[] = [
     gecko: "He talks to a motorbike. You talk to a phone. And I'm the strange one.",
   },
 ];
+
+function areYouMarried(next: string): DayQuestion {
+  const she = large("She always agrees.");
+  return dayQuestion("married", {
+    about: "day",
+    asks: [
+      says.landlady(
+        ["are-you-married", "not-married-yet#1"],
+        "Your landlady asks whether you are married.",
+      ),
+      "In the evening she stands at your door. Older people ask this early here. They are only curious.",
+    ],
+    answers: {
+      no: {
+        words: "I'm not married yet.",
+        say: "not-married-yet",
+        after: [
+          says.landlady("not-married-yet#2", "“Me neither!” she says."),
+          she,
+          "To married people she says “Me too!”",
+          go(next),
+        ],
+      },
+      yes: {
+        words: "Yes, I am.",
+        after: [
+          firstOf([you("im-married")], ["You nod."]),
+          says.landlady("me-too", "“Me too!” she says."),
+          she,
+          "To all the others she says “Me neither!”",
+          go(next),
+        ],
+      },
+    },
+    after: [
+      says.landlady("oh-i-see", "“Oh, I see,” she says."),
+      large("She smiles, too. She has understood something, but not what."),
+      go(next),
+    ],
+    quiet: "Just smile",
+    isPrivate: true,
+  });
+}
+
+function whatYouAlwaysTake(says_: (or: string) => Turns[number]) {
+  return when(firstDinner, {
+    nothing: theBestPot,
+    own: theBestPot,
+    unknown: theBestPot,
+    other: ["At the stall you take what you always take.", says_("order-khao-pad-chicken")],
+  });
+}
+
+function thankThem(words: Pick<You, "asks" | "why">) {
+  return lengths({
+    short: [answer(thanks, words)],
+    long: [answer(thanks, words)],
+    withoutNew: [answer("thank-you", words)],
+  });
+}
+
+function becauseItsFun(next: string): Turns {
+  return [
+    says.golf("sorry#2"),
+    "So it was Golf.",
+    you("why", "Ask him:"),
+    says.golf("why#1"),
+    large("He looks at his gloves, very proud."),
+    "He hasn't asked what you mean.",
+    go(next),
+  ];
+}
+
+function whatTheyHeard(before: string, golf: string): Turns {
+  return [
+    firstOf(
+      [
+        ...goingAlready,
+        answer("there-yet#1", {
+          asks: "And? Are you going?",
+          why: "You aren't going anywhere.",
+        }),
+      ],
+      [...goingAlready],
+    ),
+    at("rain"),
+    before,
+    golf,
+    "Bpâa Noi thought of your family: “You are going home.”",
+    large("By the morning they all knew: “You are leaving, and you have no suitcase.”"),
+    go("Say something"),
+  ];
+}
+
+function youWent(said: string, forgot: string): Turns {
+  return whatTheyHeard(
+    `In Thai, “I went” and “I'm going” are the same word. So this is what became of “${said}”:`,
+    `Golf forgot ${forgot}: “You are going.”`,
+  );
+}
+
+function freeForLunch(asks: DayQuestion["asks"]): DayQuestion {
+  return dayQuestion("tomorrow", {
+    about: "plans",
+    asks,
+    answers: {
+      free: { words: "I'm free.", say: "free-tonight#1", after: [] },
+      busy: {
+        words: "I have to work.",
+        say: ["core-have-to-work", "hows-it-going#2"],
+        after: ["She only means the lunch break, so she counts that as a yes."],
+      },
+    },
+    after: [],
+  });
+}
+
+function mintWillOrder(aloudToo: string): Turns {
+  return [
+    lengths({
+      short: ["Ploy has brought two friends along."],
+      long: ["Yesterday Mint had no time, so lunch is today."],
+    }),
+    large(aloudToo),
+    "Nobody asks her what she would like herself.",
+    go("Sit down"),
+  ];
+}
+
+function wrongName(was: string): Turns {
+  return [go("Open your envelope"), whoPasses, large(was), "It was the one who never says a word."];
+}

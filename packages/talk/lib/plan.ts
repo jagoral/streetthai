@@ -391,7 +391,7 @@ function bigTalkParts(shop: Workshop, talk: BigTalk): readonly Part[] {
   const due = dueAnywhere(shop, {
     besides: new Set(linesOfTalk(shop, talk)),
     notTonight: [],
-    askedInStory: new Set(),
+    askedInVisit: new Set(),
     cameAlready: 0,
     placesLeft: 1,
     mistakes: 0,

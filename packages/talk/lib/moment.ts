@@ -1,4 +1,4 @@
-import { asksForMissed, canLetPass, helpAfter, helped, isPair, wentWell } from "./checks.ts";
+import { asksForMissed, canLetPass, helpAfter, linesToTake, isPair, wentWell } from "./checks.ts";
 import type { Clip, LineId } from "./lines.ts";
 import type { Place, PlaceThing, Speaker } from "./people.ts";
 import type { TalkRecord } from "./record.ts";
@@ -278,7 +278,7 @@ export function momentNow({ visit, street }: TalkRecord): Moment | undefined {
       };
     case "speak": {
       const { check, help } = now.state;
-      const either = helped(now.state)?.lines.map(({ id, line }, index) => ({
+      const either = linesToTake(now.state)?.lines.map(({ id, line }, index) => ({
         id,
         line,
         press: press(pick(index)),
