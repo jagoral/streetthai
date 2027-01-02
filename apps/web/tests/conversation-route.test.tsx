@@ -6,9 +6,9 @@ import {
   placeKey,
   practiceKey,
   talkedKey,
-} from "../src/features/conversation/conversation-store.ts";
-import { parseMetDays } from "../src/features/old-lines/met-days.parse.ts";
-import { metDaysKey } from "../src/features/old-lines/met-days.ts";
+} from "../src/features/about-you/conversation-store.ts";
+import { parseMetDays } from "../src/features/met-days/met-days.parse.ts";
+import { metDaysKey } from "../src/features/met-days/met-days.ts";
 import { politeWordKey, startedKey } from "../src/db/learner-voice-store.ts";
 import { asTitle } from "../src/lib/as-title.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";

@@ -11,7 +11,7 @@ import {
 } from "@streetthai/content";
 import { metIds } from "../topics/opened-phrases.ts";
 import type { Places } from "../topics/places.ts";
-import type { MetDays, MetDaysStore } from "./met-days.ts";
+import type { MetDays, MetDaysStore } from "../met-days/met-days.ts";
 
 export interface OldLinesQuestion {
   readonly content: Pick<ContentCatalog, "phrases" | "topics">;

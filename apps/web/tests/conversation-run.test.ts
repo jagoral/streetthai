@@ -5,7 +5,7 @@ import {
   places,
   type Choices,
   type Place,
-} from "../src/features/conversation/conversation-places.ts";
+} from "../src/features/about-you/conversation-places.ts";
 import { noteOf, plainNote, statusOf } from "../src/features/conversation/conversation-copy.ts";
 import {
   conversationButtons,

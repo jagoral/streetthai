@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { networkClips } from "../src/audio/kept-clips.ts";
-import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
+import { createMetDaysStore } from "../src/features/met-days/met-days.ts";
 import { talkMemoryOfApp } from "../src/features/daily-talk/talk-memory.ts";
 import { dailyTalkOfApp } from "../src/features/talk-page/daily-talk.ts";
 import { mapStorage } from "./map-storage.ts";

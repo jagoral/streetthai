@@ -16,7 +16,7 @@ import {
   type ButtonNames,
   type StepButtons,
 } from "../steps/step-buttons.ts";
-import { keysOf, type Choices, type Place } from "./conversation-places.ts";
+import { keysOf, type Choices, type Place } from "../about-you/conversation-places.ts";
 import {
   conversationButtons,
   conversationRun,

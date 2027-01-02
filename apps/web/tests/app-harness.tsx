@@ -23,7 +23,7 @@ import type { DbConnection } from "../src/db/use-street-thai-db.ts";
 import { createFirstSave } from "../src/features/saved/first-save.ts";
 import type { SavedPlace } from "../src/features/saved/saved-words.ts";
 import { createSavedStore } from "../src/features/saved/saved-store.ts";
-import { createConversationStore } from "../src/features/conversation/conversation-store.ts";
+import { createConversationStore } from "../src/features/about-you/conversation-store.ts";
 import { createHighPoliteNote } from "../src/features/learner/high-polite-note.ts";
 import { createSoundsMark } from "../src/features/sounds/sounds-mark.ts";
 import { createMissedStore } from "../src/features/answer-drill/missed-store.ts";
@@ -33,7 +33,7 @@ import {
   createLateDailyTalk,
   type LateDailyTalk,
 } from "../src/features/talk-page/late-daily-talk.ts";
-import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
+import { createMetDaysStore } from "../src/features/met-days/met-days.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import { createMeaningsSetting } from "../src/features/phrases/meanings-setting.ts";
 import { createNumbersFirst } from "../src/features/price-drill/numbers-first.tsx";

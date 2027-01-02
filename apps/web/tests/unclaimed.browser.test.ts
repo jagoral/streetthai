@@ -8,10 +8,10 @@ import { AnsweredElsewhereError } from "../src/features/account/answered-elsewhe
 import { createBrowserSessionStore } from "../src/billing/session-store.ts";
 import { politeWordKey, startedKey } from "../src/db/learner-voice-store.ts";
 import { createMissedStore, missedKey } from "../src/features/answer-drill/missed-store.ts";
-import { conversationKey } from "../src/features/conversation/conversation-store.ts";
+import { conversationKey } from "../src/features/about-you/conversation-store.ts";
 import { createLineMemory } from "../src/features/daily-talk/line-memory.ts";
 import { foodMemoryKey } from "../src/features/food/food-text.ts";
-import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
+import { createMetDaysStore } from "../src/features/met-days/met-days.ts";
 import { askedKey } from "../src/features/saved/ask-to-keep.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import {

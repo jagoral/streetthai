@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { metDaysKey, type Offer } from "../src/features/old-lines/met-days.ts";
+import { metDaysKey, type Offer } from "../src/features/met-days/met-days.ts";
 import { Device, today } from "./area-walks.ts";
 import { ProgressServer } from "./progress-server.ts";
 

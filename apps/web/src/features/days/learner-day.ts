@@ -1,4 +1,4 @@
-import type { LocalDay } from "../old-lines/met-days.ts";
+import type { LocalDay } from "../met-days/met-days.ts";
 
 /**
  * The day of the Learner for the Daily Talk, *Today* and *My Days*. It begins at 4 in the morning by the clock of the

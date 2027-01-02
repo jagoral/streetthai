@@ -1,5 +1,5 @@
 import { currentLineId } from "../daily-talk/line-ids.ts";
-import type { LocalDay } from "../old-lines/met-days.ts";
+import type { LocalDay } from "../met-days/met-days.ts";
 
 /** A line as it was shown when somebody said it. */
 export interface SaidLine {

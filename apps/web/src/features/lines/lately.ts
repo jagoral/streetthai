@@ -1,4 +1,4 @@
-import type { LocalDay } from "../old-lines/met-days.ts";
+import type { LocalDay } from "../met-days/met-days.ts";
 import type { SettingStorage } from "../../lib/device-switch.ts";
 import { parseLately, type UsedLine } from "./lately.parse.ts";
 

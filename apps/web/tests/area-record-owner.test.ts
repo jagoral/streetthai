@@ -5,7 +5,7 @@ import { expect, test } from "vitest";
 import { createSessionStore, type LearnerSession } from "../src/billing/session-store.ts";
 import { createMissedStore } from "../src/features/answer-drill/missed-store.ts";
 import { createLineMemory } from "../src/features/daily-talk/line-memory.ts";
-import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
+import { createMetDaysStore } from "../src/features/met-days/met-days.ts";
 import { createSavedNotes } from "../src/features/saved/saved-notes.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import { createArea, onlyOwnerKey, ownerKey, toPartKey, vouch } from "../src/lib/area.ts";

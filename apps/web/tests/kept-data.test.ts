@@ -2,9 +2,9 @@ import { describe, expect, test } from "vitest";
 import { parseKeptAccess } from "../src/billing/last-access.parse.ts";
 import { createSessionStore } from "../src/billing/session-store.ts";
 import { parseMissed } from "../src/features/answer-drill/missed-store.parse.ts";
-import { noChoices } from "../src/features/conversation/conversation-places.ts";
-import { createConversationStore } from "../src/features/conversation/conversation-store.ts";
-import { parseMetDays } from "../src/features/old-lines/met-days.parse.ts";
+import { noChoices } from "../src/features/about-you/conversation-places.ts";
+import { createConversationStore } from "../src/features/about-you/conversation-store.ts";
+import { parseMetDays } from "../src/features/met-days/met-days.parse.ts";
 import { parsePlaces } from "../src/features/topics/places.parse.ts";
 
 const time = "2026-12-26T06:00:00.000Z";

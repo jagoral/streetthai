@@ -2,7 +2,7 @@ import { phraseGate, type TopicPhrase } from "@streetthai/content";
 import { useRouteContext } from "@tanstack/react-router";
 import { Tick } from "../../components/tick.tsx";
 import { openerIn } from "../../lib/focus-return.ts";
-import { useOwnHint } from "../conversation/own-words.ts";
+import { useOwnHint } from "../about-you/own-words.ts";
 import { GoodToKnowRow } from "../phrases/good-to-know.tsx";
 import type { PhrasesPlace } from "../phrases-place/use-phrases-place.ts";
 import { LettersHelp } from "../sounds/letters-help.tsx";
@@ -14,11 +14,18 @@ import { OtherRow } from "./other-row.tsx";
 export interface OtherRowsProps {
   card: TopicPhrase;
   place: PhrasesPlace;
+  /** Whether the phrase only waits beside the open one. Its rows then take no focus back. */
+  isBeside?: boolean;
   className?: string;
 }
 
 /** What else belongs to a phrase, under its answers: a fuller way to say it, the words for it, its Build-up and its note. */
-export function OtherRows({ card, place: { access }, className }: OtherRowsProps) {
+export function OtherRows({
+  card,
+  place: { access },
+  isBeside = false,
+  className,
+}: OtherRowsProps) {
   const { content, places } = useRouteContext({ from: "__root__" });
   const { built = [] } = usePlaces(places);
   const { id, topicId, meaning: from, goodToKnow } = card;
@@ -33,7 +40,7 @@ export function OtherRows({ card, place: { access }, className }: OtherRowsProps
     <div className={className}>
       {fuller !== undefined && (
         <OtherRow
-          name={`fuller/${id}`}
+          name={`${isBeside ? "beside" : "fuller"}/${id}`}
           from={from}
           way={
             isLocked

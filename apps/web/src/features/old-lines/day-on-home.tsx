@@ -9,7 +9,7 @@ import { daySteps } from "./day-steps.ts";
 import { doneDay, endOfDay, type DoneDay } from "./day-done.ts";
 import { DayDoneScreen, DayDoneStage } from "./day-done-parts.tsx";
 import { MorePhrases } from "./more-phrases.tsx";
-import type { DayEnd } from "./met-days.ts";
+import type { DayEnd } from "../met-days/met-days.ts";
 import { finishName, nameOfNext } from "./names.ts";
 import type { OldPhraseStageProps } from "./old-phrase-stage.tsx";
 import { useOldPhrases, type OldPhrasesSource } from "./use-old-phrases.ts";

@@ -5,7 +5,7 @@ import {
   places,
   type Choices,
   type Place,
-} from "../src/features/conversation/conversation-places.ts";
+} from "../src/features/about-you/conversation-places.ts";
 import { ConversationScreen } from "../src/features/conversation/conversation-screen.tsx";
 import type { LandingMotion } from "../src/features/landing/landing-motion.ts";
 import { mountPaths } from "./ball-ride-harness.tsx";

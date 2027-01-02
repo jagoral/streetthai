@@ -6,7 +6,7 @@ import {
   type PhraseSize,
   type Tone,
 } from "@streetthai/ui";
-import type { Choices } from "./conversation-places.ts";
+import type { Choices } from "../about-you/conversation-places.ts";
 import { gapHint, ownWord } from "./conversation-copy.ts";
 import type { ConversationStep, StepWord } from "./conversation-steps.ts";
 

@@ -2,7 +2,7 @@ import type { ContentCatalog, TopicPhrase } from "@streetthai/content";
 import { linesInTips } from "@streetthai/content/phrase-pages";
 import { notFound, redirect } from "@tanstack/react-router";
 import { asTitle } from "../../lib/as-title.ts";
-import { withoutName } from "../conversation/own-words.ts";
+import { withoutName } from "../about-you/own-words.ts";
 import { isAtReplies } from "../phrases/use-at-replies.ts";
 import { where } from "../three-places/where.ts";
 import { readPhraseSearch } from "./phrase-search.parse.ts";

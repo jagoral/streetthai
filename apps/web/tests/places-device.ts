@@ -1,7 +1,7 @@
 import { createContentCatalog } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { createLineMemory } from "../src/features/daily-talk/line-memory.ts";
-import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
+import { createMetDaysStore } from "../src/features/met-days/met-days.ts";
 import { placesKey } from "../src/features/topics/places.ts";
 import { mountApp, type AppSetup, type MountedApp } from "./app-harness.tsx";
 import { day0, daysAfter, learner } from "./billing-harness.ts";

@@ -2,7 +2,7 @@ import { createContentCatalog } from "@streetthai/content";
 import { committedLibrary } from "@streetthai/content/committed";
 import { afterEach, expect, test } from "vitest";
 import { page } from "vitest/browser";
-import { metDaysKey } from "../src/features/old-lines/met-days.ts";
+import { metDaysKey } from "../src/features/met-days/met-days.ts";
 import { placesKey } from "../src/features/topics/places.ts";
 import { asTitle } from "../src/lib/as-title.ts";
 import { mountApp, useAppPage, type MountedApp } from "./app-harness.tsx";

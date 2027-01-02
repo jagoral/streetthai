@@ -4,7 +4,7 @@ import { nextOnHome } from "../topics/next-phrase.ts";
 import { doneIds } from "../topics/opened-phrases.ts";
 import { placesAfter, type Places } from "../topics/places.ts";
 import { hasGoneOn, placeOf } from "./day-steps.ts";
-import type { DayEnd } from "./met-days.ts";
+import type { DayEnd } from "../met-days/met-days.ts";
 import { offerToday, oldLinesBefore } from "./offer.ts";
 import { firstLeft, isOpenWith, phrasesOf, type EndOfDaySource } from "./end-of-day.ts";
 

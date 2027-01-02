@@ -4,7 +4,7 @@ import { expect, test } from "vitest";
 import { createLineMemory } from "../src/features/daily-talk/line-memory.ts";
 import { latelyKey } from "../src/features/lines/lately.ts";
 import { createLearnerLines } from "../src/features/lines/learner-lines.ts";
-import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
+import { createMetDaysStore } from "../src/features/met-days/met-days.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import { mapStorage } from "./map-storage.ts";
 

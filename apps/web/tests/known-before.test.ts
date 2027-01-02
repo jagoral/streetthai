@@ -4,13 +4,13 @@ import { expect, test } from "vitest";
 import {
   createConversationStore,
   type ConversationStore,
-} from "../src/features/conversation/conversation-store.ts";
-import { noChoices, places, type Place } from "../src/features/conversation/conversation-places.ts";
+} from "../src/features/about-you/conversation-store.ts";
+import { noChoices, places, type Place } from "../src/features/about-you/conversation-places.ts";
 import { createLineMemory } from "../src/features/daily-talk/line-memory.ts";
 import { knownBefore } from "../src/features/first-visit/known-before.ts";
 import { taughtLines, type KnownBefore } from "../src/features/first-visit/visit-run.ts";
 import { createLearnerLines } from "../src/features/lines/learner-lines.ts";
-import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
+import { createMetDaysStore } from "../src/features/met-days/met-days.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import { mapStorage } from "./map-storage.ts";
 import { oldPhoneOf, type OldAppPerson } from "./old-app-copies.ts";

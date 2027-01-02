@@ -1,4 +1,4 @@
-import type { LocalDay } from "../old-lines/met-days.ts";
+import type { LocalDay } from "../met-days/met-days.ts";
 import type { DayTold } from "../days/diary-entry.ts";
 
 /** What the street gave the Learner on their first evening, as *My days* shows it. */

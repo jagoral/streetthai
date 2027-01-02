@@ -1,5 +1,5 @@
-import { saidSoFar } from "../conversation/conversation-steps.ts";
-import type { ConversationStore } from "../conversation/conversation-store.ts";
+import { saidSoFar } from "../about-you/said-lines.ts";
+import type { ConversationStore } from "../about-you/conversation-store.ts";
 import type { KnownLines } from "../daily-talk/line-memory.ts";
 import type { LearnerLines } from "../lines/learner-lines.ts";
 import type { KnownBefore, TaughtLine } from "./visit-run.ts";

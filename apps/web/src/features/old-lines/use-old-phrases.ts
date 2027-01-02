@@ -3,7 +3,7 @@ import { useHydrated } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import type { LeftOldPhrase, StageMemory } from "../../stage/stage-memory.ts";
 import type { PlaceStore } from "../topics/places.ts";
-import type { MetDaysStore } from "./met-days.ts";
+import type { MetDaysStore } from "../met-days/met-days.ts";
 import { chooseDay, firstLeft, isOpenWith, pass, phrasesOf } from "./end-of-day.ts";
 import { missedADay, offerToday, oldLinesBefore } from "./offer.ts";
 

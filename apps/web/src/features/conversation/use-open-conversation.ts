@@ -1,7 +1,7 @@
 import { useRouteContext, useRouter } from "@tanstack/react-router";
 import type { TopicPhrase, Voice } from "@streetthai/content";
-import { otherVoice } from "./conversation-places.ts";
-import type { WayIn } from "./conversation-store.ts";
+import { otherVoice } from "../learner/other-voice.ts";
+import type { WayIn } from "../about-you/conversation-store.ts";
 
 export interface OpenConversation {
   readonly phrase: TopicPhrase;

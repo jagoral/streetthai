@@ -17,8 +17,8 @@ import { createMissedStore } from "../src/features/answer-drill/missed-store.ts"
 import { keptLines, lineChecksKey } from "../src/features/daily-talk/kept-lines.ts";
 import { createLineMemory } from "../src/features/daily-talk/line-memory.ts";
 import { createTalksDone } from "../src/features/daily-talk/talks-done.ts";
-import { talkedKey } from "../src/features/conversation/conversation-store.ts";
-import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
+import { talkedKey } from "../src/features/about-you/conversation-store.ts";
+import { createMetDaysStore } from "../src/features/met-days/met-days.ts";
 import { createSoundsMark } from "../src/features/sounds/sounds-mark.ts";
 import { createPlaceStore } from "../src/features/topics/places.ts";
 import { readFacts, writeStores } from "../src/sync/area-stores.ts";

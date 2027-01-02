@@ -1,4 +1,4 @@
-import { otherVoice } from "../conversation/conversation-places.ts";
+import { otherVoice } from "../learner/other-voice.ts";
 import { PickResult } from "./pick-result.tsx";
 import { SaidLine } from "./said-line.tsx";
 import { StallButton, StallFrame } from "./stall-frame.tsx";

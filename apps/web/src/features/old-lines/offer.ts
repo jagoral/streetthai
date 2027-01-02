@@ -1,4 +1,4 @@
-import type { LocalDay, MetDaysStore, Offer } from "./met-days.ts";
+import type { LocalDay, MetDaysStore, Offer } from "../met-days/met-days.ts";
 import type { OldLine } from "./old-lines.ts";
 
 /** How many old lines come before the new phrases, at most. The others come after the Scene of the day. */

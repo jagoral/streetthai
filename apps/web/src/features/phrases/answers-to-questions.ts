@@ -5,7 +5,7 @@ import {
   phraseGate,
 } from "@streetthai/content";
 import type { ListAccess } from "../../billing/last-access.ts";
-import type { Choices } from "../conversation/conversation-places.ts";
+import type { Choices } from "../about-you/conversation-places.ts";
 
 /** What the Learner can say when somebody asks them something back. */
 export interface AnswerToQuestion {

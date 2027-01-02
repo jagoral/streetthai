@@ -38,9 +38,9 @@ import {
 import { currentLineId, phraseOfLine } from "../features/daily-talk/line-ids.ts";
 import { isTalkMark, parseTalkMarks } from "../features/daily-talk/talks-done.parse.ts";
 import { talksDoneKey } from "../features/daily-talk/talks-done.ts";
-import { talkedKey } from "../features/conversation/conversation-store.ts";
-import { parseMetDays } from "../features/old-lines/met-days.parse.ts";
-import { metDaysKey, type MetDays, type MetRecord } from "../features/old-lines/met-days.ts";
+import { talkedKey } from "../features/about-you/conversation-store.ts";
+import { parseMetDays } from "../features/met-days/met-days.parse.ts";
+import { metDaysKey, type MetDays, type MetRecord } from "../features/met-days/met-days.ts";
 import { soundsMarkKey } from "../features/sounds/sounds-mark.ts";
 import { parsePlaces } from "../features/topics/places.parse.ts";
 import { noPlaces, placesKey, type Places } from "../features/topics/places.ts";

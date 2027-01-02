@@ -10,7 +10,7 @@ import {
   type MetLine,
 } from "@streetthai/progress";
 import type { SettingStorage } from "../../audio/click-sounds-setting.ts";
-import type { LocalDay, MetDaysStore } from "../old-lines/met-days.ts";
+import type { LocalDay, MetDaysStore } from "../met-days/met-days.ts";
 import { currentLineId } from "./line-ids.ts";
 import { metLinesIn, joinLines, keptLines, lineChecksKey, type KeptLines } from "./kept-lines.ts";
 

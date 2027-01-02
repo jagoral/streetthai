@@ -19,7 +19,12 @@ import { TrailBar } from "../steps/trail-bar.tsx";
 import type { TrailSize } from "../steps/trail.ts";
 import { Answers } from "./answers.tsx";
 import { ballBox, type BallGoal } from "./conversation-ball.ts";
-import { isSamePlace, noChoices, type Choices, type Place } from "./conversation-places.ts";
+import {
+  isSamePlace,
+  noChoices,
+  type Choices,
+  type Place,
+} from "../about-you/conversation-places.ts";
 import {
   type LetterHelp,
   type Note,

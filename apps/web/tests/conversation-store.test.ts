@@ -3,9 +3,9 @@ import {
   conversationKey,
   createConversationStore,
   placeKey,
-} from "../src/features/conversation/conversation-store.ts";
+} from "../src/features/about-you/conversation-store.ts";
 import { goOnLabel } from "../src/features/conversation/conversation-labels.ts";
-import { noChoices, places, type Place } from "../src/features/conversation/conversation-places.ts";
+import { noChoices, places, type Place } from "../src/features/about-you/conversation-places.ts";
 
 const choices = { ...noChoices, name: "Jo", country: "another", ownCountry: "Brazil" };
 

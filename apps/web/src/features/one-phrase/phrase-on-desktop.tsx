@@ -5,7 +5,7 @@ import { ListStage } from "../../stage/list-stage.tsx";
 import { StageFrame, largestWords } from "../../stage/stage-frame.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
 import { useStageWindow } from "../../stage/stage-window.ts";
-import { useOwnHint } from "../conversation/own-words.ts";
+import { useOwnHint } from "../about-you/own-words.ts";
 import { useHighPoliteNote } from "../learner/high-polite-note.ts";
 import { KeysOnStage, stagePillClassName } from "../lines/keys-on-stage.tsx";
 import { LearnItNext } from "../lines/learn-it-next.tsx";

@@ -6,7 +6,7 @@ import { lastAccessKey } from "../src/billing/last-access.ts";
 import { politeWordKey } from "../src/db/learner-voice-store.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
 import { daysAfter, learner } from "./billing-harness.ts";
-import { metDaysKey } from "../src/features/old-lines/met-days.ts";
+import { metDaysKey } from "../src/features/met-days/met-days.ts";
 import { placesKey, type Places } from "../src/features/topics/places.ts";
 import { frozenCatalog } from "./frozen-pack.ts";
 import { courseUpTo, learnedToday, topicUpTo } from "./home-source.ts";

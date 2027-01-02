@@ -3,7 +3,7 @@ import { expect, test } from "vitest";
 import { politeWordKey } from "../src/db/learner-voice-store.ts";
 import { lineChecksKey } from "../src/features/daily-talk/kept-lines.ts";
 import { talksDoneKey } from "../src/features/daily-talk/talks-done.ts";
-import { metDaysKey } from "../src/features/old-lines/met-days.ts";
+import { metDaysKey } from "../src/features/met-days/met-days.ts";
 import { placesKey } from "../src/features/topics/places.ts";
 import { act, Device, today, walkBesideOlderVersions, walkTwoAreas } from "./area-walks.ts";
 import { ProgressServer } from "./progress-server.ts";

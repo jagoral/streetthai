@@ -10,7 +10,7 @@ import type { SceneSeen, StageMemory } from "../../stage/stage-memory.ts";
 import { SkippedNote } from "../conversation/skipped-note.tsx";
 import type { SoundsMark } from "../sounds/sounds-mark.ts";
 import { SoundsRow } from "../sounds/sounds-row.tsx";
-import type { DayEnd } from "../old-lines/met-days.ts";
+import type { DayEnd } from "../met-days/met-days.ts";
 import type { OldPhrasesLeft } from "../old-lines/day-on-home.tsx";
 import { repeatText } from "../old-lines/names.ts";
 import { FinishedNote } from "../topics/finished-note.tsx";

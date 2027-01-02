@@ -17,7 +17,7 @@ import {
   taughtLines,
   type FirstVisit,
 } from "../src/features/first-visit/visit-run.ts";
-import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
+import { createMetDaysStore } from "../src/features/met-days/met-days.ts";
 import { changeTalk } from "../src/features/talk-page/change-talk.ts";
 import { talkWorld } from "../src/features/talk-page/talk-world.ts";
 import type { TodayName } from "../src/features/today/today-state.ts";

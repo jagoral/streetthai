@@ -10,7 +10,7 @@ import type {
 } from "@streetthai/talk";
 import { anotherTalk } from "./another-talk.ts";
 import type { DiaryDay, DiaryEntry, TalkHeld } from "../days/diary-entry.ts";
-import type { LocalDay } from "../old-lines/met-days.ts";
+import type { LocalDay } from "../met-days/met-days.ts";
 import type { HowToBegin } from "../talk-page/use-talk.ts";
 import { gainOf, type Gain, type LinesOfToday } from "./gain.ts";
 import { tortoiseVisit } from "./tortoise-visits.ts";

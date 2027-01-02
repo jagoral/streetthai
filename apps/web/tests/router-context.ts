@@ -9,7 +9,7 @@ import { createBrowserPaddleAdapter } from "../src/billing/paddle-adapter.ts";
 import { createPaymentNotes } from "../src/billing/payment-note.ts";
 import { createSessionStore } from "../src/billing/session-store.ts";
 import { createDbConnection } from "../src/db/use-street-thai-db.ts";
-import { createConversationStore } from "../src/features/conversation/conversation-store.ts";
+import { createConversationStore } from "../src/features/about-you/conversation-store.ts";
 import { createHighPoliteNote } from "../src/features/learner/high-polite-note.ts";
 import { createSoundsMark } from "../src/features/sounds/sounds-mark.ts";
 import { createFirstSave } from "../src/features/saved/first-save.ts";
@@ -24,7 +24,7 @@ import { movingPictures } from "../src/features/words/moving/moving-pictures.ts"
 import { createFocusReturn } from "../src/lib/focus-return.ts";
 import { createListScroll } from "../src/lib/list-scroll.ts";
 import { createOpenWords } from "../src/features/words/open-words.ts";
-import { createMetDaysStore } from "../src/features/old-lines/met-days.ts";
+import { createMetDaysStore } from "../src/features/met-days/met-days.ts";
 import { createStageMemory } from "../src/stage/stage-memory.ts";
 import type { RouterContext } from "../src/routes/__root.tsx";
 import { FakeAudioPlayer } from "./fake-audio-player.ts";

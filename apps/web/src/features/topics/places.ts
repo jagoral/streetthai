@@ -1,7 +1,7 @@
 import { currentPhraseId, type PhraseSummary } from "@streetthai/content";
 import { useSyncExternalStore } from "react";
 import type { SettingStorage } from "../../audio/click-sounds-setting.ts";
-import type { MetDaysStore } from "../old-lines/met-days.ts";
+import type { MetDaysStore } from "../met-days/met-days.ts";
 import { parsePlaces } from "./places.parse.ts";
 
 /** Where the Learner is in the Topics: the phrases that stood large. */

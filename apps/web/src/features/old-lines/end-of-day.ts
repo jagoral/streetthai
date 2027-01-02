@@ -7,7 +7,7 @@ import type {
 import { nextOnHome } from "../topics/next-phrase.ts";
 import { doneIds } from "../topics/opened-phrases.ts";
 import { placesAfter, type Places } from "../topics/places.ts";
-import type { MetDaysStore, Offer } from "./met-days.ts";
+import type { MetDaysStore, Offer } from "../met-days/met-days.ts";
 import { offerFrom, offerToday } from "./offer.ts";
 import { oldLines } from "./old-lines.ts";
 

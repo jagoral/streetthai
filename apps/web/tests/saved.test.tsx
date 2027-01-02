@@ -1,10 +1,9 @@
-import type { SavedPhrase } from "@streetthai/db";
 import { designTokens } from "@streetthai/ui";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import type { DbConnection } from "../src/db/use-street-thai-db.ts";
 import { mountApp, useAppPage } from "./app-harness.tsx";
-import { day0, daysAfter, learner, type FakeBillingServer } from "./billing-harness.ts";
+import { daysAfter, learner, type FakeBillingServer } from "./billing-harness.ts";
 import { buildUpCatalog } from "./build-up-library.ts";
 import {
   boxOf,
@@ -17,6 +16,7 @@ import {
   expectBeside,
   swipeToNext,
 } from "./screen-checks.ts";
+import { refusing } from "./refusing-device.ts";
 import { startFreeDays } from "./start-free-days.ts";
 
 /** The app loads this at the first Save. A test doesn't wait for that. */
@@ -580,35 +580,7 @@ function rows(): readonly Element[] {
   return [...document.querySelectorAll("main li")];
 }
 
-interface FullDisk {
-  isFull: boolean;
-}
-
 /** The same device, whose Memory Bank refuses every write while the disk is full. */
-function refusing(own: DbConnection, disk: FullDisk): DbConnection {
-  const open = async () => {
-    const { db, politeParticles } = await own.open();
-    const { memoryBank } = db;
-    return {
-      politeParticles,
-      db: {
-        ...db,
-        memoryBank: {
-          ...memoryBank,
-          save: (id: string) => unlessFull(disk, () => memoryBank.save(id, day0)),
-          restore: (phrases: readonly SavedPhrase[]) =>
-            unlessFull(disk, () => memoryBank.restore(phrases)),
-          remove: (ids: readonly string[]) => unlessFull(disk, () => memoryBank.remove(ids)),
-        },
-      },
-    };
-  };
-  return { open, learner: own.learner };
-}
-
-function unlessFull<Result>(disk: FullDisk, write: () => Promise<Result>): Promise<Result> {
-  return disk.isFull ? Promise.reject(new Error("the disk is full")) : write();
-}
 
 /** The device's storage, with a Memory Bank that could not open. */
 async function openWithoutSaves(own: DbConnection) {

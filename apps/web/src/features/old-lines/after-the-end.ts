@@ -1,5 +1,5 @@
 import type { StageMemory } from "../../stage/stage-memory.ts";
-import type { LocalDay, MetDaysStore } from "./met-days.ts";
+import type { LocalDay, MetDaysStore } from "../met-days/met-days.ts";
 
 /** What a Learner can take up once the day is done: the other old phrases, or the next new ones. */
 export type AfterTheEnd = "more" | "next";

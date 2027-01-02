@@ -146,7 +146,7 @@ The database opens after the first paint, but the page must know at once which p
 
 ## The days on which a line was met are counted on the device
 
-So that old lines can come back, [`met-days.ts`](../../apps/web/src/features/old-lines/met-days.ts) keeps in `localStorage`, under `streetthai.met-days.v1`, for each phrase on how many different days the Learner has met it and the last of these days, and the last two days on which they met anything. It is sent only by the exchange above.
+So that old lines can come back, [`met-days.ts`](../../apps/web/src/features/met-days/met-days.ts) keeps in `localStorage`, under `streetthai.met-days.v1`, for each phrase on how many different days the Learner has met it and the last of these days, and the last two days on which they met anything. It is sent only by the exchange above.
 
 - **A phrase counts as met** when it was heard or left with Next, where it also becomes the Learner's place in a Topic. The Learner's own lines in the first conversation count at its end, the country only when it has a line.
 - **A day begins at local midnight.** A day that is one ahead, after a flight to the west, counts as today. A day further ahead comes from a wrong clock and is ignored once the line is met again.

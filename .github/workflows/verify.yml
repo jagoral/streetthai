@@ -10,11 +10,11 @@ on:
       - packages/progress/**
       - packages/talk/**
       - packages/api/**
-      - apps/web/src/features/conversation/choices.parse.ts
-      - apps/web/src/features/conversation/conversation-store.ts
+      - apps/web/src/features/about-you/choices.parse.ts
+      - apps/web/src/features/about-you/conversation-store.ts
       - apps/web/src/features/daily-talk/**
       - apps/web/src/features/days/**
-      - apps/web/src/features/old-lines/met-days*.ts
+      - apps/web/src/features/met-days/**
       - apps/web/src/features/saved/**
       - apps/web/src/features/stall/stall-visits.ts
       - apps/web/src/features/talk-page/**
@@ -70,11 +70,11 @@ on:
       - packages/progress/**
       - packages/talk/**
       - packages/api/**
-      - apps/web/src/features/conversation/choices.parse.ts
-      - apps/web/src/features/conversation/conversation-store.ts
+      - apps/web/src/features/about-you/choices.parse.ts
+      - apps/web/src/features/about-you/conversation-store.ts
       - apps/web/src/features/daily-talk/**
       - apps/web/src/features/days/**
-      - apps/web/src/features/old-lines/met-days*.ts
+      - apps/web/src/features/met-days/**
       - apps/web/src/features/saved/**
       - apps/web/src/features/stall/stall-visits.ts
       - apps/web/src/features/talk-page/**
