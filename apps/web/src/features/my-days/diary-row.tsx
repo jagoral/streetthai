@@ -7,6 +7,7 @@ import type { DiaryDay, DiaryEntry } from "../days/diary-entry.ts";
 import { rowWords } from "../days/diary-words.ts";
 import { DayPicture } from "./day-picture.tsx";
 import { dayTravel } from "./day-travel.ts";
+import { fromDays } from "./days-words.ts";
 import { wayToDay, wayToEntry } from "./diary-links.ts";
 
 export interface DiaryRowProps {
@@ -31,7 +32,7 @@ export function DiaryRow({ entry, entries }: DiaryRowProps) {
       >
         {title}
       </span>
-      <RowBelow entry={entry}>{below}</RowBelow>
+      <span className="block text-ui-sm text-pretty text-muted-foreground">{below}</span>
     </span>
   );
   const end = <Chevron direction="forward" className="size-5 shrink-0 text-muted-foreground" />;
@@ -39,8 +40,10 @@ export function DiaryRow({ entry, entries }: DiaryRowProps) {
     <li data-slot="diary-row" data-kind={entry.kind}>
       <Link
         {...wayToEntry(entries, entry)}
+        state={fromDays}
         {...(entry.kind === "day" && { viewTransition: dayTravel(entry.id) })}
         {...opener}
+        aria-label={entryName(entry)}
         className={cn(rowClassName, rowLooks[entry.kind])}
       >
         {entry.kind === "day" && (
@@ -59,25 +62,10 @@ export function DiaryRow({ entry, entries }: DiaryRowProps) {
   );
 }
 
-export interface RowBelowProps {
-  entry: DiaryEntry;
-  children: string;
-  className?: string;
-}
-
-/** The small words of a row. A screen reader gets the date in full, and no quotes. */
-export function RowBelow({ entry, children, className }: RowBelowProps) {
-  return (
-    <>
-      <span
-        aria-hidden="true"
-        className={cn("block text-ui-sm text-pretty text-muted-foreground", className)}
-      >
-        {children}
-      </span>
-      <span className="sr-only">{`. ${spokenBelow(entry)}`}</span>
-    </>
-  );
+/** What a screen reader says for a row: the words, then the date in full, and no quotes around the second sentence. */
+export function entryName(entry: DiaryEntry): string {
+  const { title } = rowWords(entry);
+  return `${title}${/[.!?]$/.test(title) ? "" : "."} ${spokenBelow(entry)}`;
 }
 
 export interface DayTileProps {
@@ -92,6 +80,7 @@ export function DayTile({ day, entries }: DayTileProps) {
     <li className="min-w-0">
       <Link
         {...wayToDay(entries, day)}
+        state={fromDays}
         resetScroll={false}
         viewTransition={dayTravel(day.id)}
         {...opener}

@@ -1,5 +1,7 @@
+import { expect } from "vitest";
 import { createDiary, type Diary } from "../src/features/days/diary.ts";
 import type { Told } from "../src/features/days/diary-entry.ts";
+import { dayKeyPrefix } from "../src/features/days/diary-keys.ts";
 import { createTalksDone } from "../src/features/daily-talk/talks-done.ts";
 import type { DaysPhone } from "../src/features/my-days/days-phone.ts";
 import type { MountedApp } from "./app-harness.tsx";
@@ -46,7 +48,7 @@ export interface DaysSetup extends PlacesSetup {
 export interface MountedDays extends MountedApp {
   readonly phone: FakeDaysPhone;
   readonly local: Map<string, string>;
-  /** Everything that the phone keeps about the days, in one text. */
+  /** Every entry of the diary as the phone keeps it, in one text. */
   readonly kept: () => string;
 }
 
@@ -86,12 +88,37 @@ export async function mountDays(path: string, setup: DaysSetup = {}): Promise<Mo
     phone,
     local,
     kept: () =>
-      JSON.stringify(
-        [...local].filter(([key]) => key.startsWith("streetthai.day")).toSorted(byKey),
-      ),
+      JSON.stringify([...local].filter(([key]) => key.startsWith(dayKeyPrefix)).toSorted(byKey)),
   };
 }
 
 function byKey([one]: [string, string], [other]: [string, string]): number {
   return one < other ? -1 : 1;
+}
+
+/**
+ * Lets time pass, with a frame every 20 ms. React begins to count a moment after the page shows what it counts, so it
+ * catches up before the first frame and after each one.
+ */
+export async function letPass(
+  { phone: { clock }, catchUp }: MountedDays,
+  ms: number,
+): Promise<void> {
+  const isCounting = () => {
+    catchUp();
+    return clock.running;
+  };
+  await expect.poll(isCounting, { interval: 4 }).toBe(true);
+  for (let left = ms; left > 0; left -= 20) {
+    clock.advance(Math.min(20, left));
+    catchUp();
+  }
+}
+
+/** The clip that plays comes to its end, and the page hears of it. `clips` is how many were started so far. */
+export async function soundEnds({ audio, catchUp }: MountedDays, clips: number): Promise<void> {
+  await expect.poll(() => audio.started.length, { interval: 4 }).toBe(clips);
+  audio.finish();
+  await new Promise((resolve) => setTimeout(resolve));
+  catchUp();
 }

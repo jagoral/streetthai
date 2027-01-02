@@ -40,7 +40,7 @@ function SoundingRow(props: SpokenRowProps) {
     isHushed: false,
     onOver: () => plays.over(place),
   });
-  useEffect(() => row.current?.scrollIntoView({ block: "nearest" }), []);
+  useEffect(() => void row.current?.scrollIntoView({ block: "nearest" }), []);
   return (
     <div ref={row} className="scroll-my-24">
       <Row {...props} isPlaying ride={ride} hasFailed={hasFailed} />

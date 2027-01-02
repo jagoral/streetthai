@@ -6,7 +6,7 @@ import type { DiaryDay, DiaryEntry } from "../days/diary-entry.ts";
 import { PlayGlyph } from "../steps/step-player.tsx";
 import { mainPairClassName, otherPairClassName } from "./days-classes.ts";
 import { dayTravel } from "./day-travel.ts";
-import { hearItName, openDayName, sayItName } from "./days-words.ts";
+import { fromDays, hearItName, openDayName, sayItName } from "./days-words.ts";
 import { wayToDay } from "./diary-links.ts";
 import { useMyDays } from "./my-days.ts";
 import type { DayLines } from "./use-day-lines.ts";
@@ -21,7 +21,7 @@ export interface DayWaysProps {
 export function DayWays({ day, entries, lineOf }: DayWaysProps) {
   const { audio, focusReturn, stage } = useRouteContext({ from: "__root__" });
   const neverSpeaks = useDeviceSwitch(useMyDays().switches.neverSpeak);
-  const way = wayToDay(entries, day);
+  const way = { ...wayToDay(entries, day), state: fromDays };
   const viewTransition = dayTravel(day.id);
   const open = useOpener(focusReturn, openerIn("days", `${day.id}/say`));
   const hear = useOpener(focusReturn, openerIn("days", `${day.id}/hear`));

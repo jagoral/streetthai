@@ -18,7 +18,7 @@ export interface MyDays {
   readonly switches: TalkSwitches;
   readonly openedDays: OpenedDaysStore;
   readonly news: DaysNews;
-  /** The ids of the months and years that somebody opened, for the way back to the list. In memory only. */
+  /** The ids of the months and years that somebody opened. In memory only. */
   opened: ReadonlySet<string>;
 }
 

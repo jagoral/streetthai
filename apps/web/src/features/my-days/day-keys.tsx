@@ -114,17 +114,39 @@ export function RoundKey({ line, run, neverSpeaks, clock, hasHint }: DayKeysProp
           {...(isOpen && { label: again })}
         />
       )}
-      {key === "stop" && (
-        <button type="button" aria-label="Stop" onClick={run.stop} className={roundClassName}>
-          <PlayGlyph sounds className="size-12" />
-        </button>
-      )}
+      {key === "stop" && <StopKey onStop={run.stop} />}
       {key === "hear" && (
         <button type="button" onClick={run.hear} className={roundClassName}>
           {hearItName}
         </button>
       )}
     </div>
+  );
+}
+
+interface StopKeyProps {
+  onStop: () => void;
+}
+
+/**
+ * It takes the place of "Speak" under the finger whose tap ended the turn, so a press that did not begin on it is no
+ * press of it.
+ */
+function StopKey({ onStop }: StopKeyProps) {
+  const isOwnPress = useRef(false);
+  return (
+    <button
+      type="button"
+      aria-label="Stop"
+      onPointerDown={() => (isOwnPress.current = true)}
+      onKeyDown={(event) => event.repeat && event.preventDefault()}
+      onClick={({ detail }) => {
+        if (detail === 0 || isOwnPress.current) onStop();
+      }}
+      className={roundClassName}
+    >
+      <PlayGlyph sounds className="size-12" />
+    </button>
   );
 }
 

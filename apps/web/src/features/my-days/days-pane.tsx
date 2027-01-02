@@ -12,9 +12,9 @@ import { asksToKeepCopy, copyWords } from "../days/diary-words.ts";
 import { PlayGlyph } from "../steps/step-player.tsx";
 import { DayPicture } from "./day-picture.tsx";
 import { daysLinkClassName } from "./days-classes.ts";
-import { daysName, keepCopyName, onlyHere } from "./days-words.ts";
+import { daysName, fromDays, keepCopyName, onlyHere } from "./days-words.ts";
 import { wayToEntry, wayToMonth } from "./diary-links.ts";
-import { DayTile, RowBelow } from "./diary-row.tsx";
+import { DayTile, entryName } from "./diary-row.tsx";
 import { wayBehind } from "./in-all.tsx";
 import type { DaysPage } from "./use-days-page.ts";
 
@@ -253,6 +253,7 @@ function HearInPane({ month: { id, name } }: HearInPaneProps) {
   return (
     <Link
       {...wayToMonth(id)}
+      state={fromDays}
       {...useOpener(focusReturn, openerIn("days", id))}
       resetScroll={false}
       className={cn(
@@ -280,9 +281,11 @@ function PaneRow({ entry, entries, openId }: PaneRowProps) {
     <li data-slot="diary-row" data-kind={entry.kind}>
       <Link
         {...wayToEntry(entries, entry)}
+        state={fromDays}
         resetScroll={false}
         activeProps={{}}
         aria-current={isOpen ? "true" : undefined}
+        aria-label={entryName(entry)}
         tabIndex={isOpen || entry.kind !== "day" ? 0 : -1}
         data-open={isOpen ? "" : undefined}
         data-stage-keys={isOpen ? "" : undefined}
@@ -306,9 +309,9 @@ function PaneRow({ entry, entries, openId }: PaneRowProps) {
           >
             {title}
           </span>
-          <RowBelow entry={entry}>{below}</RowBelow>
+          <span className="block text-ui-sm text-pretty text-muted-foreground">{below}</span>
         </span>
-        <span aria-hidden="true" className="text-ui-sm whitespace-nowrap text-muted-foreground">
+        <span className="text-ui-sm whitespace-nowrap text-muted-foreground">
           {shortDate(entry.day)}
         </span>
       </Link>

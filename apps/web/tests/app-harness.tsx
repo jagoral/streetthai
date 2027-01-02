@@ -7,6 +7,7 @@ import {
   type AnyRoute,
   type AnyRouter,
 } from "@tanstack/react-router";
+import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeAll, beforeEach, expect, onTestFinished } from "vitest";
 import { page } from "vitest/browser";
@@ -163,6 +164,8 @@ export interface MountedApp {
   stored: () => Promise<readonly string[]>;
   /** The address without its origin. */
   address: () => string;
+  /** Lets React do everything now that it put off, such as to begin to count. */
+  catchUp: () => void;
   /** Closes the app and leaves the device as it is. */
   close: () => Promise<void>;
 }
@@ -268,7 +271,8 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
   const container = document.createElement("div");
   document.body.append(container);
   const root = createRoot(container);
-  root.render(<RouterProvider router={router} />);
+  const draw = () => root.render(<RouterProvider router={router} />);
+  draw();
   let closing: Promise<void> | undefined;
   const close = () => {
     closing ??= db.close();
@@ -290,6 +294,7 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
       return (db.memoryBank.phrases() ?? []).map(({ id }) => id);
     },
     address: () => router.state.location.href,
+    catchUp: () => flushSync(draw),
     close,
   };
 }

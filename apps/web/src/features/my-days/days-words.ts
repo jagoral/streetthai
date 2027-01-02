@@ -5,6 +5,9 @@ export const daysName = "My days";
 
 export const toDays = { name: daysName, link: { to: where.days } } as const;
 
+/** The `state` of a link in the list, so that the way back opens the list where the Learner left it. */
+export const fromDays = { cameFrom: { name: daysName, href: where.days } } as const;
+
 export const sayItName = "Say it in Thai";
 /** In its place for somebody who never wants to be asked to speak. */
 export const openDayName = "Open this day";

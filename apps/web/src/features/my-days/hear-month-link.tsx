@@ -3,6 +3,7 @@ import { openerIn, useOpener } from "../../lib/focus-return.ts";
 import { cn } from "../../lib/utils.ts";
 import { PlayGlyph } from "../steps/step-player.tsx";
 import { daysLinkClassName } from "./days-classes.ts";
+import { fromDays } from "./days-words.ts";
 import { wayToMonth } from "./diary-links.ts";
 
 export interface HearMonthLinkProps {
@@ -17,6 +18,7 @@ export function HearMonthLink({ month, name }: HearMonthLinkProps) {
   return (
     <Link
       {...wayToMonth(month)}
+      state={fromDays}
       {...useOpener(focusReturn, openerIn("days", month))}
       className={cn(daysLinkClassName, "min-h-11 gap-2 rounded-[22px] py-1 pr-4 pl-3 text-ui-note")}
     >

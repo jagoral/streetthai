@@ -1,4 +1,3 @@
-import { useRouter } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { diaryPage, type DiaryPage } from "../days/diary-page.ts";
 import type { DiaryNow } from "../days/diary.ts";
@@ -42,26 +41,20 @@ export function useDaysPage(): DaysPage | undefined {
   return all;
 }
 
-/** The months that are open. They stay open for the way back from a day, and a new visit begins with all closed. */
+/** The months that are open. They stay open until the app closes, also for the way back that a phone has of its own. */
 function useOpened(): Pick<DaysPage, "opened" | "toggle"> {
   const days = useMyDays();
-  const router = useRouter();
-  const [opened, setOpened] = useState<ReadonlySet<string>>(() =>
-    router.state.location.state.isWayBack === true ? days.opened : new Set(),
-  );
-  useEffect(() => {
-    days.opened = opened;
-  }, [days, opened]);
+  const [opened, setOpened] = useState(days.opened);
   return useMemo(
     () => ({
       opened,
-      toggle: (id) =>
-        setOpened((before) => {
-          const next = new Set(before);
-          if (!next.delete(id)) next.add(id);
-          return next;
-        }),
+      toggle(id) {
+        const next = new Set(opened);
+        if (!next.delete(id)) next.add(id);
+        days.opened = next;
+        setOpened(next);
+      },
     }),
-    [opened],
+    [days, opened],
   );
 }
