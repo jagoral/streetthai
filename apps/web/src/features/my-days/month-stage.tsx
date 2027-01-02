@@ -54,7 +54,7 @@ function RunOnStage({ month, onShow }: RunOnStageProps) {
       <TwoSides
         picture={
           <div className="relative size-full overflow-hidden rounded-[28px]">
-            <SlidingPicture name={shown?.day.picture} place={run.at} />
+            <SlidingPicture name={shown?.day.picture} place={run.at} isTall />
           </div>
         }
       >

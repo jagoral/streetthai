@@ -319,12 +319,10 @@ function RunningTalk({
     answeringTo(id) {
       if (shot.hasTable) {
         const act = answerWithMango(id);
-        return (
-          act && {
-            act: () => table.tell({ type: "answer", act }),
-            rest: () => table.tell({ type: "rest" }),
-          }
-        );
+        return {
+          act: () => table.tell(act ? { type: "answer", act } : { type: "arrive" }),
+          rest: () => table.tell({ type: "rest" }),
+        };
       }
       const act = thingAfter(id);
       if (act === undefined || (act === "bag-comes" && hasBag(shot))) return undefined;
@@ -391,7 +389,7 @@ function RunningTalk({
               )}
               {shot.hasTable && (
                 <Suspense>
-                  <MangoTable pose={table.pose} />
+                  <MangoTable pose={table.pose} motion={voice.clock} />
                 </Suspense>
               )}
             </>

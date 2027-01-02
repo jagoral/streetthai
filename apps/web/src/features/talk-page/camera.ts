@@ -141,7 +141,7 @@ const tableView: PlaceView = {
   y: 0.64,
   height: 340,
   isWhole: true,
-  clearTo: 201 / 262,
+  clearTo: 215 / 262,
 };
 
 const doneView: PlaceView = { zoom: 1.12, x: 0.42, y: 0.44, height: 254 };

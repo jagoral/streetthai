@@ -49,7 +49,7 @@ function Asking({ voice, isHushed = false }: AskingProps) {
       <Place
         picture={{ gecko: "asks" }}
         view={{ zoom: 1, x: 0.44, y: 0.64, height: 340 }}
-        inside={<MangoTable pose={pose} />}
+        inside={<MangoTable pose={pose} motion={voice.clock} />}
       />
       <SpeakerCard
         speaker={{ name: "Your landlady" }}
@@ -87,7 +87,7 @@ test("nobody moves while somebody speaks, and a moment later the cat sends the m
   pass(world, 200);
   expect(table()).toEqual(stillThere);
   pass(world, 60);
-  await expect.poll(table, { interval: 4 }).toEqual({ refuses: "true", moves: "not" });
+  expect(table()).toEqual(sendsItBack);
 
   await play.click();
   await expectStarted(world, 2);
@@ -108,7 +108,7 @@ test("whoever asks for it slower before the cat moves hears all of it first", as
   expect(table()).toEqual(stillThere);
   await finishClip(world);
   pass(world, 260);
-  await expect.poll(table, { interval: 4 }).toEqual({ refuses: "true", moves: "not" });
+  expect(table()).toEqual(sendsItBack);
 });
 
 test("when the Learner speaks in the middle, the mango lies there at once and nothing moves", async () => {
@@ -126,19 +126,18 @@ test("when the Learner speaks while the cat moves, it has done it", async () => 
   await expectStarted(world, 1);
   await finishClip(world);
   pass(world, 260);
-  await expect.poll(table, { interval: 4 }).toEqual({ refuses: "true", moves: "not" });
+  expect(table()).toEqual(sendsItBack);
   speak();
   await expect.poll(table, { interval: 4 }).toEqual(sentBack);
 });
 
 test("with less motion it stands there from the start, so nothing changes under the voice", async () => {
   const { world } = await openAsking(talkWorld(true));
-  const first = table();
-  expect(first.refuses).toBe("true");
-  expect(picture().getAnimations({ subtree: true })).toEqual([]);
+  expect(table()).toEqual({ ...sentBack, moves: "not" });
+  const first = picture().innerHTML;
   await expectStarted(world, 1);
   await finishClip(world);
-  expect(table().refuses).toBe("true");
+  expect(picture().innerHTML).toBe(first);
 });
 
 test("without the sound the cat answers what stands there in writing", async () => {
@@ -184,11 +183,13 @@ test.each([
     const frame = boxOf(talk.container.querySelector("[data-slot=place]") ?? document.body);
     const card = boxOf(talk.container.querySelector("[data-slot=speaker-card]") ?? document.body);
     const lowest = width < 1024 ? card.top : frame.bottom;
-    for (const one of [".table-cat .cat-features", ".table-mango"]) {
+    for (const one of ['[data-part="head"]', '[data-stands="mango"]']) {
       const box = boxOf(picture().querySelector(one) ?? document.body);
       expect(box.top).toBeGreaterThanOrEqual(frame.top);
       expect(box.bottom).toBeLessThanOrEqual(lowest);
       expect(box.right).toBeLessThanOrEqual(frame.right);
+      const sound = boxOf(talk.button("Sound") ?? document.body);
+      expect(box.right < sound.left || box.top > sound.bottom).toBe(true);
     }
 
     await talk.press("Help");
@@ -244,9 +245,11 @@ test("on a laptop the gecko's whole wall stands there, with more wall over it", 
   expect(boxOf(above).top).toBeLessThanOrEqual(frame.top);
 });
 
-const stillThere = { refuses: "false", moves: undefined };
+const stillThere = { there: "false", refuses: "false", moves: undefined };
 
-const sentBack = { refuses: "true", moves: undefined };
+const sendsItBack = { there: "true", refuses: "true", moves: "not" };
+
+const sentBack = { there: "true", refuses: "true", moves: undefined };
 
 function picture(): HTMLElement {
   const found = document.querySelector<HTMLElement>('[data-slot="mango-table"]');
@@ -259,6 +262,6 @@ function voiceOfPage(): string | undefined {
 }
 
 function table() {
-  const { refuses, moves } = picture().dataset;
-  return { refuses, moves };
+  const { there, refuses, moves } = picture().dataset;
+  return { there, refuses, moves };
 }
