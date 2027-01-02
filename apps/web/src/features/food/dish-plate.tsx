@@ -25,7 +25,7 @@ export function DishPlate({ dish, className, isSmall = false }: DishPlateProps) 
       aria-hidden="true"
       data-slot="dish-picture"
       data-plate={isSmall ? undefined : dish.slug}
-      className={cn("on-table aspect-square shrink-0 overflow-visible", className)}
+      className={cn("aspect-square shrink-0 overflow-visible", className)}
     >
       {!isSmall && <EmptyPlate slug={dish.slug} />}
       <use href={`${file}#${isSmall ? "small" : "large"}`} />

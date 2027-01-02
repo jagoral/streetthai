@@ -3,12 +3,40 @@
 .moving-picture {
   --voice-at: 160ms;
   --voice-for: 450ms;
+  --ground: var(--picture-leaf2);
+  --ground-edge: #9db492;
+  --ground-shade: #9db492;
+  --sand: #f1e6cd;
+  --sand-edge: #d8c69f;
+  --sand-shade: #c3a871;
+  --room: #fbf1dc;
+  --room-below: #f3dfba;
+  --window: #a9c3e0;
+  --pavement: #e6e1ea;
+  --road: #76808f;
+  --house-left: #f3c98b;
+  --house-right: #dbe6c4;
   position: relative;
   overflow: hidden;
   width: min(100%, 58vh);
   margin-inline: auto;
   aspect-ratio: 166 / 86;
   border-radius: 20px;
+}
+
+.dark .moving-picture {
+  --ground-edge: #54795c;
+  --ground-shade: #27432f;
+  --sand: #78643f;
+  --sand-edge: #8f774f;
+  --sand-shade: #4b3c26;
+  --room: #7b5668;
+  --room-below: #6a4760;
+  --window: #2f4f7d;
+  --pavement: #4e4478;
+  --road: #2a3350;
+  --house-left: #a56f58;
+  --house-right: #6d8a78;
 }
 
 .moving-drawing {

@@ -5,12 +5,12 @@ import { StandingCat } from "./standing-cat.tsx";
 export function OppositeStreet() {
   return (
     <>
-      <rect x="-20" y="-52" width="206" height="52" fill="#e6e1ea" />
-      <path d="M66 -52H100L128 0H38Z" fill="#76808f" />
+      <rect x="-20" y="-52" width="206" height="52" fill="var(--pavement)" />
+      <path d="M66 -52H100L128 0H38Z" fill="var(--road)" />
       <path d="M66 -52L38 0M100 -52L128 0" stroke="#fffdf6" strokeWidth="2.500" />
       <path d="M83 -50V-44M83 -38V-29M83 -21V-8" stroke="#fffdf6" strokeWidth="3" />
-      <House x={6} wall="#f3c98b" roof="#d9705c" />
-      <House x={160} wall="#dbe6c4" roof="#7f9f68" />
+      <House x={6} wall="var(--house-left)" roof="#d9705c" />
+      <House x={160} wall="var(--house-right)" roof="#7f9f68" />
       <g transform="translate(29 -7)" className="opposite-cat">
         <StandingCat />
       </g>

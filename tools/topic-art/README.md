@@ -5,7 +5,7 @@ Every picture is drawn in Python and written as SVG, so it stays sharp at every 
 | File | What it is |
 |---|---|
 | `pictures.py` | The drawings. `TOPICS`, `WORD_SETS` and `WAYS_IN` (the ways in to Phrases: Prices by ear, Answers by ear and Words) name them by id. |
-| `parts.py` | The colours that differ by theme, the four grounds and short names for SVG shapes. |
+| `parts.py` | The colours that differ by theme, the four grounds with their floors and shadows, and short names for SVG shapes. |
 | `check.py` | The rules a picture must keep. |
 | `sheet.py` | Writes `sheet.html`: every picture at the sizes of the app, light and dark. |
 | `export.py` | Writes one file per picture, `files.ts` and `colours.css` into the app. |
@@ -23,9 +23,10 @@ Every picture is drawn in Python and written as SVG, so it stays sharp at every 
 
 - **One square of 160 x 160 with its ground.** Keep the outer tenth free of anything important, because the app rounds the corners.
 - **Four grounds: `blue`, `leaf`, `rose` and `lilac`.** Two Topics that follow each other in the list have different ones.
+- **The dark theme is the same place in the evening.** Its ground has a lightness of 20 to 36 and a chroma of at least 15 (CIELAB), so it is never grey, and the main thing keeps nearly its colours of the day. The shadow is a darker tone of the ground.
 - **A colour that must change in the dark is a `V('name')` from `THEME`.** Food, clothes and skin keep one colour in both themes.
 - **No colour near a tone colour, and nothing shaped like a tone stroke or a red ball,** because these mean something in this app. `check.py` measures the colours.
-- **No text, flags, Thai money, royal symbols, alcohol or brands.** Thai money shows the king. A payment code is a few invented blocks that no phone can read.
+- **No text, flags, Thai money, royal symbols, alcohol, brands or temples.** The temple of "Out and about" is the one approved exception. Thai money shows the king. A payment code is a few invented blocks that no phone can read.
 - **Objects tell the scene, not people.** The owner rejected people drawn this way: necks, hands and smiles look wrong. A name badge and two speech bubbles stand for two people who meet. A picture with a person needs the owner's yes, and no panel score replaces it.
 - **No animal stands for a person above words that name people, and no feet point at a head.** Both can insult in Thailand.
 - **Small files:** `apps/web/tests/precache-size.test.ts` sets the largest size of a picture, both drawings together, and `check.py` tells you before the build. The small drawing has at most 45 shapes.

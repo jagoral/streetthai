@@ -9,8 +9,8 @@ const nextPrints = [86, 98, 110, 122] as const;
 export function WalkCat() {
   return (
     <>
-      <rect x="-20" y="-17" width="206" height="17" fill="#f1e6cd" />
-      <path d="M-20 -17H186" stroke="#d8c69f" strokeWidth="2" />
+      <rect x="-20" y="-17" width="206" height="17" fill="var(--sand)" />
+      <path d="M-20 -17H186" stroke="var(--sand-edge)" strokeWidth="2" />
       <Prints at={firstPrints} className="walk-first" />
       <Prints at={nextPrints} className="walk-next" />
       <g className="walk-way">
@@ -44,7 +44,7 @@ interface PrintsProps {
 
 function Prints({ at, className }: PrintsProps) {
   return (
-    <g fill="#c3a871" className={className}>
+    <g fill="var(--sand-shade)" className={className}>
       {at.map((x, index) => (
         <g key={x} transform={`translate(${x} ${index % 2 === 0 ? -5 : -11})`}>
           <ellipse cx="1.500" rx="3.6" ry="2.1" />

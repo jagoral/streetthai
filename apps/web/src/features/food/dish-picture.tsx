@@ -19,7 +19,7 @@ export function DishPicture({ slug, className }: DishPictureProps) {
       aria-hidden="true"
       data-slot="dish-picture"
       className={cn(
-        "size-[88px] shrink-0 overflow-visible max-[374px]:size-[72px] @max-[16rem]:hidden",
+        "dish-picture size-[88px] shrink-0 overflow-visible max-[374px]:size-[72px] @max-[16rem]:hidden",
         className,
       )}
     >

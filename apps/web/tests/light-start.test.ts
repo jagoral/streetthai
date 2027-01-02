@@ -20,6 +20,7 @@ test.each([
   ["builds the stylesheet of the design tokens again", ":root{"],
   ["loads the script that watches the loading, which is in the HTML", "did not load completely"],
   ["loads the drawing of the launch image, which only iOS needs", "apple-touch-startup-image"],
+  ["loads the client of server functions, which the app does not have", "x-tsr-serverFn"],
 ])("no phone %s at its start", (_name, words) => {
   expect(scripts.length).toBeGreaterThan(10);
   expect(scripts.filter((file) => built(file).includes(words))).toEqual([]);
