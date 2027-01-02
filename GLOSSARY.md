@@ -158,7 +158,7 @@ One of the words that somebody who lives in Thailand needs most, such as "go", "
 _Avoid_: top word, basic vocabulary, frequency list
 
 **Moving Picture**:
-A drawing in the open row of a word of a **Word Set** that does what the word means, together with the voice. The first time it shows the meaning, the second time a surprise. A Word Set has one for each of its words or for none.
+A drawing that does what a word means, together with the voice. The first time it shows the meaning, the second time a surprise. A **Word Set** has one for each of its words or for none, and some words that the daily talks say often have one without a set. A picture belongs to a word and its **Word Meaning**, so a line in which the same sound means something else has none.
 _Avoid_: Animation, animated icon, cartoon
 
 **Dish Taste**:
