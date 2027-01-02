@@ -1,28 +1,19 @@
-import {
-  createFileRoute,
-  useHydrated,
-  useLocation,
-  useNavigate,
-  useRouter,
-} from "@tanstack/react-router";
+import { createFileRoute, useHydrated, useLocation, useRouter } from "@tanstack/react-router";
 import {
   Suspense,
-  lazy,
-  useCallback,
+  use,
   useEffect,
   useLayoutEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type ComponentType,
-  type ReactNode,
 } from "react";
 import { soundAddress } from "../../audio/kept-clips.ts";
 import { useAccess } from "../../billing/access-store.ts";
-import { useLearnerSession } from "../../billing/use-entitlement.ts";
 import { useAwaitsPaidAccess, useListAccess } from "../../billing/last-access.ts";
 import { hasAnswers } from "../../features/answer-drill/met-phrases.ts";
-import { addressOf, openPlace } from "../../features/conversation/conversation-address.ts";
-import { goOnLabel, startAgainLabel } from "../../features/conversation/conversation-labels.ts";
+import { addressOf } from "../../features/conversation/conversation-address.ts";
 import type { Place } from "../../features/conversation/conversation-places.ts";
 import { useOpenConversation } from "../../features/conversation/use-open-conversation.ts";
 import { loadHomeContent } from "../../features/home/home-content.ts";
@@ -31,15 +22,10 @@ import { HomeStage } from "../../features/home/home-stage.tsx";
 import type { LearnWays } from "../../features/home/learn-ways.ts";
 import { PracticeWays } from "../../features/home/practice-ways.tsx";
 import { loadLandingContent, type LandingContent } from "../../features/landing/landing-content.ts";
-import { LandingMarks, takeEarlyPress } from "../../features/landing/landing-marks.tsx";
-import type { LandingAccountWay, LandingStatus } from "../../features/landing/landing-frame.tsx";
-import {
-  LandingPage,
-  type StartPlace,
-  type StartRefs,
-} from "../../features/landing/landing-page.tsx";
-import { newlySeenStreet } from "../../features/landing/street/remembered.ts";
-import { loadStreet, type StreetContent } from "../../features/landing/street/street-content.ts";
+import { LandingMarks } from "../../features/landing/landing-marks.tsx";
+import { landingCode } from "../../features/landing/landing-code.ts";
+import type { StartPlace, StartRefs } from "../../features/landing/landing-page.tsx";
+import { loadStreet } from "../../features/landing/street/street-content.ts";
 import {
   useLacksPoliteWord,
   useLearner,
@@ -50,19 +36,19 @@ import type { LocalDay } from "../../features/old-lines/met-days.ts";
 import { offerToday } from "../../features/old-lines/offer.ts";
 import { useDayPart } from "../../features/old-lines/use-day-part.ts";
 import { useToday } from "../../features/old-lines/use-today.ts";
-import { ErrorFallback } from "../../components/error-fallback.tsx";
-import { hasExchange } from "../../lib/area-switch.ts";
 import { learnPlace } from "../../lib/list-scroll.ts";
 import { ChooseTopic } from "../../features/topics/choose-topic.tsx";
 import { metIds } from "../../features/topics/opened-phrases.ts";
 import { usePlaces } from "../../features/topics/places.ts";
 import { FocusHandover, takeFocus, type LeftFocus } from "../../lib/focus-handover.tsx";
 import { useOpener } from "../../lib/focus-return.ts";
-import type { SentBefore } from "../../lib/signed-out.ts";
 import { ByWidth } from "../../stage/by-width.tsx";
-import { isDesktopWindow, useIsDesktop } from "../../stage/stage-window.ts";
+import { isDesktopWindow } from "../../stage/stage-window.ts";
 
 export const Route = createFileRoute("/_tabs/")({
+  beforeLoad: async ({ context: { db } }) => {
+    if (!db.learner.read().hasStarted) await landingCode.load();
+  },
   loader: async ({ context: { content } }) => {
     const [home, landing, street] = await Promise.all([
       loadHomeContent(content),
@@ -76,11 +62,10 @@ export const Route = createFileRoute("/_tabs/")({
   component: FirstPage,
 });
 
-const rememberedStreet = newlySeenStreet();
-
 /**
  * Home, or the landing page for somebody who has not started. The HTML holds both, because only the
- * browser knows who opens it (`LandingMarks`). Once the app runs, only the right one is left.
+ * browser knows who opens it (`LandingMarks`). Once the app runs, only the right one is left. Whoever has started never
+ * loads the code of the landing page: its HTML waits, hidden, until it goes.
  */
 function FirstPage() {
   const { db, conversationStore, focusReturn } = Route.useRouteContext();
@@ -95,7 +80,8 @@ function FirstPage() {
   const hydrated = useHydrated();
   const { hasStarted } = useLearner(db);
   const startedHere = useRef(conversationStore.left() !== undefined);
-  const isHome = hasStarted || landing === undefined;
+  const LandingHere = useLandingCode(hydrated && !hasStarted && landing !== undefined);
+  const isHome = hasStarted || landing === undefined || (hydrated && LandingHere === undefined);
 
   useEffect(() => {
     if (!isHome || !startedHere.current) return;
@@ -151,151 +137,48 @@ function FirstPage() {
         </div>
       )}
       {landing !== undefined && (!hydrated || !isHome) && (
-        <Landing
-          key="landing"
-          content={landing}
-          street={street}
-          startRefs={startRefs}
-          onResume={landing.hasConversation ? resumeConversation : undefined}
-          onStart={(from) => void start(landing, from)}
-        />
+        <div key="landing" data-first="landing" className="contents">
+          <Suspense>
+            {LandingHere === undefined ? (
+              <AsInHtml />
+            ) : (
+              <LandingHere
+                content={landing}
+                street={street}
+                startRefs={startRefs}
+                onResume={landing.hasConversation ? resumeConversation : undefined}
+                onStart={(from) => void start(landing, from)}
+              />
+            )}
+          </Suspense>
+        </div>
       )}
     </>
   );
 }
 
+/**
+ * The landing page, once its code is there. It is there from the start for somebody new. Somebody who has started may need it
+ * later, when another tab forgets them, and Home stays until it has come.
+ */
+function useLandingCode(isNeeded: boolean) {
+  const Loaded = useSyncExternalStore(landingCode.subscribe, landingCode.read, landingCode.read);
+  useEffect(() => {
+    if (isNeeded && Loaded === undefined) landingCode.load().catch(() => undefined);
+  }, [isNeeded, Loaded]);
+  return Loaded;
+}
+
+/** Leaves what the HTML has in this place as it is. */
+function AsInHtml(): never {
+  return use(never);
+}
+
+const never = new Promise<never>(() => undefined);
+
 function startIn(place: StartPlace): string {
   return `landing-start-${place}`;
 }
-
-interface LandingProps {
-  content: LandingContent;
-  street: StreetContent | undefined;
-  startRefs: StartRefs;
-  onStart: (from: StartPlace) => void;
-  onResume: ((place: Place, from: StartPlace) => Promise<void>) | undefined;
-}
-
-/** The landing page. Only the browser knows whether somebody has left a conversation, so its button changes then. */
-function Landing({ content, street, startRefs, onStart, onResume }: LandingProps) {
-  const { audio, db, conversationStore, content: catalog } = Route.useRouteContext();
-  const hydrated = useHydrated();
-  const choices = conversationStore.read();
-  const kept = hydrated && onResume !== undefined ? conversationStore.readPlace() : undefined;
-  const left = kept && openPlace(kept, choices);
-  const practice = left?.part === "learn" ? undefined : conversationStore.readPractice();
-  const { isKnown } = useLearner(db);
-  const { way, window } = useLandingAccount(hydrated);
-
-  useEffect(() => {
-    const { dataset } = document.documentElement;
-    if (isKnown && dataset["landing"] === "wait") dataset["landing"] = "";
-  }, [isKnown]);
-
-  return (
-    <div data-first="landing" className="contents">
-      <LandingPage
-        content={content}
-        street={street}
-        audio={audio}
-        remembered={rememberedStreet}
-        onStart={onStart}
-        resume={
-          left &&
-          onResume && {
-            label: goOnLabel(left, choices),
-            startAgain: startAgainLabel(left, choices, practice),
-            onResume: (from) => void onResume(left, from),
-            onStartAgain: () =>
-              practice === undefined ? onStart("first") : void onResume(practice, "first"),
-          }
-        }
-        startRefs={startRefs}
-        account={way}
-        isLive={hydrated}
-        takeEarly={takeEarlyPress}
-        loadTopicLines={catalog.getTopicLines}
-      />
-      {window}
-    </div>
-  );
-}
-
-interface LandingAccountHere {
-  readonly way: LandingAccountWay | undefined;
-  /** The sign-in itself, and what follows it. */
-  readonly window: ReactNode;
-}
-
-/** Sign in on the first page, which only the exchange makes useful: without it an account brings no progress. */
-function useLandingAccount(hydrated: boolean): LandingAccountHere {
-  const { db, billingApi, clock, progressSync, places, soundsMark } = Route.useRouteContext();
-  const navigate = useNavigate();
-  const session = useLearnerSession(billingApi.session);
-  const [isSigningIn, setSigningIn] = useState(false);
-  const [signedOut] = useState(() => progressSync?.left.signedOut());
-  const item = useRef<HTMLButtonElement>(null);
-  const device = useIsDesktop() ? "device" : "phone";
-  const showNewest = useCallback(() => {
-    places.refresh();
-    soundsMark.refresh();
-  }, [places, soundsMark]);
-  const chooseWord = useCallback(
-    () => void navigate({ to: "/polite-word", replace: true }),
-    [navigate],
-  );
-  if (SignInHere === undefined) return { way: undefined, window: null };
-  const isSignedIn = hydrated && session !== null;
-  return {
-    way: {
-      onSignIn: () => setSigningIn(true),
-      ref: item,
-      status: isSignedIn
-        ? isOpening
-        : signedOut && hydrated
-          ? afterSignOut(signedOut, device)
-          : undefined,
-    },
-    window: progressSync !== undefined && (isSigningIn || isSignedIn) && (
-      <ErrorFallback fallback={null}>
-        <Suspense fallback={null}>
-          <SignInHere
-            connection={db}
-            billingApi={billingApi}
-            clock={clock}
-            isSigningIn={isSigningIn}
-            onSigningInChange={setSigningIn}
-            item={item}
-            sync={progressSync}
-            onNewest={showNewest}
-            onWordless={chooseWord}
-          />
-        </Suspense>
-      </ErrorFallback>
-    ),
-  };
-}
-
-const isOpening = { text: "You are signed in. The app is looking for your progress." };
-
-/**
- * Somebody else may read it, so it speaks to nobody. The app says "safe in the account" only when the account has confirmed
- * everything before the sign-out.
- */
-const afterSignOut = (sent: SentBefore, device: string): LandingStatus =>
-  sent === "all"
-    ? { text: "Signed out. The progress is safe in the account.", afterLink: "to see it." }
-    : {
-        text: `Signed out. The progress is still on this ${device}.`,
-        afterLink: "to see it.",
-      };
-
-/** While the exchange is switched off, the build leaves its code out. */
-const SignInHere = hasExchange
-  ? lazy(async () => ({
-      default: (await import("../../features/landing/landing-account.tsx")).LandingAccount,
-    }))
-  : undefined;
 
 type Preloaded = Awaited<ReturnType<ReturnType<typeof useRouter>["preloadRoute"]>>;
 
