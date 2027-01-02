@@ -49,6 +49,8 @@ const openWords = {
   question: "What did the street make of it?",
 };
 
+const noteOn = (nextEvening: number) => shown({}, { nextEvening }).note;
+
 describe("every state of Today", () => {
   test("before the talk: what happened, what was said, and the question", () => {
     const now = shown();
@@ -58,7 +60,6 @@ describe("every state of Today", () => {
   });
 
   test("on evenings 2 to 5 a line says what is coming", () => {
-    const noteOn = (nextEvening: number) => shown({}, { nextEvening }).note;
     expect([2, 5].map(noteOn)).toEqual([
       "You will hear it. Then somebody asks about your day, and you answer in Thai.",
       "You will hear it. Then somebody asks about your day, and you answer in Thai.",
@@ -274,13 +275,14 @@ test("rule 18: the day changes at 4 in the morning", async () => {
   expect(await todayOn(phone)).toMatchObject({ is: "before", question: mango.question });
 });
 
+const pageAfter = async (daysAway: number, evening: number) => {
+  const phone = new TalkPhone();
+  phone.finished(evening - 1);
+  phone.hadTalk(daysBefore(phone.day, daysAway), evening - 1);
+  return todayOn(phone);
+};
+
 test("rule 19: for 1 to 20 days away Today is the same page, and no text counts the days", async () => {
-  const pageAfter = async (daysAway: number, evening: number) => {
-    const phone = new TalkPhone();
-    phone.finished(evening - 1);
-    phone.hadTalk(daysBefore(phone.day, daysAway), evening - 1);
-    return todayOn(phone);
-  };
   const usual = await pageAfter(1, 4);
   for (const days of [2, 6, 7, 13, 20]) expect(await pageAfter(days, 4)).toEqual(usual);
   const all = await Promise.all(

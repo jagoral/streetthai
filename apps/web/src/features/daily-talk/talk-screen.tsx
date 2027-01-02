@@ -18,6 +18,15 @@ export interface TalkScreenProps {
 /** `stairs` is in front of the Learner's own door, and `door` is the door of somebody else. */
 export type TalkPlaceName = "desk" | "stairs" | "stall" | "ride" | "door";
 
+/** The light tint of each place, for the element that carries the page. */
+export const groundClassNames = {
+  desk: "[--background:var(--talk-desk)]",
+  stairs: "[--background:var(--talk-stairs)]",
+  stall: "[--background:var(--talk-stall)]",
+  ride: "[--background:var(--talk-ride)]",
+  door: "[--background:var(--talk-door)]",
+} as const satisfies Readonly<Record<TalkPlaceName, string>>;
+
 /**
  * One screen of a talk, as high as the phone. The foot never moves, the picture gives way first when there is much to
  * read, and then the middle scrolls. On a laptop the picture stands on the left over the full height.
@@ -31,7 +40,7 @@ export function TalkScreen({ ground, isDark = false, moves, children }: TalkScre
       className={cn(
         "flex h-dvh flex-col overflow-hidden bg-background text-foreground compact:[--talk-largest-in-rows:25]",
         "lg:grid lg:grid-cols-[minmax(0,740fr)_minmax(0,700fr)] lg:grid-rows-[minmax(0,1fr)_auto] lg:*:data-[slot=place]:row-span-2",
-        ground !== undefined && grounds[ground],
+        ground !== undefined && groundClassNames[ground],
         isDark && "dark",
       )}
     >
@@ -133,11 +142,4 @@ export function ThaiWord({ word }: ThaiWordProps) {
   );
 }
 
-const grounds = {
-  desk: "[--background:var(--talk-desk)]",
-  stairs: "[--background:var(--talk-stairs)]",
-  stall: "[--background:var(--talk-stall)]",
-  ride: "[--background:var(--talk-ride)]",
-  door: "[--background:var(--talk-door)]",
-} as const satisfies Readonly<Record<TalkPlaceName, string>>;
 const mostLettersInLargeLine = 24;

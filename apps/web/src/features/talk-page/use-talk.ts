@@ -2,6 +2,7 @@ import type { ContentCatalog, TalkLines, Voice } from "@streetthai/content";
 import {
   afterMissedInTalk,
   afterMove,
+  canTellStory,
   momentNow,
   startEvening,
   startOneMore,
@@ -19,6 +20,7 @@ import {
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import type { AudioPlayer } from "../../audio/audio-player.ts";
 import { useDeviceSwitch } from "../../lib/use-device-switch.ts";
+import type { LocalDay } from "../old-lines/met-days.ts";
 import { useToday } from "../old-lines/use-today.ts";
 import { changeTalk } from "./change-talk.ts";
 import type { DailyTalk } from "./daily-talk.ts";
@@ -50,8 +52,11 @@ export interface Talk {
   /** The screen of the visit that runs or that was left. */
   readonly moment: Moment | undefined;
   readonly today: TalkToday;
-  /** How long the last visit was. */
-  readonly minutes: Minutes;
+  /** The day that it is for the Learner. */
+  readonly day: LocalDay;
+  readonly hasSignal: boolean;
+  /** Whether the next Evening can be told with what the phone has now. It plans the Evening, so ask it once. */
+  readonly canTellStory: () => boolean;
   /** The Evening that comes next. */
   readonly nextEvening: number;
   readonly texts: TalkTexts;
@@ -139,12 +144,15 @@ export function useTalk(source: TalkSource): Talk | undefined {
   );
 
   if (error !== undefined) throw error;
-  if (texts === undefined || today === undefined || onPhone === undefined) return undefined;
+  if (texts === undefined || today === undefined || onPhone === undefined || day === undefined)
+    return undefined;
   const { has } = onPhone;
   return {
     moment,
     today,
-    minutes: record.visit?.minutes ?? 3,
+    day,
+    hasSignal,
+    canTellStory: () => canTellStory({ record, world: talkWorld(texts, learner, has) }),
     nextEvening: talksDone.nextEvening(),
     texts,
     lines: texts.lines,

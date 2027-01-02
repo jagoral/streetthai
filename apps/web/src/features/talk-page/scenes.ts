@@ -64,11 +64,16 @@ export function pictureOf(
   return pictureWith({ ...look, things: hasEnvelope ? ["envelope", ...things] : things }, mood);
 }
 
+/** Where a Big Talk is held. One that starts at the desk is about the lunch after it. */
+export function sceneOfBigTalk(id: string): Scene {
+  const first = street.bigTalks.find((one) => one.id === id)?.place ?? "desk";
+  return scenes[first === "desk" ? "lunch-two" : first];
+}
+
 /** What *My Days* says about a Big Talk, and the picture that it has there. */
 export function bigTalkInDays(id: string): Pick<TalkHeld, "name" | "picture"> {
   const talk = street.bigTalks.find((one) => one.id === id);
-  const first = talk?.place ?? "desk";
-  const { street: picture } = scenes[first === "desk" ? "lunch-two" : first].pictureWith({});
+  const { street: picture } = sceneOfBigTalk(id).pictureWith({});
   return { name: talk?.title ?? id, picture: picture ?? "ploy/lunch-two" };
 }
 

@@ -7,6 +7,7 @@ import { createTalksDone, type TalksDone } from "../daily-talk/talks-done.ts";
 import type { Clock } from "../../billing/clock.ts";
 import { createDiary, type Diary } from "../days/diary.ts";
 import type { MetDaysStore } from "../old-lines/met-days.ts";
+import { createTalkLength, type TalkLength } from "../today/talk-length.ts";
 import { createTalkStore, type TalkStore } from "./talk-store.ts";
 
 /** Everything that the Daily Talk keeps and asks of the phone. The composition root makes one. */
@@ -16,6 +17,7 @@ export interface DailyTalk {
   readonly talksDone: TalksDone;
   readonly diary: Diary;
   readonly switches: TalkSwitches;
+  readonly length: TalkLength;
   readonly clips: Pick<KeptClips, "addresses" | "need">;
   readonly signal: Signal;
 }
@@ -53,6 +55,7 @@ export function createDailyTalk(options: DailyTalkOptions): DailyTalk {
     talksDone: createTalksDone(openStorage),
     diary,
     switches: createTalkSwitches(openDeviceStorage),
+    length: createTalkLength(openDeviceStorage),
     clips,
     signal: options.signal ?? browserSignal,
   };

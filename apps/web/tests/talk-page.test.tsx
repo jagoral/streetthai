@@ -126,12 +126,8 @@ test("rule 23: who leaves comes back to the same screen, also after a restart wi
   expect(left.length).toBeGreaterThan(0);
   const words = wordsOfScreen(talk);
   await talk.press("Leave the talk");
-  expect(talk.leaves).toBe(0);
-  expect(wordsOfScreen(talk)).toMatch(/^You were with .+\.$/);
-  expect(namesOf(talk)).toEqual([
-    expect.stringMatching(/^Go on, \d minutes?$/),
-    "Begin this evening again",
-  ]);
+  expect(wordsOfScreen(talk)).toMatch(/^You were at /);
+  expect(namesOf(talk)).toEqual([expect.stringMatching(/^Go on, \d minutes?$/), "Begin again"]);
   await talk.press(/^Go on/);
   expect(wordsOfScreen(talk).replace(/You (told|asked) [^:]+: [^.?!]+[.?!] /, "")).toBe(words);
   talk.close();
@@ -153,7 +149,7 @@ test("an Evening that was left can begin again", async () => {
   await talk.speak();
   expect(wordsOfScreen(talk)).not.toContain(first);
   await talk.press("Leave the talk");
-  await talk.press("Begin this evening again");
+  await talk.press("Begin again");
   expect(wordsOfScreen(talk)).toContain(first);
   expect(talk.results).toEqual(["like-it-a-lot passed"]);
 });
