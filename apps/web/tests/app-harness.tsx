@@ -176,9 +176,9 @@ export async function mountApp(path: string, setup: AppSetup = {}): Promise<Moun
   const own = openTestConnection(dbName, () => localStorage);
   const { db } = await own.open();
   await db.memoryBank.change({
-    save: saved.map((id, place) => ({
+    save: saved.map((id, order) => ({
       id,
-      savedAt: new Date(day0.getTime() + place).toISOString(),
+      savedAt: new Date(day0.getTime() + order).toISOString(),
     })),
     remove: [],
   });
