@@ -16,5 +16,5 @@ export function ownLinesOf(country = "country-not-chosen"): Readonly<Record<stri
   return { "from-uk": country };
 }
 
-/** Stands where somebody speaks for the first time. */
-export const noEars = "The app can't hear you. It has no ears.";
+/** Stands where somebody speaks for the first time. The app hears nobody, so it never says anything about their voice. */
+export const toTheRoom = "Say it aloud, to the room. The app can't hear you.";

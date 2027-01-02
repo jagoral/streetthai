@@ -104,11 +104,7 @@ export async function letPass(
   { phone: { clock }, catchUp }: MountedDays,
   ms: number,
 ): Promise<void> {
-  const isCounting = () => {
-    catchUp();
-    return clock.running;
-  };
-  await expect.poll(isCounting, { interval: 4 }).toBe(true);
+  catchUp();
   for (let left = ms; left > 0; left -= 20) {
     clock.advance(Math.min(20, left));
     catchUp();

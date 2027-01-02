@@ -212,7 +212,6 @@ const turn = {
   form: "turn",
   line: talkLine("like-it-a-lot").spoken,
   speaking: "aloud",
-  wasTooShort: false,
   onEvent: ignore,
 } as const;
 
@@ -229,7 +228,7 @@ test("two screens of the same form have every button in the same place", async (
   show(() => <FootBelow words={3} foot={{ ...turn, help: "help", speaking: "quietly" }} />);
   expect(middlesOfButtons().slice(0, 2)).toEqual(first.slice(0, 2));
   show(() => <FootBelow words={3} foot={{ ...turn, speaking: "never" }} />);
-  expect(middlesOfButtons()).toEqual(first.slice(1, 2));
+  expect(middlesOfButtons()).toEqual(first.slice(0, 1));
 });
 
 interface FootBelowProps {
@@ -273,23 +272,6 @@ test("who can't or never wants to speak gets Done instead, and the way back only
     { type: "canTalk", canTalk: true },
     { type: "done" },
   ]);
-});
-
-test("who switches off speaking in the middle of a turn gets Help and the way back, and the turn has ended", async () => {
-  await page.viewport(390, 844);
-  const events: TurnFootEvent[] = [];
-  const onEvent = (event: TurnFootEvent) => events.push(event);
-  const foot = (speaking: "aloud" | "quietly") => (
-    <TalkFoot {...turn} help="help" speaking={speaking} onEvent={onEvent} />
-  );
-  const show = mountTalk(talkWorld(), () => foot("aloud"));
-  await page.getByRole("button", { name: "Speak" }).click();
-  await expect.element(page.getByRole("button", { name: "Done" })).toBeVisible();
-
-  show(() => foot("quietly"));
-  await expect.element(page.getByRole("button", { name: "I can talk now" })).toBeVisible();
-  await expect.element(page.getByRole("button", { name: "Help" })).toBeVisible();
-  expect(events).toEqual([{ type: "began" }, { type: "readyAgain" }]);
 });
 
 test("when a turn is over its buttons stay where they are, and none of them answers", async () => {

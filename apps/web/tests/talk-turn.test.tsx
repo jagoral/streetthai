@@ -3,17 +3,15 @@ import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { ToneSyllables } from "../src/components/tone-syllables.tsx";
 import { slowerRate } from "../src/components/slower-toggle.tsx";
+import { iSaidIt } from "../src/features/daily-talk/said-button.tsx";
 import type { SaidPageEvent } from "../src/features/daily-talk/said-page.tsx";
 import type { TurnFootEvent } from "../src/features/daily-talk/talk-foot.tsx";
 import type { TalkVoice } from "../src/features/daily-talk/talk-voice.ts";
 import type { LineEnd } from "../src/features/daily-talk/use-line-voice.ts";
-import type { TurnPhase } from "../src/features/daily-talk/voice-dots.tsx";
+import type { TurnPhase } from "../src/features/daily-talk/line-after-turn.tsx";
 import { boxOf, expectInSightByTab } from "./screen-checks.ts";
-import { holdAnimations } from "./stepped-motion.ts";
 import {
-  allowMotion,
   expectStarted,
-  fingerOn,
   finishClip,
   mountTalk,
   pass,
@@ -26,15 +24,13 @@ import { AnswerPage, LikePage, type LineHelp } from "./talk-pages.tsx";
 
 useTalkPage();
 
-const speak = page.getByRole("button", { name: "Speak" });
-const done = page.getByRole("button", { name: "Done" });
+const speak = page.getByRole("button", { name: iSaidIt });
 const help = page.getByRole("button", { name: "Help" });
 const like = talkLine("like-it-a-lot");
 const sentence = page.getByRole("heading", { name: like.meaning });
 const urls = {
   like: like.spoken.clip?.url,
   mango: talkLine("im-good#2").spoken.clip?.url,
-  again: talkLine("say-that-again").spoken.clip?.url,
 };
 
 type TurnEvent = TurnFootEvent | SaidPageEvent | ({ readonly type: "line" } & LineEnd);
@@ -75,19 +71,10 @@ function Evening({ voice, onEvent }: EveningProps) {
       onEvent={(event) => {
         onEvent(event);
         switch (event.type) {
-          case "began":
-            setPhase("speaking");
-            break;
-          case "tooShort":
-            setPhase("tooShort");
-            break;
           case "said":
           case "unsaid":
             if (missed === undefined) setStep("sounds");
             else setPhase("heard");
-            break;
-          case "readyAgain":
-            setPhase("ready");
             break;
           case "help":
             setShownHelp(shownHelp === "none" ? "meaning" : "whole");
@@ -139,7 +126,7 @@ test("rule 7: the first tap on Help gives the English, and the second one the vo
 
 test("rule 9: a word and the line once more are still one turn with one result", async () => {
   const { world, events } = await openEvening();
-  await sayIt(world, 1200);
+  await sayIt(world, 1700);
   await expectStarted(world, 2);
   await finishClip(world);
 
@@ -147,67 +134,23 @@ test("rule 9: a word and the line once more are still one turn with one result",
   expect(events.filter(({ type }) => type === "again")).toEqual([]);
   await page.getByRole("button", { name: "Say it once more" }).click();
   await expect.element(page.getByText("Once more, with mâak. Tell her:")).toBeVisible();
-  await sayIt(world, 1200);
+  await sayIt(world, 1700);
   await expectStarted(world, 3);
   await finishClip(world);
 
   await expect
     .poll(() => events.at(-1), { interval: 4 })
     .toEqual({ type: "line", hasFailed: false });
-  expect(events.filter(({ type }) => type !== "began")).toEqual([
-    { type: "said", ms: 1200 },
+  expect(events).toEqual([
+    { type: "said", ms: 1700 },
     { type: "heard", hasFailed: false },
     { type: "again", word: 1 },
-    { type: "said", ms: 1200 },
+    { type: "said", ms: 1700 },
     { type: "line", hasFailed: false },
   ]);
 });
 
-test("rule 24: after 15 seconds of speaking the last dot is still empty", async () => {
-  const { world } = await openEvening();
-  const finger = fingerOn(speak);
-  await finger.down();
-  pass(world, 100);
-  await finger.up();
-  await expect.element(done).toBeVisible();
-
-  pass(world, 15_000);
-  await expect.poll(filledDots, { interval: 4 }).toBe(15);
-  pass(world, 4000);
-  expect(filledDots()).toBe(15);
-  expect(dots()).toHaveLength(16);
-});
-
-test("while the Learner speaks the voice stops, the buttons beside go, and nothing moves", async () => {
-  const { world } = await openEvening();
-  soundTo(world, talkLine("im-good#2").spoken, 0.3);
-  const before = placesOfParts();
-
-  const finger = fingerOn(speak);
-  await finger.down();
-  await expect.element(done).toBeVisible();
-  expect(world.audio.clipTime()).toBeUndefined();
-  for (const name of ["Help", "I can't talk here"]) {
-    await expect.element(page.getByRole("button", { name })).not.toBeInTheDocument();
-  }
-  expect(placesOfParts()).toEqual(before);
-
-  pass(world, 400);
-  await finger.up();
-  pass(world, 300);
-  await finger.down();
-  await finger.up();
-  await expect
-    .element(page.getByRole("status"))
-    .toHaveTextContent("That was very short. Say the whole sentence.");
-  await expect.element(help).toBeVisible();
-  expect(placesOfParts().slice(0, 1)).toEqual(before.slice(0, 1));
-  expect(placesOfParts().slice(2)).toEqual(before.slice(2));
-  await expectStarted(world, 2);
-  expect(world.audio.started.at(-1)).toBe(urls.again);
-});
-
-test("the dots become the line while the voice says it, syllable by syllable", async () => {
+test("the line comes while the voice says it, syllable by syllable", async () => {
   await page.viewport(390, 844);
   const world = talkWorld();
   const ends: LineEnd[] = [];
@@ -216,7 +159,6 @@ test("the dots become the line while the voice says it, syllable by syllable", a
   ));
   await expectStarted(world, 1);
   expect(voices()).toEqual(["ahead", "ahead", "ahead"]);
-  expect(document.querySelectorAll('[data-slot="bending-dot"]')).toHaveLength(16);
 
   const { starts = [] } = like.spoken.clip?.timing ?? {};
   for (const [syllable, start] of starts.entries()) {
@@ -227,7 +169,6 @@ test("the dots become the line while the voice says it, syllable by syllable", a
   await finishClip(world);
 
   await expect.poll(voices, { interval: 4 }).toEqual(["past", "past", "past"]);
-  expect(document.querySelectorAll('[data-slot="bending-dot"]')).toHaveLength(0);
   await expect.poll(() => ends, { interval: 4 }).toEqual([{ hasFailed: false }]);
 });
 
@@ -235,33 +176,15 @@ test("once more with a missed word says what to do, and a screen reader hears on
   await page.viewport(390, 844);
   const world = talkWorld();
   const show = mountTalk(world, (voice) => <AnswerPage voice={voice} missed={1} />);
-  const dotsOf = page.getByText("mâak, very much, falling tone");
-  await expect.element(dotsOf).toBeInTheDocument();
+  const wordSaid = page.getByText("mâak, very much, falling tone");
+  await expect.element(wordSaid).toBeInTheDocument();
   const wholeLines = [...document.querySelectorAll('[lang="th"]')];
   expect(wholeLines.filter((whole) => whole.closest('[aria-hidden="true"]') === null)).toEqual([]);
   const before = boxOf(document.querySelector("h1") ?? document.body);
 
-  show((voice) => <AnswerPage voice={voice} missed={1} phase="speaking" />);
-  await expect
-    .element(page.getByText("Let go, or tap once more, when you have said it.").last())
-    .toBeVisible();
+  show((voice) => <AnswerPage voice={voice} missed={1} phase="heard" />);
+  await expect.element(page.getByText("The voice says:")).toBeVisible();
   expect(boxOf(document.querySelector("h1") ?? document.body)).toEqual(before);
-});
-
-test("the dots leave the row in which they counted, and lie down along the tone lines", async () => {
-  await allowMotion();
-  await page.viewport(390, 844);
-  const world = talkWorld();
-  const show = mountTalk(world, (voice) => <AnswerPage voice={voice} phase="speaking" />);
-  const row = dots().map((dot) => Math.round(boxOf(dot).left));
-  await holdAnimations();
-
-  show((voice) => <AnswerPage voice={voice} phase="heard" />);
-  const starts = bendingDots();
-  expect(starts.map(({ left }, at) => Math.abs(left - (row[at] ?? 0)) <= 3)).not.toContain(false);
-  expect(new Set(starts.map(({ top }) => Math.round(top))).size).toBe(1);
-  for (const animation of document.getAnimations()) animation.finish();
-  expect(new Set(bendingDots().map(({ top }) => Math.round(top))).size).toBeGreaterThan(3);
 });
 
 test("the line ends as the tone lines of every other line in the app", async () => {
@@ -287,46 +210,20 @@ test("a turn goes on with the keyboard alone", async () => {
   await expectInSightByTab(help);
   await userEvent.keyboard("{Enter}");
   await expect.element(sentence).toBeVisible();
-  await expectInSightByTab(speak);
-  await userEvent.keyboard("{Enter}");
-  pass(world, 1200);
+  await userEvent.tab({ shift: true });
+  await expect.element(speak).toHaveFocus();
+  world.clock.advance(1700);
   await userEvent.keyboard("{Enter}");
   await expectInSightByTab(page.getByRole("button", { name: "Go on" }));
   await userEvent.keyboard("{Enter}");
 
-  expect(events.map(({ type }) => type)).toEqual(["help", "began", "said", "go"]);
+  expect(events.map(({ type }) => type)).toEqual(["help", "said", "go"]);
 });
 
-type Box = ReturnType<typeof boxOf>;
-
 async function sayIt(world: Parameters<typeof pass>[0], ms: number): Promise<void> {
-  const finger = fingerOn(speak);
-  await finger.down();
-  pass(world, 100);
-  await finger.up();
-  pass(world, ms - 100);
-  await finger.down();
-  await finger.up();
-}
-
-function dots(): readonly Element[] {
-  return [...document.querySelectorAll('[data-slot="voice-dot"]')].filter((dot) =>
-    dot.checkVisibility({ visibilityProperty: true }),
-  );
-}
-
-function bendingDots(): readonly Box[] {
-  return [...document.querySelectorAll('[data-slot="bending-dot"]')].map(boxOf);
-}
-
-function placesOfParts(): readonly (Box | null)[] {
-  return ["h1", '[data-slot="speaker-card"]', '[data-slot="hold-to-say"]', '[data-slot="place"]']
-    .map((part) => document.querySelector(part))
-    .map((part) => part && boxOf(part));
-}
-
-function filledDots(): number {
-  return dots().filter((dot) => dot.getAttribute("data-filled") === "true").length;
+  await expect.element(speak).toBeVisible();
+  world.clock.advance(ms);
+  await speak.click();
 }
 
 function voices(): readonly (string | null)[] {

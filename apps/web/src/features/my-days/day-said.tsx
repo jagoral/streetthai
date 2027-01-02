@@ -82,19 +82,17 @@ export interface AlsoSaidProps {
   more: SaidLine;
   line: TalkLine;
   voice: TalkVoice;
-  /** True while the Learner speaks, so that this sentence is silent too. */
-  isHushed: boolean;
   /** Called before it sounds, so that the line above is over. */
   onPlay: () => void;
 }
 
 /** The second sentence of that evening, with a Play of its own. */
-export function AlsoSaid({ more, line, voice, isHushed, onPlay }: AlsoSaidProps) {
+export function AlsoSaid({ more, line, voice, onPlay }: AlsoSaidProps) {
   const { isPlaying, toggle, ride } = useLineVoice({
     line: line.spoken,
     voice,
     first: nothing,
-    isHushed,
+    isHushed: false,
     onOver: ignore,
   });
   return (

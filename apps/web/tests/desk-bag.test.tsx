@@ -38,10 +38,7 @@ async function openDesk(words: string, setup: DeskSetup = {}): Promise<OpenTalk>
 async function sayIt(talk: OpenTalk): Promise<void> {
   talk.audio.clips = "by hand";
   const before = talk.audio.started.length;
-  talk.button(/^Speak/)?.click();
-  await talk.until(() => talk.button("Done") !== undefined);
-  talk.pass(2000);
-  talk.button("Done")?.click();
+  await talk.sayAndTap();
   await talk.until(() => talk.audio.started.length > before);
 }
 

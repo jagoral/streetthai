@@ -8,6 +8,7 @@ import {
   type VisitStep,
 } from "../src/features/first-visit/visit-run.ts";
 import type { OpenVisit } from "./first-visit-harness.tsx";
+import { iSaidIt } from "../src/features/daily-talk/said-button.tsx";
 import { nameOf } from "./talk-in-hand.ts";
 
 export interface Walker {
@@ -80,8 +81,13 @@ export async function take(visit: OpenVisit, word: string): Promise<void> {
 
 /** Speaks, or does what the page asks of somebody who cannot talk here. */
 async function say(visit: OpenVisit): Promise<void> {
-  await visit.until(() => visit.button(/^(Speak|Done)/) !== undefined || answers(visit).length > 0);
-  if (visit.button(/^Speak/) !== undefined) return visit.speak();
+  await visit.until(
+    () =>
+      visit.button(iSaidIt) !== undefined ||
+      visit.button("Done") !== undefined ||
+      answers(visit).length > 0,
+  );
+  if (visit.button(iSaidIt) !== undefined) return visit.speak();
   if (visit.button("Done") !== undefined) return visit.press("Done");
   for (const word of lineWordsOf(visit)) {
     answers(visit)

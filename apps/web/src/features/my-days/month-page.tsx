@@ -3,20 +3,20 @@ import { useEffect, useState } from "react";
 import { CloseIcon } from "../../components/close-icon.tsx";
 import { useOwnHash, useWayBack } from "../../lib/came-from.tsx";
 import { cn } from "../../lib/utils.ts";
-import { roundClassName } from "../daily-talk/hold-to-say.tsx";
 import { SideButton } from "../daily-talk/side-button.tsx";
 import { TalkWords } from "../daily-talk/talk-words.tsx";
 import { longDate } from "../days/day-words.ts";
 import { keepScreenOn } from "../lines/keep-screen-on.ts";
 import { PlayGlyph } from "../steps/step-player.tsx";
 import { PlacePage, WayBack } from "../three-places/place-parts.tsx";
-import { ThreeKeys } from "./day-keys.tsx";
+import { ThreeKeys } from "./three-round-keys.tsx";
 import { shortAnswerWords, isShortAnswer } from "./day-said.tsx";
 import { answerClassName, knobClassName } from "./days-classes.ts";
 import { toDays } from "./days-words.ts";
 import { useMonthToHear, type HeardDay, type MonthToHear } from "./month-to-hear.ts";
 import { useDaysPhone, useDaysVoice } from "./my-days.ts";
 import { SlidingPicture } from "./sliding-picture.tsx";
+import { roundClassName } from "./round-class.ts";
 import { useMonthRun, type MonthRun } from "./use-month-run.ts";
 
 /** "Hear December" on a phone: the days of a month, one after the other, hands free. */

@@ -77,6 +77,17 @@ A Big Talk that was held can be held again from *My Days* (`startTalkAgain`). It
 
 New lines come in the order in which the next Big Talks need them. `bun run simulate "3 min, every day" 400` in the package walks 400 people through 84 days and shows what a change of these rules does to the number of lines and to the length of a visit.
 
+## The Learner says the line, and taps afterwards
+
+The page asks the **Learner** to say the line aloud, to the room. Then they tap "I said it aloud", the voice says the line, and they compare for themselves. The same button stands in the **First Visit**, in every turn of a talk and in *My days*.
+
+Before, a round dark button said "Speak". One held it, or tapped twice, while a row of dots filled. It looked like a recorder, so people believed that the app checks their voice, and no sentence beside it cured that. The app never listens, and nothing on the page may look as if it did: no holding, no microphone, and nothing that fills while somebody speaks.
+
+- **The button says what the Learner did.** Of the other words that we showed to fresh readers, "Now let me hear it" made one think of the microphone, and "Done" left one unsure.
+- **A tap sooner than the recording is long counts as not said** ([`said-after.ts`](../../apps/web/src/features/daily-talk/said-after.ts)). The time runs from the moment when the page opened. Nobody is told off or asked again, and the line comes back another day. The app can't know more than that, and doesn't pretend to.
+- **The ways beside it are small and light:** "Help" or "Slower", and "I can't talk here".
+- **In *My days* only the first time counts,** as before. So after the voice the button says "Hear it again".
+
 ## The First Visit has a plan of its own
 
 The **First Visit** (`/new/start`) is Evening 1, and it does not run through `startEvening`. Its screens teach before they ask: which soup somebody wants is its first word, and a line is found in a question before it is said. None of them is a moment of the Daily Talk, and each would have needed a kind of its own there, for one evening in a life.

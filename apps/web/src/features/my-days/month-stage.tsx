@@ -4,12 +4,12 @@ import { cn } from "../../lib/utils.ts";
 import { KeyHint } from "../../stage/stage-controls.tsx";
 import { StageFrame } from "../../stage/stage-frame.tsx";
 import { useStageKeys } from "../../stage/stage-keys.ts";
-import { roundClassName } from "../daily-talk/hold-to-say.tsx";
 import { PlayGlyph } from "../steps/step-player.tsx";
 import { TwoSides, useLargestWord, Words } from "./day-stage.tsx";
 import { daysLinkClassName } from "./days-classes.ts";
 import { DayHeard, MonthLine, noSoundWords, useRunOfMonth } from "./month-page.tsx";
 import { useMonthToHear, type MonthToHear } from "./month-to-hear.ts";
+import { roundClassName } from "./round-class.ts";
 import { SlidingPicture } from "./sliding-picture.tsx";
 
 export interface MonthStageProps {

@@ -417,7 +417,7 @@ interface Speaks extends InVisit {
   readonly isSilent: boolean;
   /** The first try was too short to be the line. There is no third. */
   readonly isSecondTry: boolean;
-  /** Show "hold or tap" on the button: on the first three Evenings, and on the first turn after a week away. */
+  /** Say how a turn goes: on the first three Evenings, and on the first turn after a week away. */
   readonly explainsButton: boolean;
   /** Whom they say it to: "Tell her:". Missing when the story doesn't say. */
   readonly to?: Speaker;

@@ -1,12 +1,10 @@
 import { lineWords } from "@streetthai/content";
 import { useState, type ReactNode } from "react";
-import type { SayEvent } from "../daily-talk/hold-to-say.tsx";
 import { LetterNote } from "../daily-talk/letter-note.tsx";
 import { NewLine } from "../daily-talk/new-line.tsx";
 import { TalkFoot, type TurnFootEvent } from "../daily-talk/talk-foot.tsx";
 import { TalkGround } from "../daily-talk/talk-screen.tsx";
-import { VoiceDots } from "../daily-talk/voice-dots.tsx";
-import { noEars } from "../daily-talk/talk-text.ts";
+import { LineAfterTurn } from "../daily-talk/line-after-turn.tsx";
 import { useAfter } from "../daily-talk/use-after.ts";
 import { WordLink } from "./plain-screen.tsx";
 import type { VisitLine } from "./visit-lines.ts";
@@ -28,8 +26,7 @@ export interface NewWordsProps {
 export function NewWords({ said, over, note, waits, change }: NewWordsProps) {
   const { voice, speaking, lettersTold, send, onCanTalk, onHeard } = useVisitNow();
   const { line, meaning } = said;
-  const [phase, setPhase] = useState<"ready" | "speaking" | "heard" | "over">("ready");
-  const [wasTooShort, setWasTooShort] = useState(false);
+  const [phase, setPhase] = useState<"ready" | "heard" | "over">("ready");
   const [slowerTaps, setSlowerTaps] = useState(0);
   const [turn, setTurn] = useState<VisitEvent>();
   const isOver = phase === "heard" || phase === "over";
@@ -43,12 +40,6 @@ export function NewWords({ said, over, note, waits, change }: NewWordsProps) {
     setTurn(done);
     setPhase("heard");
     if (waits) send(done);
-  }
-
-  function hear(event: SayEvent): void {
-    setPhase(event.type === "began" ? "speaking" : "ready");
-    if (event.type === "tooShort") setWasTooShort(true);
-    if (event.type === "said" || event.type === "unsaid") finish(event.type);
   }
 
   function act(event: TurnFootEvent): void {
@@ -65,13 +56,8 @@ export function NewWords({ said, over, note, waits, change }: NewWordsProps) {
         onCanTalk(event.canTalk);
         return;
       default:
-        hear(event);
+        finish(event.type);
     }
-  }
-
-  function onceMore(): void {
-    setPhase("ready");
-    setWasTooShort(false);
   }
 
   return (
@@ -83,7 +69,7 @@ export function NewWords({ said, over, note, waits, change }: NewWordsProps) {
           over={over}
           voice={voice}
           comes="grows"
-          isHushed={phase === "speaking" || isOver}
+          isHushed={isOver}
           slowerTaps={slowerTaps}
           onEvent={(event) => event.type === "heard" && onHeard()}
         />
@@ -92,19 +78,9 @@ export function NewWords({ said, over, note, waits, change }: NewWordsProps) {
             ? "That was the voice again. Say it once more with it, or go on."
             : note}
         </div>
-        <VoiceDots
+        <LineAfterTurn
           line={line}
-          phase={
-            isOver
-              ? "heard"
-              : phase === "speaking"
-                ? phase
-                : wasTooShort
-                  ? "tooShort"
-                  : speaking === "quietly"
-                    ? "quietly"
-                    : "ready"
-          }
+          phase={isOver ? "heard" : speaking === "quietly" ? "quietly" : "ready"}
           voice={voice}
           onHeard={() => setPhase("over")}
         >
@@ -113,7 +89,7 @@ export function NewWords({ said, over, note, waits, change }: NewWordsProps) {
               {change.words}
             </WordLink>
           )}
-        </VoiceDots>
+        </LineAfterTurn>
         <LetterNote line={line} told={lettersTold} />
       </TalkGround>
       {isOver && waits ? (
@@ -121,7 +97,7 @@ export function NewWords({ said, over, note, waits, change }: NewWordsProps) {
           form="step"
           go="Go on"
           other="Once more"
-          onEvent={({ type }) => (type === "go" ? send({ type: "go" }) : onceMore())}
+          onEvent={({ type }) => (type === "go" ? send({ type: "go" }) : setPhase("ready"))}
         />
       ) : (
         <TalkFoot
@@ -129,9 +105,7 @@ export function NewWords({ said, over, note, waits, change }: NewWordsProps) {
           line={line}
           speaking={speaking}
           help="slower"
-          wasTooShort={wasTooShort}
           isOver={isOver}
-          hasHint
           clock={voice.clock}
           onEvent={act}
         />
@@ -141,16 +115,17 @@ export function NewWords({ said, over, note, waits, change }: NewWordsProps) {
 }
 
 /**
- * What the first turn needs: one thing to do, and that nobody hears it. The button says "hold or tap", and while they
- * speak the page says how to end.
+ * What the first turn needs: one thing to do, what comes after it, and that nobody hears it.
  */
 export function HowToSpeak() {
   const { speaking } = useVisitNow();
   if (speaking !== "aloud") return <>Now you.</>;
   return (
     <>
-      Now you: hold the button and speak.
-      <span className="block text-ui-note text-muted-foreground">{noEars}</span>
+      <span className="block font-medium">Now say it aloud, to the room.</span>
+      <span className="block text-ui-note text-muted-foreground">
+        After your tap the voice says it, and you compare. The app can't hear you.
+      </span>
     </>
   );
 }

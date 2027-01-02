@@ -3,6 +3,7 @@ import { page, userEvent } from "vitest/browser";
 import { where } from "../src/features/three-places/where.ts";
 import { useAppPage } from "./app-harness.tsx";
 import { letPass, mountDays, soundEnds } from "./days-device.ts";
+import { iSaidIt } from "../src/features/daily-talk/said-button.tsx";
 import { boxOf } from "./screen-checks.ts";
 import { firstDay, learnedLines, twoMonths } from "./told-days.ts";
 
@@ -70,16 +71,15 @@ test("the arrows go down to the earlier day and up to the later one, as the butt
   expect(app.address()).toBe(`${where.day}#2026-11-29`);
 });
 
-test("Space is the round button, wherever the focus is", async () => {
+test("Space is the large button, wherever the focus is", async () => {
   const app = await mountDays(seaDay, { told: twoMonths });
-  await expect.element(button("Speak")).toBeVisible();
-  await userEvent.keyboard("[Space>]");
-  await expect.element(button("Done")).toBeVisible();
+  await expect.element(button(iSaidIt)).toBeVisible();
   await letPass(app, 2000);
-  await userEvent.keyboard("[/Space]");
-  await expect.element(button("Stop")).toBeVisible();
   await userEvent.keyboard("[Space]");
-  await expect.element(button("Say it again")).toBeVisible();
+  await expect.element(button("Stop")).toBeVisible();
+  await letPass(app, 300);
+  await userEvent.keyboard("[Space]");
+  await expect.element(button("Hear it again")).toBeVisible();
   expect(app.audio.started).toHaveLength(1);
 });
 
@@ -95,19 +95,16 @@ test("rule 11: the Thai of a day is not on the stage before it was said", async 
 
 test("rule 27: no key moves on the stage from the first tap to the end of the voice", async () => {
   const app = await mountDays(seaDay, { told: twoMonths });
-  await expect.element(button("Speak")).toBeVisible();
-  const place = boxOf(button("Speak").element());
-  await userEvent.keyboard("[Space>]");
-  await expect.element(button("Done")).toBeVisible();
-  expect(boxOf(button("Done").element())).toEqual(place);
+  await expect.element(button(iSaidIt)).toBeVisible();
+  const place = boxOf(button(iSaidIt).element());
   await letPass(app, 2000);
-  await userEvent.keyboard("[/Space]");
+  await userEvent.keyboard("[Space]");
   await expect.element(button("Stop")).toBeVisible();
   expect(boxOf(button("Stop").element())).toEqual(place);
   const slower = boxOf(button("Slower").element());
   await soundEnds(app, 1);
-  await expect.element(button("Say it again")).toBeVisible();
-  expect(boxOf(button("Say it again").element())).toEqual(place);
+  await expect.element(button("Hear it again")).toBeVisible();
+  expect(boxOf(button("Hear it again").element())).toEqual(place);
   expect(boxOf(button("Slower").element())).toEqual(slower);
 });
 
