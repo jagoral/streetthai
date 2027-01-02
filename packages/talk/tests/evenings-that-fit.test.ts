@@ -158,12 +158,20 @@ describe("a line that comes back for practice, in every Evening, length and voic
   test("never says something else than the story or another line of this visit", () => {
     const against = plans.flatMap(({ name, story, practised }) =>
       practised.flatMap(({ line, isEarlier }, index) =>
-        (isEarlier ? [] : [...story, ...tonightBefore(practised, index)])
+        [...(isEarlier ? [] : story), ...before(practised, index)]
           .filter((other) => areOpposite(line, other))
           .map((other) => `${name}: ${line} against ${other}`),
       ),
     );
     expect(against).toEqual([]);
+  });
+
+  test("never tells a dish on Evening 7, where the whole street talks about what they had", () => {
+    const told = plans
+      .filter(({ name }) => name.startsWith("7, "))
+      .flatMap(({ practised }) => practised.map(({ line }) => line));
+    expect(told.length).toBeGreaterThan(20);
+    expect(told.filter((line) => dishes.has(line))).toEqual([]);
   });
 
   test("always has a reason before it", () => {
@@ -190,10 +198,11 @@ describe("a line that comes back for practice, in every Evening, length and voic
   });
 });
 
-function tonightBefore(practised: readonly Practised[], index: number): readonly string[] {
+/** The other lines of the same time: of tonight, or of the look backs. */
+function before(practised: readonly Practised[], index: number): readonly string[] {
   return practised
     .slice(0, index)
-    .filter(({ isEarlier }) => !isEarlier)
+    .filter(({ isEarlier }) => isEarlier === practised[index]?.isEarlier)
     .map(({ line }) => line);
 }
 

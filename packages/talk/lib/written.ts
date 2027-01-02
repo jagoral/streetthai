@@ -8,7 +8,7 @@ import {
   roomBeside,
   type Due,
 } from "./beats.ts";
-import { linesOfExchange, toldLines, withClaims } from "./claims.ts";
+import { linesOfExchange, toldLines, withClaims, type Claims } from "./claims.ts";
 import {
   compile,
   isPlace,
@@ -158,18 +158,18 @@ function dueBeside(
   };
   const besideIt = newBesideStory(shop, wanted).length;
   const room = roomBeside(shop, { ofStory: teaches.size, besideIt }) - ownDue;
+  const ofStory: Claims = new Map(
+    tellsOf.map((about) => [about, new Set(["what the story tells"])]),
+  );
   return {
     ...wanted,
     notTonight,
     askedInVisit: new Set(voicesIn(spoken)),
-    said: withClaims(
-      shop.world,
-      new Map(tellsOf.map((about) => [about, new Set(["what the story tells"])])),
-      [
-        ...toldLines(shop.world.scripts, allLinesIn(spoken)),
-        ...listsIn(spoken).flatMap((list) => linesOfList(shop, list)),
-      ],
-    ),
+    said: withClaims(shop.world, ofStory, [
+      ...toldLines(shop.world.scripts, allLinesIn(spoken)),
+      ...listsIn(spoken).flatMap((list) => linesOfList(shop, list)),
+    ]),
+    saidEarlier: ofStory,
     placesLeft: pieces.filter((piece) => piece.is === "returns").length,
     mistakes: turns.filter(isMistake).length,
     room: held === undefined ? room : Math.min(returnsBesideBigTalk, room),
@@ -189,15 +189,13 @@ function isMistake(turn: Turn): boolean {
 
 function afterReturns(shop: Workshop, due: Due, made: readonly Planned[]): Due {
   const came = made.filter((turn) => turn.is === "exchange");
+  const lines = came.flatMap((one) => linesOfExchange(one.turns));
   const asked = came.flatMap(({ turns }) => questionsIn(turns));
   return {
     ...due,
     askedInVisit: new Set([...due.askedInVisit, ...asked]),
-    said: withClaims(
-      shop.world,
-      due.said,
-      came.flatMap((one) => linesOfExchange(one.turns)),
-    ),
+    said: withClaims(shop.world, due.said, lines),
+    saidEarlier: withClaims(shop.world, due.saidEarlier, lines),
     besides: new Set([...due.besides, ...came.map(({ line }) => line)]),
     room: due.room - came.filter(({ needs }) => needs === "old-place").length,
     placesLeft: due.placesLeft - 1,

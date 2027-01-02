@@ -1,7 +1,7 @@
 import { answerLists, type AnswerList, type LineId } from "./lines.ts";
 import type { Claim, Scripts } from "./script.ts";
 import type { NamedLine } from "./script-lines.ts";
-import type { Planned } from "./visit.ts";
+import type { Planned, PlannedLine } from "./visit.ts";
 import type { TalkWorld } from "./world.ts";
 
 /** What a visit has said about the Learner and the weather, each by what it is about. */
@@ -72,7 +72,7 @@ export function linesOfExchange(turns: readonly Planned[]): readonly LineId[] {
 
 type ClaimsWorld = Pick<TalkWorld, "scripts" | "library">;
 
-function believes({ use }: Extract<Planned, { readonly is: "line" }>): boolean {
+function believes({ use }: PlannedLine): boolean {
   return use.use === "check" && use.belief !== null;
 }
 
@@ -80,7 +80,12 @@ function isOfEverybody(claim: Claim): boolean {
   return claim.startsWith("weather: ") || claim.endsWith(": asked");
 }
 
-function partsOf(claim: Claim): { readonly about: string; readonly says: string } {
+interface ClaimParts {
+  readonly about: string;
+  readonly says: string;
+}
+
+function partsOf(claim: Claim): ClaimParts {
   const at = claim.indexOf(": ");
   return { about: claim.slice(0, at), says: claim.slice(at + 2) };
 }

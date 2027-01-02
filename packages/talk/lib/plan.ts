@@ -432,6 +432,7 @@ function bigTalkParts(shop: Workshop, talk: BigTalk): readonly Part[] {
     notTonight: [],
     askedInVisit: new Set(),
     said: withClaims(shop.world, noClaims, linesOfTalk(shop, talk)),
+    saidEarlier: noClaims,
     placesLeft: 1,
     mistakes: 0,
     missing: new Set(),

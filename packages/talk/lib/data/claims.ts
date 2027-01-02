@@ -11,7 +11,7 @@ export const claims: Readonly<Record<LineId, readonly Claim[]>> = {
   ...each("meal: hungry", "core-havent-eaten-yet", "lets-go-eat", "lets-go-eat#1"),
   ...each("meal: eaten", "ive-eaten", "eaten-already", "so-full", "core-already-full"),
   ...each("meal: eaten", "want-to-try-some#2", "delicious", "core-really-is-delicious"),
-  ...each("meal: eaten", "thats-enough", "delicious#2"),
+  ...each("meal: eaten", "thats-enough", "delicious#2", "yes-i-have#1", "so-full#2"),
   "core-not-hungry-yet": ["meal: eaten"],
   "core-delicious-but-spicy": ["meal: eaten", "spice: none"],
   ...each("spice: none", "not-spicy", "less-spicy", "too-spicy"),

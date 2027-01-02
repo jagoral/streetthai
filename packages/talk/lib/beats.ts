@@ -109,7 +109,7 @@ export function dueHere(shop: Workshop, due: Due, here: Here): readonly Planned[
   const heard = new Set(due.askedInVisit);
   const isNotHeard = ({ turns }: PlacedTurns) =>
     questionsIn(turns).every((line) => !heard.has(line));
-  let { said } = due;
+  let { said, saidEarlier } = due;
   const isToBeSaid = (one: PlacedTurns) => isNotHeard(one) && !isAgainst(shop, said, one);
   const hear = (reason: PlacedTurns | undefined) => {
     for (const question of questionsIn(reason?.turns ?? [])) heard.add(question);
@@ -132,12 +132,14 @@ export function dueHere(shop: Workshop, due: Due, here: Here): readonly Planned[
       said,
       lastingLines(shop.world, linesOfExchange(reason?.turns ?? [])),
     );
+    saidEarlier = withClaims(shop.world, saidEarlier, linesOfExchange(reason?.turns ?? []));
   };
   const isFromEarlier = (away: PlacedTurns) =>
     shop.world.scripts.lookBack.to[away.place] !== undefined &&
     away.place !== here.place &&
     isNotHeard(away) &&
-    !isAgainst(shop, lasting(said), away);
+    !isAgainst(shop, lasting(said), away) &&
+    !isAgainst(shop, saidEarlier, away);
   const atOnce: ReasonOfLine[] = [];
   const later: ReasonOfLine[] = [];
   const isFull = () => atOnce.length + later.length >= room;
@@ -175,6 +177,8 @@ export interface Due {
   readonly notTonight: readonly LineId[];
   readonly askedInVisit: ReadonlySet<LineId>;
   readonly said: Claims;
+  /** The same for a look back, which is about another time of the day. */
+  readonly saidEarlier: Claims;
   readonly placesLeft: number;
   readonly mistakes: number;
   readonly missing: ReadonlySet<LineId>;
@@ -209,9 +213,12 @@ export interface NewLines {
 export function roomBeside(shop: Workshop, { ofStory, besideIt }: NewLines): number {
   const room = roomForReturns(shop);
   if (shop.minutes === 1) return shop.newLines > 0 && ofStory + besideIt > 0 ? 0 : room;
-  const places = shop.hasRoomForNew
-    ? besideIt + Math.max(0, ofStory + besideIt - mostNewBesideAllOld[shop.minutes])
-    : ofStory + besideIt * oldLinesForNewOne[shop.minutes];
+  if (shop.hasRoomForNew) {
+    const isMany = Math.max(0, ofStory + besideIt - mostNewBesideAllOld[shop.minutes]);
+    const newest = newLinesOfLastTime(shop).length;
+    return Math.max(0, room - besideIt - Math.min(isMany, Math.max(0, room - besideIt - newest)));
+  }
+  const places = ofStory + besideIt * oldLinesForNewOne[shop.minutes];
   return Math.max(0, room - places);
 }
 
@@ -239,8 +246,8 @@ export const mostOldLines = 8;
 
 export const muchIsDue = 9;
 
-/** With more new lines than these, each one takes the place of an old line, so that the Evening keeps its length. */
-const mostNewBesideAllOld = { 3: 2, 6: 3 } as const;
+/** In three minutes each new line after the second takes the place of an old one, so that the Evening keeps its length. */
+const mostNewBesideAllOld = { 3: 2, 6: Number.POSITIVE_INFINITY } as const;
 
 const oldLinesForNewOne = { 3: 4, 6: 2 } as const;
 

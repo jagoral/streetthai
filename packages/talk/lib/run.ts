@@ -451,8 +451,8 @@ function showStory(stage: Stage, shown: Shown = plainStory): Stage {
   const { id, name } = voice.who;
   const isOnThePhone = visit.place === "traffic" && id !== "driver";
   const text = `${name} ${isOnThePhone ? "hangs up" : "nods"}.`;
-  const sentence = { is: "sentence", text, isNote: false } as const;
-  return show({ ...stage, visit: { ...visit, told: [...visit.told, sentence] } }, shown);
+  const told: readonly Told[] = [...visit.told, { is: "sentence", text, isNote: false }];
+  return show({ ...stage, visit: { ...visit, told } }, shown);
 }
 
 function needsNewScreen(visit: Visit, turn: Planned): boolean {
