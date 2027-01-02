@@ -75,7 +75,7 @@ export function actsWithBag(id: string, line: WordLine): BagActs | undefined {
 export interface Bag {
   readonly pose: BagPose;
   /** What the words of a line of the Learner do with it. */
-  readonly actingOf: (id: string, line: WordLine) => Acting | undefined;
+  readonly actingOf: (id: string, line: WordLine, isThere: boolean) => Acting | undefined;
   /** Ploy has thanked for it, and then she eats. */
   readonly eating: Answering;
 }
@@ -85,10 +85,14 @@ export function useBag(): Bag {
   const [pose, tell] = useReducer(afterBagEvent, bagAtFirst);
   return {
     pose,
-    actingOf(id, line) {
+    actingOf(id, line, isThere) {
       const acts = actsWithBag(id, line);
       return (
-        acts && { acts, tell: (event) => tell(event.type === "begin" ? event : { ...event, acts }) }
+        acts && {
+          acts,
+          isThere,
+          tell: (event) => tell(event.type === "begin" ? event : { ...event, acts }),
+        }
       );
     },
     eating: { act: () => tell({ type: "eat" }), rest: () => tell({ type: "rest" }) },

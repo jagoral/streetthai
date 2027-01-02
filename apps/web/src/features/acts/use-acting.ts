@@ -13,7 +13,10 @@ import {
 export interface Acting {
   /** For each word whether it does something. */
   readonly acts: readonly (string | undefined)[];
+  /** Before the picture is there it is told everything too, and then it shows where that led. */
   readonly tell: (event: LineEvent) => void;
+  /** The picture stands on the page. It loads late, so until then nobody may be told that a word acts. */
+  readonly isThere: boolean;
 }
 
 export type LineEvent =
@@ -27,8 +30,16 @@ export interface Table {
   readonly tell: (event: TableEvent) => void;
 }
 
-export function actingOnTable(acts: LineActs, { tell }: Pick<Table, "tell">): Acting {
-  return { acts, tell: (event) => tell(event.type === "begin" ? event : { ...event, acts }) };
+export function actingOnTable(
+  acts: LineActs,
+  { tell }: Pick<Table, "tell">,
+  isThere: boolean,
+): Acting {
+  return {
+    acts,
+    isThere,
+    tell: (event) => tell(event.type === "begin" ? event : { ...event, acts }),
+  };
 }
 
 /** The Learner's table. Draw `pose`, and give `tell` to the line that acts on it. */
