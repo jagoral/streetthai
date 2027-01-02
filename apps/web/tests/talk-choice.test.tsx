@@ -115,6 +115,29 @@ test("help gives the English first, and then the whole line in the place of the 
   expect(talk.results).toContain(`${line} failed`);
 });
 
+test("the picture of a line never stands beside the two lines, and it comes once the line is solved", async () => {
+  const phone = new TalkPhone();
+  phone.open().switches.neverSpeak.set(true);
+  const talk = new OpenTalk({ phone, evening: 13 });
+  const picture = () => talk.container.querySelector('[data-slot="line-picture"]');
+  await talk.start(3);
+  let solved = 0;
+  for (;;) {
+    await walkTo(
+      talk,
+      () => rows(talk).length > 0 || momentNow(talk.talk.store.read())?.kind === "done",
+    );
+    if (rows(talk).length === 0) break;
+    expect(picture()).toBeNull();
+    const { line } = turnOf(talk);
+    await choose(talk, "other");
+    if (line !== "delicious") continue;
+    await expect.poll(picture).not.toBeNull();
+    solved += 1;
+  }
+  expect(solved).toBe(1);
+});
+
 test.each([1, 2])("on a laptop %s chooses its line, and Space does nothing", async (key) => {
   await page.viewport(1440, 900);
   const talk = await neverSpeaks();

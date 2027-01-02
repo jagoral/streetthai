@@ -59,7 +59,7 @@ export function useActAfterVoice({
   }, [isHushed]);
 
   const onOtherVoice = useEffectEvent(() => {
-    if (!isHushed) rest();
+    if (!isHushed) answering?.rest();
   });
   useEffect(() => {
     if (isVoiceHeard) onOtherVoice();

@@ -252,7 +252,6 @@ function RunningTalk({
     loadPlaceThing().catch(() => undefined);
   }, []);
   const middle = useRef<HTMLDivElement>(null);
-  const { onPointerDownCapture, isStray } = useOwnPress();
 
   if (
     isTurn(moment) &&
@@ -266,6 +265,7 @@ function RunningTalk({
 
   const isSilentPhone = plays.at === at && plays.taps >= 3 && !visit.hasAskedForSound;
   const screen = `${at}-${isTurn(moment) ? helpOf(moment) : ""}-${wholeTalk ?? ""}-${isSilentPhone}`;
+  const { onPointerDownCapture, isStray } = useOwnPress(screen);
   const isHeardFirst = !voice.isOff && voicesOf(moment.told).length > 0 && !isSilentPhone;
   const isStillTheTurn = shownTurn !== undefined && shownTurn !== moment;
   const { focus, focusWords } = useScreenFocus(middle, screen, !isHeardFirst && !isStillTheTurn);
