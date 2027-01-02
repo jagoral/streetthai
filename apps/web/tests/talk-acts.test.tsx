@@ -6,7 +6,7 @@ import { Place } from "../src/features/daily-talk/place.tsx";
 import { SaidPage, type SaidPageEvent } from "../src/features/daily-talk/said-page.tsx";
 import { TalkScreen } from "../src/features/daily-talk/talk-screen.tsx";
 import type { TalkVoice } from "../src/features/daily-talk/talk-voice.ts";
-import { lineActs } from "../src/features/talk-page/line-acts.ts";
+import { actsWithMango } from "../src/features/acts/acts.ts";
 import { boxOf } from "./screen-checks.ts";
 import { holdAnimations } from "./stepped-motion.ts";
 import {
@@ -37,7 +37,7 @@ interface TableAndLineProps {
 
 function TableAndLine({ voice, onEvent }: TableAndLineProps) {
   const { pose, tell } = useTable();
-  const acts = lineActs["like-it-a-lot"] ?? [];
+  const acts = actsWithMango("like-it-a-lot", like.spoken) ?? [];
   return (
     <TalkScreen ground="stairs">
       <Place

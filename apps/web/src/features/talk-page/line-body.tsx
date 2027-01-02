@@ -15,12 +15,13 @@ export interface LineBodyProps {
 export function LineBody({ moment }: LineBodyProps) {
   const { talk, voice, send, onHeard, actingOf } = useTalkNow();
   if (moment.pair !== undefined) return <PairBody moment={moment} pair={moment.pair} />;
+  const said = lineOf(talk, moment.clip, moment.means);
   return (
     <SaidPage
-      {...lineOf(talk, moment.clip, moment.means)}
+      {...said}
       voice={voice}
       rows={rowsOfLines[moment.clip.line]}
-      acting={actingOf(moment.clip.line)}
+      acting={actingOf(moment.clip.line, said.line)}
       onEvent={(event) => {
         if (event.type === "heard") onHeard(event);
         else send(event.type === "go" ? moment.goOn : { ...moment.missed, word: event.word });

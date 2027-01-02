@@ -4,6 +4,7 @@
   "type": "module",
   "exports": {
     ".": "./index.ts",
+    "./acts": "./acts.ts",
     "./street": "./street.ts",
     "./write": "./write.ts"
   },
@@ -12,6 +13,7 @@
     "lint": "oxlint --deny-warnings",
     "fmt": "bun fmt",
     "fmt:check": "bun fmt --check",
+    "propose-acts": "bun tests/propose-acts.ts",
     "simulate": "bun tests/simulate.ts"
   },
   "dependencies": {
