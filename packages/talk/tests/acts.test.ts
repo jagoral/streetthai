@@ -1,6 +1,8 @@
 import { lineWords } from "@streetthai/content";
 import { expect, test } from "vitest";
-import { actsOfWords, whoActsIn } from "../acts.ts";
+import { actsOfWords, pictureBeside, whoActsIn } from "../acts.ts";
+import { linePictures } from "../lib/data/line-pictures.ts";
+import { linesWithoutPicture } from "../lib/data/lines-without-picture.ts";
 import { nobodyActs } from "../lib/data/nobody-acts.ts";
 import { whoActs } from "../lib/data/who-acts.ts";
 import { proposalFor } from "./act-questions.ts";
@@ -8,7 +10,9 @@ import { linesToAsk } from "./lines-to-ask.ts";
 import { published } from "./real-library.ts";
 
 const lines = await linesToAsk();
-const acting = lines.filter(({ id }) => whoActsIn(id) !== undefined);
+const acting = lines.filter(
+  ({ id }) => whoActsIn(id) !== undefined || pictureBeside(id) !== undefined,
+);
 const nobody: readonly string[] = Object.values(nobodyActs).flat();
 
 const ask = (meaning: string, id = "like-it-a-lot") => {
@@ -16,15 +20,35 @@ const ask = (meaning: string, id = "like-it-a-lot") => {
   return proposalFor({ id, meaning, words: spoken === undefined ? [] : lineWords(spoken) });
 };
 
+const isDrawnOnShelf = (id: string) =>
+  ["not", "too-much", "not-yet", "already-eaten", "already"].includes(
+    whoActsIn(id)?.does?.[0] ?? "",
+  );
+
 const actsOf = (id: string) => {
   const line = published.find(id, "female");
   return line && actsOfWords(line.spoken, whoActsIn(id));
 };
 
-test("somebody has decided for every line of the talks who acts, once, and for no other line", () => {
+test("somebody has decided for every line of the talks and every phrase who acts, once, and for no other line", () => {
   const decided = [...Object.keys(whoActs), ...nobody];
-  expect(lines.length).toBeGreaterThan(700);
+  expect(lines.length).toBeGreaterThan(900);
   expect(decided.toSorted()).toEqual(lines.map(({ id }) => id).toSorted());
+});
+
+test("a line has the picture of its own word, or somebody has read why not", () => {
+  const readable = new Set<string>([...nobodyActs.nothing, ...Object.keys(whoActs)]);
+  const pictured = lines.filter(({ id, picture }) => picture !== undefined && readable.has(id));
+  const open = pictured.filter(
+    ({ id }) => !isDrawnOnShelf(id) && !linesWithoutPicture.includes(id),
+  );
+  expect(open.map(({ id, picture }) => [id, picture])).toEqual(
+    open.map(({ id }) => [id, pictureBeside(id)]),
+  );
+  const decided = [...linePictures.flatMap(([, ids]) => ids), ...linesWithoutPicture];
+  const known = pictured.map(({ id }) => id);
+  expect(decided.filter((id) => !known.includes(id))).toEqual([]);
+  expect(new Set(decided).size).toBe(decided.length);
 });
 
 test("nothing acts in a line about health, about what somebody feels or about a person", () => {
@@ -46,10 +70,11 @@ test("the questions find what is delicate before they look at a small word", () 
 });
 
 test("every small word that acts is said in its line", () => {
-  const missing = acting.flatMap(({ id, words }) => {
-    const acts = actsOf(id) ?? [];
+  const missing = acting.flatMap(({ id, spoken }) => {
+    if (spoken === undefined) return [];
+    const acts = actsOfWords(spoken, whoActsIn(id));
     const silent = (whoActsIn(id)?.does ?? []).filter((act) => !acts.includes(act));
-    return words === undefined ? [] : silent.map((act) => `${id}: ${act}`);
+    return silent.map((act) => `${id}: ${act}`);
   });
   expect(missing).toEqual([]);
 });

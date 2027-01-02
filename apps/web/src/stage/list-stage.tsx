@@ -41,6 +41,8 @@ export interface ListPaneProps {
   hint?: ReactNode;
   /** What stays between the title and the rows, such as a field. The rows fade out under it. */
   field?: ReactNode;
+  /** A picture between the field and the rows. */
+  picture?: ReactNode;
   /** One quiet line under the title. */
   notice?: ReactNode;
   /** One sentence under the title that says what the list is for. A very low window has no room for it. */
@@ -66,6 +68,7 @@ export function ListPane({
   back,
   hint,
   field,
+  picture,
   notice,
   purpose,
   openId,
@@ -148,6 +151,7 @@ export function ListPane({
           {field}
         </div>
       )}
+      {picture !== undefined && picture !== false && <div className="shrink-0">{picture}</div>}
       {notice !== undefined && <div className="shrink-0 px-3.5 pb-3.5">{notice}</div>}
       <div
         ref={list}

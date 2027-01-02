@@ -25,6 +25,18 @@ test("the list stands beside the open place, and the arrows open the next one", 
   await expect.element(onStage("Saved")).toBeVisible();
 });
 
+test("the shelf stands under the search on a laptop, and never beside an emergency", async () => {
+  const app = await mountPlaces(where.phrases);
+  await expect.element(onStage("Eat and drink")).toBeVisible();
+  await expect.poll(() => shelf()?.querySelector("[data-slot=sleeping-cat]")).toBeTruthy();
+  await page.getByRole("button", { name: "Play: Not spicy, please." }).click();
+  await soundBegins(app.audio);
+  await expect.poll(() => shelf()?.querySelector("[data-sign=not]")).toBeTruthy();
+  await page.getByRole("link", { name: /^Help/ }).click();
+  await expect.element(onStage("Help")).toBeVisible();
+  expect(shelf()).toBeNull();
+});
+
 test("rule 25: a letter in the field is only a letter, and no hint of a key is drawn", async () => {
   const app = await mountPlaces(where.phrases);
   await expect.element(onStage("Eat and drink")).toBeVisible();
@@ -127,3 +139,5 @@ function stageTop(): number {
 function onStage(name: string) {
   return page.getByRole("heading", { level: 2, name, exact: true });
 }
+
+const shelf = () => document.querySelector("[data-slot=shelf]");

@@ -9,6 +9,8 @@ import { PhrasesHome } from "./phrases-home.tsx";
 import { phrasesName } from "./phrases-words.ts";
 import { usePhrasesPlace } from "./use-phrases-place.ts";
 import { usePlaceSearch } from "./use-place-search.tsx";
+import { Shelf } from "../shelf/shelf.tsx";
+import { ShelfPlays } from "../shelf/shelf-play.tsx";
 
 export interface PhrasesPageProps {
   dayOne: readonly StoredLine[];
@@ -74,7 +76,12 @@ export function PhrasesPage({ dayOne }: PhrasesPageProps) {
         </div>
       )}
       {isSearching && search.status}
-      {!isSearching && <PhrasesHome place={place} dayOne={dayOne} />}
+      {!isSearching && (
+        <ShelfPlays>
+          <Shelf className="mt-3 [@media(max-height:30rem)]:hidden" />
+          <PhrasesHome place={place} dayOne={dayOne} />
+        </ShelfPlays>
+      )}
       {isSearching && search.results !== false && (
         <div onClick={putKeyboardAway}>{search.results}</div>
       )}

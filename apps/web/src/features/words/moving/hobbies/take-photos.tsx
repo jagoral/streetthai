@@ -7,9 +7,9 @@ import { Part } from "./part.tsx";
 export function TakePhotos() {
   return (
     <>
-      <path d="M-20 -90H186V0H-20Z" fill="#d6ecf7" />
-      <path d="M-20 -28Q20 -40 60 -30T130 -32T186 -28V0H-20Z" fill="#b9dca0" />
-      <path d="M-20 -16H186V0H-20Z" fill="#9ccc82" />
+      <path d="M-70 -90H236V0H-70Z" fill="#d6ecf7" />
+      <path d="M-70 -28Q20 -40 60 -30T130 -32T186 -28H236V0H-70Z" fill="#b9dca0" />
+      <path d="M-70 -16H236V0H-70Z" fill="#9ccc82" />
       <ellipse cx="126" cy="-4" rx="21" ry="2.800" className="moving-shadow" />
       <Part is="giraffe" at={[126, -4]}>
         <g transform="scale(.8)">

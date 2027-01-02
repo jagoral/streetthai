@@ -19,6 +19,7 @@ export type ActingThing =
   | "bag"
   | "bottle"
   | "chilli"
+  | "coriander"
   | "door"
   | "glass"
   | "ice"
@@ -26,6 +27,7 @@ export type ActingThing =
   | "present"
   | "rain"
   | "rice"
+  | "sugar"
   | "umbrella"
   | "vegetables"
   | "wave";
@@ -54,6 +56,8 @@ export const whoActs: Readonly<Partial<Record<LineId, WhoActs>>> = {
   "no-bag": { does: ["not"], with: "bag" },
   "no-rice": { does: ["not"], with: "rice" },
   "core-no-ice": { does: ["not"], with: "ice" },
+  "no-coriander": { does: ["not"], with: "coriander" },
+  "no-sugar": { does: ["not"], with: "sugar" },
   "too-spicy": { does: ["too-much"], with: "chilli" },
   "core-too-much": { does: ["too-much"] },
   "more-vegetables": { does: ["a-lot"], with: "vegetables" },
@@ -61,6 +65,7 @@ export const whoActs: Readonly<Partial<Record<LineId, WhoActs>>> = {
   "there-yet#1": { does: ["not-yet"] },
   "eaten-already": { does: ["already-eaten"] },
   "paid-already": { does: ["already"] },
+  "rent-transferred": { does: ["already"] },
   "im-here": { does: ["already"] },
   "word-do-come": { does: ["come"] },
   takeaway: { moves: "bag" },

@@ -1,5 +1,5 @@
 import { Link, useRouteContext } from "@tanstack/react-router";
-import { useId } from "react";
+import { useEffect, useId } from "react";
 import { useClipPlayback, type ClipPlayback } from "../../audio/use-clip-playback.ts";
 import { Chevron } from "../../components/chevron.tsx";
 import { LockIcon } from "../../components/lock-icon.tsx";
@@ -11,6 +11,7 @@ import type { RideMotion } from "../../ride/ride-motion.ts";
 import type { PhraseSearch } from "../one-phrase/phrase-search.ts";
 import { PhraseWarning } from "../phrases/phrase-warning.tsx";
 import { nameInList } from "../phrases/phrase-warnings.ts";
+import { useTellShelf } from "../shelf/shelf-play.tsx";
 import { where } from "../three-places/where.ts";
 import { useSaidSyllable } from "../words/use-said-syllable.ts";
 import type { RowLine } from "./row-line.ts";
@@ -49,7 +50,14 @@ export function LineRow({
   const { audio, focusReturn } = useRouteContext({ from: "__root__" });
   const store = useLearnerLinesStore();
   const show = useShow();
-  const own = useClipPlayback({ audio, url: heard?.clip?.url, preload });
+  const tellShelf = useTellShelf();
+  const own = useClipPlayback({
+    audio,
+    url: heard?.clip?.url,
+    preload,
+    onEnd: () => tellShelf({ type: "heard", line: id }),
+    onBroken: () => tellShelf({ type: "stop", line: id }),
+  });
   const playback = heardInTurn ?? own;
   const saidAt = useSaidSyllable({
     playback,
@@ -57,6 +65,10 @@ export function LineRow({
     isOn: heard !== undefined,
     motion,
   });
+  const isInTurn = heardInTurn !== undefined;
+  useEffect(() => {
+    if (isInTurn) tellShelf({ type: "rest" });
+  }, [isInTurn, tellShelf]);
   const ids = { english: useId(), sounds: useId() };
   const opener = useOpener(focusReturn, openerIn("lines", id));
   const here = useHere(from);
@@ -88,6 +100,7 @@ export function LineRow({
           describedBy={ids.sounds}
           onPlay={() => {
             store.note(id);
+            tellShelf({ type: playback.status === "playing" ? "stop" : "play", line: id });
             playback.toggle();
           }}
         />
@@ -119,6 +132,7 @@ export function LineRow({
               aria-label={`Show in Thai: ${meaning}`}
               onClick={({ currentTarget }) => {
                 playback.stop();
+                tellShelf({ type: "stop", line: id });
                 store.note(id);
                 show({ id, meaning, heard }, currentTarget);
               }}
