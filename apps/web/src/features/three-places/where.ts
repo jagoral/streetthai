@@ -14,6 +14,8 @@ export const where = {
   people: "/new/days/people",
   /** Today's talk, over the whole screen and outside the frame with the three places. */
   talk: "/new/talk",
+  /** The first visit of somebody who has held no talk yet. */
+  start: "/new/start",
   phrases: "/new/phrases",
   place: "/new/phrases/places/$id",
   practise: "/new/phrases/practise",

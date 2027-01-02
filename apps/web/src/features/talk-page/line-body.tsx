@@ -1,4 +1,5 @@
 import type { LineMoment, Speaker } from "@streetthai/talk";
+import { LetterNote } from "../daily-talk/letter-note.tsx";
 import { SaidPage } from "../daily-talk/said-page.tsx";
 import { TalkFoot } from "../daily-talk/talk-foot.tsx";
 import { GroundText, TalkGround } from "../daily-talk/talk-screen.tsx";
@@ -13,7 +14,7 @@ export interface LineBodyProps {
 
 /** The line of the Learner on a page of its own: with its tones, or beside the one that somebody mixed up with it. */
 export function LineBody({ moment }: LineBodyProps) {
-  const { talk, voice, send, onHeard, actingOf, picturedIn, moved } = useTalkNow();
+  const { talk, voice, lettersTold, send, onHeard, actingOf, picturedIn, moved } = useTalkNow();
   if (moment.pair !== undefined) return <PairBody moment={moment} pair={moment.pair} />;
   const said = lineOf(talk, moment.clip, moment.means);
   const acting = actingOf(moment.clip.line, said.line);
@@ -29,7 +30,9 @@ export function LineBody({ moment }: LineBodyProps) {
         if (event.type === "heard") onHeard(event);
         else send(event.type === "go" ? moment.goOn : { ...moment.missed, word: event.word });
       }}
-    />
+    >
+      <LetterNote key={moment.at} line={said.line} told={lettersTold} />
+    </SaidPage>
   );
 }
 

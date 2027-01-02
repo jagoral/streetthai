@@ -23,20 +23,12 @@ export interface TalkBarEvent {
 
 /** What stands on the picture of a talk: the cross, how far the talk is, and the way to the sheet "Sound". */
 export function TalkBar({ progress, isSoundOff, onEvent }: TalkBarProps) {
-  useStageKeys({ Escape: () => onEvent({ type: "leave" }) });
   return (
     <div
       data-slot="talk-bar"
       className="absolute inset-x-0 top-[calc(14px+env(safe-area-inset-top,0px))] flex items-center gap-4 px-4"
     >
-      <button
-        type="button"
-        aria-label="Leave the talk"
-        onClick={() => onEvent({ type: "leave" })}
-        className={cn(pillClassName, "size-11 shrink-0")}
-      >
-        <CloseIcon className="size-5.5" />
-      </button>
+      <LeaveButton onPress={() => onEvent({ type: "leave" })} />
       {progress !== undefined && (
         <div
           role="progressbar"
@@ -57,18 +49,55 @@ export function TalkBar({ progress, isSoundOff, onEvent }: TalkBarProps) {
           />
         </div>
       )}
-      <button
-        type="button"
-        onClick={() => onEvent({ type: "sound" })}
-        className={cn(
-          pillClassName,
-          "ml-auto min-h-11 shrink-0 gap-1.75 pr-3.5 pl-2.75 text-[min(0.9375rem,18px)]/[1.3]",
-        )}
-      >
-        <TalkIcon name={isSoundOff ? "soundOff" : "sound"} className="size-5" />
-        {isSoundOff ? "Sound off" : "Sound"}
-      </button>
+      <SoundPill
+        isSoundOff={isSoundOff}
+        onPress={() => onEvent({ type: "sound" })}
+        className="ml-auto"
+      />
     </div>
+  );
+}
+
+export interface LeaveButtonProps {
+  onPress: () => void;
+}
+
+/** The cross out of a talk, which Escape presses too. */
+export function LeaveButton({ onPress }: LeaveButtonProps) {
+  useStageKeys({ Escape: onPress });
+  return (
+    <button
+      type="button"
+      aria-label="Leave the talk"
+      onClick={onPress}
+      className={cn(pillClassName, "size-11 shrink-0")}
+    >
+      <CloseIcon className="size-5.5" />
+    </button>
+  );
+}
+
+export interface SoundPillProps {
+  isSoundOff: boolean;
+  onPress: () => void;
+  className?: string;
+}
+
+/** The way to the sheet "Sound", with its word. */
+export function SoundPill({ isSoundOff, onPress, className }: SoundPillProps) {
+  return (
+    <button
+      type="button"
+      onClick={onPress}
+      className={cn(
+        pillClassName,
+        "min-h-11 shrink-0 gap-1.75 pr-3.5 pl-2.75 text-[min(0.9375rem,18px)]/[1.3]",
+        className,
+      )}
+    >
+      <TalkIcon name={isSoundOff ? "soundOff" : "sound"} className="size-5" />
+      {isSoundOff ? "Sound off" : "Sound"}
+    </button>
   );
 }
 

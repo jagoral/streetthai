@@ -233,6 +233,7 @@ function RootComponent() {
           routeId === "/hello" ||
           routeId === "/polite-word" ||
           routeId === "/new_/talk" ||
+          routeId === "/new_/start" ||
           isInPlaces(routeId),
       ),
   });

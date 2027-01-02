@@ -61,10 +61,19 @@ In one minute a new line comes when at most two lines are due and the last visit
 
 Each place in a script names several lines, the best first, then an English sentence. The plan takes the first that plays: recorded, and on the phone while there is no signal. The **Thailand Pass** makes no difference here ([ADR-0012](0012-entitlements-and-paddle-checkout.md)). So the whole story can be told before the last line is recorded, and also with the free lines alone, and [`tests/street.test.ts`](../../packages/talk/tests/street.test.ts) proves it with the published library. Only a question with fewer than two true answers left is not asked.
 
-*Today* (under `/new`) is where a visit begins and where it ends: the page of the talk has no start and no last page of its own, except for a whole talk that is held again. [`today-state.ts`](../../apps/web/src/features/today/today-state.ts) decides from the record, the **Diary** and the signal which of its eleven states *Today* shows, and every word of it.
+*Today* (under `/new`) is where a visit begins and where it ends: the page of the talk has no start and no last page of its own, except for a whole talk that is held again. [`today-state.ts`](../../apps/web/src/features/today/today-state.ts) decides from the record, the **Diary** and the signal which of its states *Today* shows, and every word of it. [`first-today.ts`](../../apps/web/src/features/today/first-today.ts) has the four around the **First Visit**.
 
 While there is a signal, the phone loads the clips of the next visit ahead, about 90 to 230 of them or 2 to 6 MB, and keeps them until that visit is over. Without a signal only clips on the phone count. When too few are there to tell the story, the visit has none, and the **Evening** waits for the next one.
 
 A Big Talk that was held can be held again from *My Days* (`startTalkAgain`). It changes neither the story nor what stays open. An **Evening** that was left in its middle begins from its start after it, because the record holds one visit.
 
 New lines come in the order in which the next Big Talks need them. `bun run simulate "3 min, every day" 400` in the package walks 400 people through 84 days and shows what a change of these rules does to the number of lines and to the length of a visit.
+
+## The First Visit has a plan of its own
+
+The **First Visit** (`/new/start`) is Evening 1, and it does not run through `startEvening`. Its screens teach before they ask: which soup somebody wants is its first word, and a line is found in a question before it is said. None of them is a moment of the Daily Talk, and each would have needed a kind of its own there, for one evening in a life.
+
+- **One pure machine decides every screen** ([`visit-run.ts`](../../apps/web/src/features/first-visit/visit-run.ts)): it takes where somebody is and what they tapped, and says where they are next and what must be written elsewhere. The page writes that first and the place last, so a stop in between repeats a write that changes nothing.
+- **At its end `afterFirstVisit` closes Evening 1 in the record of the talks,** as the Evening itself would have. So Evening 2 knows the answers, the open question and the lines, whichever way somebody came. A test compares both records.
+- **Who learned here before the talks starts at Ploy's desk.** A line that they have met in any way is neither taught nor listed as new.
+- **Who leaves in the middle goes on after their last line,** and a talk begins again from its start. On another day the lines that are ready sound once more first.

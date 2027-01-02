@@ -19,6 +19,10 @@ const start = () => document.querySelector<HTMLButtonElement>('[data-slot="today
 const isWaiting = () => start()?.ariaDisabled;
 
 const names: readonly TodayName[] = [
+  "new",
+  "from-old-app",
+  "first-visit-left",
+  "first-visit-done",
   "before",
   "big-talk-soon",
   "big-talk-ready",

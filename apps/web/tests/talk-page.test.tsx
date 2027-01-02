@@ -8,7 +8,8 @@ import { createLearnNext } from "../src/features/lines/learn-next.ts";
 import { pageGate } from "../src/features/lines/line-gate.ts";
 import { talkRecordKey } from "../src/features/talk-page/talk-record-key.ts";
 import { talkWorld } from "../src/features/talk-page/talk-world.ts";
-import { linesOfFirstWeeks, nameOf, OpenTalk } from "./talk-page-harness.tsx";
+import { linesOfFirstWeeks, OpenTalk } from "./talk-page-harness.tsx";
+import { nameOf } from "./talk-in-hand.ts";
 import { catalog, daysBefore, TalkPhone } from "./talk-phone.ts";
 import { useTalkPage } from "./talk-harness.tsx";
 import {
