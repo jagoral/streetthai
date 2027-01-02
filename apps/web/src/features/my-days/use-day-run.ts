@@ -1,6 +1,6 @@
 import { lineWords, type LineWord, type TalkLine } from "@streetthai/content";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { SayEvent } from "../daily-talk/hold-to-say.tsx";
+import type { SayEvent } from "../daily-talk/said-after.ts";
 import type { TalkVoice } from "../daily-talk/talk-voice.ts";
 import { useLineVoice, type LineVoice } from "../daily-talk/use-line-voice.ts";
 import { useSpokenParts } from "../daily-talk/use-spoken-parts.ts";
@@ -14,7 +14,6 @@ export interface DayRun {
   readonly isOpen: boolean;
   /** The first word, once somebody asked for it and until the whole line stands there. */
   readonly firstWord: LineWord | undefined;
-  readonly turn: "ready" | "speaking" | "tooShort";
   /** Whether the voice says the line, or is about to. */
   readonly isSounding: boolean;
   readonly voice: LineVoice;
@@ -46,11 +45,11 @@ export function useVoiceOfPage(): VoiceOfPage {
 
 /** Tells the picture of the day about the voices, which belong to the words. */
 export function useTellVoice(
-  { isOpen, isSounding, turn }: Pick<DayRun, "isOpen" | "isSounding" | "turn">,
+  { isOpen, isSounding }: Pick<DayRun, "isOpen" | "isSounding">,
   isLoud: boolean,
   onVoice: (heard: DayVoice) => void,
 ): void {
-  const isBusy = isLoud || isSounding || turn === "speaking";
+  const isBusy = isLoud || isSounding;
   const heard = isBusy ? "sounds" : isOpen ? "over" : "nothing";
   useEffect(() => onVoice(heard), [heard, onVoice]);
 }
@@ -68,19 +67,17 @@ export function useDayRun({ line, voice, isHeardAtOnce }: DayRunOptions): DayRun
   const learnerLines = useLearnerLinesStore();
   const { id, spoken } = line;
   const [isOpen, setIsOpen] = useState(isHeardAtOnce);
-  const [turn, setTurn] = useState<DayRun["turn"]>("ready");
   const [firstWord, setFirstWord] = useState<LineWord>();
   const [asked, setAsked] = useState<Asked>({ times: isHeardAtOnce ? 1 : 0, speed: "usual" });
   const [over, setOver] = useState(0);
   const begun = useRef(0);
   const parts = useSpokenParts(voice);
-  const isSpeaking = turn === "speaking";
   const isSounding = asked.times > over;
   const said = useLineVoice({
     line: spoken,
     voice,
     first: nothing,
-    isHushed: isSpeaking,
+    isHushed: false,
     onOver: () => setOver(begun.current),
   });
   const { say, stop: stopVoice } = said;
@@ -96,7 +93,6 @@ export function useDayRun({ line, voice, isHeardAtOnce }: DayRunOptions): DayRun
     (speed: Asked["speed"] = "usual") => {
       parts.stop();
       setIsOpen(true);
-      setTurn("ready");
       setAsked(({ times }) => ({ times: times + 1, speed }));
     },
     [parts],
@@ -111,34 +107,16 @@ export function useDayRun({ line, voice, isHeardAtOnce }: DayRunOptions): DayRun
   return {
     isOpen,
     firstWord: isOpen ? undefined : firstWord,
-    turn,
     isSounding,
     voice: said,
     hearSay({ type }) {
-      switch (type) {
-        case "began":
-          parts.stop();
-          setTurn("speaking");
-          return;
-        case "said":
-          count();
-          open();
-          return;
-        case "unsaid":
-          open();
-          return;
-        case "tooShort":
-          setTurn("tooShort");
-          return;
-        case "readyAgain":
-          setTurn("ready");
-      }
+      if (type === "said") count();
+      open();
     },
     helpOut() {
       const [first] = lineWords(spoken);
       if (first === undefined) return;
       setFirstWord(first);
-      setTurn("ready");
       parts.say([{ line: spoken, from: first.from, to: first.from + first.syllables.length }]);
     },
     hear: () => open(),

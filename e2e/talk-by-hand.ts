@@ -7,14 +7,16 @@ export async function tap(button: Locator): Promise<void> {
   await button.click();
 }
 
-/** Holds "Speak" as long as the longest line takes. Every voice is quiet by `beforeLettingGo`. */
-export async function say(page: Page, beforeLettingGo?: () => Promise<void>): Promise<void> {
-  await page.getByRole("button", { name: "Speak" }).hover();
-  await page.clock.fastForward(timeToSee);
-  await page.mouse.down();
+/** The button that somebody taps after they have said their line. */
+export const saidIt = "I said it aloud";
+
+/** Lets as much time pass as the longest line takes, and then taps that it was said. */
+export async function say(page: Page, beforeTheTap?: () => Promise<void>): Promise<void> {
+  const button = page.getByRole("button", { name: saidIt });
+  await expect(button).toBeVisible();
   await page.clock.fastForward(timeOfALongLine);
-  await beforeLettingGo?.();
-  await page.mouse.up();
+  await beforeTheTap?.();
+  await button.click();
 }
 
 /**

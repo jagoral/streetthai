@@ -4,10 +4,10 @@ import { daysEarlier } from "./day-words.ts";
 import { openedDaysKey } from "./diary-keys.ts";
 import { parseOpenedDays, type OpenedDays } from "./diary.parse.ts";
 
-/** Knows whether somebody still has to read how the round button works. */
+/** Knows whether somebody still has to read what comes after the tap on “I said it aloud”. */
 export interface OpenedDaysStore {
   /**
-   * Call it once when a day opens. It answers whether the page says how to hold the button: on the first three days that
+   * Call it once when a day opens. It answers whether the page says what comes after the tap: on the first three days that
    * are opened, and on the first one after a week.
    */
   open(today: LocalDay): boolean;

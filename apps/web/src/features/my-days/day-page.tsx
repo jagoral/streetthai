@@ -145,13 +145,7 @@ function SayDay({ day, line, lineOf, onVoice }: SayDayProps) {
           />
         </div>
       </DayMiddle>
-      <DayKeys
-        line={line.spoken}
-        run={run}
-        neverSpeaks={neverSpeaks}
-        clock={voice.clock}
-        hasHint={hasHint}
-      />
+      <DayKeys line={line.spoken} run={run} neverSpeaks={neverSpeaks} clock={voice.clock} />
     </>
   );
 }

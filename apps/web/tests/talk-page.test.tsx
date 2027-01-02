@@ -3,6 +3,7 @@ import { momentNow, startEvening, type Minutes } from "@streetthai/talk";
 import { street } from "@streetthai/talk/street";
 import { you } from "@streetthai/talk/write";
 import { beforeEach, expect, test } from "vitest";
+import { iSaidIt } from "../src/features/daily-talk/said-button.tsx";
 import { page, userEvent } from "vitest/browser";
 import { MangoTable } from "../src/features/acts/mango-table.tsx";
 import { createLearnNext } from "../src/features/lines/learn-next.ts";
@@ -26,7 +27,8 @@ import {
 useTalkPage();
 beforeEach(() => page.viewport(390, 844));
 
-const isTurn = (_: string, [first = ""]: readonly string[]) => /^(Speak|Done$)/.test(first);
+const isTurn = (_: string, [first = ""]: readonly string[]) =>
+  first === iSaidIt || first === "Done";
 
 async function opened(evening: number, minutes: Minutes = 3, more = {}): Promise<OpenTalk> {
   const talk = new OpenTalk({ evening, ...more });
@@ -41,14 +43,6 @@ const isPlate = (words: string) => words.includes("She puts a plate in front of 
 
 function cardsOfAi(seen: readonly Pick<ScreenSeen, "words">[]): number {
   return seen.filter(({ words }) => words.includes("AI voice")).length;
-}
-
-async function hints(evening: number, daysAway: number): Promise<readonly boolean[]> {
-  const talk = new OpenTalk({ evening, daysAway });
-  await talk.start(3);
-  const seen = await walkToTheEnd(talk);
-  talk.close();
-  return seen.flatMap(({ tap }) => (tap.startsWith("Speak") ? [tap.includes("hold or tap")] : []));
 }
 
 function linesToTake(talk: OpenTalk): readonly string[] {
@@ -149,15 +143,15 @@ test("rule 11: no page with tones comes in a Big Talk, also after Help", async (
   expect(talk.talk.talksDone.talksHeld().size).toBe(1);
 });
 
-test("rule 12: “I can't talk here” stays until the end of a visit, and the next one begins with “Speak”", async () => {
+test("rule 12: “I can't talk here” stays until the end of a visit, and the next one asks aloud again", async () => {
   const talk = await opened(4);
   await talk.press("I can't talk here");
   const seen = await walkToTheEnd(talk);
   expect(seen.filter(({ tap }) => tap === "Done").length).toBeGreaterThan(3);
-  expect(seen.filter(({ words }) => words.includes("Speak"))).toEqual([]);
+  expect(seen.filter(({ words }) => words.includes(iSaidIt))).toEqual([]);
   await talk.press("One more talk now");
   await walkTo(talk, isTurn);
-  expect(namesOf(talk)[0]).toMatch(/^Speak/);
+  expect(namesOf(talk)[0]).toBe(iSaidIt);
 });
 
 test("rule 13: who never wants to speak is never asked, also on the next day, and every line counts as said", async () => {
@@ -167,7 +161,7 @@ test("rule 13: who never wants to speak is never asked, also on the next day, an
     const talk = new OpenTalk({ phone });
     await talk.start(3);
     const seen = await walkToTheEnd(talk);
-    expect(seen.filter(({ words }) => words.includes("Speak"))).toEqual([]);
+    expect(seen.filter(({ words }) => words.includes(iSaidIt))).toEqual([]);
     expect(talk.results.length).toBeGreaterThan(2);
     expect(talk.results.filter((result) => result.endsWith("unsaid"))).toEqual([]);
     expect(talk.talk.talksDone.nextEvening()).toBe(evening + 1);
@@ -259,14 +253,6 @@ test("rule 27: “AI voice” stands once in a visit, also when it goes on in th
   expect(cardsOfAi(await walkToTheEnd(again))).toBe(1);
   await again.press("One more talk now");
   expect(cardsOfAi(await walkToTheEnd(again))).toBe(1);
-});
-
-test("rule 29: “hold or tap” stands on every Speak until Evening 3, then on none, and once after a week away", async () => {
-  expect(new Set(await hints(3, 1))).toEqual(new Set([true]));
-  expect(new Set(await hints(4, 1))).toEqual(new Set([false]));
-  const [first, ...others] = await hints(7, 8);
-  expect(first).toBe(true);
-  expect(new Set(others)).toEqual(new Set([false]));
 });
 
 test("rule 31: coming back counts once, as the Evening that was next", async () => {
@@ -537,25 +523,6 @@ test("the second of two fast taps, and any tap in the first moment of a screen, 
   talk.clock.advance(50);
   tap();
   expect(at()).not.toBe(second);
-});
-
-test("the click of the tap that ended a turn does not press the button that came in its place", async () => {
-  const talk = await opened(4);
-  await talk.press("Help");
-  await talk.press("Help");
-  const speak = talk.button(/^Speak/);
-  const finger = { bubbles: true, isPrimary: true, pointerId: 1, button: 0 };
-  speak?.click();
-  talk.pass(4000);
-  speak?.dispatchEvent(new PointerEvent("pointerdown", finger));
-  speak?.dispatchEvent(new PointerEvent("pointerup", finger));
-  await talk.settle();
-  const next = talk.button("Go on");
-  next?.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, detail: 1 }));
-  await talk.settle();
-  expect(wordsOfScreen(talk)).toContain("Missed a word? Tap it and see it.");
-  await talk.press("Go on");
-  expect(wordsOfScreen(talk)).not.toContain("Missed a word? Tap it and see it.");
 });
 
 test("the tip for a new letter waits until the whole line stands there", async () => {
