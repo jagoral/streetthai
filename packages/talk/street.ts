@@ -5,6 +5,7 @@ import { course } from "./lib/data/course.ts";
 import { dayQuestions } from "./lib/data/day-questions.ts";
 import { errands } from "./lib/data/errands.ts";
 import { evenings } from "./lib/data/evenings.ts";
+import { aboutPictures, anywhere, elsewhere } from "./lib/data/anywhere.ts";
 import { exchanges, leadIns } from "./lib/data/exchanges.ts";
 import { geckoLines } from "./lib/data/gecko-lines.ts";
 import { smallTalks } from "./lib/data/small-talks.ts";
@@ -32,7 +33,11 @@ export const street: Scripts = {
   quietStart: [
     "It is quiet in the street. An engine goes off somewhere, and then it is quiet again.",
   ],
+  anywhere,
+  aboutPictures,
+  elsewhere,
   leadIns,
   geckoLines,
   course,
+  rests: { "not-married-yet": 25, "im-married": 25 },
 };

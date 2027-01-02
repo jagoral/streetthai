@@ -6,12 +6,14 @@ import {
   isPlayable,
   place,
   story,
+  whoSpeaks,
   type Workshop,
 } from "./compile.ts";
 import type { LineId } from "./lines.ts";
 import { placeOf } from "./people.ts";
 import type {
   AfterAway,
+  Comeback,
   DaysBetween,
   FramedStory,
   OpenQuestion,
@@ -83,12 +85,7 @@ export function compileComeback(
   tellsStory: boolean,
 ): CompiledComeback | undefined {
   const { world, street, metUpTo } = shop;
-  const fitting = world.scripts.comebacks
-    .filter(({ afterDays, fromEvening }) => afterDays <= away && fromEvening <= metUpTo)
-    .toSorted(
-      (one, other) => other.afterDays - one.afterDays || other.fromEvening - one.fromEvening,
-    );
-  for (const comeback of fitting) {
+  for (const comeback of comebacksFor(world, metUpTo, away)) {
     const made = attempt(shop, (tried) => {
       const before = compile(tried, comeback.first, { grows: "nothing" });
       const after = compile(tried, comeback.after, { grows: "nothing" });
@@ -104,9 +101,11 @@ export function compileComeback(
       ? [
           {
             is: "line",
-            use: { use: "say-after", line: lastLine, asked: null, counts: true },
+            use: { use: "say-after", line: lastLine, asked: null, counts: true, means: null },
             to: null,
             asks: null,
+            asksNew: null,
+            asksHelped: null,
           },
         ]
       : [];
@@ -124,6 +123,10 @@ export function compileComeback(
   return undefined;
 }
 
+export function comebackFor(world: TalkWorld, evening: number, away: number): Comeback | undefined {
+  return comebacksFor(world, evening, away)[0];
+}
+
 export interface CompiledComeback {
   readonly turns: readonly Planned[];
   readonly lastLine: readonly LineId[];
@@ -134,13 +137,13 @@ export function compileNews(shop: Workshop): readonly Planned[] | undefined {
   const { world, street } = shop;
   const errand = world.scripts.errands.find(({ id }) => id === street.errand);
   if (errand === undefined) return undefined;
-  const asker = errand.news.asks.find((turn) => typeof turn === "object");
+  const [asker] = errand.news.asks.flatMap(whoSpeaks);
   const turns = attempt(shop, (tried) =>
     compileDayQuestion(tried, errand.news, { grows: "wanted" }, errand.notThisTime),
   );
   return (
     turns && [
-      ...(asker === undefined ? [] : [place(placeOf(asker.who))]),
+      ...(asker === undefined ? [] : [place(placeOf(asker))]),
       ...turns,
       { is: "errand", id: null },
     ]
@@ -177,6 +180,14 @@ export function daysAway({ lastDay }: StreetMemory, world: TalkWorld): number {
 }
 
 export const daysUntilComeback = 7;
+
+function comebacksFor({ scripts }: TalkWorld, evening: number, away: number): readonly Comeback[] {
+  return scripts.comebacks
+    .filter(({ afterDays, fromEvening }) => afterDays <= away && fromEvening <= evening)
+    .toSorted(
+      (one, other) => other.afterDays - one.afterDays || other.fromEvening - one.fromEvening,
+    );
+}
 
 function daysDone({ id }: DaysBetween, { between }: StreetMemory): number {
   return between?.id === id ? between.done : 0;

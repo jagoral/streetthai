@@ -53,7 +53,7 @@ export {
   type YourDayMoment,
 } from "./lib/moment.ts";
 export { parseTalkRecord } from "./lib/parse/record.ts";
-export type { PersonId, Place, Speaker } from "./lib/people.ts";
+export type { PersonId, Place, PlaceThing, Speaker } from "./lib/people.ts";
 export { startEvening, startOneMore, type StartOptions } from "./lib/plan.ts";
 export {
   settleFacts,
@@ -65,6 +65,7 @@ export {
   type TalkRecord,
 } from "./lib/record.ts";
 export { afterMissedInTalk, afterMove } from "./lib/run.ts";
+export type { ErrandCard } from "./lib/script.ts";
 export { linesIn, type NamedLine } from "./lib/script-lines.ts";
 export type {
   Beat,

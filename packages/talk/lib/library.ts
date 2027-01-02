@@ -6,6 +6,7 @@ import {
   type TalkLines,
   type Voice,
 } from "@streetthai/content";
+import { startingSmall } from "./letters.ts";
 import type { AnswerToChoose, KindOfAnswer, LineId } from "./lines.ts";
 import type { ClipLength, TalkLibrary } from "./world.ts";
 
@@ -52,8 +53,7 @@ export function talkLibrary(options: LibraryOptions): TalkLibrary {
         .nearLines(clip.line, clip.voice)
         .filter(plays)
         .map((line) => {
-          const word = wordsOnlyIn(line, own);
-          return { line: line.id, ...(word !== "" && { word }) };
+          return { line: line.id, word: wordOnlyIn(line, own) };
         });
     },
     answersIn: (list) =>
@@ -61,7 +61,9 @@ export function talkLibrary(options: LibraryOptions): TalkLibrary {
         ? dishes.map(dishToChoose)
         : days.map(({ id, words }) => {
             const line = lines.dayAnswers(id, voice).find(plays);
-            return { id, words, ...(line !== undefined && { line: line.id }) };
+            if (line === undefined) return { id, words };
+            const isUsual = line.meaning === lines.find(line.id, voice)?.meaning;
+            return { id, words, line: line.id, ...(!isUsual && { means: line.meaning }) };
           }),
   };
 
@@ -88,12 +90,14 @@ export function talkLibrary(options: LibraryOptions): TalkLibrary {
   }
 }
 
-function wordsOnlyIn(line: TalkLine, other: TalkLine): string {
+function wordOnlyIn(line: TalkLine, other: TalkLine): string {
   const words = lineWords(line.spoken);
   const same = matchWords(lineWords(other.spoken), words);
-  return words
-    .flatMap(({ meaning }, index) => (same[index] === undefined ? (meaning ?? []) : []))
-    .join(" ");
+  const differing = words.filter((_, index) => same[index] === undefined);
+  const [only, ...more] = differing.flatMap(({ meaning }) => meaning ?? []);
+  const whole = startingSmall(line.meaning);
+  const isInIt = only !== undefined && whole.toLowerCase().includes(only.toLowerCase());
+  return isInIt && more.length === 0 ? only : whole;
 }
 
 function lengthOf({ spoken }: TalkLine): ClipLength {
